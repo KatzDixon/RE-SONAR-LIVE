@@ -733,25 +733,62 @@
       margin-top: 1px;
     }
 
+    /* BOTÓN "CONSEGUIR BOLETOS" — LLAMATIVO CON MESURA */
+    @keyframes subtleGoldSheen {
+      0%, 76%, 100% {
+        transform: translateX(-140%) skewX(-20deg);
+        opacity: 0;
+      }
+      82% {
+        opacity: 0.55;
+      }
+      92% {
+        transform: translateX(240%) skewX(-20deg);
+        opacity: 0;
+      }
+    }
+
     .btn-buy {
-      background: transparent;
-      color: var(--accent-gold);
-      border: 1px solid var(--border-glass);
-      border-radius: 8px;
-      font-weight: 700;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.18) 0%, rgba(212, 175, 55, 0.08) 100%);
+      color: #f0d378;
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      border-radius: 9px;
+      font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.9px;
+      letter-spacing: 0.95px;
       text-align: center;
       text-decoration: none;
-      transition: all 0.2s ease;
+      transition: transform 0.2s ease, box-shadow 0.22s ease, background 0.22s ease, color 0.22s ease, border-color 0.22s ease;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 7px;
       cursor: pointer;
       white-space: nowrap;
-      padding: 8px 14px;
-      font-size: 10.5px;
+      padding: 9px 16px;
+      font-size: 11px;
+      box-shadow: 0 4px 14px rgba(212, 175, 55, 0.16);
+    }
+
+    body.light-mode .btn-buy {
+      background: linear-gradient(135deg, rgba(166, 124, 18, 0.14) 0%, rgba(166, 124, 18, 0.06) 100%);
+      color: #8b6509;
+      border-color: rgba(166, 124, 18, 0.48);
+      box-shadow: 0 4px 12px rgba(166, 124, 18, 0.12);
+    }
+
+    .btn-buy::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+      pointer-events: none;
+      animation: subtleGoldSheen 5.5s ease-in-out infinite;
     }
 
     .event-card:hover .btn-buy,
@@ -759,6 +796,12 @@
       background: var(--accent-gold-gradient);
       color: #09090c;
       border-color: transparent;
+      transform: translateY(-1px);
+      box-shadow: 0 7px 20px rgba(212, 175, 55, 0.34);
+    }
+
+    .btn-buy:active {
+      transform: translateY(0);
     }
 
     /* ESTILOS DE PROMO CDMX ($50 MXN) */
@@ -1382,6 +1425,8 @@
     }
 
     .eb-sticky-cta-btn {
+      position: relative;
+      overflow: hidden;
       background: var(--accent-gold-gradient);
       color: #09090c;
       border: none;
@@ -1396,13 +1441,26 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      box-shadow: 0 6px 18px rgba(212, 175, 55, 0.28);
-      transition: transform 0.18s ease, filter 0.18s ease;
+      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.34);
+      transition: transform 0.18s ease, filter 0.18s ease, box-shadow 0.2s ease;
+    }
+
+    .eb-sticky-cta-btn::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+      pointer-events: none;
+      animation: subtleGoldSheen 5s ease-in-out infinite;
     }
 
     .eb-sticky-cta-btn:hover {
       transform: translateY(-1px);
       filter: brightness(1.06);
+      box-shadow: 0 8px 24px rgba(212, 175, 55, 0.42);
     }
 
     .eb-sticky-powered-by {
@@ -3053,8 +3111,8 @@
       }
 
       .events-wrapper.mode-list .btn-buy {
-        padding: 9px 14px;
-        font-size: 10.5px;
+        padding: 10px 16px;
+        font-size: 12px;
         border-radius: 9px;
       }
 
@@ -3146,8 +3204,8 @@
       }
 
       .eb-sticky-cta-btn {
-        padding: 10px 18px;
-        font-size: 12px;
+        padding: 11px 20px;
+        font-size: 13px;
       }
     }
 
