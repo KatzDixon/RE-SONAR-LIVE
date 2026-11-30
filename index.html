@@ -2953,7 +2953,7 @@
         height: calc(740px * 1.3) !important;
       }
 
-      /* WIDGET LARGO Y A TODO EL ANCHO DE PANTALLA EN MÓVIL PARA CDMX Y MTY */
+      /* WIDGET 10% MÁS LARGO QUE EL ALTO DE PANTALLA EN MÓVIL PARA CDMX Y MTY */
       body.mobile-fit-widget-city .standalone-right-col,
       body.mobile-fit-widget-city .standalone-eb-container,
       body.mobile-fit-widget-city .payment-modal-wrapper,
@@ -2964,8 +2964,8 @@
         width: 100% !important;
         max-width: 100% !important;
         min-width: 100% !important;
-        min-height: 760px !important;
-        height: 760px !important;
+        min-height: calc(var(--fit-widget-h, 110vh)) !important;
+        height: calc(var(--fit-widget-h, 110vh)) !important;
         overflow: visible !important;
       }
 
@@ -2976,8 +2976,8 @@
         width: 100% !important;
         max-width: 100% !important;
         min-width: 100% !important;
-        min-height: 920px !important;
-        height: 980px !important;
+        min-height: calc(var(--fit-widget-h, 110vh)) !important;
+        height: calc(var(--fit-widget-h, 110vh)) !important;
         display: block;
       }
 
@@ -3696,7 +3696,7 @@
   </footer>
 
   <script>
-    const CDMX_DISCOUNT_MXN = 50;
+    const CDMX_DISCOUNT_MXN = 0;
 
     // REEMPLAZA ESTAS URLS CON TUS ARCHIVOS .mov EN GITHUB
     const videosByProgram = {
@@ -4094,16 +4094,27 @@
     }
 
     function hasCdmxPromo(ev) {
-      return Boolean(ev && ev.cityKey === 'cdmx');
+      return false;
     }
 
     function isFitWidgetCity(ev) {
       return Boolean(ev && (ev.cityKey === 'monterrey' || ev.cityKey === 'cdmx'));
     }
 
+    function getMobileFitWidgetHeight() {
+      const vh = window.innerHeight || document.documentElement.clientHeight || 740;
+      return Math.round(vh * 1.10);
+    }
+
     function syncMobileFitWidgetClass(ev) {
       const shouldFit = window.innerWidth <= 768 && isFitWidgetCity(ev);
       document.body.classList.toggle('mobile-fit-widget-city', shouldFit);
+      if (shouldFit) {
+        const targetH = getMobileFitWidgetHeight();
+        document.documentElement.style.setProperty('--fit-widget-h', `${targetH}px`);
+      } else {
+        document.documentElement.style.removeProperty('--fit-widget-h');
+      }
     }
 
     function getEffectivePrice(ev, rawPrice) {
@@ -4872,6 +4883,26 @@
         renderEvents();
         const activeEv = eventosData.find(e => e.slug === currentStandaloneSlug) || null;
         syncMobileFitWidgetClass(activeEv);
+        if (activeEv && window.innerWidth <= 768 && isFitWidgetCity(activeEv)) {
+          const targetH = getMobileFitWidgetHeight();
+          ['stEbWidgetWrapper', 'paymentEbWidgetWrapper'].forEach(wId => {
+            const wEl = document.getElementById(wId);
+            if (wEl) {
+              wEl.style.minHeight = `${targetH}px`;
+              wEl.style.height = `${targetH}px`;
+              const nodeDiv = wEl.querySelector('div[id^="eb-node-"]');
+              if (nodeDiv) {
+                nodeDiv.style.minHeight = `${targetH}px`;
+                nodeDiv.style.height = `${targetH}px`;
+              }
+              const ifr = wEl.querySelector('iframe');
+              if (ifr) {
+                ifr.style.setProperty('height', `${targetH}px`, 'important');
+                ifr.style.setProperty('min-height', `${targetH}px`, 'important');
+              }
+            }
+          });
+        }
         if (window.innerWidth > 768) {
           setStickyBarHidden(false);
         } else {
@@ -4893,18 +4924,34 @@
       syncMobileFitWidgetClass(ev);
 
       const finalHeight = fitToScreen
-        ? 760
+        ? getMobileFitWidgetHeight()
         : (isMobileView ? Math.round((Number(height) || 740) * 1.3) : (Number(height) || 740));
 
       container.style.width = '100%';
       container.style.maxWidth = '100%';
-      container.style.overflow = fitToScreen ? 'visible' : 'visible';
+      container.style.overflow = 'visible';
       container.style.minHeight = `${finalHeight}px`;
+      if (fitToScreen) {
+        container.style.height = `${finalHeight}px`;
+      } else {
+        container.style.height = '';
+      }
 
       container.innerHTML = `
         <div class="eb-loader"><i class="fa-solid fa-spinner fa-spin"></i> ${currentLang === 'es' ? 'Cargando módulo de compra...' : 'Loading checkout module...'}</div>
-        <div id="eb-node-${eventId}" style="width:100%;max-width:${fitToScreen ? '100%' : 'none'};overflow:visible;min-height:${finalHeight}px;"></div>
+        <div id="eb-node-${eventId}" style="width:100%;max-width:${fitToScreen ? '100%' : 'none'};overflow:visible;min-height:${finalHeight}px;${fitToScreen ? `height:${finalHeight}px;` : ''}"></div>
       `;
+
+      const applyIframeDimensions = () => {
+        const iframe = container.querySelector('iframe');
+        if (iframe && isMobileView) {
+          const currentTargetH = fitToScreen ? getMobileFitWidgetHeight() : finalHeight;
+          iframe.style.setProperty('width', '100%', 'important');
+          iframe.style.setProperty('max-width', fitToScreen ? '100%' : 'none', 'important');
+          iframe.style.setProperty('height', `${currentTargetH}px`, 'important');
+          iframe.style.setProperty('min-height', `${currentTargetH}px`, 'important');
+        }
+      };
 
       const buildWidget = () => {
         if (window.EBWidgets) {
@@ -4920,14 +4967,10 @@
           setTimeout(() => {
             const loader = container.querySelector('.eb-loader');
             if (loader) loader.style.display = 'none';
-            const iframe = container.querySelector('iframe');
-            if (iframe && isMobileView) {
-              iframe.style.width = '100%';
-              iframe.style.maxWidth = fitToScreen ? '100%' : 'none';
-              iframe.style.height = `${finalHeight}px`;
-              iframe.style.minHeight = `${finalHeight}px`;
-            }
+            applyIframeDimensions();
           }, 350);
+          setTimeout(applyIframeDimensions, 1000);
+          setTimeout(applyIframeDimensions, 2200);
         } else {
           setTimeout(buildWidget, 100);
         }
@@ -5190,10 +5233,13 @@
       const wrapper = document.getElementById('stEbWidgetWrapper') || document.getElementById('standaloneEbContainer');
       if (!wrapper) return;
 
-      const rect = wrapper.getBoundingClientRect();
+      const iframe = wrapper.querySelector('iframe');
+      const targetEl = iframe || wrapper;
+      const rect = targetEl.getBoundingClientRect();
+      const viewportH = window.innerHeight || document.documentElement.clientHeight;
       const docHeight = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
-      const maxScrollY = Math.max(0, docHeight - window.innerHeight);
-      const bottomAlignedY = rect.bottom + window.scrollY - window.innerHeight;
+      const maxScrollY = Math.max(0, docHeight - viewportH);
+      const bottomAlignedY = Math.ceil(rect.bottom + window.scrollY - viewportH + 16);
       const targetY = Math.max(0, Math.min(bottomAlignedY, maxScrollY));
 
       programScrollCooldown = true;
