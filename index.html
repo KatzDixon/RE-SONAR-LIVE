@@ -2933,7 +2933,6 @@
         overflow-x: clip;
       }
 
-      /* Comportamiento por defecto en móvil */
       .payment-modal-wrapper,
       #paymentEbWidgetWrapper,
       #eb-widget-wrapper,
@@ -2952,7 +2951,6 @@
         height: calc(740px * 1.3) !important;
       }
 
-      /* ÚNICAMENTE Monterrey y CDMX en móvil: el widget cabe completo dentro de la pantalla */
       body.mobile-fit-widget-city .payment-modal-wrapper,
       body.mobile-fit-widget-city #paymentEbWidgetWrapper,
       body.mobile-fit-widget-city #eb-widget-wrapper,
@@ -3193,6 +3191,13 @@
 
       body.standalone-active.event-modal-open .eb-sticky-ticket-bar {
         display: block;
+      }
+
+      body.standalone-active.event-modal-open .eb-sticky-ticket-bar:not(.bar-hidden) {
+        display: block !important;
+        transform: translateY(0) !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
       }
 
       .eb-sticky-ticket-bar {
@@ -4073,13 +4078,25 @@
       return Math.max(0, num - CDMX_DISCOUNT_MXN);
     }
 
+    function syncStickyBarDisplayState() {
+      const bar = document.getElementById('ebStickyTicketBar');
+      if (!bar) return;
+      const isMobile = window.innerWidth <= 768;
+      const isEventOpen = document.body.classList.contains('standalone-active') && document.body.classList.contains('event-modal-open');
+
+      bar.classList.toggle('bar-hidden', stickyBarHiddenForWidget);
+      document.body.classList.toggle('sticky-bar-hidden', stickyBarHiddenForWidget);
+
+      if (isMobile && isEventOpen) {
+        bar.style.display = 'block';
+      } else {
+        bar.style.display = 'none';
+      }
+    }
+
     function setStickyBarHidden(hidden) {
       stickyBarHiddenForWidget = Boolean(hidden);
-      const bar = document.getElementById('ebStickyTicketBar');
-      if (bar) {
-        bar.classList.toggle('bar-hidden', stickyBarHiddenForWidget);
-      }
-      document.body.classList.toggle('sticky-bar-hidden', stickyBarHiddenForWidget);
+      syncStickyBarDisplayState();
     }
 
     function initMobileStickyBarScrollBehavior() {
@@ -4097,10 +4114,12 @@
 
         if (window.innerWidth > 768) {
           lastMobileScrollY = currentY;
+          syncStickyBarDisplayState();
           return;
         }
         if (!document.body.classList.contains('standalone-active') || !document.body.classList.contains('event-modal-open')) {
           lastMobileScrollY = currentY;
+          syncStickyBarDisplayState();
           return;
         }
 
@@ -4122,6 +4141,8 @@
           setStickyBarHidden(true);
         } else if (currentY <= 12 || (deltaY < -6 && distanceToBottom > reappearThreshold)) {
           setStickyBarHidden(false);
+        } else {
+          syncStickyBarDisplayState();
         }
 
         lastMobileScrollY = currentY;
@@ -4819,6 +4840,8 @@
         syncMobileFitWidgetClass(activeEv);
         if (window.innerWidth > 768) {
           setStickyBarHidden(false);
+        } else {
+          syncStickyBarDisplayState();
         }
       }, 120);
     });
@@ -4880,6 +4903,7 @@
 
     function closeStandaloneView() {
       clearTimeout(programScrollFallbackTimer);
+      programScrollCooldown = false;
       resetCloseBtnCycle();
       let targetCity = 'all';
       if (currentStandaloneSlug) {
@@ -4941,8 +4965,13 @@
 
     function updateStandaloneContent(item) {
       currentStandaloneSlug = item.slug;
+      clearTimeout(programScrollFallbackTimer);
+      programScrollCooldown = false;
       resetCloseBtnCycle();
+      document.body.classList.add('standalone-active');
+      document.body.classList.add('event-modal-open');
       setStickyBarHidden(false);
+
       const fullGallery = [item.image, ...pastEventsSharedGallery];
       updateModalSlideshow(fullGallery);
 
@@ -5236,6 +5265,7 @@
         standaloneContainer.style.display = 'block';
         document.body.classList.add('standalone-active');
         document.body.classList.add('event-modal-open');
+        setStickyBarHidden(false);
         window.scrollTo(0, 0);
         lastMobileScrollY = 0;
       } else {
