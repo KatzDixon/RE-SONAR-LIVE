@@ -1643,12 +1643,14 @@
       pointer-events: auto;
     }
 
-    .standalone-flyer {
+    .standalone-flyer,
+    .standalone-video-slide {
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: center 18%;
       display: block;
+      background: #09090c;
     }
 
     .modal-slide-btn {
@@ -2951,6 +2953,9 @@
         height: calc(740px * 1.3) !important;
       }
 
+      /* WIDGET LARGO Y A TODO EL ANCHO DE PANTALLA EN MÓVIL PARA CDMX Y MTY */
+      body.mobile-fit-widget-city .standalone-right-col,
+      body.mobile-fit-widget-city .standalone-eb-container,
       body.mobile-fit-widget-city .payment-modal-wrapper,
       body.mobile-fit-widget-city #paymentEbWidgetWrapper,
       body.mobile-fit-widget-city #eb-widget-wrapper,
@@ -2958,10 +2963,10 @@
       body.mobile-fit-widget-city div[id^="eb-node-"] {
         width: 100% !important;
         max-width: 100% !important;
-        min-width: 0 !important;
-        min-height: 520px !important;
-        height: auto !important;
-        overflow: hidden !important;
+        min-width: 100% !important;
+        min-height: 920px !important;
+        height: 980px !important;
+        overflow: visible !important;
       }
 
       body.mobile-fit-widget-city #eb-widget-wrapper iframe,
@@ -2970,9 +2975,9 @@
       body.mobile-fit-widget-city div[id^="eb-node-"] iframe {
         width: 100% !important;
         max-width: 100% !important;
-        min-width: 0 !important;
-        min-height: 520px !important;
-        height: 620px !important;
+        min-width: 100% !important;
+        min-height: 920px !important;
+        height: 980px !important;
         display: block;
       }
 
@@ -3693,6 +3698,12 @@
   <script>
     const CDMX_DISCOUNT_MXN = 50;
 
+    // REEMPLAZA ESTAS URLS CON TUS ARCHIVOS .mov EN GITHUB
+    const videosByProgram = {
+      mj: 'https://raw.githubusercontent.com/KatzDixon/RE-SONAR-LIVE/main/videos/MJ_Tribute.mov',
+      coldplay: 'https://raw.githubusercontent.com/KatzDixon/RE-SONAR-LIVE/main/videos/CP_Tribute.mov'
+    };
+
     const venuesConfig = {
       cancun: { estacionamiento: 'Gratuito', accesibilidad: 'Si, este venue es inclusivo', todoPublico: 'Sí' },
       cdmx: { estacionamiento: 'Valet Parking con costo', accesibilidad: 'Limitada', todoPublico: 'Sí' },
@@ -4002,6 +4013,7 @@
     let currentLang = 'es';
     let currentStandaloneSlug = null;
     let currentModalSlideIndex = 0;
+    let currentModalSlides = [];
     let currentInfoSlideIndex = 0;
     let activeMapItem = null;
     let activeHoveredZone = null;
@@ -4013,6 +4025,28 @@
     let programScrollFallbackTimer = null;
 
     let closeBtnReadyToExit = false;
+
+    function buildModalSlidesForEvent(item) {
+      const videoUrl = (videosByProgram[item.programKey] || '').trim();
+      const slides = [{ type: 'image', src: item.image, alt: 'Flyer del evento' }];
+      if (videoUrl) {
+        slides.push({ type: 'video', src: videoUrl, poster: item.image });
+      }
+      pastEventsSharedGallery.forEach((imgUrl, idx) => {
+        slides.push({ type: 'image', src: imgUrl, alt: `Momento RE:SONAR ${idx + 1}` });
+      });
+      return slides;
+    }
+
+    function pauseInactiveModalVideos(activeIndex) {
+      document.querySelectorAll('#modalSlideshowContainer video').forEach((vid, idx) => {
+        const slideEl = vid.closest('.modal-slide-item');
+        const slideIdx = slideEl ? Number(slideEl.getAttribute('data-slide-idx')) : idx;
+        if (slideIdx !== activeIndex) {
+          vid.pause();
+        }
+      });
+    }
 
     function syncCloseBtnVisualState() {
       const btn = document.getElementById('stCloseModalBtn');
@@ -4859,17 +4893,17 @@
       syncMobileFitWidgetClass(ev);
 
       const finalHeight = fitToScreen
-        ? 620
+        ? 980
         : (isMobileView ? Math.round((Number(height) || 740) * 1.3) : (Number(height) || 740));
 
       container.style.width = '100%';
-      container.style.maxWidth = fitToScreen ? '100%' : '';
-      container.style.overflow = fitToScreen ? 'hidden' : 'visible';
+      container.style.maxWidth = '100%';
+      container.style.overflow = fitToScreen ? 'visible' : 'visible';
       container.style.minHeight = `${finalHeight}px`;
 
       container.innerHTML = `
         <div class="eb-loader"><i class="fa-solid fa-spinner fa-spin"></i> ${currentLang === 'es' ? 'Cargando módulo de compra...' : 'Loading checkout module...'}</div>
-        <div id="eb-node-${eventId}" style="width:100%;max-width:${fitToScreen ? '100%' : 'none'};overflow:${fitToScreen ? 'hidden' : 'visible'};min-height:${finalHeight}px;"></div>
+        <div id="eb-node-${eventId}" style="width:100%;max-width:${fitToScreen ? '100%' : 'none'};overflow:visible;min-height:${finalHeight}px;"></div>
       `;
 
       const buildWidget = () => {
@@ -4888,7 +4922,7 @@
             if (loader) loader.style.display = 'none';
             const iframe = container.querySelector('iframe');
             if (iframe && isMobileView) {
-              iframe.style.width = fitToScreen ? '100%' : '';
+              iframe.style.width = '100%';
               iframe.style.maxWidth = fitToScreen ? '100%' : 'none';
               iframe.style.height = `${finalHeight}px`;
               iframe.style.minHeight = `${finalHeight}px`;
@@ -4902,6 +4936,7 @@
     }
 
     function closeStandaloneView() {
+      pauseInactiveModalVideos(-1);
       clearTimeout(programScrollFallbackTimer);
       programScrollCooldown = false;
       resetCloseBtnCycle();
@@ -4925,32 +4960,42 @@
       checkHashRouting();
     }
 
-    function updateModalSlideshow(galleryImages) {
+    // SLIDESHOW DEL MODAL: [0] Flyer -> [1] Video .mov -> [2..] Fotos de galería
+    function updateModalSlideshow(slides) {
       const container = document.getElementById('modalSlideshowContainer');
       const dotsContainer = document.getElementById('modalSlideDots');
+      currentModalSlides = Array.isArray(slides) ? slides : [];
       currentModalSlideIndex = 0;
 
-      container.innerHTML = galleryImages.map((imgUrl, index) => `
-        <div class="modal-slide-item ${index === 0 ? 'active' : ''}">
-          <img class="standalone-flyer" src="${imgUrl}" alt="Flyer o Momento RE:SONAR" loading="lazy" decoding="async"/>
-        </div>
-      `).join('');
+      container.innerHTML = currentModalSlides.map((slide, index) => {
+        if (slide.type === 'video') {
+          return `
+            <div class="modal-slide-item ${index === 0 ? 'active' : ''}" data-slide-idx="${index}">
+              <video class="standalone-video-slide" src="${slide.src}" poster="${slide.poster || ''}" controls playsinline preload="metadata"></video>
+            </div>
+          `;
+        }
+        return `
+          <div class="modal-slide-item ${index === 0 ? 'active' : ''}" data-slide-idx="${index}">
+            <img class="standalone-flyer" src="${slide.src}" alt="${slide.alt || 'Flyer o Momento RE:SONAR'}" loading="lazy" decoding="async"/>
+          </div>
+        `;
+      }).join('');
 
-      dotsContainer.innerHTML = galleryImages.map((_, index) => `
+      dotsContainer.innerHTML = currentModalSlides.map((_, index) => `
         <span class="modal-dot ${index === 0 ? 'active' : ''}" onclick="setModalSlide(${index})"></span>
       `).join('');
     }
 
     function changeModalSlide(direction) {
-      const foundItem = eventosData.find(e => e.slug === currentStandaloneSlug);
-      if (!foundItem) return;
-      const fullGallery = [foundItem.image, ...pastEventsSharedGallery];
-      currentModalSlideIndex = (currentModalSlideIndex + direction + fullGallery.length) % fullGallery.length;
+      if (!currentModalSlides.length) return;
+      currentModalSlideIndex = (currentModalSlideIndex + direction + currentModalSlides.length) % currentModalSlides.length;
       updateModalSlideUI();
     }
 
     function setModalSlide(index) {
-      currentModalSlideIndex = index;
+      if (!currentModalSlides.length) return;
+      currentModalSlideIndex = Math.max(0, Math.min(index, currentModalSlides.length - 1));
       updateModalSlideUI();
     }
 
@@ -4961,6 +5006,7 @@
       document.querySelectorAll('.modal-dot').forEach((dot, idx) => {
         dot.classList.toggle('active', idx === currentModalSlideIndex);
       });
+      pauseInactiveModalVideos(currentModalSlideIndex);
     }
 
     function updateStandaloneContent(item) {
@@ -4972,8 +5018,8 @@
       document.body.classList.add('event-modal-open');
       setStickyBarHidden(false);
 
-      const fullGallery = [item.image, ...pastEventsSharedGallery];
-      updateModalSlideshow(fullGallery);
+      const modalSlides = buildModalSlidesForEvent(item);
+      updateModalSlideshow(modalSlides);
 
       const isPromo = hasCdmxPromo(item);
       const couponTag = document.getElementById('stCouponFloatingTag');
