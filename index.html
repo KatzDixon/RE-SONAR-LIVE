@@ -210,9 +210,8 @@
 
     .whatsapp-floating-btn {
       position: fixed;
-      top: 50%;
-      right: 18px;
-      transform: translateY(-50%);
+      bottom: 24px;
+      right: 24px;
       z-index: 9980;
       width: 58px;
       height: 58px;
@@ -2987,13 +2986,15 @@
       .whatsapp-floating-btn {
         width: 48px;
         height: 48px;
-        right: 12px;
-        top: auto;
-        bottom: 22px;
-        transform: none;
+        right: -9.6px;
+        top: 50%;
+        bottom: auto;
+        transform: translateY(-50%);
       }
       body.standalone-active.event-modal-open:not(.sticky-bar-hidden) .whatsapp-floating-btn {
-        bottom: 92px;
+        top: 50%;
+        bottom: auto;
+        transform: translateY(-50%);
       }
       .whatsapp-floating-btn i {
         font-size: 23px;
@@ -5014,7 +5015,7 @@
         if (slide.type === 'video') {
           return `
             <div class="modal-slide-item ${index === 0 ? 'active' : ''}" data-slide-idx="${index}">
-              <video class="standalone-video-slide" src="${slide.src}" poster="${slide.poster || ''}" controls playsinline preload="metadata"></video>
+              <video class="standalone-video-slide" src="${slide.src}" poster="${slide.poster || ''}" controls autoplay muted loop playsinline preload="metadata"></video>
             </div>
           `;
         }
@@ -5042,6 +5043,31 @@
       updateModalSlideUI();
     }
 
+    function isElementInViewport(el) {
+      if (!el) return false;
+      const rect = el.getBoundingClientRect();
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      const vw = window.innerWidth || document.documentElement.clientWidth;
+      return rect.bottom > 0 && rect.top < vh && rect.right > 0 && rect.left < vw;
+    }
+
+    function syncActiveVideoPlayback() {
+      document.querySelectorAll('#modalSlideshowContainer video').forEach((vid) => {
+        const slideEl = vid.closest('.modal-slide-item');
+        const slideIdx = slideEl ? Number(slideEl.getAttribute('data-slide-idx')) : -1;
+        const isActiveSlide = slideIdx === currentModalSlideIndex;
+        if (isActiveSlide && isElementInViewport(vid)) {
+          vid.muted = true;
+          const playPromise = vid.play();
+          if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch(() => {});
+          }
+        } else {
+          vid.pause();
+        }
+      });
+    }
+
     function updateModalSlideUI() {
       document.querySelectorAll('.modal-slide-item').forEach((slide, idx) => {
         slide.classList.toggle('active', idx === currentModalSlideIndex);
@@ -5050,6 +5076,7 @@
         dot.classList.toggle('active', idx === currentModalSlideIndex);
       });
       pauseInactiveModalVideos(currentModalSlideIndex);
+      syncActiveVideoPlayback();
     }
 
     function updateStandaloneContent(item) {
@@ -5407,8 +5434,51 @@
       document.head.appendChild(script);
     }
 
+    function initVideoAutoplayOnArrive() {
+      if (window.__videoArriveObserverBound) return;
+      window.__videoArriveObserverBound = true;
+
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            const vid = entry.target;
+            const slideEl = vid.closest('.modal-slide-item');
+            const slideIdx = slideEl ? Number(slideEl.getAttribute('data-slide-idx')) : -1;
+            if (entry.isIntersecting && slideIdx === currentModalSlideIndex) {
+              vid.muted = true;
+              const playPromise = vid.play();
+              if (playPromise && typeof playPromise.catch === 'function') {
+                playPromise.catch(() => {});
+              }
+            } else if (!entry.isIntersecting) {
+              vid.pause();
+            }
+          });
+        }, { threshold: 0.35 });
+
+        const observeVideos = () => {
+          document.querySelectorAll('#modalSlideshowContainer video').forEach((vid) => {
+            if (!vid.dataset.observed) {
+              vid.dataset.observed = '1';
+              observer.observe(vid);
+            }
+          });
+        };
+
+        const container = document.getElementById('modalSlideshowContainer');
+        if (container && 'MutationObserver' in window) {
+          const mutObs = new MutationObserver(observeVideos);
+          mutObs.observe(container, { childList: true, subtree: true });
+        }
+        observeVideos();
+      }
+
+      window.addEventListener('scroll', syncActiveVideoPlayback, { passive: true });
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
       initMobileStickyBarScrollBehavior();
+      initVideoAutoplayOnArrive();
       setupDraggableFloatingButton();
       setupSectionWhatsAppListeners();
       checkHashRouting();
