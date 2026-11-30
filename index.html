@@ -2964,8 +2964,8 @@
         width: 100% !important;
         max-width: 100% !important;
         min-width: 100% !important;
-        min-height: calc(var(--fit-widget-h, 110vh)) !important;
-        height: calc(var(--fit-widget-h, 110vh)) !important;
+        min-height: calc(var(--fit-widget-h, 105vh)) !important;
+        height: calc(var(--fit-widget-h, 105vh)) !important;
         overflow: visible !important;
       }
 
@@ -2976,8 +2976,8 @@
         width: 100% !important;
         max-width: 100% !important;
         min-width: 100% !important;
-        min-height: calc(var(--fit-widget-h, 110vh)) !important;
-        height: calc(var(--fit-widget-h, 110vh)) !important;
+        min-height: calc(var(--fit-widget-h, 105vh)) !important;
+        height: calc(var(--fit-widget-h, 105vh)) !important;
         display: block;
       }
 
@@ -4103,7 +4103,7 @@
 
     function getMobileFitWidgetHeight() {
       const vh = window.innerHeight || document.documentElement.clientHeight || 740;
-      return Math.round(vh * 1.10);
+      return Math.round(vh * 1.05);
     }
 
     function syncMobileFitWidgetClass(ev) {
