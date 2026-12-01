@@ -3697,7 +3697,7 @@
   </footer>
 
   <script>
-    const CDMX_DISCOUNT_MXN = 0;
+    const CDMX_DISCOUNT_MXN = 50;
 
     // REEMPLAZA ESTAS URLS CON TUS ARCHIVOS .mov EN GITHUB
     const videosByProgram = {
@@ -3924,9 +3924,10 @@
         mapNoteEs: '*Cada boleto es individual. <br>*Los asientos se asignan por orden de llegada dentro de la zona correspondiente. <br>*Se te asignará una mesa compartida si tu grupo es menor a 4 personas',
         mapNoteEn: '*Each ticket is individual. <br>*Seats are assigned on a first-come, first-served basis within the selected zone. <br>*A shared table will be assigned if your group is smaller than 4 people.',
         zones: {
-          vip: { labelEs: 'VIP', labelEn: 'VIP', price: 500, soldOut: false, descEs: 'Mesas en primera fila frente al escenario (boletos individuales; mesa compartida si el grupo es menor a 4).', descEn: 'Front-row tables facing the stage (individual tickets; shared table if group is under 4).' },
-          preferente: { labelEs: 'Preferente', labelEn: 'Preferente', price: 400, soldOut: false, descEs: 'Mesas centrales intermedias con excelente vista y cercanía al espectáculo.', descEn: 'Middle central tables with great sightlines and closeness to the show.' },
-          general: { labelEs: 'General', labelEn: 'General', price: 300, soldOut: false, descEs: 'Sección lateral y trasera con acceso completo al concierto y asignación por orden de llegada.', descEn: 'Side and rear sections with full concert access and first-come, first-served seating.' }
+          vip: { labelEs: 'VIP', labelEn: 'VIP', price: 550, soldOut: false, descEs: 'Mesas en primera fila frente al escenario (boletos individuales; mesa compartida si el grupo es menor a 4).', descEn: 'Front-row tables facing the stage (individual tickets; shared table if group is under 4).' },
+          preferente: { labelEs: 'Preferente', labelEn: 'Preferente', price: 450, soldOut: false, descEs: 'Mesas centrales intermedias con excelente vista y cercanía al espectáculo.', descEn: 'Middle central tables with great sightlines and closeness to the show.' },
+          general: { labelEs: 'General', labelEn: 'General', price: 300, noPromo: true, soldOut: false, descEs: 'Sección lateral y trasera con acceso completo al concierto y asignación por orden de llegada.', descEn: 'Side and rear sections with full concert access and first-come, first-served seating.' },
+          generalDoble: { labelEs: 'Gral Pase doble', labelEn: 'General Double Pass', price: 600, isDoublePass: true, soldOut: false, descEs: 'Acceso para 2 personas en sección General con asignación por orden de llegada.', descEn: 'Admission for 2 people in the General section with first-come, first-served seating.' }
         }
       },
       {
@@ -4095,7 +4096,7 @@
     }
 
     function hasCdmxPromo(ev) {
-      return false;
+      return Boolean(ev && ev.slug === 'cdmx-mjdic26');
     }
 
     function isFitWidgetCity(ev) {
@@ -4118,9 +4119,9 @@
       }
     }
 
-    function getEffectivePrice(ev, rawPrice) {
+    function getEffectivePrice(ev, rawPrice, zoneObj = null) {
       const num = Number(rawPrice) || 0;
-      if (!hasCdmxPromo(ev)) return num;
+      if (!hasCdmxPromo(ev) || (zoneObj && zoneObj.noPromo)) return num;
       return Math.max(0, num - CDMX_DISCOUNT_MXN);
     }
 
@@ -4208,21 +4209,27 @@
     function getMinAvailablePrice(ev) {
       if (!ev || !ev.zones) return 300;
       const prices = Object.values(ev.zones)
-        .filter(z => !z.soldOut && typeof z.price === 'number')
-        .map(z => getEffectivePrice(ev, z.price));
+        .filter(z => !z.soldOut && !z.isDoublePass && typeof z.price === 'number')
+        .map(z => getEffectivePrice(ev, z.price, z));
       if (prices.length > 0) return Math.min(...prices);
-      const allPrices = Object.values(ev.zones).map(z => getEffectivePrice(ev, z.price) || 300);
+      const allPrices = Object.values(ev.zones).filter(z => !z.isDoublePass).map(z => getEffectivePrice(ev, z.price, z) || 300);
       return allPrices.length > 0 ? Math.min(...allPrices) : 300;
     }
 
     function getMinOriginalPrice(ev) {
       if (!ev || !ev.zones) return 300;
-      const prices = Object.values(ev.zones)
-        .filter(z => !z.soldOut && typeof z.price === 'number')
-        .map(z => Number(z.price));
-      if (prices.length > 0) return Math.min(...prices);
-      const allPrices = Object.values(ev.zones).map(z => Number(z.price) || 300);
-      return allPrices.length > 0 ? Math.min(...allPrices) : 300;
+      const eligible = Object.values(ev.zones)
+        .filter(z => !z.soldOut && !z.isDoublePass && typeof z.price === 'number');
+      if (eligible.length > 0) {
+        eligible.sort((a, b) => getEffectivePrice(ev, a.price, a) - getEffectivePrice(ev, b.price, b));
+        return Number(eligible[0].price);
+      }
+      const allEligible = Object.values(ev.zones).filter(z => !z.isDoublePass);
+      if (allEligible.length > 0) {
+        allEligible.sort((a, b) => getEffectivePrice(ev, a.price, a) - getEffectivePrice(ev, b.price, b));
+        return Number(allEligible[0].price) || 300;
+      }
+      return 300;
     }
 
     function triggerShare(shareData) {
@@ -4573,8 +4580,8 @@
       const desc = currentLang === 'es' ? (z.descEs || fallbackDesc.descEs) : (z.descEn || fallbackDesc.descEn);
       const soldOutText = currentLang === 'es' ? 'Agotado' : 'Sold Out';
       const origNum = Number(z.price) || 0;
-      const isPromo = hasCdmxPromo(item) && !z.soldOut;
-      const finalNum = isPromo ? getEffectivePrice(item, origNum) : origNum;
+      const isPromo = hasCdmxPromo(item) && !z.soldOut && !z.noPromo;
+      const finalNum = isPromo ? getEffectivePrice(item, origNum, z) : origNum;
 
       const priceText = z.soldOut
         ? soldOutText
@@ -4634,9 +4641,10 @@
         if (activePill) activePill.classList.add('active-zone');
       }
 
+      const mapTargetZone = zoneKey === 'generalDoble' ? 'general' : zoneKey;
       if (mapBox) {
         mapBox.querySelectorAll('.map-zone').forEach(z => {
-          if (z.getAttribute('data-zone') === zoneKey) {
+          if (z.getAttribute('data-zone') === mapTargetZone) {
             z.classList.add('highlighted');
           } else {
             z.classList.add('dimmed');
@@ -4827,6 +4835,8 @@
         const monthLbl = currentLang === 'es' ? ev.monthEs : ev.monthEn;
         const weekdayLbl = currentLang === 'es' ? ev.weekdayEs : ev.weekdayEn;
         const minPrice = getMinAvailablePrice(ev);
+        const minOrigPrice = getMinOriginalPrice(ev);
+        const isPromoCard = hasCdmxPromo(ev);
 
         const dateBlockHtml = `
           <div class="cl-date-col">
@@ -4864,7 +4874,7 @@
               <div class="cl-price-cta-col">
                 <div class="cl-price-box">
                   <span class="cl-price-from">${fromLabel}</span>
-                  <span class="cl-price-amount">MX$${Number(minPrice).toLocaleString('es-MX')}.00</span>
+                  <span class="cl-price-amount">${(isPromoCard && minOrigPrice > minPrice) ? `<span class="cdmx-old-price-strike" style="font-size:13px;margin-right:4px;">$${Number(minOrigPrice).toLocaleString('es-MX')}</span>` : ''}MX$${Number(minPrice).toLocaleString('es-MX')}.00${isPromoCard ? ` <span class="cdmx-promo-pill" style="vertical-align:middle;">-$${CDMX_DISCOUNT_MXN} cupón</span>` : ''}</span>
                   <span class="cl-price-fee-note">${feeSmall}</span>
                 </div>
                 <button type="button" class="btn-buy" onclick="event.stopPropagation(); resetCloseBtnCycle(); goToStandalonePage('${ev.slug}')">
@@ -5170,9 +5180,10 @@
 
       if (stickyPriceEl) {
         if (isPromo) {
+          const strikeHtml = minOrigPrice > minPrice ? `<span class="eb-sticky-old-price">$${Number(minOrigPrice).toLocaleString('es-MX')}</span>` : '';
           stickyPriceEl.innerHTML = currentLang === 'es'
-            ? `<span class="eb-sticky-price-promo-wrap"><span class="eb-sticky-old-price">$${Number(minOrigPrice).toLocaleString('es-MX')}</span><span>$${Number(minPrice).toLocaleString('es-MX')} MXN</span><span class="cdmx-promo-pill">-$${CDMX_DISCOUNT_MXN} promo</span></span>`
-            : `<span class="eb-sticky-price-promo-wrap"><span class="eb-sticky-old-price">$${Number(minOrigPrice).toLocaleString('es-MX')}</span><span>$${Number(minPrice).toLocaleString('es-MX')} MXN</span><span class="cdmx-promo-pill">-$${CDMX_DISCOUNT_MXN} off</span></span>`;
+            ? `<span class="eb-sticky-price-promo-wrap">${strikeHtml}<span>${minOrigPrice === minPrice ? 'A partir de ' : ''}$${Number(minPrice).toLocaleString('es-MX')} MXN</span><span class="cdmx-promo-pill">-$${CDMX_DISCOUNT_MXN} cupón</span></span>`
+            : `<span class="eb-sticky-price-promo-wrap">${strikeHtml}<span>${minOrigPrice === minPrice ? 'From ' : ''}$${Number(minPrice).toLocaleString('es-MX')} MXN</span><span class="cdmx-promo-pill">-$${CDMX_DISCOUNT_MXN} off</span></span>`;
         } else {
           stickyPriceEl.innerHTML = currentLang === 'es'
             ? `A partir de <span>$${Number(minPrice).toLocaleString('es-MX')} MXN</span>`
@@ -5208,7 +5219,7 @@
         <div class="venue-epilepsy-warning"><i class="fa-solid fa-triangle-exclamation"></i> ${lblAvisoEpilepsia}</div>
       `;
 
-      const zoneKeys = ['general', 'preferente', 'vip'];
+      const zoneKeys = ['general', 'generalDoble', 'preferente', 'vip'].filter(k => Boolean(item.zones && item.zones[k]));
       document.getElementById('stPricesContent').innerHTML = zoneKeys.map(zKey => {
         const zData = getZoneDisplayData(item, zKey);
         const soldBadge = zData.soldOut ? `<span class="soldout-tag">${zData.soldOutText}</span>` : '';
