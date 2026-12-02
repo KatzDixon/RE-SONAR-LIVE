@@ -3846,7 +3846,7 @@
         mapNoteEs: '*Tú eliges tu lugar por orden de llegada dentro de la zona que hayas comprado.',
         mapNoteEn: '*You choose your seat on a first-come, first-served basis within the zone you have purchased.',
         zones: {
-          vip: { labelEs: 'VIP Filas 1-2', labelEn: 'VIP Rows 1-2', price: 500, soldOut: false, descEs: defaultZoneDescriptions.vip.descEs, descEn: defaultZoneDescriptions.vip.descEn },
+          vip: { labelEs: 'VIP Filas 1-2', labelEn: 'VIP Rows 1-2', price: 500, soldOut: true, descEs: defaultZoneDescriptions.vip.descEs, descEn: defaultZoneDescriptions.vip.descEn },
           preferente: { labelEs: 'Preferente Filas 3-5', labelEn: 'Preferente Rows 3-5', price: 400, soldOut: false, descEs: defaultZoneDescriptions.preferente.descEs, descEn: defaultZoneDescriptions.preferente.descEn },
           general: { labelEs: 'General', labelEn: 'General', price: 300, soldOut: false, descEs: defaultZoneDescriptions.general.descEs, descEn: defaultZoneDescriptions.general.descEn }
         }
@@ -3872,7 +3872,7 @@
         mapNoteEs: '*Tú eliges tu lugar por orden de llegada dentro de la zona que hayas comprado.',
         mapNoteEn: '*You choose your seat on a first-come, first-served basis within the zone you have purchased.',
         zones: {
-          vip: { labelEs: 'VIP Filas 1-2', labelEn: 'VIP Rows 1-2', price: 500, soldOut: false, descEs: defaultZoneDescriptions.vip.descEs, descEn: defaultZoneDescriptions.vip.descEn },
+          vip: { labelEs: 'VIP Filas 1-2', labelEn: 'VIP Rows 1-2', price: 500, soldOut: true, descEs: defaultZoneDescriptions.vip.descEs, descEn: defaultZoneDescriptions.vip.descEn },
           preferente: { labelEs: 'Preferente Filas 3-5', labelEn: 'Preferente Rows 3-5', price: 400, soldOut: false, descEs: defaultZoneDescriptions.preferente.descEs, descEn: defaultZoneDescriptions.preferente.descEn },
           general: { labelEs: 'General', labelEn: 'General', price: 300, soldOut: false, descEs: defaultZoneDescriptions.general.descEs, descEn: defaultZoneDescriptions.general.descEn }
         }
@@ -3951,7 +3951,7 @@
         mapNoteEs: '*Cada boleto es individual. <br>*Tú eliges tu lugar por orden de llegada dentro de la zona que hayas comprado. <br>*Se te asignará una mesa compartida si tu grupo es menor a 4 personas',
         mapNoteEn: '*Each ticket is individual. <br>*You choose your seat on a first-come, first-served basis within the zone you have purchased. <br>*A shared table will be assigned if your group is smaller than 4 people.',
         zones: {
-          vip: { labelEs: 'VIP', labelEn: 'VIP', price: 500, soldOut: false, descEs: 'Mesas en primera fila frente al escenario (boletos individuales; mesa compartida si el grupo es menor a 4).', descEn: 'Front-row tables facing the stage (individual tickets; shared table if group is under 4).' },
+          vip: { labelEs: 'VIP', labelEn: 'VIP', price: 500, soldOut: true, descEs: 'Mesas en primera fila frente al escenario (boletos individuales; mesa compartida si el grupo es menor a 4).', descEn: 'Front-row tables facing the stage (individual tickets; shared table if group is under 4).' },
           preferente: { labelEs: 'Preferente', labelEn: 'Preferente', price: 400, soldOut: false, descEs: 'Mesas centrales intermedias con excelente vista y cercanía al espectáculo.', descEn: 'Middle central tables with great sightlines and closeness to the show.' },
           general: { labelEs: 'General', labelEn: 'General', price: 300, soldOut: false, descEs: 'Sección lateral y trasera con acceso completo al concierto y asignación por orden de llegada.', descEn: 'Side and rear sections with full concert access and first-come, first-served seating.' }
         }
@@ -4681,7 +4681,7 @@
             <div class="cdmx-center-col">
               <div class="map-zone cdmx-rect-vip${vipSoldClass}" data-zone="vip" data-soldout-label="${soldOutLabel}">${vip.label}</div>
               <div class="map-zone cdmx-rect-pref${prefSoldClass}" data-zone="preferente" data-soldout-label="${soldOutLabel}">${pref.label} (Filas 2 - 3)</div>
-              <div class="map-zone cdmx-rect-gen${genSoldClass}" data-zone="general" data-soldout-label="${soldOutLabel}">${gen.label} (Filas 4 - 5)</div>
+              <div class="map-zone cdmx-rect-gen${genSoldClass}" data-zone="general" data-soldout-label="${soldOutLabel}">${gen.label}</div>
             </div>
             <div class="map-zone cdmx-side-gen${genSoldClass}" data-zone="general" data-soldout-label="${soldOutLabel}">${gen.label}</div>
           </div>
