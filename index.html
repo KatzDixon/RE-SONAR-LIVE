@@ -338,26 +338,28 @@
       border-bottom: 1px solid var(--border-subtle);
     }
 
-    .hero-bg-slideshow {
+    .hero-bg-video-wrapper {
       position: absolute;
       inset: 0;
       z-index: 1;
       pointer-events: none;
+      user-select: none;
+      -webkit-user-select: none;
+      overflow: hidden;
+      background: #09090c;
     }
 
-    .hero-bg-slide {
+    .hero-bg-video {
       position: absolute;
       inset: 0;
-      background-size: cover;
-      background-position: center;
-      opacity: 0;
-      transform: scale(1.03);
-      transition: opacity 1.1s ease, transform 6s ease;
-    }
-
-    .hero-bg-slide.active {
-      opacity: 1;
-      transform: scale(1);
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
     }
 
     .hero-banner::after {
@@ -3282,13 +3284,24 @@
 
   <div class="main-home-section">
     <section id="heroBanner" class="hero-banner">
-      <div class="hero-bg-slideshow" id="heroBgSlideshow">
-        <div class="hero-bg-slide active" style="background-image: url('https://raw.githubusercontent.com/KatzDixon/RE-SONAR-LIVE/main/images/Gallery/G1.jpg');"></div>
-        <div class="hero-bg-slide" style="background-image: url('https://raw.githubusercontent.com/KatzDixon/RE-SONAR-LIVE/main/images/Gallery/G2.jpg');"></div>
-        <div class="hero-bg-slide" style="background-image: url('https://raw.githubusercontent.com/KatzDixon/RE-SONAR-LIVE/main/images/Gallery/G3.jpg');"></div>
-        <div class="hero-bg-slide" style="background-image: url('https://raw.githubusercontent.com/KatzDixon/RE-SONAR-LIVE/main/images/Gallery/G4.jpg');"></div>
-        <div class="hero-bg-slide" style="background-image: url('https://raw.githubusercontent.com/KatzDixon/RE-SONAR-LIVE/main/images/Gallery/G5.jpg');"></div>
-        <div class="hero-bg-slide" style="background-image: url('https://raw.githubusercontent.com/KatzDixon/RE-SONAR-LIVE/main/images/Gallery/G6.jpg');"></div>
+      <!-- VIDEO INDEPENDIENTE DEL ENCABEZADO (HEAD / HERO) — CAMBIA AQUÍ TU VIDEO PRINCIPAL -->
+      <div class="hero-bg-video-wrapper" aria-hidden="true">
+        <video
+          id="heroBgVideo"
+          class="hero-bg-video"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="auto"
+          disablepictureinpicture
+          disableremoteplayback
+          poster="https://raw.githubusercontent.com/KatzDixon/RE-SONAR-LIVE/main/images/Gallery/G1.jpg"
+          oncontextmenu="return false;"
+        >
+          <source src="https://raw.githubusercontent.com/KatzDixon/RE-SONAR-LIVE/main/videos/headvideo.mov" type="video/quicktime">
+          <source src="https://raw.githubusercontent.com/KatzDixon/RE-SONAR-LIVE/main/videos/headvideo.mp4" type="video/mp4">
+        </video>
       </div>
 
       <div class="hero-content">
@@ -3699,7 +3712,7 @@
   <script>
     const CDMX_DISCOUNT_MXN = 50;
 
-    // REEMPLAZA ESTAS URLS CON TUS ARCHIVOS .mov EN GITHUB
+    // VIDEOS DE CADA PROGRAMA (SOLO PARA EL SLIDESHOW INTERNO DE CADA TARJETA/EVENTO)
     const videosByProgram = {
       mj: 'https://raw.githubusercontent.com/KatzDixon/RE-SONAR-LIVE/main/videos/MJ%20VID480.mov',
       coldplay: 'https://raw.githubusercontent.com/KatzDixon/RE-SONAR-LIVE/main/videos/CP%20VID480.mov'
@@ -5014,7 +5027,7 @@
       checkHashRouting();
     }
 
-    // SLIDESHOW DEL MODAL: [0] Flyer -> [1] Video .mov -> [2..] Fotos de galería
+    // SLIDESHOW DEL MODAL DE CADA EVENTO: [0] Flyer -> [1] Video del programa -> [2..] Fotos de galería
     function updateModalSlideshow(slides) {
       const container = document.getElementById('modalSlideshowContainer');
       const dotsContainer = document.getElementById('modalSlideDots');
@@ -5315,16 +5328,38 @@
       }
     }
 
-    function initHeroSlideshow() {
-      const slides = document.querySelectorAll('.hero-bg-slide');
-      if (!slides.length) return;
-      let currentHeroIndex = 0;
+    function initHeroBackgroundVideo() {
+      const heroVideo = document.getElementById('heroBgVideo');
+      if (!heroVideo) return;
 
-      setInterval(() => {
-        slides[currentHeroIndex].classList.remove('active');
-        currentHeroIndex = (currentHeroIndex + 1) % slides.length;
-        slides[currentHeroIndex].classList.add('active');
-      }, 3500);
+      heroVideo.muted = true;
+      heroVideo.defaultMuted = true;
+      heroVideo.loop = true;
+      heroVideo.controls = false;
+      heroVideo.removeAttribute('controls');
+
+      const tryPlay = () => {
+        if (heroVideo.paused) {
+          heroVideo.muted = true;
+          const p = heroVideo.play();
+          if (p && typeof p.catch === 'function') {
+            p.catch(() => {});
+          }
+        }
+      };
+
+      tryPlay();
+      heroVideo.addEventListener('loadeddata', tryPlay);
+      heroVideo.addEventListener('pause', () => {
+        if (!document.hidden && !document.body.classList.contains('standalone-active')) {
+          tryPlay();
+        }
+      });
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && !document.body.classList.contains('standalone-active')) {
+          tryPlay();
+        }
+      });
     }
 
     function checkHashRouting() {
@@ -5407,6 +5442,12 @@
         setStickyBarHidden(false);
         mainHomeSections.forEach(sec => sec.style.display = 'block');
 
+        const heroVid = document.getElementById('heroBgVideo');
+        if (heroVid && heroVid.paused) {
+          heroVid.muted = true;
+          heroVid.play().catch(() => {});
+        }
+
         if (['all', 'cdmx', 'cancun', 'playadelcarmen', 'monterrey'].includes(cleanHash)) {
           filterCity(cleanHash, null, false);
         } else {
@@ -5446,60 +5487,47 @@
     }
 
     function initVideoAutoplayOnArrive() {
-      if (window.__videoArriveObserverBound) return;
-      window.__videoArriveObserverBound = true;
+      const heroVideo = document.getElementById('heroBgVideo');
 
       if ('IntersectionObserver' in window) {
         const observer = new IntersectionObserver((entries) => {
           entries.forEach((entry) => {
             const vid = entry.target;
-            const slideEl = vid.closest('.modal-slide-item');
-            const slideIdx = slideEl ? Number(slideEl.getAttribute('data-slide-idx')) : -1;
-            if (entry.isIntersecting && slideIdx === currentModalSlideIndex) {
-              vid.muted = true;
-              const playPromise = vid.play();
-              if (playPromise && typeof playPromise.catch === 'function') {
-                playPromise.catch(() => {});
-              }
-            } else if (!entry.isIntersecting) {
+            if (vid === heroVideo) return;
+            if (entry.isIntersecting) {
+              syncActiveVideoPlayback();
+            } else {
               vid.pause();
             }
           });
-        }, { threshold: 0.35 });
+        }, { threshold: 0.25 });
 
-        const observeVideos = () => {
-          document.querySelectorAll('#modalSlideshowContainer video').forEach((vid) => {
-            if (!vid.dataset.observed) {
-              vid.dataset.observed = '1';
-              observer.observe(vid);
-            }
-          });
-        };
-
-        const container = document.getElementById('modalSlideshowContainer');
-        if (container && 'MutationObserver' in window) {
-          const mutObs = new MutationObserver(observeVideos);
-          mutObs.observe(container, { childList: true, subtree: true });
-        }
-        observeVideos();
+        document.querySelectorAll('#modalSlideshowContainer video').forEach((vid) => {
+          observer.observe(vid);
+        });
       }
 
       window.addEventListener('scroll', syncActiveVideoPlayback, { passive: true });
+      window.addEventListener('resize', syncActiveVideoPlayback, { passive: true });
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          document.querySelectorAll('#modalSlideshowContainer video').forEach((vid) => vid.pause());
+        } else {
+          syncActiveVideoPlayback();
+        }
+      });
     }
 
+    window.addEventListener('hashchange', checkHashRouting);
     window.addEventListener('DOMContentLoaded', () => {
+      initHeroBackgroundVideo();
+      renderEvents();
+      injectSEO();
+      checkHashRouting();
+      setupSectionWhatsAppListeners();
+      setupDraggableFloatingButton();
       initMobileStickyBarScrollBehavior();
       initVideoAutoplayOnArrive();
-      setupDraggableFloatingButton();
-      setupSectionWhatsAppListeners();
-      checkHashRouting();
-      injectSEO();
-      initHeroSlideshow();
-    });
-
-    window.addEventListener('hashchange', () => {
-      checkHashRouting();
-      injectSEO();
     });
   </script>
 </body>
