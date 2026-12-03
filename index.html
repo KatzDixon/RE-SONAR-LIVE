@@ -3651,7 +3651,7 @@
     <div class="eb-sticky-bar-inner">
       <div class="eb-sticky-price-info">
         <div class="eb-sticky-price-row">
-          <span class="eb-sticky-price-main" id="stStickyPriceLabel">A partir de <span>$300 MXN</span></span>
+          <span class="eb-sticky-price-main" id="stStickyPriceLabel">A partir de <span>$320 MXN</span></span>
           <span class="eb-sticky-fee-small i18n" data-es="+ cargo por servicio" data-en="+ service fee">+ cargo por servicio</span>
         </div>
         <div class="eb-sticky-datetime" id="stStickyDateTime">--</div>
@@ -3825,6 +3825,10 @@
       general: {
         descEs: 'Acceso completo a la función con buena visibilidad general dentro del recinto.',
         descEn: 'Full concert admission with clear overall seating in the venue.'
+      },
+      preventaGeneral: {
+        descEs: 'Etapa de preventa para la zona General (agotada).',
+        descEn: 'Presale tier for the General zone (sold out).'
       }
     };
 
@@ -3932,7 +3936,7 @@
         mapNoteEn: '*You choose your seat on a first-come, first-served basis within the zone you have purchased.',
         zones: {
           vip: { labelEs: 'VIP Filas 1-2', labelEn: 'VIP Rows 1-2', price: 520, soldOut: false, descEs: defaultZoneDescriptions.vip.descEs, descEn: defaultZoneDescriptions.vip.descEn },
-          preferente: { labelEs: 'Preferente Filas 3-5', labelEn: 'Preferente Rows 3-5', price: 420, soldOut: true, descEs: defaultZoneDescriptions.preferente.descEs, descEn: defaultZoneDescriptions.preferente.descEn },
+          preferente: { labelEs: 'Preferente Filas 3-5', labelEn: 'Preferente Rows 3-5', price: 420, soldOut: false, descEs: defaultZoneDescriptions.preferente.descEs, descEn: defaultZoneDescriptions.preferente.descEn },
           general: { labelEs: 'General', labelEn: 'General', price: 320, soldOut: false, descEs: defaultZoneDescriptions.general.descEs, descEn: defaultZoneDescriptions.general.descEn },
           preventaGeneral: { labelEs: 'Preventa General', labelEn: 'General Presale', price: 300, soldOut: true, descEs: defaultZoneDescriptions.preventaGeneral.descEs, descEn: defaultZoneDescriptions.preventaGeneral.descEn }
         }
@@ -4242,17 +4246,17 @@
     }
 
     function getMinAvailablePrice(ev) {
-      if (!ev || !ev.zones) return 300;
+      if (!ev || !ev.zones) return 320;
       const prices = Object.values(ev.zones)
         .filter(z => !z.soldOut && !z.isDoublePass && typeof z.price === 'number')
         .map(z => getEffectivePrice(ev, z.price, z));
       if (prices.length > 0) return Math.min(...prices);
-      const allPrices = Object.values(ev.zones).filter(z => !z.isDoublePass).map(z => getEffectivePrice(ev, z.price, z) || 300);
-      return allPrices.length > 0 ? Math.min(...allPrices) : 300;
+      const allPrices = Object.values(ev.zones).filter(z => !z.isDoublePass).map(z => getEffectivePrice(ev, z.price, z) || 320);
+      return allPrices.length > 0 ? Math.min(...allPrices) : 320;
     }
 
     function getMinOriginalPrice(ev) {
-      if (!ev || !ev.zones) return 300;
+      if (!ev || !ev.zones) return 320;
       const eligible = Object.values(ev.zones)
         .filter(z => !z.soldOut && !z.isDoublePass && typeof z.price === 'number');
       if (eligible.length > 0) {
@@ -4262,9 +4266,9 @@
       const allEligible = Object.values(ev.zones).filter(z => !z.isDoublePass);
       if (allEligible.length > 0) {
         allEligible.sort((a, b) => getEffectivePrice(ev, a.price, a) - getEffectivePrice(ev, b.price, b));
-        return Number(allEligible[0].price) || 300;
+        return Number(allEligible[0].price) || 320;
       }
-      return 300;
+      return 320;
     }
 
     function triggerShare(shareData) {
@@ -4619,7 +4623,7 @@
       const finalNum = isPromo ? getEffectivePrice(item, origNum, z) : origNum;
 
       const priceText = z.soldOut
-        ? soldOutText
+        ? `$${finalNum.toLocaleString('es-MX')} MXN (${soldOutText})`
         : (isPromo
             ? `$${finalNum.toLocaleString('es-MX')} MXN (antes $${origNum.toLocaleString('es-MX')} • -$${CDMX_DISCOUNT_MXN} promo)`
             : `$${finalNum.toLocaleString('es-MX')} MXN`);
@@ -4658,7 +4662,7 @@
       priceEl.classList.toggle('soldout', Boolean(data.soldOut));
 
       if (data.soldOut) {
-        priceEl.textContent = data.soldOutText;
+        priceEl.textContent = `$${data.finalNum.toLocaleString('es-MX')} MXN • ${data.soldOutText}`;
       } else if (data.isPromo) {
         priceEl.innerHTML = `
           <span class="cdmx-old-price-strike">$${data.origNum.toLocaleString('es-MX')}</span>
@@ -4676,7 +4680,7 @@
         if (activePill) activePill.classList.add('active-zone');
       }
 
-      const mapTargetZone = zoneKey === 'generalDoble' ? 'general' : zoneKey;
+      const mapTargetZone = (zoneKey === 'generalDoble' || zoneKey === 'preventaGeneral') ? 'general' : zoneKey;
       if (mapBox) {
         mapBox.querySelectorAll('.map-zone').forEach(z => {
           if (z.getAttribute('data-zone') === mapTargetZone) {
@@ -5287,15 +5291,13 @@
         <div class="venue-epilepsy-warning"><i class="fa-solid fa-triangle-exclamation"></i> ${lblAvisoEpilepsia}</div>
       `;
 
-      const zoneKeys = ['general', 'generalDoble', 'preferente', 'vip'].filter(k => Boolean(item.zones && item.zones[k]));
+      const zoneKeys = ['preventaGeneral', 'general', 'generalDoble', 'preferente', 'vip'].filter(k => Boolean(item.zones && item.zones[k]));
       document.getElementById('stPricesContent').innerHTML = zoneKeys.map(zKey => {
         const zData = getZoneDisplayData(item, zKey);
         const soldBadge = zData.soldOut ? `<span class="soldout-tag">${zData.soldOutText}</span>` : '';
-        const priceMarkup = zData.soldOut
-          ? ''
-          : (zData.isPromo
-              ? `<span class="cdmx-old-price-strike">$${zData.origNum.toLocaleString('es-MX')}</span> <strong>$${zData.finalNum.toLocaleString('es-MX')}</strong> <span class="cdmx-promo-pill">-$${CDMX_DISCOUNT_MXN}</span>`
-              : `<strong>$${zData.finalNum.toLocaleString('es-MX')}</strong>`);
+        const priceMarkup = zData.isPromo
+          ? `<span class="cdmx-old-price-strike">$${zData.origNum.toLocaleString('es-MX')}</span> <strong>$${zData.finalNum.toLocaleString('es-MX')}</strong> <span class="cdmx-promo-pill">-$${CDMX_DISCOUNT_MXN}</span>`
+          : `<strong>$${zData.finalNum.toLocaleString('es-MX')}</strong>`;
 
         return `
           <span class="price-zone-pill${zData.soldOut ? ' is-soldout' : ''}" data-zone="${zKey}">
@@ -5451,8 +5453,8 @@
           document.body.classList.add('standalone-active');
           setStickyBarHidden(false);
           injectEventbriteWidget('paymentEbWidgetWrapper', foundItem.ebEventId, foundItem.ebHeight, foundItem);
-          actualizarBotonWhatsApp('Payment', { mode: 'payment', eventItem: foundItem, zoneKey: null });
-          window.scrollTo(0, 0);
+          actualizarBotonWhatsApp('Payment', { mode: 'payment', eventItem: foundItem, zoneKey: null, sectionKey: null });
+          window.scrollTo({ top: 0, behavior: 'instant' });
           return;
         }
       }
@@ -5463,7 +5465,7 @@
         document.body.classList.add('standalone-active');
         setStickyBarHidden(false);
         actualizarBotonWhatsApp('Redes');
-        window.scrollTo(0, 0);
+        window.scrollTo({ top: 0, behavior: 'instant' });
         return;
       }
 
@@ -5473,48 +5475,71 @@
         document.body.classList.add('standalone-active');
         setStickyBarHidden(false);
         actualizarBotonWhatsApp('Gracias');
-        window.scrollTo(0, 0);
+        if (typeof fbq === 'function') {
+          fbq('track', 'Purchase', { currency: 'MXN' });
+        }
+        window.scrollTo({ top: 0, behavior: 'instant' });
         return;
       }
 
       const foundItem = eventosData.find(e => e.slug === cleanHash);
-
       if (foundItem) {
         mainHomeSections.forEach(sec => sec.style.display = 'none');
-        updateStandaloneContent(foundItem);
         standaloneContainer.style.display = 'block';
-        window.scrollTo(0, 0);
+        updateStandaloneContent(foundItem);
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        lastMobileScrollY = 0;
+        setTimeout(syncActiveVideoPlayback, 80);
+        return;
+      }
+
+      pauseInactiveModalVideos(-1);
+      currentStandaloneSlug = null;
+      document.body.classList.remove('standalone-active');
+      document.body.classList.remove('event-modal-open');
+      document.body.classList.remove('embed-expanded-mobile');
+      document.body.classList.remove('mobile-fit-widget-city');
+      setStickyBarHidden(false);
+      mainHomeSections.forEach(sec => sec.style.display = 'block');
+      initHeroBackgroundVideo();
+
+      const cityAliases = {
+        'cdmx': 'cdmx',
+        'cancun': 'cancun',
+        'playadelcarmen': 'playadelcarmen',
+        'playa del carmen': 'playadelcarmen',
+        'pdc': 'playadelcarmen',
+        'monterrey': 'monterrey',
+        'mty': 'monterrey',
+        'all': 'all'
+      };
+
+      if (cityAliases[cleanHash]) {
+        filterCity(cityAliases[cleanHash], null, false);
+        actualizarBotonWhatsApp('Home');
       } else {
-        currentStandaloneSlug = null;
-        document.body.classList.remove('standalone-active');
-        setStickyBarHidden(false);
-        mainHomeSections.forEach(sec => sec.style.display = 'block');
-
-        const cityAliases = {
-          'cdmx': 'cdmx', 'ciudaddemexico': 'cdmx',
-          'cancun': 'cancun',
-          'playadelcarmen': 'playadelcarmen', 'playa': 'playadelcarmen', 'pdc': 'playadelcarmen',
-          'monterrey': 'monterrey', 'mty': 'monterrey',
-          'all': 'all', 'todas': 'all'
-        };
-
-        if (cityAliases[cleanHash]) {
-          filterCity(cityAliases[cleanHash], null, false);
-        } else {
-          actualizarBotonWhatsApp('Home');
-          renderEvents();
-        }
+        currentCityFilter = 'all';
+        document.querySelectorAll('.city-btn').forEach(b => b.classList.remove('active'));
+        const allBtn = document.querySelector('.city-btn[onclick*="all"]');
+        if (allBtn) allBtn.classList.add('active');
+        document.getElementById('citySelectDropdown').value = 'all';
+        renderEvents();
+        actualizarBotonWhatsApp('Home');
       }
     }
 
-    document.addEventListener('DOMContentLoaded', () => {
+    window.addEventListener('hashchange', checkHashRouting);
+    window.addEventListener('DOMContentLoaded', () => {
       initHeroBackgroundVideo();
+      initMobileStickyBarScrollBehavior();
       setupDraggableFloatingButton();
       setupSectionWhatsAppListeners();
-      initMobileStickyBarScrollBehavior();
       checkHashRouting();
-      window.addEventListener('hashchange', checkHashRouting);
+      if (typeof fbq === 'function') {
+        fbq('track', 'ViewContent', { content_name: 'RE:SONAR LIVE Home' });
+      }
     });
   </script>
 </body>
 </html>
+```[cite: 14]
