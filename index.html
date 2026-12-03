@@ -758,7 +758,7 @@
       border-radius: 9px;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.95px;
+      letter-spacing: 0.85px;
       text-align: center;
       text-decoration: none;
       transition: transform 0.2s ease, box-shadow 0.22s ease, background 0.22s ease, color 0.22s ease, border-color 0.22s ease;
@@ -771,6 +771,23 @@
       padding: 9px 16px;
       font-size: 11px;
       box-shadow: 0 4px 14px rgba(212, 175, 55, 0.16);
+    }
+
+    .btn-buy-promo-tag {
+      background: var(--accent-gold);
+      color: #09090c;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 9.5px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      line-height: 1.2;
+    }
+
+    .event-card:hover .btn-buy .btn-buy-promo-tag,
+    .btn-buy:hover .btn-buy-promo-tag {
+      background: #09090c;
+      color: #e7c96b;
     }
 
     body.light-mode .btn-buy {
@@ -805,7 +822,7 @@
       transform: translateY(0);
     }
 
-    /* ESTILOS DE PROMO CDMX ($50 MXN) */
+    /* ESTILOS DE PROMO */
     @keyframes cdmxCouponShine {
       0%, 82%, 100% {
         box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35), 0 0 0 0 rgba(231, 201, 107, 0);
@@ -3117,8 +3134,8 @@
       }
 
       .events-wrapper.mode-list .btn-buy {
-        padding: 10px 16px;
-        font-size: 12px;
+        padding: 10px 14px;
+        font-size: 11px;
         border-radius: 9px;
       }
 
@@ -3217,8 +3234,8 @@
       }
 
       .eb-sticky-cta-btn {
-        padding: 11px 20px;
-        font-size: 13px;
+        padding: 11px 18px;
+        font-size: 12.5px;
       }
     }
 
@@ -3614,7 +3631,7 @@
           <div class="eb-section-title" role="button" tabindex="0" onclick="handleSelectTicketsClick(event)">
             <div class="eb-section-title-main">
               <i class="fa-solid fa-ticket-simple"></i>
-              <span class="i18n" data-es="SELECCIONA TUS ENTRADAS" data-en="SELECT YOUR TICKETS">SELECCIONA TUS ENTRADAS</span>
+              <span id="stDesktopSectionTitleText" class="i18n" data-es="SELECCIONA TUS ENTRADAS" data-en="SELECT YOUR TICKETS">SELECCIONA TUS ENTRADAS</span>
               <i class="fa-solid fa-chevron-down" id="stEmbedChevron" style="margin-left: auto; transition: transform 0.25s;"></i>
             </div>
             <span class="eb-powered-sub"><i class="fa-solid fa-lock"></i> Compra oficial respaldada por Eventbrite</span>
@@ -3642,7 +3659,7 @@
       <div class="eb-sticky-cta-col">
         <button type="button" class="eb-sticky-cta-btn" onclick="handleStickyTicketBarClick()">
           <i class="fa-solid fa-ticket"></i>
-          <span class="i18n" data-es="Conseguir boletos" data-en="Get tickets">Conseguir boletos</span>
+          <span id="stStickyCtaText" class="i18n" data-es="Conseguir boletos" data-en="Get tickets">Conseguir boletos</span>
         </button>
         <span class="eb-sticky-powered-by">powered by <strong>eventbrite</strong></span>
       </div>
@@ -3919,10 +3936,10 @@
       {
         slug: 'cdmx-mjdic26',
         programKey: 'mj',
-        cityKey: 'cdmx', cityName: 'CDMX', date: '2026-12-08',
-        dayNum: '08–09', isRange: true, monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'MAR-MIÉ', weekdayEn: 'TUE-WED',
-        dateEs: '8 y 9 de Dic', dateEn: 'Dec 8 & 9', time: '19:30 hrs',
-        datesEs: '8 y 9 de Diciembre, 2026', datesEn: 'December 8 & 9, 2026',
+        cityKey: 'cdmx', cityName: 'CDMX', date: '2026-12-09',
+        dayNum: '09', isRange: false, monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'MIÉ', weekdayEn: 'WED',
+        dateEs: '9 Dic', dateEn: 'Dec 9', time: '19:30 hrs',
+        datesEs: 'Miércoles 9 de Diciembre, 2026', datesEn: 'Wednesday, December 9, 2026',
         titleEs: 'Tributo a Michael Jackson', titleEn: 'Michael Jackson Tribute',
         image: 'https://raw.githubusercontent.com/KatzDixon/RE-SONAR-LIVE/main/images/MJ11.jpg',
         artist: 'Rodrigo Acevedo Traba', venueName: 'Foro Lanzilotti, San Ángel',
@@ -3933,23 +3950,23 @@
         ebEventId: '2002243538322', ebHeight: 740,
         whatsappKey: 'Michael Jackson en Piano en CDMX',
         isCombo: false,
+        hasGeneral2x1: true,
         mapLayout: 'cdmx',
-        mapNoteEs: '*Cada boleto es individual. <br>*Los asientos se asignan por orden de llegada dentro de la zona correspondiente. <br>*Se te asignará una mesa compartida si tu grupo es menor a 4 personas',
-        mapNoteEn: '*Each ticket is individual. <br>*Seats are assigned on a first-come, first-served basis within the selected zone. <br>*A shared table will be assigned if your group is smaller than 4 people.',
+        mapNoteEs: '*Promoción 2x1 disponible en zona General. <br>*Los asientos se asignan por orden de llegada dentro de la zona correspondiente. <br>*Se te asignará una mesa compartida si tu grupo es menor a 4 personas',
+        mapNoteEn: '*2x1 promotion available in the General zone. <br>*Seats are assigned on a first-come, first-served basis within the selected zone. <br>*A shared table will be assigned if your group is smaller than 4 people.',
         zones: {
-          vip: { labelEs: 'VIP', labelEn: 'VIP', price: 550, soldOut: false, descEs: 'Mesas en primera fila frente al escenario (boletos individuales; mesa compartida si el grupo es menor a 4).', descEn: 'Front-row tables facing the stage (individual tickets; shared table if group is under 4).' },
-          preferente: { labelEs: 'Preferente', labelEn: 'Preferente', price: 450, soldOut: false, descEs: 'Mesas centrales intermedias con excelente vista y cercanía al espectáculo.', descEn: 'Middle central tables with great sightlines and closeness to the show.' },
-          general: { labelEs: 'General', labelEn: 'General', price: 300, noPromo: true, soldOut: false, descEs: 'Sección lateral y trasera con acceso completo al concierto y asignación por orden de llegada.', descEn: 'Side and rear sections with full concert access and first-come, first-served seating.' },
-          generalDoble: { labelEs: 'Gral Pase doble', labelEn: 'General Double Pass', price: 600, isDoublePass: true, soldOut: false, descEs: 'Acceso para 2 personas en sección General con asignación por orden de llegada.', descEn: 'Admission for 2 people in the General section with first-come, first-served seating.' }
+          vip: { labelEs: 'VIP', labelEn: 'VIP', price: 600, soldOut: false, descEs: 'Mesas en primera fila frente al escenario (boletos individuales; mesa compartida si el grupo es menor a 4).', descEn: 'Front-row tables facing the stage (individual tickets; shared table if group is under 4).' },
+          preferente: { labelEs: 'Preferente', labelEn: 'Preferente', price: 500, soldOut: false, descEs: 'Mesas centrales intermedias con excelente vista y cercanía al espectáculo.', descEn: 'Middle central tables with great sightlines and closeness to the show.' },
+          general: { labelEs: 'General (2x1)', labelEn: 'General (2x1)', price: 420, soldOut: false, descEs: '¡Promoción 2x1! Sección lateral y trasera con acceso completo al concierto y asignación por orden de llegada.', descEn: '2x1 Promotion! Side and rear sections with full concert access and first-come, first-served seating.' }
         }
       },
       {
         slug: 'cdmx-cpdic26',
         programKey: 'coldplay',
-        cityKey: 'cdmx', cityName: 'CDMX', date: '2026-12-08',
-        dayNum: '08–09', isRange: true, monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'MAR-MIÉ', weekdayEn: 'TUE-WED',
-        dateEs: '8 y 9 de Dic', dateEn: 'Dec 8 & 9', time: '21:30 hrs',
-        datesEs: '8 y 9 de Diciembre, 2026', datesEn: 'December 8 & 9, 2026',
+        cityKey: 'cdmx', cityName: 'CDMX', date: '2026-12-09',
+        dayNum: '09', isRange: false, monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'MIÉ', weekdayEn: 'WED',
+        dateEs: '9 Dic', dateEn: 'Dec 9', time: '21:30 hrs',
+        datesEs: 'Miércoles 9 de Diciembre, 2026', datesEn: 'Wednesday, December 9, 2026',
         titleEs: 'Tributo a Coldplay', titleEn: 'Coldplay Tribute',
         image: 'https://raw.githubusercontent.com/KatzDixon/RE-SONAR-LIVE/main/images/CP11.jpg',
         artist: 'Rodrigo Acevedo Traba', venueName: 'Foro Lanzilotti, San Ángel',
@@ -3960,13 +3977,14 @@
         ebEventId: '2002786319796', ebHeight: 740,
         whatsappKey: 'Coldplay en Piano en CDMX',
         isCombo: false,
+        hasGeneral2x1: true,
         mapLayout: 'cdmx',
-        mapNoteEs: '*Cada boleto es individual. <br>*Tú eliges tu lugar por orden de llegada dentro de la zona que hayas comprado. <br>*Se te asignará una mesa compartida si tu grupo es menor a 4 personas',
-        mapNoteEn: '*Each ticket is individual. <br>*You choose your seat on a first-come, first-served basis within the zone you have purchased. <br>*A shared table will be assigned if your group is smaller than 4 people.',
+        mapNoteEs: '*Promoción 2x1 disponible en zona General. <br>*Tú eliges tu lugar por orden de llegada dentro de la zona que hayas comprado. <br>*Se te asignará una mesa compartida si tu grupo es menor a 4 personas',
+        mapNoteEn: '*2x1 promotion available in the General zone. <br>*You choose your seat on a first-come, first-served basis within the zone you have purchased. <br>*A shared table will be assigned if your group is smaller than 4 people.',
         zones: {
-          vip: { labelEs: 'VIP', labelEn: 'VIP', price: 500, soldOut: true, descEs: 'Mesas en primera fila frente al escenario (boletos individuales; mesa compartida si el grupo es menor a 4).', descEn: 'Front-row tables facing the stage (individual tickets; shared table if group is under 4).' },
-          preferente: { labelEs: 'Preferente', labelEn: 'Preferente', price: 400, soldOut: false, descEs: 'Mesas centrales intermedias con excelente vista y cercanía al espectáculo.', descEn: 'Middle central tables with great sightlines and closeness to the show.' },
-          general: { labelEs: 'General', labelEn: 'General', price: 300, soldOut: false, descEs: 'Sección lateral y trasera con acceso completo al concierto y asignación por orden de llegada.', descEn: 'Side and rear sections with full concert access and first-come, first-served seating.' }
+          vip: { labelEs: 'VIP', labelEn: 'VIP', price: 600, soldOut: false, descEs: 'Mesas en primera fila frente al escenario (boletos individuales; mesa compartida si el grupo es menor a 4).', descEn: 'Front-row tables facing the stage (individual tickets; shared table if group is under 4).' },
+          preferente: { labelEs: 'Preferente', labelEn: 'Preferente', price: 500, soldOut: false, descEs: 'Mesas centrales intermedias con excelente vista y cercanía al espectáculo.', descEn: 'Middle central tables with great sightlines and closeness to the show.' },
+          general: { labelEs: 'General (2x1)', labelEn: 'General (2x1)', price: 420, soldOut: false, descEs: '¡Promoción 2x1! Sección lateral y trasera con acceso completo al concierto y asignación por orden de llegada.', descEn: '2x1 Promotion! Side and rear sections with full concert access and first-come, first-served seating.' }
         }
       },
       {
@@ -4109,7 +4127,7 @@
     }
 
     function hasCdmxPromo(ev) {
-      return Boolean(ev && ev.slug === 'cdmx-mjdic26');
+      return false;
     }
 
     function isFitWidgetCity(ev) {
@@ -4850,6 +4868,9 @@
         const minPrice = getMinAvailablePrice(ev);
         const minOrigPrice = getMinOriginalPrice(ev);
         const isPromoCard = hasCdmxPromo(ev);
+        const promo2x1Badge = ev.hasGeneral2x1
+          ? `<span class="btn-buy-promo-tag">${currentLang === 'es' ? '2x1 GENERAL' : '2x1 GENERAL'}</span>`
+          : '';
 
         const dateBlockHtml = `
           <div class="cl-date-col">
@@ -4891,7 +4912,7 @@
                   <span class="cl-price-fee-note">${feeSmall}</span>
                 </div>
                 <button type="button" class="btn-buy" onclick="event.stopPropagation(); resetCloseBtnCycle(); goToStandalonePage('${ev.slug}')">
-                  <i class="fa-solid fa-ticket"></i> ${ctaText}
+                  <i class="fa-solid fa-ticket"></i> ${ctaText} ${promo2x1Badge}
                 </button>
               </div>
             </div>
@@ -5115,12 +5136,42 @@
       updateModalSlideshow(modalSlides);
 
       const isPromo = hasCdmxPromo(item);
+      const is2x1General = Boolean(item.hasGeneral2x1);
       const couponTag = document.getElementById('stCouponFloatingTag');
       const couponText = document.getElementById('stCouponFloatingText');
       const pricesPromoBadge = document.getElementById('stPricesPromoBadge');
       const desktopSectionPromo = document.getElementById('stDesktopSectionPromo');
+      const desktopSectionTitleText = document.getElementById('stDesktopSectionTitleText');
+      const stickyCtaText = document.getElementById('stStickyCtaText');
 
-      if (isPromo) {
+      if (desktopSectionTitleText) {
+        desktopSectionTitleText.innerText = is2x1General
+          ? (currentLang === 'es' ? 'SELECCIONA TUS ENTRADAS • 2x1 GENERAL' : 'SELECT YOUR TICKETS • 2x1 GENERAL')
+          : (currentLang === 'es' ? 'SELECCIONA TUS ENTRADAS' : 'SELECT YOUR TICKETS');
+      }
+
+      if (stickyCtaText) {
+        stickyCtaText.innerText = is2x1General
+          ? (currentLang === 'es' ? 'Conseguir boletos • 2x1 General' : 'Get tickets • 2x1 General')
+          : (currentLang === 'es' ? 'Conseguir boletos' : 'Get tickets');
+      }
+
+      if (is2x1General) {
+        if (couponTag && couponText) {
+          couponText.innerHTML = currentLang === 'es'
+            ? `Promo CDMX: <strong>2x1 en General</strong>`
+            : `CDMX Promo: <strong>2x1 General</strong>`;
+          couponTag.style.display = 'inline-flex';
+        }
+        if (pricesPromoBadge) {
+          pricesPromoBadge.innerHTML = `<i class="fa-solid fa-tag"></i> ${currentLang === 'es' ? 'Promo 2x1 en General activa' : '2x1 General promo active'}`;
+          pricesPromoBadge.style.display = 'inline-flex';
+        }
+        if (desktopSectionPromo) {
+          desktopSectionPromo.innerHTML = `<i class="fa-solid fa-tag"></i> ${currentLang === 'es' ? 'PROMOCIÓN: BOLETOS GENERAL AL 2x1' : 'PROMOTION: 2x1 GENERAL TICKETS'}`;
+          desktopSectionPromo.style.display = 'inline-flex';
+        }
+      } else if (isPromo) {
         if (couponTag && couponText) {
           couponText.innerHTML = currentLang === 'es'
             ? `Cupón CDMX: <strong>-$${CDMX_DISCOUNT_MXN} MXN</strong>`
@@ -5428,106 +5479,37 @@
         mainHomeSections.forEach(sec => sec.style.display = 'none');
         updateStandaloneContent(foundItem);
         standaloneContainer.style.display = 'block';
-        document.body.classList.add('standalone-active');
-        document.body.classList.add('event-modal-open');
-        setStickyBarHidden(false);
         window.scrollTo(0, 0);
-        lastMobileScrollY = 0;
       } else {
-        resetCloseBtnCycle();
+        currentStandaloneSlug = null;
         document.body.classList.remove('standalone-active');
-        document.body.classList.remove('event-modal-open');
-        document.body.classList.remove('embed-expanded-mobile');
-        document.body.classList.remove('mobile-fit-widget-city');
         setStickyBarHidden(false);
         mainHomeSections.forEach(sec => sec.style.display = 'block');
 
-        const heroVid = document.getElementById('heroBgVideo');
-        if (heroVid && heroVid.paused) {
-          heroVid.muted = true;
-          heroVid.play().catch(() => {});
-        }
-
-        if (['all', 'cdmx', 'cancun', 'playadelcarmen', 'monterrey'].includes(cleanHash)) {
-          filterCity(cleanHash, null, false);
-        } else {
-          filterCity('all', null, false);
-        }
-      }
-    }
-
-    function injectSEO() {
-      const schemaEvents = eventosData.filter(e => !e.slug.includes('combo')).map(ev => {
-        const introInfo = programIntros[ev.programKey] || programIntros.mj;
-        return {
-          "@context": "https://schema.org",
-          "@type": "MusicEvent",
-          "name": currentLang === 'es' ? ev.titleEs : ev.titleEn,
-          "startDate": `${ev.date}T${ev.time.replace(' hrs', '')}:00`,
-          "location": {
-            "@type": "Place",
-            "name": ev.venueName,
-            "address": { "@type": "PostalAddress", "streetAddress": ev.addressText, "addressLocality": ev.cityName, "addressCountry": "MX" }
-          },
-          "image": ev.image,
-          "description": currentLang === 'es' ? introInfo.reviewEs : introInfo.reviewEn,
-          "performer": { "@type": "Person", "name": ev.artist },
-          "offers": { "@type": "Offer", "url": ev.eventbriteUrl, "availability": "https://schema.org/InStock" }
+        const cityAliases = {
+          'cdmx': 'cdmx', 'ciudaddemexico': 'cdmx',
+          'cancun': 'cancun',
+          'playadelcarmen': 'playadelcarmen', 'playa': 'playadelcarmen', 'pdc': 'playadelcarmen',
+          'monterrey': 'monterrey', 'mty': 'monterrey',
+          'all': 'all', 'todas': 'all'
         };
-      });
 
-      const existingScript = document.getElementById('schemaOrgScript');
-      if (existingScript) existingScript.remove();
-
-      const script = document.createElement('script');
-      script.id = 'schemaOrgScript';
-      script.type = 'application/ld+json';
-      script.text = JSON.stringify(schemaEvents);
-      document.head.appendChild(script);
-    }
-
-    function initVideoAutoplayOnArrive() {
-      const heroVideo = document.getElementById('heroBgVideo');
-
-      if ('IntersectionObserver' in window) {
-        const observer = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            const vid = entry.target;
-            if (vid === heroVideo) return;
-            if (entry.isIntersecting) {
-              syncActiveVideoPlayback();
-            } else {
-              vid.pause();
-            }
-          });
-        }, { threshold: 0.25 });
-
-        document.querySelectorAll('#modalSlideshowContainer video').forEach((vid) => {
-          observer.observe(vid);
-        });
-      }
-
-      window.addEventListener('scroll', syncActiveVideoPlayback, { passive: true });
-      window.addEventListener('resize', syncActiveVideoPlayback, { passive: true });
-      document.addEventListener('visibilitychange', () => {
-        if (document.hidden) {
-          document.querySelectorAll('#modalSlideshowContainer video').forEach((vid) => vid.pause());
+        if (cityAliases[cleanHash]) {
+          filterCity(cityAliases[cleanHash], null, false);
         } else {
-          syncActiveVideoPlayback();
+          actualizarBotonWhatsApp('Home');
+          renderEvents();
         }
-      });
+      }
     }
 
-    window.addEventListener('hashchange', checkHashRouting);
-    window.addEventListener('DOMContentLoaded', () => {
+    document.addEventListener('DOMContentLoaded', () => {
       initHeroBackgroundVideo();
-      renderEvents();
-      injectSEO();
-      checkHashRouting();
-      setupSectionWhatsAppListeners();
       setupDraggableFloatingButton();
+      setupSectionWhatsAppListeners();
       initMobileStickyBarScrollBehavior();
-      initVideoAutoplayOnArrive();
+      checkHashRouting();
+      window.addEventListener('hashchange', checkHashRouting);
     });
   </script>
 </body>
