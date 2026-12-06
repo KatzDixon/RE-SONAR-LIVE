@@ -979,8 +979,8 @@
 
     .events-wrapper.mode-slideshow {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fill, minmax(242px, 1fr));
+      gap: 16px;
       overflow: visible;
     }
 
@@ -989,52 +989,195 @@
       width: 100%;
       max-width: 100%;
       min-width: 0;
+      border-radius: 15px;
+      background: linear-gradient(180deg, var(--bg-card) 0%, rgba(14, 14, 20, 0.98) 100%);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.32);
+    }
+
+    body.light-mode .events-wrapper.mode-slideshow .event-card {
+      background: var(--bg-card);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
     }
 
     .events-wrapper.mode-slideshow .cl-card-top-media {
       position: relative;
-      display: flex;
-      height: 206px;
+      display: block;
       width: 100%;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .events-wrapper.mode-slideshow .cl-date-col {
-      min-width: 76px;
-      background: var(--bg-surface);
+      aspect-ratio: 4 / 4.35;
+      overflow: hidden;
+      background: #07070a;
+      border-bottom: 1px solid var(--border-glass);
     }
 
     .events-wrapper.mode-slideshow .card-banner {
-      flex: 1;
+      position: absolute;
+      inset: 0;
+      width: 100%;
       height: 100%;
-      width: auto;
-      background-position: center 20%;
+      background-size: cover;
+      background-position: center top;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .events-wrapper.mode-slideshow .event-card:hover .card-banner {
+      transform: scale(1.045);
+    }
+
+    .events-wrapper.mode-slideshow .card-banner::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(9, 9, 12, 0.42) 0%,
+        rgba(9, 9, 12, 0.0) 34%,
+        rgba(9, 9, 12, 0.0) 68%,
+        rgba(9, 9, 12, 0.78) 100%
+      );
+      pointer-events: none;
+    }
+
+    .events-wrapper.mode-slideshow .cl-date-col {
+      position: absolute;
+      top: 9px;
+      right: 9px;
+      z-index: 3;
+      min-width: 48px;
+      padding: 6px 8px;
+      border-radius: 10px;
+      background: rgba(10, 10, 14, 0.88);
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.42);
+    }
+
+    .events-wrapper.mode-slideshow .cl-day-num {
+      font-size: 16px;
+      color: #ffffff;
+    }
+
+    .events-wrapper.mode-slideshow .cl-day-num.is-range {
+      font-size: 12px;
+    }
+
+    .events-wrapper.mode-slideshow .cl-month-label {
+      font-size: 8.5px;
+      margin-top: 2px;
+      color: #e7c96b;
+    }
+
+    .events-wrapper.mode-slideshow .cl-weekday-label {
+      display: none;
+    }
+
+    .events-wrapper.mode-slideshow .card-city-badge {
+      top: 9px;
+      left: 9px;
+      font-size: 8.5px;
+      padding: 3px 9px;
+    }
+
+    .events-wrapper.mode-slideshow .cl-flyer-bottom-strip {
+      position: absolute;
+      left: 9px;
+      right: 9px;
+      bottom: 8px;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      pointer-events: none;
+    }
+
+    .events-wrapper.mode-slideshow .cl-flyer-time-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(10, 10, 14, 0.86);
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      color: #f5f5f7;
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+    }
+
+    .events-wrapper.mode-slideshow .cl-flyer-time-chip i {
+      color: #e7c96b;
+      font-size: 9px;
     }
 
     .events-wrapper.mode-slideshow .card-body {
-      padding: 16px 18px;
+      padding: 12px 13px 13px 13px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 14px;
+      gap: 10px;
       flex-grow: 1;
     }
 
     .events-wrapper.mode-slideshow .card-title {
-      font-size: 17.5px;
+      font-size: 13.5px;
+      line-height: 1.25;
+      margin-bottom: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .events-wrapper.mode-slideshow .cl-venue-line {
+      font-size: 10.5px;
+      margin-bottom: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .events-wrapper.mode-slideshow .cl-meta-pills {
+      display: none;
     }
 
     .events-wrapper.mode-slideshow .cl-price-cta-col {
       flex-direction: row;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       width: 100%;
-      padding-top: 12px;
+      padding-top: 9px;
       border-top: 1px solid var(--border-subtle);
     }
 
     .events-wrapper.mode-slideshow .cl-price-box {
       text-align: left;
+      line-height: 1.15;
+    }
+
+    .events-wrapper.mode-slideshow .cl-price-from {
+      font-size: 8.5px;
+      letter-spacing: 0.5px;
+    }
+
+    .events-wrapper.mode-slideshow .cl-price-amount {
+      font-size: 13.5px;
+      margin-top: 1px;
+    }
+
+    .events-wrapper.mode-slideshow .cl-price-fee-note {
+      display: none;
+    }
+
+    .events-wrapper.mode-slideshow .btn-buy {
+      padding: 7px 11px;
+      font-size: 9.5px;
+      border-radius: 8px;
+      gap: 5px;
+    }
+
+    .events-wrapper.mode-slideshow .btn-buy-promo-tag {
+      display: none;
     }
 
     .no-events-msg {
@@ -3300,17 +3443,106 @@
       }
 
       .events-wrapper.mode-slideshow {
-        grid-template-columns: 1fr;
-        gap: 18px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 11px;
+      }
+
+      .events-wrapper.mode-slideshow .event-card {
+        border-radius: 13px;
       }
 
       .events-wrapper.mode-slideshow .cl-card-top-media {
-        height: auto;
-        aspect-ratio: 16 / 10;
+        aspect-ratio: 4 / 4.45;
+      }
+
+      .events-wrapper.mode-slideshow .cl-date-col {
+        top: 7px;
+        right: 7px;
+        min-width: 38px;
+        padding: 4px 5px;
+        border-radius: 8px;
+      }
+
+      .events-wrapper.mode-slideshow .cl-day-num {
+        font-size: 13px;
+      }
+
+      .events-wrapper.mode-slideshow .cl-day-num.is-range {
+        font-size: 9.5px;
+      }
+
+      .events-wrapper.mode-slideshow .cl-month-label {
+        font-size: 7.5px;
+        margin-top: 1px;
+      }
+
+      .events-wrapper.mode-slideshow .card-city-badge {
+        top: 7px;
+        left: 7px;
+        font-size: 7.5px;
+        padding: 2.5px 7px;
+      }
+
+      .events-wrapper.mode-slideshow .cl-flyer-bottom-strip {
+        left: 7px;
+        right: 7px;
+        bottom: 6px;
+        gap: 4px;
+      }
+
+      .events-wrapper.mode-slideshow .cl-flyer-time-chip {
+        font-size: 8px;
+        padding: 2px 6px;
+      }
+
+      .events-wrapper.mode-slideshow .cl-list-promo-pill {
+        font-size: 7.5px;
+        padding: 2px 5.5px;
+      }
+
+      .events-wrapper.mode-slideshow .card-body {
+        padding: 9px 9px 10px 9px;
+        gap: 7px;
+      }
+
+      .events-wrapper.mode-slideshow .card-title {
+        font-size: 11.5px;
+        margin-bottom: 2px;
+      }
+
+      .events-wrapper.mode-slideshow .cl-venue-line {
+        font-size: 9px;
       }
 
       .events-wrapper.mode-slideshow .cl-price-cta-col {
-        padding-right: 54px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+        padding-top: 7px;
+        padding-right: 0;
+      }
+
+      .events-wrapper.mode-slideshow .cl-price-box {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 4px;
+      }
+
+      .events-wrapper.mode-slideshow .cl-price-from {
+        font-size: 8px;
+      }
+
+      .events-wrapper.mode-slideshow .cl-price-amount {
+        font-size: 11.5px;
+        margin-top: 0;
+      }
+
+      .events-wrapper.mode-slideshow .btn-buy {
+        width: 100%;
+        padding: 6px 8px;
+        font-size: 8.8px;
+        border-radius: 7px;
       }
 
       .city-filter-container { display: none; }
@@ -5058,9 +5290,18 @@
         </div>
       `;
 
-      const useTopMedia = currentViewMode === 'slideshow' && !isMobile;
+      const useTopMedia = currentViewMode === 'slideshow';
+      const flyerPromoBadge = (!isPast && ev.hasGeneral2x1)
+        ? `<span class="cl-list-promo-pill"><i class="fa-solid fa-tag"></i> 2x1 General</span>`
+        : ((!isPast && isPromoCard) ? `<span class="cdmx-promo-pill">-$${CDMX_DISCOUNT_MXN}</span>` : '');
+      const flyerBottomStrip = useTopMedia
+        ? `<div class="cl-flyer-bottom-strip">
+             <span class="cl-flyer-time-chip"><i class="fa-regular fa-clock"></i> ${ev.time}</span>
+             ${flyerPromoBadge}
+           </div>`
+        : '';
       const topMediaHtml = useTopMedia
-        ? `<div class="cl-card-top-media">${dateBlockHtml}${bannerHtml}</div>`
+        ? `<div class="cl-card-top-media">${bannerHtml}${dateBlockHtml}${flyerBottomStrip}</div>`
         : `${dateBlockHtml}${bannerHtml}`;
 
       const rightActionHtml = isPast
