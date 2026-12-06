@@ -957,6 +957,24 @@
 
     .events-wrapper.mode-list .card-title {
       font-size: 17px;
+      white-space: nowrap;
+      overflow: visible;
+      text-overflow: clip;
+    }
+
+    .cl-list-promo-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--accent-gold);
+      color: #09090c;
+      font-size: 9.5px;
+      font-weight: 900;
+      padding: 3px 9px;
+      border-radius: 999px;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      white-space: nowrap;
     }
 
     .events-wrapper.mode-slideshow {
@@ -1035,6 +1053,85 @@
       margin-bottom: 10px;
       display: block;
     }
+
+    /* SECCIÓN EVENTOS PASADOS */
+    .past-events-section {
+      margin-top: 38px;
+      padding-top: 26px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .past-events-header {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      margin-bottom: 14px;
+    }
+
+    .past-events-title {
+      font-family: 'Cinzel', serif;
+      font-size: 19px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .event-card.is-past-event {
+      opacity: 0.72;
+      filter: grayscale(0.35);
+    }
+
+    .event-card.is-past-event:hover {
+      opacity: 0.95;
+      filter: grayscale(0.1);
+    }
+
+    .past-status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 9.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+    }
+
+    .past-event-closed-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-glass);
+      border-radius: 14px;
+      padding: 24px 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .past-event-closed-box i {
+      font-size: 28px;
+      color: var(--accent-gold);
+    }
+
+    .past-event-closed-box h4 {
+      font-family: 'Cinzel', serif;
+      font-size: 16px;
+      margin: 0;
+      color: var(--text-bright);
+    }
+
+    .past-event-closed-box p {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin: 0;
+      line-height: 1.5;
+    }
+
 
     /* BANNER DE CONFIANZA Y PERFIL OFICIAL EN EVENTBRITE (HOME) */
     .eb-trust-banner-section {
@@ -3035,108 +3132,171 @@
       }
 
       .events-wrapper.mode-list {
-        gap: 18px;
+        gap: 11px;
       }
 
       .events-wrapper.mode-list .event-card {
-        flex-direction: column;
+        flex-direction: row;
         align-items: stretch;
-        border-radius: 18px;
-        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.34);
-      }
-
-      .events-wrapper.mode-list .cl-card-top-media {
-        position: relative;
-        display: flex;
-        align-items: stretch;
-        width: 100%;
-        aspect-ratio: 16 / 10;
-        border-bottom: 1px solid var(--border-subtle);
-        background: #09090c;
+        min-height: 98px;
+        border-radius: 14px;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+        padding-right: 10px;
       }
 
       .events-wrapper.mode-list .cl-date-col {
-        position: absolute;
-        top: 10px;
-        right: 10px;
-        min-width: 56px;
-        padding: 7px 8px;
-        border-radius: 10px;
-        border: 1px solid rgba(212, 175, 55, 0.35);
-        border-right: 1px solid rgba(212, 175, 55, 0.35);
-        background: rgba(9, 9, 12, 0.88);
-        backdrop-filter: blur(8px);
-        z-index: 3;
+        position: static;
+        min-width: 44px;
+        padding: 8px 4px;
+        border-radius: 0;
+        border: none;
+        border-right: 1px solid var(--border-subtle);
+        background: rgba(212, 175, 55, 0.06);
+        backdrop-filter: none;
+        align-self: stretch;
       }
 
       .events-wrapper.mode-list .cl-day-num {
-        font-size: 18px;
-        color: #ffffff;
+        font-size: 14.5px;
       }
 
       .events-wrapper.mode-list .cl-day-num.is-range {
-        font-size: 14px;
+        font-size: 10.5px;
       }
 
       .events-wrapper.mode-list .cl-month-label {
-        font-size: 9px;
+        font-size: 8px;
         margin-top: 2px;
       }
 
       .events-wrapper.mode-list .cl-weekday-label {
-        font-size: 8.5px;
-        color: #d0d0dc;
-        margin-top: 1px;
+        display: none;
       }
 
       .events-wrapper.mode-list .card-banner {
-        width: 100%;
-        height: 100%;
-        min-width: 0;
+        width: 58px;
+        min-width: 58px;
+        height: auto;
+        align-self: stretch;
+        border-radius: 9px;
+        margin: 8px 0 8px 7px;
         background-size: cover;
-        background-position: center 22%;
+        background-position: center 20%;
+      }
+
+      .events-wrapper.mode-list .card-city-badge {
+        display: none;
       }
 
       .events-wrapper.mode-list .card-body {
-        padding: 14px 15px 15px 15px;
+        padding: 9px 2px 9px 9px;
         flex-direction: column;
         align-items: stretch;
-        gap: 12px;
+        justify-content: space-between;
+        gap: 6px;
+        min-width: 0;
+        flex: 1;
+      }
+
+      .events-wrapper.mode-list .info-col {
+        min-width: 0;
+        width: 100%;
       }
 
       .events-wrapper.mode-list .card-title {
-        font-size: 16.5px;
-        margin-bottom: 4px;
+        font-size: 12px;
+        line-height: 1.2;
+        margin-bottom: 3px;
+        white-space: nowrap;
+        overflow: visible;
+        text-overflow: clip;
+        letter-spacing: -0.15px;
       }
 
       .events-wrapper.mode-list .cl-venue-line {
-        font-size: 11.5px;
-        margin-bottom: 9px;
+        font-size: 9.8px;
+        margin-bottom: 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .events-wrapper.mode-list .cl-meta-pills {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        flex-wrap: wrap;
+        margin-top: 4px;
+      }
+
+      .events-wrapper.mode-list .cl-time-ticket {
+        font-size: 9px;
+        padding: 2.5px 7px;
+      }
+
+      .events-wrapper.mode-list .cl-list-promo-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 3px;
+        background: var(--accent-gold);
+        color: #09090c;
+        font-size: 8.5px;
+        font-weight: 900;
+        padding: 2px 6.5px;
+        border-radius: 999px;
+        letter-spacing: 0.35px;
+        text-transform: uppercase;
+        white-space: nowrap;
       }
 
       .events-wrapper.mode-list .cl-price-cta-col {
         flex-direction: row;
         align-items: center;
         justify-content: space-between;
-        gap: 10px;
+        gap: 6px;
         width: 100%;
-        padding-top: 11px;
-        padding-right: 54px;
+        padding-top: 5px;
+        padding-right: 0;
         border-top: 1px solid var(--border-subtle);
       }
 
       .events-wrapper.mode-list .cl-price-box {
         text-align: left;
+        display: flex;
+        align-items: baseline;
+        gap: 4px;
+        flex-wrap: wrap;
+      }
+
+      .events-wrapper.mode-list .cl-price-from {
+        display: inline;
+        font-size: 9px;
+        text-transform: none;
+        letter-spacing: 0.2px;
+      }
+
+      .events-wrapper.mode-list .cl-price-fee-note {
+        display: none;
       }
 
       .events-wrapper.mode-list .cl-price-amount {
-        font-size: 15.5px;
+        display: inline;
+        font-size: 11px;
+        margin-top: 0;
       }
 
       .events-wrapper.mode-list .btn-buy {
-        padding: 10px 14px;
-        font-size: 11px;
-        border-radius: 9px;
+        padding: 5px 8px;
+        font-size: 8.8px;
+        border-radius: 7px;
+        gap: 4px;
+        flex-shrink: 0;
+      }
+
+      .events-wrapper.mode-list .btn-buy-promo-tag {
+        display: inline-flex;
+        font-size: 8px;
+        padding: 1.5px 5px;
       }
 
       .events-wrapper.mode-slideshow {
@@ -3357,6 +3517,14 @@
 
     <div class="content-container">
       <div id="eventsContainer" class="events-wrapper mode-list"></div>
+
+      <section id="pastEventsSection" class="past-events-section" style="display: none;">
+        <div class="past-events-header">
+          <span class="section-kicker i18n" data-es="Historial" data-en="Archive">Historial</span>
+          <h3 class="past-events-title i18n" data-es="Eventos pasados" data-en="Past events">Eventos pasados</h3>
+        </div>
+        <div id="pastEventsContainer" class="events-wrapper mode-list past-events-grid"></div>
+      </section>
     </div>
 
     <!-- BANNER DE CONFIANZA Y PERFIL OFICIAL DE EVENTBRITE -->
@@ -3998,7 +4166,7 @@
       {
         slug: 'mty-mjdic26',
         programKey: 'mj',
-        cityKey: 'monterrey', cityName: 'Monterrey', date: '2026-12-18',
+        cityKey: 'monterrey', cityName: 'Monterrey', date: '2026-12-18', endDate: '2026-12-19',
         dayNum: '18–19', isRange: true, monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'VIE-SÁB', weekdayEn: 'FRI-SAT',
         dateEs: '18 y 19 Dic', dateEn: 'Dec 18 & 19', time: '19:00 hrs',
         datesEs: '18 y 19 de Diciembre, 2026', datesEn: 'December 18 & 19, 2026',
@@ -4024,7 +4192,7 @@
       {
         slug: 'mty-cpdic26',
         programKey: 'coldplay',
-        cityKey: 'monterrey', cityName: 'Monterrey', date: '2026-12-18',
+        cityKey: 'monterrey', cityName: 'Monterrey', date: '2026-12-18', endDate: '2026-12-19',
         dayNum: '18–19', isRange: true, monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'VIE-SÁB', weekdayEn: 'FRI-SAT',
         dateEs: '18 y 19 Dic', dateEn: 'Dec 18 & 19', time: '21:00 hrs',
         datesEs: '18 y 19 de Diciembre, 2026', datesEn: 'December 18 & 19, 2026',
@@ -4849,84 +5017,130 @@
 
     function filterCityDropdown(val) { filterCity(val, null, true); }
 
+    function isPastEvent(ev) {
+      const refDateStr = ev.endDate || ev.date;
+      if (!refDateStr) return false;
+      const parts = refDateStr.split('-').map(Number);
+      if (parts.length !== 3) return false;
+      const eventEndOfDay = new Date(parts[0], parts[1] - 1, parts[2], 23, 59, 59, 999);
+      return Date.now() > eventEndOfDay.getTime();
+    }
+
+    function buildEventCardHtml(ev, isPast) {
+      const title = currentLang === 'es' ? ev.titleEs : ev.titleEn;
+      const monthLbl = currentLang === 'es' ? ev.monthEs : ev.monthEn;
+      const weekdayLbl = currentLang === 'es' ? ev.weekdayEs : ev.weekdayEn;
+      const fromLabel = currentLang === 'es' ? 'Desde' : 'From';
+      const feeSmall = currentLang === 'es' ? '+ cargo por servicio' : '+ service fee';
+      const ctaText = currentLang === 'es' ? 'Conseguir boletos' : 'Get tickets';
+      const pastBadgeText = currentLang === 'es' ? 'Realizado' : 'Completed';
+      const pastBtnText = currentLang === 'es' ? 'Ver ficha' : 'View details';
+      const isMobile = window.innerWidth <= 768;
+
+      const minPrice = getMinAvailablePrice(ev);
+      const minOrigPrice = getMinOriginalPrice(ev);
+      const isPromoCard = !isPast && hasCdmxPromo(ev);
+      const promo2x1Badge = (!isPast && ev.hasGeneral2x1)
+        ? `<span class="btn-buy-promo-tag">${currentLang === 'es' ? '2x1 GENERAL' : '2x1 GENERAL'}</span>`
+        : '';
+
+      const dateBlockHtml = `
+        <div class="cl-date-col">
+          <span class="cl-day-num${ev.isRange ? ' is-range' : ''}">${ev.dayNum}</span>
+          <span class="cl-month-label">${monthLbl}</span>
+          <span class="cl-weekday-label">${weekdayLbl}</span>
+        </div>
+      `;
+
+      const bannerHtml = `
+        <div class="card-banner" style="background-image: url('${ev.image}');">
+          <div class="card-city-badge">${ev.cityName}</div>
+        </div>
+      `;
+
+      const useTopMedia = currentViewMode === 'slideshow' && !isMobile;
+      const topMediaHtml = useTopMedia
+        ? `<div class="cl-card-top-media">${dateBlockHtml}${bannerHtml}</div>`
+        : `${dateBlockHtml}${bannerHtml}`;
+
+      const rightActionHtml = isPast
+        ? `
+          <div class="cl-price-cta-col">
+            <span class="past-status-badge"><i class="fa-solid fa-check"></i> ${pastBadgeText}</span>
+            <button type="button" class="btn-buy" onclick="event.stopPropagation(); resetCloseBtnCycle(); goToStandalonePage('${ev.slug}')">
+              ${pastBtnText}
+            </button>
+          </div>
+        `
+        : `
+          <div class="cl-price-cta-col">
+            <div class="cl-price-box">
+              <span class="cl-price-from">${fromLabel}</span>
+              <span class="cl-price-amount">${(isPromoCard && minOrigPrice > minPrice) ? `<span class="cdmx-old-price-strike" style="font-size:11px;margin-right:3px;">$${Number(minOrigPrice).toLocaleString('es-MX')}</span>` : ''}$${Number(minPrice).toLocaleString('es-MX')}${isMobile ? '' : ' MXN'}${isPromoCard ? ` <span class="cdmx-promo-pill" style="vertical-align:middle;">-$${CDMX_DISCOUNT_MXN}</span>` : ''}</span>
+              <span class="cl-price-fee-note">${feeSmall}</span>
+            </div>
+            <button type="button" class="btn-buy" onclick="event.stopPropagation(); resetCloseBtnCycle(); goToStandalonePage('${ev.slug}')">
+              <i class="fa-solid fa-ticket"></i> ${ctaText} ${promo2x1Badge}
+            </button>
+          </div>
+        `;
+
+      return `
+        <div class="event-card${isPast ? ' is-past-event' : ''}" onclick="resetCloseBtnCycle(); goToStandalonePage('${ev.slug}')">
+          ${topMediaHtml}
+          <div class="card-body">
+            <div class="info-col">
+              <h3 class="card-title">${title}</h3>
+              <div class="cl-venue-line">
+                <i class="fa-solid fa-landmark"></i>
+                <span>${ev.venueName} • ${ev.cityName}</span>
+              </div>
+              <div class="cl-meta-pills">
+                <span class="cl-time-ticket"><i class="fa-regular fa-clock"></i> ${ev.time}</span>
+                ${(!isPast && ev.hasGeneral2x1) ? `<span class="cl-list-promo-pill"><i class="fa-solid fa-tag"></i> ${currentLang === 'es' ? '2x1 General' : '2x1 General'}</span>` : ''}
+                ${isPromoCard ? `<span class="cdmx-promo-pill">-$${CDMX_DISCOUNT_MXN} MXN</span>` : ''}
+              </div>
+            </div>
+            ${rightActionHtml}
+          </div>
+        </div>
+      `;
+    }
+
     function renderEvents() {
       const container = document.getElementById('eventsContainer');
-      const filtered = (currentCityFilter === 'all' ? eventosData : eventosData.filter(e => e.cityKey === currentCityFilter))
-                        .filter(e => !e.slug.includes('combo'));
+      const pastSection = document.getElementById('pastEventsSection');
+      const pastContainer = document.getElementById('pastEventsContainer');
 
-      if (filtered.length === 0) {
+      const filteredByCity = (currentCityFilter === 'all'
+        ? eventosData
+        : eventosData.filter(e => e.cityKey === currentCityFilter)
+      ).filter(e => !e.slug.includes('combo'));
+
+      const upcomingEvents = filteredByCity.filter(e => !isPastEvent(e));
+      const pastEvents = filteredByCity.filter(e => isPastEvent(e));
+
+      if (upcomingEvents.length === 0) {
         container.innerHTML = `
           <div class="no-events-msg">
             <i class="fa-solid fa-calendar-xmark"></i>
             <p>${currentLang === 'es' ? 'Próximamente tendremos fechas y eventos disponibles en esta ciudad.' : 'Upcoming dates and events will be available in this city soon.'}</p>
           </div>
         `;
-        return;
+      } else {
+        container.innerHTML = upcomingEvents.map(ev => buildEventCardHtml(ev, false)).join('');
       }
 
-      const fromLabel = currentLang === 'es' ? 'Desde' : 'From';
-      const feeSmall = currentLang === 'es' ? '+ cargo por servicio' : '+ service fee';
-      const ctaText = currentLang === 'es' ? 'Conseguir boletos' : 'Get tickets';
-      const isMobile = window.innerWidth <= 768;
-
-      container.innerHTML = filtered.map(ev => {
-        const title = currentLang === 'es' ? ev.titleEs : ev.titleEn;
-        const monthLbl = currentLang === 'es' ? ev.monthEs : ev.monthEn;
-        const weekdayLbl = currentLang === 'es' ? ev.weekdayEs : ev.weekdayEn;
-        const minPrice = getMinAvailablePrice(ev);
-        const minOrigPrice = getMinOriginalPrice(ev);
-        const isPromoCard = hasCdmxPromo(ev);
-        const promo2x1Badge = ev.hasGeneral2x1
-          ? `<span class="btn-buy-promo-tag">${currentLang === 'es' ? '2x1 GENERAL' : '2x1 GENERAL'}</span>`
-          : '';
-
-        const dateBlockHtml = `
-          <div class="cl-date-col">
-            <span class="cl-day-num${ev.isRange ? ' is-range' : ''}">${ev.dayNum}</span>
-            <span class="cl-month-label">${monthLbl}</span>
-            <span class="cl-weekday-label">${weekdayLbl}</span>
-          </div>
-        `;
-
-        const bannerHtml = `
-          <div class="card-banner" style="background-image: url('${ev.image}');">
-            <div class="card-city-badge">${ev.cityName}</div>
-          </div>
-        `;
-
-        const useTopMedia = currentViewMode === 'slideshow' || isMobile;
-        const topMediaHtml = useTopMedia
-          ? `<div class="cl-card-top-media">${dateBlockHtml}${bannerHtml}</div>`
-          : `${dateBlockHtml}${bannerHtml}`;
-
-        return `
-          <div class="event-card" onclick="resetCloseBtnCycle(); goToStandalonePage('${ev.slug}')">
-            ${topMediaHtml}
-            <div class="card-body">
-              <div class="info-col">
-                <h3 class="card-title">${title}</h3>
-                <div class="cl-venue-line">
-                  <i class="fa-solid fa-landmark"></i>
-                  <span>${ev.venueName} • ${ev.cityName}</span>
-                </div>
-                <div class="cl-meta-pills">
-                  <span class="cl-time-ticket"><i class="fa-regular fa-clock"></i> ${ev.time}</span>
-                </div>
-              </div>
-              <div class="cl-price-cta-col">
-                <div class="cl-price-box">
-                  <span class="cl-price-from">${fromLabel}</span>
-                  <span class="cl-price-amount">${(isPromoCard && minOrigPrice > minPrice) ? `<span class="cdmx-old-price-strike" style="font-size:13px;margin-right:4px;">$${Number(minOrigPrice).toLocaleString('es-MX')}</span>` : ''}MX$${Number(minPrice).toLocaleString('es-MX')}.00${isPromoCard ? ` <span class="cdmx-promo-pill" style="vertical-align:middle;">-$${CDMX_DISCOUNT_MXN} cupón</span>` : ''}</span>
-                  <span class="cl-price-fee-note">${feeSmall}</span>
-                </div>
-                <button type="button" class="btn-buy" onclick="event.stopPropagation(); resetCloseBtnCycle(); goToStandalonePage('${ev.slug}')">
-                  <i class="fa-solid fa-ticket"></i> ${ctaText} ${promo2x1Badge}
-                </button>
-              </div>
-            </div>
-          </div>
-        `;
-      }).join('');
+      if (pastSection && pastContainer) {
+        if (pastEvents.length > 0) {
+          pastSection.style.display = 'block';
+          pastContainer.className = `events-wrapper mode-${currentViewMode} past-events-grid`;
+          pastContainer.innerHTML = pastEvents.map(ev => buildEventCardHtml(ev, true)).join('');
+        } else {
+          pastSection.style.display = 'none';
+          pastContainer.innerHTML = '';
+        }
+      }
     }
 
     let resizeRenderTimer = null;
@@ -5313,7 +5527,26 @@
       const mapNoteEl = document.getElementById('stMapNote');
       if (mapNoteEl) mapNoteEl.innerHTML = currentLang === 'es' ? item.mapNoteEs : item.mapNoteEn;
 
-      injectEventbriteWidget('stEbWidgetWrapper', item.ebEventId, item.ebHeight, item);
+      if (isPastEvent(item)) {
+        const ebWrapper = document.getElementById('stEbWidgetWrapper');
+        if (ebWrapper) {
+          ebWrapper.style.minHeight = 'auto';
+          ebWrapper.style.height = 'auto';
+          ebWrapper.innerHTML = `
+            <div class="past-event-closed-box">
+              <i class="fa-solid fa-calendar-check"></i>
+              <h4>${currentLang === 'es' ? 'Función realizada' : 'Event completed'}</h4>
+              <p>${currentLang === 'es' ? 'Este concierto ya se llevó a cabo. Explora nuestras próximas fechas disponibles en cartelera.' : 'This concert has already taken place. Explore our upcoming scheduled dates.'}</p>
+              <button type="button" class="btn-return-home" onclick="closeStandaloneView()">
+                ${currentLang === 'es' ? 'Ver próximos eventos' : 'View upcoming events'}
+              </button>
+            </div>
+          `;
+        }
+        setStickyBarHidden(true);
+      } else {
+        injectEventbriteWidget('stEbWidgetWrapper', item.ebEventId, item.ebHeight, item);
+      }
 
       if (typeof fbq === 'function') {
         fbq('track', 'InitiateCheckout', {
@@ -5542,4 +5775,3 @@
   </script>
 </body>
 </html>
-```[cite: 14]
