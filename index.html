@@ -925,6 +925,23 @@
       letter-spacing: 0.4px;
     }
 
+    .eb-sticky-2x1-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-gold-gradient);
+      color: #09090c;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      line-height: 1.2;
+      white-space: nowrap;
+      box-shadow: 0 2px 8px rgba(212, 175, 55, 0.28);
+    }
+
     .events-wrapper.mode-list {
       display: flex;
       flex-direction: column;
@@ -1238,6 +1255,37 @@
       font-weight: 600;
       color: var(--text-muted);
       margin: 0;
+    }
+
+    .past-events-toggle-wrap {
+      margin-top: 16px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .btn-past-toggle {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-glass);
+      color: var(--text-bright);
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-past-toggle:hover {
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
+      background: var(--accent-gold-soft);
+      transform: translateY(-1px);
     }
 
     .event-card.is-past-event {
@@ -1654,14 +1702,14 @@
     .eb-sticky-price-info {
       display: flex;
       flex-direction: column;
-      gap: 1px;
+      gap: 2px;
       min-width: 0;
     }
 
     .eb-sticky-price-row {
       display: flex;
       flex-wrap: wrap;
-      align-items: baseline;
+      align-items: center;
       gap: 6px;
     }
 
@@ -3778,6 +3826,12 @@
           <h3 class="past-events-title i18n" data-es="Eventos pasados" data-en="Past events">Eventos pasados</h3>
         </div>
         <div id="pastEventsContainer" class="events-wrapper mode-list past-events-grid"></div>
+        <div id="pastEventsToggleWrap" class="past-events-toggle-wrap" style="display: none;">
+          <button type="button" id="btnTogglePastEvents" class="btn-past-toggle" onclick="togglePastEventsExpanded()">
+            <i id="pastEventsToggleIcon" class="fa-solid fa-chevron-down"></i>
+            <span id="pastEventsToggleText">Ver más eventos pasados</span>
+          </button>
+        </div>
       </section>
     </div>
 
@@ -4060,6 +4114,7 @@
       <div class="eb-sticky-price-info">
         <div class="eb-sticky-price-row">
           <span class="eb-sticky-price-main" id="stStickyPriceLabel">A partir de <span>$320 MXN</span></span>
+          <span id="stSticky2x1Badge" class="eb-sticky-2x1-badge" style="display: none;"><i class="fa-solid fa-ticket"></i> 2x1 General</span>
           <span class="eb-sticky-fee-small i18n" data-es="+ cargo por servicio" data-en="+ service fee">+ cargo por servicio</span>
         </div>
         <div class="eb-sticky-datetime" id="stStickyDateTime">--</div>
@@ -4133,6 +4188,7 @@
 
   <script>
     const CDMX_DISCOUNT_MXN = 50;
+    const PAST_EVENTS_LIMIT = 3;
 
     function createArchiveCoverSvg(title, subtitle, accentColor = '#d4af37', bgBottom = '#15151d') {
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750">
@@ -5033,6 +5089,8 @@
     let activeMapItem = null;
     let activeHoveredZone = null;
     let currentWaContext = { mode: 'home', eventItem: null, zoneKey: null, sectionKey: null };
+    let pastEventsExpanded = false;
+    let modalReturnOrigin = { type: 'home', cityKey: 'all' };
 
     let stickyBarHiddenForWidget = false;
     let lastMobileScrollY = 0;
@@ -5040,6 +5098,22 @@
     let programScrollFallbackTimer = null;
 
     let closeBtnReadyToExit = false;
+
+    function captureReturnOrigin(explicitCityKey = null) {
+      if (explicitCityKey && explicitCityKey !== 'all') {
+        modalReturnOrigin = { type: 'city', cityKey: explicitCityKey };
+        return;
+      }
+      const hash = window.location.hash.replace('#', '').trim().toLowerCase();
+      const cityKeys = ['cdmx', 'cancun', 'playadelcarmen', 'monterrey', 'puebla', 'toluca', 'queretaro', 'aguascalientes', 'merida'];
+      if (cityKeys.includes(hash)) {
+        modalReturnOrigin = { type: 'city', cityKey: hash };
+      } else if (currentCityFilter && currentCityFilter !== 'all') {
+        modalReturnOrigin = { type: 'city', cityKey: currentCityFilter };
+      } else {
+        modalReturnOrigin = { type: 'home', cityKey: 'all' };
+      }
+    }
 
     function buildModalSlidesForEvent(item) {
       const videoUrl = (videosByProgram[item.programKey] || '').trim();
@@ -5142,16 +5216,16 @@
       const bar = document.getElementById('ebStickyTicketBar');
       if (!bar) return;
       const isMobile = window.innerWidth <= 768;
-      const isEventOpen = document.body.classList.contains('standalone-active') && document.body.classList.contains('event-modal-open');
-
+      const isModalOpen = document.body.classList.contains('standalone-active') && document.body.classList.contains('event-modal-open');
+      if (!isMobile || !isModalOpen) {
+        bar.style.display = 'none';
+        bar.classList.remove('bar-hidden');
+        document.body.classList.remove('sticky-bar-hidden');
+        return;
+      }
+      bar.style.display = 'block';
       bar.classList.toggle('bar-hidden', stickyBarHiddenForWidget);
       document.body.classList.toggle('sticky-bar-hidden', stickyBarHiddenForWidget);
-
-      if (isMobile && isEventOpen && !stickyBarHiddenForWidget) {
-        bar.style.display = 'block';
-      } else {
-        bar.style.display = 'none';
-      }
     }
 
     function setStickyBarHidden(hidden) {
@@ -5160,1243 +5234,526 @@
     }
 
     function initMobileStickyBarScrollBehavior() {
-      if (window.__stickyBarScrollBound) return;
-      window.__stickyBarScrollBound = true;
-
       lastMobileScrollY = window.scrollY || window.pageYOffset || 0;
 
       window.addEventListener('scroll', () => {
-        const currentY = window.scrollY || window.pageYOffset || 0;
+        if (window.innerWidth > 768) {
+          setStickyBarHidden(false);
+          return;
+        }
+        const isModalOpen = document.body.classList.contains('standalone-active') && document.body.classList.contains('event-modal-open');
+        if (!isModalOpen) {
+          setStickyBarHidden(false);
+          lastMobileScrollY = window.scrollY || window.pageYOffset || 0;
+          return;
+        }
 
-        if (!programScrollCooldown && closeBtnReadyToExit) {
+        const currentY = window.scrollY || window.pageYOffset || 0;
+        const delta = currentY - lastMobileScrollY;
+
+        if (programScrollCooldown) {
+          if (Math.abs(delta) > 2) {
+            programScrollCooldown = false;
+            clearTimeout(programScrollFallbackTimer);
+            resetCloseBtnCycle();
+          } else {
+            lastMobileScrollY = currentY;
+            return;
+          }
+        }
+
+        if (currentY <= 24) {
+          resetCloseBtnCycle();
+          setStickyBarHidden(false);
+          lastMobileScrollY = currentY;
+          return;
+        }
+
+        if (Math.abs(delta) >= 6) {
           resetCloseBtnCycle();
         }
 
-        if (window.innerWidth > 768) {
-          lastMobileScrollY = currentY;
-          syncStickyBarDisplayState();
-          return;
-        }
-        if (!document.body.classList.contains('standalone-active') || !document.body.classList.contains('event-modal-open')) {
-          lastMobileScrollY = currentY;
-          syncStickyBarDisplayState();
-          return;
-        }
-
-        const activeEv = eventosData.find(e => e.slug === currentStandaloneSlug);
-        if (activeEv && isPastEvent(activeEv)) {
+        if (delta > 6) {
           setStickyBarHidden(true);
-          return;
-        }
-
-        const deltaY = currentY - lastMobileScrollY;
-        const docHeight = Math.max(
-          document.body.scrollHeight,
-          document.documentElement.scrollHeight
-        );
-        const distanceToBottom = docHeight - (currentY + window.innerHeight);
-        const reappearThreshold = docHeight * 0.15;
-
-        if (programScrollCooldown) {
-          setStickyBarHidden(true);
-          lastMobileScrollY = currentY;
-          return;
-        }
-
-        if (distanceToBottom <= reappearThreshold) {
-          setStickyBarHidden(true);
-        } else if (currentY <= 12 || (deltaY < -6 && distanceToBottom > reappearThreshold)) {
+        } else if (delta < -6) {
           setStickyBarHidden(false);
-        } else {
-          syncStickyBarDisplayState();
         }
 
         lastMobileScrollY = currentY;
       }, { passive: true });
     }
 
-    function getArtistProfileForEvent(item) {
-      if (item && item.artist && item.artist.toLowerCase().includes('homero')) {
-        return artistProfiles.homero;
-      }
-      return artistProfiles.rodrigo;
-    }
+    function getWhatsAppHref() {
+      const baseNum = '529842408513';
+      const ctx = currentWaContext || { mode: 'home', eventItem: null, zoneKey: null, sectionKey: null };
 
-    function renderArtistAvatar(containerEl, artistProfile) {
-      if (!containerEl) return;
-      const trimmedUrl = (PIANIST_PHOTO_URL || '').trim();
-      if (artistProfile && artistProfile.hasPhoto && trimmedUrl) {
-        containerEl.innerHTML = `<img class="artist-avatar-img" src="${trimmedUrl}" alt="${artistProfile.name}" loading="lazy">`;
-      } else {
-        containerEl.innerHTML = `<i class="fa-solid fa-music"></i>`;
-      }
-    }
+      if (ctx.mode === 'event' && ctx.eventItem) {
+        const ev = ctx.eventItem;
+        const evTitle = currentLang === 'es' ? ev.titleEs : ev.titleEn;
+        const evCity = cityLabels[ev.cityKey] || ev.cityName || '';
+        const evDate = currentLang === 'es' ? ev.datesEs : ev.datesEn;
+        const evTime = ev.time || '';
 
-    function getMinAvailablePrice(ev) {
-      if (!ev || !ev.zones) return 320;
-      const prices = Object.values(ev.zones)
-        .filter(z => !z.soldOut && !z.isDoublePass && typeof z.price === 'number')
-        .map(z => getEffectivePrice(ev, z.price, z));
-      if (prices.length > 0) return Math.min(...prices);
-      const allPrices = Object.values(ev.zones).filter(z => !z.isDoublePass).map(z => getEffectivePrice(ev, z.price, z) || 320);
-      return allPrices.length > 0 ? Math.min(...allPrices) : 320;
-    }
-
-    function getMinOriginalPrice(ev) {
-      if (!ev || !ev.zones) return 320;
-      const eligible = Object.values(ev.zones)
-        .filter(z => !z.soldOut && !z.isDoublePass && typeof z.price === 'number');
-      if (eligible.length > 0) {
-        eligible.sort((a, b) => getEffectivePrice(ev, a.price, a) - getEffectivePrice(ev, b.price, b));
-        return Number(eligible[0].price);
-      }
-      const allEligible = Object.values(ev.zones).filter(z => !z.isDoublePass);
-      if (allEligible.length > 0) {
-        allEligible.sort((a, b) => getEffectivePrice(ev, a.price, a) - getEffectivePrice(ev, b.price, b));
-        return Number(allEligible[0].price) || 320;
-      }
-      return 320;
-    }
-
-    function triggerShare(shareData) {
-      if (navigator.share) {
-        navigator.share(shareData).catch((err) => console.log('Error al compartir:', err));
-      } else {
-        const textToCopy = `${shareData.title} — ${shareData.url}`;
-        navigator.clipboard?.writeText(textToCopy);
-        alert(currentLang === 'es' ? `Enlace copiado: ${shareData.url}` : `Link copied: ${shareData.url}`);
-      }
-    }
-
-    function shareGeneralPage() {
-      const cleanUrl = window.location.origin + window.location.pathname;
-      triggerShare({
-        title: 'RE:SONAR LIVE — Experiencias Musicales',
-        text: currentLang === 'es' ? '¡Descubre los conciertos de RE:SONAR LIVE!' : 'Discover RE:SONAR LIVE concerts!',
-        url: cleanUrl
-      });
-    }
-
-    function shareCurrentStandaloneEvent() {
-      if (!currentStandaloneSlug) return;
-      const item = eventosData.find(e => e.slug === currentStandaloneSlug);
-      if (!item) return;
-      const shareUrl = window.location.origin + window.location.pathname + '#' + item.slug;
-      const title = currentLang === 'es' ? item.titleEs : item.titleEn;
-      triggerShare({
-        title: `RE:SONAR LIVE — ${title} (${item.cityName})`,
-        text: currentLang === 'es' ? `Acompáñame a ${title} en ${item.cityName}` : `Join me at ${title} in ${item.cityName}`,
-        url: shareUrl
-      });
-    }
-
-    function isPastEvent(item) {
-      if (!item) return false;
-      if (item.isArchiveEvent) return true;
-      const targetDateStr = item.endDate || item.date;
-      if (!targetDateStr) return false;
-      const now = new Date();
-      const todayLocal = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-      const [y, m, d] = targetDateStr.split('-').map(Number);
-      const eventDate = new Date(y, m - 1, d);
-      return eventDate < todayLocal;
-    }
-
-    function buildWhatsAppMessage({ mode, eventItem, zoneKey, sectionKey }) {
-      const es = currentLang === 'es';
-
-      if (mode === 'event' && eventItem) {
-        const showName = es ? eventItem.titleEs : eventItem.titleEn;
-        const venueName = eventItem.venueName || eventItem.venue || '';
-        const dateLabel = es ? eventItem.datesEs : eventItem.datesEn;
-
-        if (zoneKey && eventItem.zones && eventItem.zones[zoneKey]) {
-          const zObj = eventItem.zones[zoneKey];
-          const zLabel = es ? zObj.labelEs : zObj.labelEn;
-          const effPrice = getEffectivePrice(eventItem, zObj.price, zObj);
-          const priceStr = effPrice ? `$${effPrice} MXN` : '';
-          return es
-            ? `Hola, vengo de la página de RE:SONAR LIVE. Quiero comprar boletos sin cargos por servicio para "${showName}" en ${eventItem.cityName} (${dateLabel}, ${eventItem.time}, ${venueName}) en zona ${zLabel} (${priceStr}).`
-            : `Hi, I'm coming from the RE:SONAR LIVE website. I'd like to buy tickets with 0% service fees for "${showName}" in ${eventItem.cityName} (${dateLabel}, ${eventItem.time}, ${venueName}) in the ${zLabel} section (${priceStr}).`;
+        let zoneText = '';
+        if (ctx.zoneKey && ev.zones && ev.zones[ctx.zoneKey]) {
+          const z = ev.zones[ctx.zoneKey];
+          const zLabel = currentLang === 'es' ? z.labelEs : z.labelEn;
+          const effPrice = getEffectivePrice(ev, z.price, z);
+          const priceStr = z.soldOut ? (currentLang === 'es' ? 'Agotado' : 'Sold out') : `$${effPrice} MXN`;
+          zoneText = currentLang === 'es'
+            ? ` (zona: ${zLabel} - ${priceStr})`
+            : ` (zone: ${zLabel} - ${priceStr})`;
         }
 
-        return es
-          ? `Hola, vengo de la página de RE:SONAR LIVE. Quiero comprar boletos sin cargos por servicio para "${showName}" en ${eventItem.cityName} (${dateLabel}, ${eventItem.time} en ${venueName}). ¿Me apoyas con disponibilidad?`
-          : `Hi, I'm coming from the RE:SONAR LIVE website. I'd like to buy tickets with 0% service fees for "${showName}" in ${eventItem.cityName} (${dateLabel}, ${eventItem.time} at ${venueName}). Could you share availability?`;
+        const msgEs = `Hola, me interesa comprar boletos sin cargo por servicio para ${evTitle} en ${evCity} (${evDate}, ${evTime})${zoneText}.`;
+        const msgEn = `Hi, I'm interested in buying tickets with zero service fees for ${evTitle} in ${evCity} (${evDate}, ${evTime})${zoneText}.`;
+        return `https://wa.me/${baseNum}?text=${encodeURIComponent(currentLang === 'es' ? msgEs : msgEn)}`;
       }
 
-      if (sectionKey === 'gallery') {
-        return es
-          ? 'Hola, vi la galería de Momentos RE:SONAR en su página y me gustaría información sobre los próximos conciertos y boletos sin cargos por servicio.'
-          : 'Hi, I saw the RE:SONAR Moments gallery on your website and would like info on upcoming concerts and tickets with 0% service fees.';
+      if (ctx.sectionKey === 'gallery') {
+        const msgEs = 'Hola, vi la galería de Momentos RE:SONAR y me gustaría información sobre boletos y próximos conciertos.';
+        const msgEn = "Hi, I saw the RE:SONAR Moments gallery and I'd like info on tickets and upcoming concerts.";
+        return `https://wa.me/${baseNum}?text=${encodeURIComponent(currentLang === 'es' ? msgEs : msgEn)}`;
       }
 
-      if (sectionKey === 'reviews') {
-        return es
-          ? 'Hola, leí las reseñas en la página de RE:SONAR LIVE y me interesa comprar boletos sin cargos por servicio para una próxima fecha.'
-          : 'Hi, I read the reviews on the RE:SONAR LIVE website and I’m interested in buying tickets with 0% service fees for an upcoming date.';
+      if (ctx.sectionKey === 'reviews') {
+        const msgEs = 'Hola, leí las reseñas de RE:SONAR LIVE y me interesa conseguir boletos para una función.';
+        const msgEn = "Hi, I read the RE:SONAR LIVE reviews and I'm interested in getting tickets for a show.";
+        return `https://wa.me/${baseNum}?text=${encodeURIComponent(currentLang === 'es' ? msgEs : msgEn)}`;
       }
 
-      if (currentCityFilter && currentCityFilter !== 'all') {
-        const cityDisplay = cityLabels[currentCityFilter] || currentCityFilter.toUpperCase();
-        return es
-          ? `Hola, estoy viendo la cartelera de RE:SONAR LIVE en ${cityDisplay} y quiero comprar boletos con 100% de descuento en cargos por servicio.`
-          : `Hi, I'm browsing the RE:SONAR LIVE lineup in ${cityDisplay} and want to buy tickets with 100% off service fees.`;
-      }
-
-      return es
-        ? 'Hola, estoy en la página de RE:SONAR LIVE y quiero comprar boletos con 100% de descuento en cargos por servicio.'
-        : 'Hi, I’m on the RE:SONAR LIVE website and want to buy tickets with 100% off service fees.';
+      const defaultMsgEs = 'Hola, me interesa comprar boletos para los eventos de RE:SONAR.';
+      const defaultMsgEn = "Hi, I'm interested in buying tickets for RE:SONAR events.";
+      return `https://wa.me/${baseNum}?text=${encodeURIComponent(currentLang === 'es' ? defaultMsgEs : defaultMsgEn)}`;
     }
 
-    function updateWhatsAppLinks(contextPatch = {}) {
-      currentWaContext = { ...currentWaContext, ...contextPatch };
-      const msg = buildWhatsAppMessage(currentWaContext);
-      const waHref = `https://wa.me/529842408513?text=${encodeURIComponent(msg)}`;
-
+    function updateWhatsAppLinks() {
+      const href = getWhatsAppHref();
       const topBar = document.getElementById('whatsappTopBar');
-      const floatingBtn = document.getElementById('whatsappFloatingBtn');
-      if (topBar) topBar.href = waHref;
-      if (floatingBtn) floatingBtn.href = waHref;
-
-      const faqWaLink = document.getElementById('faqWaDynamicLink');
-      if (faqWaLink) faqWaLink.href = waHref;
+      const floatBtn = document.getElementById('whatsappFloatingBtn');
+      if (topBar) topBar.href = href;
+      if (floatBtn) floatBtn.href = href;
     }
 
     function initHomeSectionContextObserver() {
-      const sections = document.querySelectorAll('[data-wa-section]');
-      if (!sections.length || !('IntersectionObserver' in window)) return;
+      const observedSections = document.querySelectorAll('.main-home-section [data-wa-section]');
+      if (!observedSections.length || !('IntersectionObserver' in window)) return;
 
       const observer = new IntersectionObserver((entries) => {
-        if (currentStandaloneSlug) return;
-        let visibleSection = null;
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            visibleSection = entry.target.getAttribute('data-wa-section');
-          }
-        });
-        if (visibleSection) {
-          updateWhatsAppLinks({ mode: 'home', eventItem: null, zoneKey: null, sectionKey: visibleSection });
-        } else {
-          updateWhatsAppLinks({ mode: 'home', eventItem: null, zoneKey: null, sectionKey: null });
-        }
-      }, { threshold: 0.35 });
+        if (currentWaContext.mode !== 'home') return;
+        const visibleEntry = entries
+          .filter(e => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
 
-      sections.forEach(sec => observer.observe(sec));
+        if (visibleEntry) {
+          currentWaContext.sectionKey = visibleEntry.target.getAttribute('data-wa-section');
+        } else {
+          currentWaContext.sectionKey = null;
+        }
+        updateWhatsAppLinks();
+      }, { threshold: [0.25, 0.5] });
+
+      observedSections.forEach(sec => observer.observe(sec));
     }
 
-    function initDraggableWhatsAppButton() {
+    function initDraggableFloatingWhatsApp() {
       const btn = document.getElementById('whatsappFloatingBtn');
       if (!btn) return;
 
       let isPointerDown = false;
       let hasDragged = false;
-      let startX = 0;
-      let startY = 0;
-      let initialLeft = 0;
-      let initialTop = 0;
-      const storageKey = 'resonar_wa_fab_pos_v2';
-
-      const clampPosition = (left, top) => {
-        const rect = btn.getBoundingClientRect();
-        const w = rect.width || 58;
-        const h = rect.height || 58;
-        const minX = 10;
-        const maxX = Math.max(minX, window.innerWidth - w - 10);
-        const minY = 46;
-        const maxY = Math.max(minY, window.innerHeight - h - 14);
-        return {
-          left: Math.min(Math.max(left, minX), maxX),
-          top: Math.min(Math.max(top, minY), maxY)
-        };
-      };
-
-      const applyFixedCoords = (left, top) => {
-        const clamped = clampPosition(left, top);
-        btn.style.left = `${clamped.left}px`;
-        btn.style.top = `${clamped.top}px`;
-        btn.style.right = 'auto';
-        btn.style.bottom = 'auto';
-        btn.style.transform = 'none';
-      };
-
-      try {
-        const saved = JSON.parse(localStorage.getItem(storageKey) || 'null');
-        if (saved && typeof saved.left === 'number' && typeof saved.top === 'number') {
-          applyFixedCoords(saved.left, saved.top);
-        }
-      } catch (e) {}
+      let startX = 0, startY = 0;
+      let startLeft = 0, startTop = 0;
+      let suppressNextClick = false;
+      const DRAG_THRESHOLD = 6;
 
       btn.addEventListener('pointerdown', (e) => {
-        if (e.button !== undefined && e.button !== 0) return;
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
         isPointerDown = true;
         hasDragged = false;
         startX = e.clientX;
         startY = e.clientY;
         const rect = btn.getBoundingClientRect();
-        initialLeft = rect.left;
-        initialTop = rect.top;
-        btn.setPointerCapture?.(e.pointerId);
+        startLeft = rect.left;
+        startTop = rect.top;
+        btn.setPointerCapture(e.pointerId);
       });
 
       btn.addEventListener('pointermove', (e) => {
         if (!isPointerDown) return;
         const dx = e.clientX - startX;
         const dy = e.clientY - startY;
-        if (!hasDragged && Math.hypot(dx, dy) > 6) {
+
+        if (!hasDragged && Math.hypot(dx, dy) >= DRAG_THRESHOLD) {
           hasDragged = true;
           btn.classList.add('is-dragging');
+          btn.style.left = `${startLeft}px`;
+          btn.style.top = `${startTop}px`;
+          btn.style.right = 'auto';
+          btn.style.bottom = 'auto';
+          btn.style.transform = 'none';
         }
+
         if (hasDragged) {
-          e.preventDefault();
-          applyFixedCoords(initialLeft + dx, initialTop + dy);
+          const rect = btn.getBoundingClientRect();
+          const btnW = rect.width || 58;
+          const btnH = rect.height || 58;
+          const margin = 8;
+          const waBarH = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--wa-bar-height'), 10) || 36;
+          const minTop = waBarH + margin;
+          const maxLeft = Math.max(margin, window.innerWidth - btnW - margin);
+          const maxTop = Math.max(minTop, window.innerHeight - btnH - margin);
+
+          const clampedLeft = Math.min(Math.max(startLeft + dx, margin), maxLeft);
+          const clampedTop = Math.min(Math.max(startTop + dy, minTop), maxTop);
+
+          btn.style.left = `${clampedLeft}px`;
+          btn.style.top = `${clampedTop}px`;
         }
       });
 
       const endDrag = (e) => {
         if (!isPointerDown) return;
         isPointerDown = false;
-        btn.classList.remove('is-dragging');
-        btn.releasePointerCapture?.(e.pointerId);
-        if (hasDragged) {
-          const rect = btn.getBoundingClientRect();
-          try {
-            localStorage.setItem(storageKey, JSON.stringify({ left: rect.left, top: rect.top }));
-          } catch (err) {}
+        if (btn.hasPointerCapture && btn.hasPointerCapture(e.pointerId)) {
+          btn.releasePointerCapture(e.pointerId);
         }
+        if (hasDragged) {
+          btn.classList.remove('is-dragging');
+          suppressNextClick = true;
+          setTimeout(() => { suppressNextClick = false; }, 120);
+        }
+        hasDragged = false;
       };
 
       btn.addEventListener('pointerup', endDrag);
       btn.addEventListener('pointercancel', endDrag);
 
       btn.addEventListener('click', (e) => {
-        if (hasDragged) {
+        if (suppressNextClick) {
           e.preventDefault();
           e.stopPropagation();
-          hasDragged = false;
-        }
-      });
-
-      window.addEventListener('resize', () => {
-        if (btn.style.left && btn.style.top) {
-          applyFixedCoords(parseFloat(btn.style.left), parseFloat(btn.style.top));
         }
       });
     }
 
-    function renderAllVenueMapHTML(item) {
-      const isEn = currentLang === 'en';
-      const layout = item.mapLayout || 'monterrey';
-      const zones = item.zones || {};
-      const soldoutAttr = isEn ? 'data-soldout-label="SOLD OUT"' : 'data-soldout-label="AGOTADO"';
-      const stageText = isEn ? 'STAGE' : 'ESCENARIO';
-      const seatsText = isEn ? 'SEATS' : 'BUTACAS';
-      const vipLabel = isEn ? (zones.vip?.labelEn || 'VIP') : (zones.vip?.labelEs || 'VIP');
-      const prefLabel = isEn ? (zones.preferente?.labelEn || 'Preferente') : (zones.preferente?.labelEs || 'Preferente');
-      const genLabel = isEn ? (zones.general?.labelEn || 'General') : (zones.general?.labelEs || 'General');
-
-      const vipClass = zones.vip?.soldOut ? 'sold-out' : '';
-      const prefClass = zones.preferente?.soldOut ? 'sold-out' : '';
-      const genClass = zones.general?.soldOut ? 'sold-out' : '';
-
-      if (layout === 'pdc') {
-        return `
-          <div class="map-stage-bar">${stageText}</div>
-          <div class="pdc-body-grid">
-            <div class="pdc-side-gen map-zone ${genClass}" data-zone="general" ${soldoutAttr}>GENERAL</div>
-            <div class="pdc-center-col">
-              <div class="map-block-vip map-zone ${vipClass}" data-zone="vip" ${soldoutAttr}>${vipLabel}</div>
-              <div class="map-block-pref map-zone ${prefClass}" data-zone="preferente" ${soldoutAttr}>${prefLabel}</div>
-              <div class="map-block-gen map-zone ${genClass}" data-zone="general" ${soldoutAttr}>${genLabel}</div>
-            </div>
-            <div class="pdc-side-gen map-zone ${genClass}" data-zone="general" ${soldoutAttr}>GENERAL</div>
-          </div>
-        `;
-      }
-
-      if (layout === 'cdmx') {
-        return `
-          <div class="map-stage-bar">${stageText}</div>
-          <div class="cdmx-body-grid">
-            <div class="cdmx-side-gen map-zone ${genClass}" data-zone="general" ${soldoutAttr}>GENERAL</div>
-            <div class="cdmx-center-col">
-              <div class="cdmx-rect-vip map-zone ${vipClass}" data-zone="vip" ${soldoutAttr}>${vipLabel}</div>
-              <div class="cdmx-rect-pref map-zone ${prefClass}" data-zone="preferente" ${soldoutAttr}>${prefLabel}</div>
-              <div class="cdmx-rect-gen map-zone ${genClass}" data-zone="general" ${soldoutAttr}>${genLabel}</div>
-            </div>
-            <div class="cdmx-side-gen map-zone ${genClass}" data-zone="general" ${soldoutAttr}>GENERAL</div>
-          </div>
-        `;
-      }
-
-      return `
-        <div class="map-stage-bar">${stageText}</div>
-        <div class="map-side-wrap">
-          <div class="map-side-butacas">${seatsText}</div>
-          <div class="map-center-stack">
-            <div class="map-block-vip map-zone ${vipClass}" data-zone="vip" ${soldoutAttr}>${vipLabel}</div>
-            <div class="map-block-pref map-zone ${prefClass}" data-zone="preferente" ${soldoutAttr}>${prefLabel}</div>
-            <div class="map-block-gen map-zone ${genClass}" data-zone="general" ${soldoutAttr}>${genLabel}</div>
-          </div>
-          <div class="map-side-butacas">${seatsText}</div>
-        </div>
-      `;
-    }
-
-    function updateZoneInspector(item, zoneKey) {
-      const nameEl = document.getElementById('stZoneInspectorName');
-      const priceEl = document.getElementById('stZoneInspectorPrice');
-      const descEl = document.getElementById('stZoneInspectorDesc');
-      if (!nameEl || !priceEl || !descEl || !item || !item.zones) return;
-
-      const isEn = currentLang === 'en';
-      if (!zoneKey || !item.zones[zoneKey]) {
-        const promoHint = hasCdmxPromo(item)
-          ? (isEn ? ' • -$50 MXN promo active' : ' • Promo -$50 MXN activa')
-          : '';
-        nameEl.textContent = (isEn ? 'Select a zone on the map' : 'Selecciona una zona en el mapa') + promoHint;
-        priceEl.textContent = '';
-        priceEl.classList.remove('soldout');
-        descEl.textContent = isEn
-          ? 'Tap or hover over any section to view pricing and seating details.'
-          : 'Toca o pasa el cursor sobre cualquier sección para ver su precio y características.';
-        return;
-      }
-
-      const z = item.zones[zoneKey];
-      nameEl.textContent = isEn ? z.labelEn : z.labelEs;
-      descEl.textContent = isEn ? z.descEn : z.descEs;
-
-      if (z.soldOut) {
-        priceEl.textContent = isEn ? 'SOLD OUT' : 'AGOTADO';
-        priceEl.classList.add('soldout');
-      } else {
-        const effPrice = getEffectivePrice(item, z.price, z);
-        if (hasCdmxPromo(item) && !z.noPromo && effPrice < z.price) {
-          priceEl.innerHTML = `<span class="cdmx-old-price-strike">$${z.price}</span> <span>$${effPrice} MXN</span> <span class="cdmx-promo-pill">-$50</span>`;
-        } else {
-          priceEl.textContent = `$${effPrice} MXN`;
-        }
-        priceEl.classList.remove('soldout');
-      }
-    }
-
-    function highlightZone(zoneKey) {
-      if (!activeMapItem) return;
-      activeHoveredZone = zoneKey;
-
-      document.querySelectorAll('#stPricesContent .price-zone-pill').forEach(pill => {
-        pill.classList.toggle('active-zone', pill.getAttribute('data-zone') === zoneKey);
-      });
-
-      document.querySelectorAll('#stInteractiveMapBox .map-zone').forEach(zoneEl => {
-        const z = zoneEl.getAttribute('data-zone');
-        if (!zoneKey) {
-          zoneEl.classList.remove('highlighted', 'dimmed');
-        } else if (z === zoneKey) {
-          zoneEl.classList.add('highlighted');
-          zoneEl.classList.remove('dimmed');
-        } else {
-          zoneEl.classList.remove('highlighted');
-          zoneEl.classList.add('dimmed');
-        }
-      });
-
-      updateZoneInspector(activeMapItem, zoneKey);
-      if (zoneKey) {
-        updateWhatsAppLinks({ mode: 'event', eventItem: activeMapItem, zoneKey });
-      }
-    }
-
-    function bindInteractiveMapEvents(item) {
-      activeMapItem = item;
-      activeHoveredZone = null;
-      updateZoneInspector(item, null);
-
-      const zoneElements = document.querySelectorAll('#stPricesContent .price-zone-pill, #stInteractiveMapBox .map-zone');
-      zoneElements.forEach(el => {
-        const zKey = el.getAttribute('data-zone');
-        el.addEventListener('mouseenter', () => highlightZone(zKey));
-        el.addEventListener('click', (e) => {
-          e.stopPropagation();
-          highlightZone(zKey);
-        });
-      });
-
-      const box = document.getElementById('stInteractiveMapBox');
-      if (box) {
-        box.addEventListener('mouseleave', () => {
-          if (activeHoveredZone) {
-            updateZoneInspector(activeMapItem, activeHoveredZone);
-          }
-        });
-      }
-    }
-
-    function updateInfoCardsNavUI(idx) {
-      currentInfoSlideIndex = idx;
-      document.querySelectorAll('#infoTabsBar .info-tab-pill').forEach((btn, i) => {
-        btn.classList.toggle('active', i === idx);
-      });
-      document.querySelectorAll('#infoDotsRow .info-slide-dot').forEach((dot, i) => {
-        dot.classList.toggle('active', i === idx);
-      });
-    }
-
-    function goToInfoCardSlide(idx) {
-      const track = document.getElementById('infoCardsTrack');
-      if (!track) return;
-      const cards = track.querySelectorAll('.info-slide-card');
-      const total = cards.length || 4;
-      const targetIdx = ((idx % total) + total) % total;
-      const targetCard = cards[targetIdx];
-      if (targetCard) {
-        track.scrollTo({
-          left: targetCard.offsetLeft - track.offsetLeft,
-          behavior: 'smooth'
-        });
-      }
-      updateInfoCardsNavUI(targetIdx);
-    }
-
-    function stepInfoCardSlide(delta) {
-      goToInfoCardSlide(currentInfoSlideIndex + delta);
-    }
-
-    function initInfoCardsScrollSync() {
-      const track = document.getElementById('infoCardsTrack');
-      if (!track || track.dataset.scrollBound === '1') return;
-      track.dataset.scrollBound = '1';
-
-      let scrollTicking = false;
-      track.addEventListener('scroll', () => {
-        if (scrollTicking) return;
-        scrollTicking = true;
-        requestAnimationFrame(() => {
-          const cards = track.querySelectorAll('.info-slide-card');
-          let closestIdx = 0;
-          let minDiff = Infinity;
-          cards.forEach((card, i) => {
-            const diff = Math.abs(card.offsetLeft - track.offsetLeft - track.scrollLeft);
-            if (diff < minDiff) {
-              minDiff = diff;
-              closestIdx = i;
-            }
-          });
-          updateInfoCardsNavUI(closestIdx);
-          scrollTicking = false;
-        });
-      }, { passive: true });
-    }
-
-    function renderProgramSetlist(item) {
-      const listEl = document.getElementById('stSetlistButtons');
-      if (!listEl) return;
-
-      const songs = setlistsByProgram[item.programKey] || setlistsByProgram.mj;
-      listEl.innerHTML = songs.map((song, idx) => `
-        <li>
-          <button type="button" class="setlist-song-box" onclick="this.classList.toggle('is-selected')">
-            <span class="setlist-song-num">${idx + 1}</span>
-            <span class="setlist-song-title">${song}</span>
-            <i class="fa-solid fa-music setlist-song-note-icon" aria-hidden="true"></i>
-          </button>
-        </li>
-      `).join('');
-    }
-
-    function toggleFaqItem(triggerBtn) {
-      const itemEl = triggerBtn.closest('.faq-item');
-      if (!itemEl) return;
-      const wasOpen = itemEl.classList.contains('open');
-      const container = itemEl.parentElement;
-      if (container) {
-        container.querySelectorAll('.faq-item.open').forEach(openEl => {
-          openEl.classList.remove('open');
-          const btn = openEl.querySelector('.faq-trigger');
-          if (btn) btn.setAttribute('aria-expanded', 'false');
-        });
-      }
-      if (!wasOpen) {
-        itemEl.classList.add('open');
-        triggerBtn.setAttribute('aria-expanded', 'true');
-      }
-    }
-
-    function renderEventFaq(item) {
-      const container = document.getElementById('stFaqAccordion');
-      const headingEl = document.getElementById('stFaqHeading');
-      if (!container) return;
-
-      const isEn = currentLang === 'en';
-      if (headingEl) {
-        headingEl.textContent = isEn ? 'Frequently asked questions' : 'Preguntas frecuentes';
-      }
-
-      const venueCfg = venuesConfig[item.cityKey] || venuesConfig.cancun;
-      const waHref = `https://wa.me/529842408513?text=${encodeURIComponent(buildWhatsAppMessage({ mode: 'event', eventItem: item }))}`;
-
-      let isInclusive = false;
-      let isLimited = false;
-      if (venueCfg && venueCfg.accesibilidad) {
-        const accLower = venueCfg.accesibilidad.toLowerCase();
-        isInclusive = accLower.includes('inclusivo') || accLower.includes('si');
-        isLimited = accLower.includes('limitada');
-      }
-
-      const faqs = [
-        {
-          qEs: '¿A partir de qué edad pueden ingresar al evento?',
-          qEn: 'What is the minimum age to attend the event?',
-          aEs: 'El evento es apto para todo público a partir de 6 años de edad. Todos los asistentes deben contar con boleto.',
-          aEn: 'The event is suitable for all ages starting from 6 years old. All attendees must hold a valid ticket.'
-        },
-        {
-          qEs: '¿Cómo puedo adquirir boletos sin pagar cargos por servicio?',
-          qEn: 'How can I purchase tickets without paying service fees?',
-          aEs: `Puedes comprar tus boletos con <strong>100% de descuento en cargos por servicio</strong> directamente por WhatsApp al <a id="faqWaDynamicLink" class="faq-wa-inline-link" href="${waHref}" target="_blank" rel="noopener">984 240 8513</a>.`,
-          aEn: `You can purchase your tickets with <strong>100% off service fees</strong> directly via WhatsApp at <a id="faqWaDynamicLink" class="faq-wa-inline-link" href="${waHref}" target="_blank" rel="noopener">984 240 8513</a>.`
-        },
-        {
-          qEs: '¿El recinto cuenta con acceso para personas con movilidad reducida?',
-          qEn: 'Is the venue accessible for people with reduced mobility?',
-          aEs: isInclusive
-            ? 'Sí, el recinto cuenta con facilidades y acceso inclusivo para personas con movilidad reducida.'
-            : (isLimited
-                ? 'Este recinto cuenta con accesibilidad limitada (acceso por escaleras). Si requieres asistencia especial, contáctanos por WhatsApp antes del evento.'
-                : 'Te recomendamos contactarnos por WhatsApp para coordinar tu acceso en el recinto.'),
-          aEn: isInclusive
-            ? 'Yes, the venue features inclusive facilities and accessibility for guests with reduced mobility.'
-            : (isLimited
-                ? 'This venue has limited accessibility (stair access). If you need special assistance, please contact us via WhatsApp prior to the show.'
-                : 'Please contact us via WhatsApp to coordinate venue accessibility.')
-        }
-      ];
-
-      container.innerHTML = faqs.map((faq, idx) => `
-        <div class="faq-item ${idx === 0 ? 'open' : ''}">
-          <button type="button" class="faq-trigger" aria-expanded="${idx === 0 ? 'true' : 'false'}" onclick="toggleFaqItem(this)">
-            <span class="faq-question-text">${isEn ? faq.qEn : faq.qEs}</span>
-            <span class="faq-toggle-btn" aria-hidden="true">+</span>
-          </button>
-          <div class="faq-answer-panel">${isEn ? faq.aEn : faq.aEs}</div>
-        </div>
-      `).join('');
-    }
-
-    function openPaymentModal(ebEventId) {
-      closeStandaloneView(true);
-      document.querySelector('.main-home-section').style.display = 'none';
-      document.getElementById('paymentModalView').style.display = 'block';
-      document.body.classList.add('standalone-active');
-      document.body.classList.remove('event-modal-open');
-      setStickyBarHidden(true);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-
-      const activeEv = eventosData.find(e => e.ebEventId === String(ebEventId)) || eventosData.find(e => e.slug === currentStandaloneSlug);
-      syncMobileFitWidgetClass(activeEv);
-
-      const containerId = 'paymentEbWidgetWrapper';
-      const wrapper = document.getElementById(containerId);
-      wrapper.innerHTML = `<div class="eb-loader"><i class="fa-solid fa-circle-notch fa-spin"></i> <span>${currentLang === 'es' ? 'Cargando boletos...' : 'Loading tickets...'}</span></div>`;
-
-      const targetHeight = (window.innerWidth <= 768 && isFitWidgetCity(activeEv))
-        ? getMobileFitWidgetHeight()
-        : (window.innerWidth <= 768 ? Math.round(740 * 1.3) : 740);
-
-      const loadDirectEb = () => {
-        if (window.EBWidgets && typeof window.EBWidgets.createWidget === 'function') {
-          wrapper.innerHTML = '';
-          window.EBWidgets.createWidget({
-            widgetType: 'checkout',
-            eventId: String(ebEventId),
-            iframeContainerId: containerId,
-            iframeContainerHeight: targetHeight,
-            onOrderComplete: function() {
-              openThanksModal();
-            }
-          });
-        } else {
-          setTimeout(loadDirectEb, 200);
-        }
-      };
-      loadDirectEb();
-    }
-
-    function handleSelectTicketsClick(e) {
-      if (e) e.preventDefault();
-      if (window.innerWidth >= 992) {
-        const rightCol = document.getElementById('stCheckoutColumn');
-        if (rightCol) {
-          rightCol.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-        return;
-      }
-      scrollToStandaloneEbWidget();
-    }
-
-    function handleStickyTicketBarClick() {
-      scrollToStandaloneEbWidget();
-    }
-
-    function scrollToStandaloneEbWidget() {
-      const container = document.getElementById('standaloneEbContainer');
-      const wrapper = document.getElementById('stEbWidgetWrapper');
-      if (!container) return;
-
-      container.style.display = 'block';
-      const activeEv = eventosData.find(e => e.slug === currentStandaloneSlug);
-      if (activeEv && !isPastEvent(activeEv) && wrapper && wrapper.innerHTML.trim() === '') {
-        loadStandaloneEventbriteWidget(activeEv);
-      }
-
-      if (window.innerWidth <= 768) {
-        setStickyBarHidden(true);
-        programScrollCooldown = true;
-        clearTimeout(programScrollFallbackTimer);
-
-        setTimeout(() => {
-          const rect = container.getBoundingClientRect();
-          const absoluteTop = rect.top + (window.scrollY || window.pageYOffset || 0);
-          const headerOffset = isFitWidgetCity(activeEv) ? 44 : 52;
-          const targetScrollY = Math.max(0, absoluteTop - headerOffset);
-
-          window.scrollTo({
-            top: targetScrollY,
-            behavior: 'smooth'
-          });
-
-          programScrollFallbackTimer = setTimeout(() => {
-            lastMobileScrollY = window.scrollY || window.pageYOffset || 0;
-            programScrollCooldown = false;
-            setStickyBarHidden(true);
-          }, 1200);
-        }, 50);
-      } else {
-        setTimeout(() => {
-          container.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        }, 40);
-      }
-    }
-
-    function loadStandaloneEventbriteWidget(item) {
-      const wrapper = document.getElementById('stEbWidgetWrapper');
-      if (!wrapper || !item || !item.ebEventId) return;
-
-      const isMobile = window.innerWidth <= 768;
-      const widgetHeight = (isMobile && isFitWidgetCity(item))
-        ? getMobileFitWidgetHeight()
-        : (isMobile ? Math.round((item.ebHeight || 740) * 1.3) : (item.ebHeight || 740));
-
-      wrapper.innerHTML = `<div class="eb-loader"><i class="fa-solid fa-circle-notch fa-spin"></i> <span>${currentLang === 'es' ? 'Cargando boletos...' : 'Loading tickets...'}</span></div>`;
-      const tryCreate = () => {
-        if (window.EBWidgets && typeof window.EBWidgets.createWidget === 'function') {
-          wrapper.innerHTML = '';
-          window.EBWidgets.createWidget({
-            widgetType: 'checkout',
-            eventId: String(item.ebEventId),
-            iframeContainerId: 'stEbWidgetWrapper',
-            iframeContainerHeight: widgetHeight,
-            onOrderComplete: function() { openThanksModal(); }
-          });
-        } else {
-          setTimeout(tryCreate, 200);
-        }
-      };
-      tryCreate();
-    }
-
-    function initHeroBgVideo() {
+    function initHeroVideoAutoplay() {
       const vid = document.getElementById('heroBgVideo');
       if (!vid) return;
       vid.muted = true;
       vid.defaultMuted = true;
       vid.playsInline = true;
-      const attemptPlay = () => {
+      vid.loop = true;
+
+      const tryPlay = () => {
         const p = vid.play();
         if (p && typeof p.catch === 'function') {
           p.catch(() => {});
         }
       };
-      attemptPlay();
-      document.addEventListener('visibilitychange', () => {
-        if (!document.hidden && vid.paused) attemptPlay();
-      });
+
+      tryPlay();
+      vid.addEventListener('loadedmetadata', tryPlay, { once: true });
+      vid.addEventListener('canplay', tryPlay, { once: true });
+
+      const unlockOnce = () => {
+        tryPlay();
+        document.removeEventListener('touchstart', unlockOnce);
+        document.removeEventListener('click', unlockOnce);
+      };
+      document.addEventListener('touchstart', unlockOnce, { passive: true });
+      document.addEventListener('click', unlockOnce, { passive: true });
     }
 
-    function renderSlideshow(slides) {
-      const container = document.getElementById('modalSlideshowContainer');
-      const dotsContainer = document.getElementById('modalSlideDots');
+    function isPastEvent(item) {
+      if (!item || !item.date) return false;
+      if (item.isArchiveEvent) return true;
+      const today = new Date();
+      const todayStr = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+      return item.date < todayStr;
+    }
+
+    function getLowestPrice(zones) {
+      if (!zones) return null;
+      const prices = Object.values(zones)
+        .filter(z => !z.soldOut && typeof z.price === 'number')
+        .map(z => z.price);
+      if (!prices.length) return null;
+      return Math.min(...prices);
+    }
+
+    function hasAnySoldOutZone(zones) {
+      if (!zones) return false;
+      return Object.values(zones).some(z => Boolean(z.soldOut));
+    }
+
+    function getEventStatusBadgeText(item, isPast) {
+      if (isPast) {
+        return currentLang === 'es' ? 'Evento pasado' : 'Past event';
+      }
+      if (item.isPrivate) {
+        return currentLang === 'es' ? 'Evento privado' : 'Private event';
+      }
+      if (hasAnySoldOutZone(item.zones)) {
+        return currentLang === 'es' ? '¡Pocos lugares!' : 'Few seats left!';
+      }
+      return currentLang === 'es' ? 'Boletos disponibles' : 'Tickets available';
+    }
+
+    function applyTranslations() {
+      document.querySelectorAll('.i18n').forEach(el => {
+        const text = el.getAttribute(`data-${currentLang}`);
+        if (text !== null) el.textContent = text;
+      });
+      document.querySelectorAll('.i18n-html').forEach(el => {
+        const html = el.getAttribute(`data-${currentLang}`);
+        if (html !== null) el.innerHTML = html;
+      });
+      document.getElementById('btnLangToggle').textContent = currentLang === 'es' ? 'EN' : 'ES';
+      updateWhatsAppLinks();
+      syncCloseBtnVisualState();
+    }
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'es' ? 'en' : 'es';
+      applyTranslations();
+      renderEvents();
+      if (currentStandaloneSlug) {
+        const item = eventosData.find(e => e.slug === currentStandaloneSlug);
+        if (item) {
+          populateStandaloneEvent(item);
+          if (activeMapItem && activeMapItem.slug === item.slug) {
+            renderInteractiveVenueMap(item);
+            if (activeHoveredZone) {
+              updateZoneInspector(item, activeHoveredZone);
+            } else {
+              resetZoneInspector(item);
+            }
+          }
+        }
+      }
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle('light-mode');
+      const isLight = document.body.classList.contains('light-mode');
+      const icon = document.getElementById('themeIcon');
+      if (icon) icon.className = isLight ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
+      const logoText = document.getElementById('logoText');
+      if (logoText) logoText.setAttribute('fill', isLight ? '#141418' : '#f5f5f7');
+    }
+
+    function scrollToEvents() {
+      const target = document.getElementById('controlsSection');
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function setViewMode(mode) {
+      currentViewMode = mode;
+      pastEventsExpanded = false;
+      document.getElementById('btnList').classList.toggle('active', mode === 'list');
+      document.getElementById('btnSlideshow').classList.toggle('active', mode === 'slideshow');
+      renderEvents();
+    }
+
+    function filterCity(city, btnElement) {
+      currentCityFilter = city;
+      pastEventsExpanded = false;
+      document.querySelectorAll('.city-btn').forEach(b => b.classList.remove('active'));
+      if (btnElement) btnElement.classList.add('active');
+      const dd = document.getElementById('citySelectDropdown');
+      if (dd) dd.value = city;
+      renderEvents();
+    }
+
+    function filterCityDropdown(city) {
+      currentCityFilter = city;
+      pastEventsExpanded = false;
+      document.querySelectorAll('.city-btn').forEach(b => {
+        const match = (city === 'all' && b.textContent.trim().toLowerCase().includes('todas')) ||
+                      b.textContent.trim().toLowerCase() === (cityLabels[city] || city).toLowerCase();
+        b.classList.toggle('active', match);
+      });
+      renderEvents();
+    }
+
+    function togglePastEventsExpanded() {
+      pastEventsExpanded = !pastEventsExpanded;
+      renderEvents();
+    }
+
+    function updatePastEventsToggleButton(totalPastCount) {
+      const wrap = document.getElementById('pastEventsToggleWrap');
+      const textEl = document.getElementById('pastEventsToggleText');
+      const iconEl = document.getElementById('pastEventsToggleIcon');
+      if (!wrap || !textEl || !iconEl) return;
+
+      if (totalPastCount <= PAST_EVENTS_LIMIT) {
+        wrap.style.display = 'none';
+        return;
+      }
+
+      wrap.style.display = 'flex';
+      const remaining = totalPastCount - PAST_EVENTS_LIMIT;
+      if (pastEventsExpanded) {
+        textEl.textContent = currentLang === 'es'
+          ? 'Ver menos eventos pasados'
+          : 'Show fewer past events';
+        iconEl.className = 'fa-solid fa-chevron-up';
+      } else {
+        textEl.textContent = currentLang === 'es'
+          ? `Ver más eventos pasados (${remaining})`
+          : `Show more past events (${remaining})`;
+        iconEl.className = 'fa-solid fa-chevron-down';
+      }
+    }
+
+    function renderEvents() {
+      const container = document.getElementById('eventsContainer');
+      const pastSection = document.getElementById('pastEventsSection');
+      const pastContainer = document.getElementById('pastEventsContainer');
+      if (!container) return;
+
+      container.className = `events-wrapper mode-${currentViewMode}`;
+      if (pastContainer) {
+        pastContainer.className = `events-wrapper mode-${currentViewMode} past-events-grid`;
+      }
+
+      const filtered = currentCityFilter === 'all'
+        ? eventosData
+        : eventosData.filter(e => e.cityKey === currentCityFilter);
+
+      const upcomingList = filtered.filter(e => !isPastEvent(e));
+      const pastList = filtered.filter(e => isPastEvent(e));
+
       container.innerHTML = '';
-      dotsContainer.innerHTML = '';
-      currentModalSlides = slides;
-      currentModalSlideIndex = 0;
 
-      slides.forEach((slide, index) => {
-        const slideDiv = document.createElement('div');
-        slideDiv.className = `modal-slide-item ${index === 0 ? 'active' : ''}`;
-        slideDiv.setAttribute('data-slide-idx', String(index));
-
-        if (slide.type === 'video') {
-          slideDiv.innerHTML = `<video class="standalone-video-slide" src="${slide.src}" poster="${slide.poster || ''}" controls playsinline preload="metadata" oncontextmenu="return false;"></video>`;
-        } else {
-          slideDiv.innerHTML = `<img src="${slide.src}" alt="${slide.alt || 'Galería del evento'}" class="standalone-flyer" loading="lazy">`;
-        }
-
-        container.appendChild(slideDiv);
-
-        const dot = document.createElement('span');
-        dot.className = `modal-dot ${index === 0 ? 'active' : ''}`;
-        dot.onclick = () => goToModalSlide(index);
-        dotsContainer.appendChild(dot);
-      });
-    }
-
-    function changeModalSlide(step) {
-      if (!currentModalSlides.length) return;
-      goToModalSlide((currentModalSlideIndex + step + currentModalSlides.length) % currentModalSlides.length);
-    }
-
-    function goToModalSlide(index) {
-      const items = document.querySelectorAll('#modalSlideshowContainer .modal-slide-item');
-      const dots = document.querySelectorAll('#modalSlideDots .modal-dot');
-      items.forEach((el, i) => el.classList.toggle('active', i === index));
-      dots.forEach((el, i) => el.classList.toggle('active', i === index));
-      currentModalSlideIndex = index;
-      pauseInactiveModalVideos(index);
-    }
-
-    function openSocialModal() {
-      closeStandaloneView(true);
-      document.querySelector('.main-home-section').style.display = 'none';
-      document.getElementById('socialMediaView').style.display = 'block';
-      document.body.classList.add('standalone-active');
-      document.body.classList.remove('event-modal-open');
-      setStickyBarHidden(true);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function openThanksModal() {
-      closeStandaloneView(true);
-      document.querySelector('.main-home-section').style.display = 'none';
-      document.getElementById('thanksModalView').style.display = 'block';
-      document.body.classList.add('standalone-active');
-      document.body.classList.remove('event-modal-open');
-      setStickyBarHidden(true);
-      if (window.location.hash !== '#gracias') {
-        history.pushState(null, null, '#gracias');
-      }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function openStandaloneView(slug, isPopState = false) {
-      const item = eventosData.find(e => e.slug === slug);
-      if (!item) return;
-
-      closeStandaloneView(true);
-      currentStandaloneSlug = slug;
-      resetCloseBtnCycle();
-      const past = isPastEvent(item);
-      const isCdmx = hasCdmxPromo(item);
-      const isEn = currentLang === 'en';
-      const artistProfile = getArtistProfileForEvent(item);
-
-      syncMobileFitWidgetClass(item);
-
-      document.querySelector('.main-home-section').style.display = 'none';
-      document.getElementById('standaloneEventView').style.display = 'block';
-      document.body.classList.add('standalone-active');
-      document.body.classList.add('event-modal-open');
-
-      if (past) {
-        setStickyBarHidden(true);
+      if (upcomingList.length === 0) {
+        const cityLabel = currentCityFilter === 'all' ? '' : ` en ${cityLabels[currentCityFilter] || currentCityFilter}`;
+        const msgEs = `Próximamente anunciaremos nuevas fechas${cityLabel}. ¡Mantente atento!`;
+        const msgEn = `New dates${cityLabel ? ` in ${cityLabels[currentCityFilter] || currentCityFilter}` : ''} will be announced soon. Stay tuned!`;
+        container.innerHTML = `
+          <div class="no-events-msg">
+            <i class="fa-solid fa-calendar-xmark"></i>
+            <div>${currentLang === 'es' ? msgEs : msgEn}</div>
+          </div>`;
       } else {
-        setStickyBarHidden(false);
-        lastMobileScrollY = 0;
-        programScrollCooldown = false;
-      }
-
-      updateWhatsAppLinks({ mode: 'event', eventItem: item, zoneKey: null, sectionKey: null });
-
-      document.getElementById('stBadgeCity').textContent = item.cityName;
-
-      const urgencyBadge = document.getElementById('stUrgencyBadge');
-      if (urgencyBadge) {
-        if (past) {
-          urgencyBadge.classList.add('is-completed');
-          urgencyBadge.innerHTML = `<i class="fa-solid fa-clock-rotate-left" style="margin-right: 4px;"></i> ${isEn ? 'Past event' : 'Evento finalizado'}`;
-        } else {
-          urgencyBadge.classList.remove('is-completed');
-          urgencyBadge.innerHTML = `<i class="fa-solid fa-fire" style="margin-right: 4px;"></i> ${isEn ? 'Limited seats' : 'Pocos lugares'}`;
-        }
-      }
-
-      const couponTag = document.getElementById('stCouponFloatingTag');
-      const couponText = document.getElementById('stCouponFloatingText');
-      if (couponTag && couponText) {
-        if (isCdmx && !past) {
-          couponTag.style.display = 'inline-flex';
-          couponText.innerHTML = isEn ? 'Promo <strong>-$50 MXN</strong>' : 'Promo <strong>-$50 MXN</strong>';
-        } else {
-          couponTag.style.display = 'none';
-        }
-      }
-
-      const slides = buildModalSlidesForEvent(item);
-      renderSlideshow(slides);
-
-      document.getElementById('stTitle').textContent = isEn ? item.titleEn : item.titleEs;
-      document.getElementById('stDates').textContent = isEn ? item.datesEn : item.datesEs;
-      document.getElementById('stTime').textContent = item.time;
-
-      const venueEl = document.getElementById('stVenue');
-      if (item.mapsUrl) {
-        venueEl.innerHTML = `<a href="${item.mapsUrl}" target="_blank" rel="noopener">${item.venue} <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 10px; margin-left: 3px; color: var(--accent-gold);"></i></a>`;
-      } else {
-        venueEl.textContent = item.venue;
-      }
-
-      const introData = programIntros[item.programKey] || programIntros.mj;
-      document.getElementById('stReview').textContent = isEn ? introData.reviewEn : introData.reviewEs;
-
-      renderProgramSetlist(item);
-
-      const artistEl = document.getElementById('stArtist');
-      if (artistEl) artistEl.textContent = artistProfile.name;
-
-      const artistRoleSubEl = document.getElementById('stArtistRoleSub');
-      if (artistRoleSubEl) {
-        const tributesLis = artistProfile.tributes.map(t => `<li><i class="fa-solid fa-circle"></i> ${t}</li>`).join('');
-        artistRoleSubEl.innerHTML = `
-          <span>${isEn ? artistProfile.roleEn : artistProfile.roleEs}</span>
-          <div class="artist-tributes-list-wrap">
-            <span class="artist-tributes-heading">${isEn ? 'Tributes to:' : 'Tributos a:'}</span>
-            <ul class="artist-tributes-ul">${tributesLis}</ul>
-          </div>
-        `;
-      }
-
-      const artistAvatarCircle = document.getElementById('stArtistAvatarCircle');
-      renderArtistAvatar(artistAvatarCircle, artistProfile);
-
-      const artistBioList = document.getElementById('stArtistBioList');
-      if (artistBioList) {
-        const bullets = isEn ? artistProfile.bulletsEn : artistProfile.bulletsEs;
-        artistBioList.innerHTML = bullets.map(line => `
-          <div class="artist-bio-item">
-            <i class="fa-solid fa-check"></i>
-            <span>${line}</span>
-          </div>
-        `).join('');
-      }
-
-      renderEventFaq(item);
-
-      const venueCfg = venuesConfig[item.cityKey] || venuesConfig.cancun;
-      let accText = venueCfg.accesibilidad;
-      if (isEn) {
-        if (venueCfg.accesibilidad.toLowerCase().includes('inclusivo')) accText = 'Yes, inclusive venue';
-        else if (venueCfg.accesibilidad.toLowerCase().includes('limitada')) accText = 'Limited (stairs)';
-        else accText = 'Check venue access';
-      }
-
-      let parkText = venueCfg.estacionamiento;
-      if (isEn) {
-        if (venueCfg.estacionamiento === 'Gratuito') parkText = 'Free';
-        else if (venueCfg.estacionamiento === 'Gratuito, Limitado') parkText = 'Free, Limited';
-        else if (venueCfg.estacionamiento.includes('Valet')) parkText = 'Paid Valet Parking';
-        else parkText = 'Nearby parking';
-      }
-
-      const ageText = isEn ? 'All ages (6+ years)' : 'Todo público (a partir de 6 años)';
-
-      document.getElementById('stVenueExtraInfo').innerHTML = `
-        <div class="eb-highlights-grid">
-          <div class="venue-extra-row"><i class="fa-solid fa-square-parking"></i> <div>${isEn ? 'Parking:' : 'Estacionamiento:'} <span>${parkText}</span></div></div>
-          <div class="venue-extra-row"><i class="fa-solid fa-wheelchair"></i> <div>${isEn ? 'Accessibility:' : 'Accesibilidad:'} <span>${accText}</span></div></div>
-          <div class="venue-extra-row"><i class="fa-solid fa-users"></i> <div>${isEn ? 'Audience:' : 'Público:'} <span>${ageText}</span></div></div>
-          <div class="venue-extra-row"><i class="fa-solid fa-clock"></i> <div>${isEn ? 'Duration:' : 'Duración:'} <span>${isEn ? 'Approx. 65 min' : 'Aprox. 65 min'}</span></div></div>
-        </div>
-        <div class="venue-epilepsy-warning"><i class="fa-solid fa-triangle-exclamation"></i> ${isEn ? 'Photosensitivity notice: The show includes lighting effects that may affect people with photosensitive epilepsy.' : 'Aviso de fotosensibilidad: El espectáculo cuenta con efectos de iluminación que pueden afectar a personas con epilepsia fotosensible.'}</div>
-      `;
-
-      goToInfoCardSlide(0);
-      initInfoCardsScrollSync();
-
-      const pricesBoxWrapper = document.getElementById('stPricesBoxWrapper');
-      const pricesContainer = document.getElementById('stPricesContent');
-      const mapBox = document.getElementById('stInteractiveMapBox');
-      const mapNoteEl = document.getElementById('stMapNote');
-
-      if (!item.zones) {
-        if (pricesBoxWrapper) pricesBoxWrapper.style.display = 'none';
-      } else {
-        if (pricesBoxWrapper) pricesBoxWrapper.style.display = 'block';
-
-        const pricesPromoBadge = document.getElementById('stPricesPromoBadge');
-        if (pricesPromoBadge) {
-          if (isCdmx && !past) {
-            pricesPromoBadge.style.display = 'inline-flex';
-            pricesPromoBadge.innerHTML = `<i class="fa-solid fa-tag"></i> ${isEn ? '-$50 MXN applied' : '-$50 MXN aplicado'}`;
-          } else {
-            pricesPromoBadge.style.display = 'none';
-          }
-        }
-
-        pricesContainer.innerHTML = '';
-        Object.entries(item.zones).forEach(([zKey, zVal]) => {
-          const pill = document.createElement('div');
-          pill.className = `price-zone-pill ${zVal.soldOut ? 'is-soldout' : ''}`;
-          pill.setAttribute('data-zone', zKey);
-          const label = isEn ? zVal.labelEn : zVal.labelEs;
-          const effPrice = getEffectivePrice(item, zVal.price, zVal);
-
-          if (zVal.soldOut) {
-            pill.innerHTML = `<span>${label}:</span> <strong style="text-decoration: line-through; opacity: 0.65;">$${zVal.price}</strong> <span class="soldout-tag">${isEn ? 'SOLD OUT' : 'AGOTADO'}</span>`;
-          } else if (isCdmx && !zVal.noPromo && effPrice < zVal.price) {
-            pill.innerHTML = `<span>${label}:</span> <span class="cdmx-old-price-strike">$${zVal.price}</span> <strong>$${effPrice} MXN</strong>`;
-          } else {
-            pill.innerHTML = `<span>${label}:</span> <strong>$${effPrice} MXN</strong>`;
-          }
-          pricesContainer.appendChild(pill);
+        upcomingList.forEach(item => {
+          container.appendChild(createEventCardElement(item, false));
         });
-
-        mapBox.innerHTML = renderAllVenueMapHTML(item);
-        mapNoteEl.innerHTML = isEn ? item.mapNoteEn : item.mapNoteEs;
-        bindInteractiveMapEvents(item);
       }
 
-      const desktopTitleBtn = document.getElementById('stDesktopSectionTitleBtn');
-      const desktopTitleText = document.getElementById('stDesktopSectionTitleText');
-      const desktopPromoEl = document.getElementById('stDesktopSectionPromo');
-
-      if (desktopTitleText) {
-        desktopTitleText.textContent = past
-          ? (isEn ? 'EVENT COMPLETED' : 'EVENTO FINALIZADO')
-          : (isEn ? 'SELECT YOUR TICKETS' : 'SELECCIONA TUS ENTRADAS');
-      }
-      if (desktopTitleBtn) {
-        desktopTitleBtn.style.opacity = past ? '0.65' : '1';
-      }
-      if (desktopPromoEl) {
-        if (isCdmx && !past) {
-          desktopPromoEl.style.display = 'inline-flex';
-          desktopPromoEl.innerHTML = `<i class="fa-solid fa-tag"></i> ${isEn ? 'Special promo: -$50 MXN' : 'Promo especial: -$50 MXN'}`;
+      if (pastSection && pastContainer) {
+        pastContainer.innerHTML = '';
+        if (pastList.length > 0) {
+          pastSection.style.display = 'block';
+          const visiblePastList = pastEventsExpanded
+            ? pastList
+            : pastList.slice(0, PAST_EVENTS_LIMIT);
+          visiblePastList.forEach(item => {
+            pastContainer.appendChild(createEventCardElement(item, true));
+          });
+          updatePastEventsToggleButton(pastList.length);
         } else {
-          desktopPromoEl.style.display = 'none';
+          pastSection.style.display = 'none';
+          updatePastEventsToggleButton(0);
         }
       }
-
-      const minPrice = getMinAvailablePrice(item);
-      const origMinPrice = getMinOriginalPrice(item);
-      const stickyPriceEl = document.getElementById('stStickyPriceLabel');
-      const stickyDateTimeEl = document.getElementById('stStickyDateTime');
-      const stickyCtaTextEl = document.getElementById('stStickyCtaText');
-
-      if (stickyPriceEl) {
-        if (isCdmx && origMinPrice > minPrice) {
-          stickyPriceEl.innerHTML = isEn
-            ? `From <span class="eb-sticky-price-promo-wrap"><span class="eb-sticky-old-price">$${origMinPrice}</span> <span>$${minPrice} MXN</span></span>`
-            : `A partir de <span class="eb-sticky-price-promo-wrap"><span class="eb-sticky-old-price">$${origMinPrice}</span> <span>$${minPrice} MXN</span></span>`;
-        } else {
-          stickyPriceEl.innerHTML = isEn
-            ? `From <span>$${minPrice} MXN</span>`
-            : `A partir de <span>$${minPrice} MXN</span>`;
-        }
-      }
-      if (stickyDateTimeEl) {
-        const shortDate = isEn ? item.dateEn : item.dateEs;
-        stickyDateTimeEl.textContent = `${shortDate} • ${item.time}`;
-      }
-      if (stickyCtaTextEl) {
-        stickyCtaTextEl.textContent = isEn ? 'Get tickets' : 'Conseguir boletos';
-      }
-
-      const ebContainer = document.getElementById('standaloneEbContainer');
-      const ebWrapper = document.getElementById('stEbWidgetWrapper');
-      const chevron = document.getElementById('stEmbedChevron');
-
-      ebContainer.style.display = 'block';
-      if (chevron) chevron.style.transform = 'rotate(180deg)';
-
-      if (past) {
-        ebWrapper.innerHTML = `
-          <div class="past-event-closed-box">
-            <i class="fa-solid fa-calendar-check"></i>
-            <h4>${isEn ? 'This event has already taken place' : 'Este evento ya se realizó'}</h4>
-            <p>${isEn ? 'Ticket sales for this date are closed. Explore our upcoming concerts in your city.' : 'La venta de boletos para esta fecha ha finalizado. Explora nuestros próximos conciertos en tu ciudad.'}</p>
-            <button type="button" class="btn-return-home" onclick="closeStandaloneView()">
-              <i class="fa-solid fa-calendar-days"></i>
-              <span>${isEn ? 'See upcoming events' : 'Ver próximos eventos'}</span>
-            </button>
-          </div>
-        `;
-      } else {
-        loadStandaloneEventbriteWidget(item);
-      }
-
-      if (!isPopState && window.location.hash !== '#' + slug) {
-        history.pushState(null, null, '#' + slug);
-      }
-
-      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function closeStandaloneView(keepHash = false) {
-      currentStandaloneSlug = null;
-      activeMapItem = null;
-      activeHoveredZone = null;
-      clearTimeout(programScrollFallbackTimer);
-      programScrollCooldown = false;
-      resetCloseBtnCycle();
-      pauseInactiveModalVideos(-1);
-      syncMobileFitWidgetClass(null);
-
-      document.getElementById('standaloneEventView').style.display = 'none';
-      document.getElementById('socialMediaView').style.display = 'none';
-      document.getElementById('paymentModalView').style.display = 'none';
-      document.getElementById('thanksModalView').style.display = 'none';
-      document.querySelector('.main-home-section').style.display = 'block';
-      document.body.classList.remove('standalone-active');
-      document.body.classList.remove('event-modal-open');
-      setStickyBarHidden(true);
-
-      updateWhatsAppLinks({ mode: 'home', eventItem: null, zoneKey: null, sectionKey: null });
-
-      if (!keepHash && window.location.hash) {
-        history.pushState(null, null, window.location.pathname + window.location.search);
-      }
-    }
-
-    function handleUrlRouting() {
-      const hash = window.location.hash.replace('#', '').trim().toLowerCase();
-      if (!hash) {
-        closeStandaloneView(true);
-        return;
-      }
-
-      if (hash === 'redes') {
-        openSocialModal();
-        return;
-      }
-
-      if (hash === 'gracias') {
-        openThanksModal();
-        return;
-      }
-
-      const cityKeys = ['cdmx', 'cancun', 'playadelcarmen', 'monterrey', 'puebla', 'toluca', 'queretaro', 'aguascalientes', 'merida'];
-      if (cityKeys.includes(hash)) {
-        closeStandaloneView(true);
-        const btn = Array.from(document.querySelectorAll('.city-btn')).find(b => b.getAttribute('onclick')?.includes(`'${hash}'`));
-        filterCity(hash, btn || null);
-        const dropdown = document.getElementById('citySelectDropdown');
-        if (dropdown) dropdown.value = hash;
-        scrollToEvents();
-        return;
-      }
-
-      const eventMatch = eventosData.find(e => e.slug.toLowerCase() === hash);
-      if (eventMatch) {
-        openStandaloneView(eventMatch.slug, true);
-        return;
-      }
-
-      closeStandaloneView(true);
-    }
-
-    function buildEventCardElement(item, isPast) {
+    function createEventCardElement(item, isPast) {
       const card = document.createElement('div');
-      card.className = `event-card ${isPast ? 'is-past-event' : ''}`;
-      card.onclick = () => openStandaloneView(item.slug);
+      card.className = `event-card${isPast ? ' is-past-event' : ''}`;
+      card.onclick = () => openStandaloneEvent(item.slug);
 
-      const isEn = currentLang === 'en';
-      const title = isEn ? item.titleEn : item.titleEs;
-      const monthLabel = isEn ? item.monthEn : item.monthEs;
-      const weekdayLabel = isEn ? item.weekdayEn : item.weekdayEs;
-      const venueShort = item.venueName || item.venue;
-      const minPrice = getMinAvailablePrice(item);
-      const origMinPrice = getMinOriginalPrice(item);
-      const isCdmx = hasCdmxPromo(item);
+      const title = currentLang === 'es' ? item.titleEs : item.titleEn;
+      const monthLabel = currentLang === 'es' ? item.monthEs : item.monthEn;
+      const weekdayLabel = currentLang === 'es' ? item.weekdayEs : item.weekdayEn;
+      const cityDisplay = cityLabels[item.cityKey] || item.cityName;
+
+      const rawLowest = getLowestPrice(item.zones);
+      const lowest = rawLowest !== null ? getEffectivePrice(item, rawLowest) : null;
+      const hasPromo = hasCdmxPromo(item);
       const has2x1 = Boolean(item.hasGeneral2x1);
 
-      const priceHtml = isCdmx && origMinPrice > minPrice
-        ? `<span class="cdmx-old-price-strike" style="font-size: 11px;">$${origMinPrice}</span> $${minPrice} MXN`
-        : `$${minPrice} MXN`;
+      const buyLabel = isPast
+        ? (currentLang === 'es' ? 'Ver detalle' : 'View details')
+        : (item.isPrivate
+            ? (currentLang === 'es' ? 'Ver info' : 'View info')
+            : (currentLang === 'es' ? 'Conseguir boletos' : 'Get tickets'));
 
-      const promoPillHtml = (!isPast && has2x1)
-        ? `<span class="cl-list-promo-pill"><i class="fa-solid fa-ticket"></i> 2x1 General</span>`
-        : (!isPast && isCdmx)
-          ? `<span class="cl-list-promo-pill"><i class="fa-solid fa-tag"></i> -$50 MXN</span>`
-          : (item.isPrivate)
-            ? `<span class="cl-private-pill"><i class="fa-solid fa-lock"></i> ${isEn ? 'Private' : 'Privado'}</span>`
-            : '';
+      const statusBadgeHtml = isPast
+        ? `<span class="past-status-badge"><i class="fa-solid fa-clock-rotate-left"></i> ${currentLang === 'es' ? 'Finalizado' : 'Completed'}</span>`
+        : (item.isPrivate
+            ? `<span class="cl-private-pill"><i class="fa-solid fa-lock"></i> ${currentLang === 'es' ? 'Privado' : 'Private'}</span>`
+            : (has2x1
+                ? `<span class="cl-list-promo-pill"><i class="fa-solid fa-ticket"></i> 2x1</span>`
+                : ''));
 
-      const actionBtnHtml = isPast
-        ? `<span class="past-status-badge"><i class="fa-solid fa-clock-rotate-left"></i> ${isEn ? 'Past event' : 'Finalizado'}</span>`
-        : `<button type="button" class="btn-buy" onclick="event.stopPropagation(); openStandaloneView('${item.slug}');"><i class="fa-solid fa-ticket"></i> <span>${isEn ? 'Get tickets' : 'Conseguir boletos'}</span></button>`;
+      const priceHtml = isPast
+        ? `<span class="cl-price-from">${item.year || ''}</span><span class="cl-price-amount" style="font-size: 13px; color: var(--text-muted);">${currentLang === 'es' ? 'Función pasada' : 'Past event'}</span>`
+        : (item.isPrivate
+            ? `<span class="cl-price-from">${currentLang === 'es' ? 'Acceso' : 'Access'}</span><span class="cl-price-amount" style="font-size: 13px; color: var(--text-muted);">${currentLang === 'es' ? 'Evento privado' : 'Private event'}</span>`
+            : (lowest !== null
+                ? `<span class="cl-price-from">${currentLang === 'es' ? 'Desde' : 'From'}</span>
+                   <span class="cl-price-amount">${hasPromo ? `<span class="cdmx-old-price-strike">$${rawLowest}</span> ` : ''}$${lowest} MXN</span>
+                   <span class="cl-price-fee-note">${currentLang === 'es' ? '+ cargo por servicio' : '+ service fee'}</span>`
+                : `<span class="cl-price-from">${currentLang === 'es' ? 'Taquilla' : 'Box office'}</span><span class="cl-price-amount">${currentLang === 'es' ? 'Consultar' : 'Inquire'}</span>`));
 
-      const priceBoxHtml = isPast
-        ? `<div class="cl-price-box">
-             <span class="cl-price-from">${item.year || ''}</span>
-             <span class="cl-price-amount" style="font-size: 13px; color: var(--text-muted);">${isEn ? 'Completed' : 'Realizado'}</span>
-           </div>`
-        : `<div class="cl-price-box">
-             <span class="cl-price-from">${isEn ? 'From' : 'Desde'}</span>
-             <span class="cl-price-amount">${priceHtml}</span>
-             <span class="cl-price-fee-note">${isEn ? '+ service fee' : '+ cargo por servicio'}</span>
-           </div>`;
+      const promoTagHtml = (!isPast && !item.isPrivate && has2x1)
+        ? `<span class="btn-buy-promo-tag">2x1</span>`
+        : '';
 
       if (currentViewMode === 'slideshow') {
         card.innerHTML = `
           <div class="cl-card-top-media">
+            <div class="card-banner" style="background-image: url('${item.image}');"></div>
+            <span class="card-city-badge">${cityDisplay}</span>
             <div class="cl-date-col">
-              <span class="cl-day-num ${item.isRange ? 'is-range' : ''}">${item.dayNum}</span>
+              <span class="cl-day-num${item.isRange ? ' is-range' : ''}">${item.dayNum}</span>
               <span class="cl-month-label">${monthLabel}</span>
+              <span class="cl-weekday-label">${weekdayLabel}</span>
               ${item.year ? `<span class="cl-year-label">${item.year}</span>` : ''}
-            </div>
-            <div class="card-banner" style="background-image: url('${item.image}');">
-              <span class="card-city-badge">${item.cityName}</span>
             </div>
             <div class="cl-flyer-bottom-strip">
               <span class="cl-flyer-time-chip"><i class="fa-regular fa-clock"></i> ${item.time}</span>
-              ${promoPillHtml}
+              ${statusBadgeHtml}
             </div>
           </div>
           <div class="card-body">
             <div class="info-col">
               <h3 class="card-title">${title}</h3>
-              <div class="cl-venue-line"><i class="fa-solid fa-location-dot"></i> <span>${venueShort}</span></div>
+              <div class="cl-venue-line"><i class="fa-solid fa-location-dot"></i> <span>${item.venueName || item.venue}</span></div>
             </div>
             <div class="cl-price-cta-col">
-              ${priceBoxHtml}
-              ${actionBtnHtml}
+              <div class="cl-price-box">${priceHtml}</div>
+              <button type="button" class="btn-buy" onclick="event.stopPropagation(); openStandaloneEvent('${item.slug}');">${buyLabel}${promoTagHtml}</button>
             </div>
           </div>
         `;
       } else {
         card.innerHTML = `
           <div class="cl-date-col">
-            <span class="cl-day-num ${item.isRange ? 'is-range' : ''}">${item.dayNum}</span>
+            <span class="cl-day-num${item.isRange ? ' is-range' : ''}">${item.dayNum}</span>
             <span class="cl-month-label">${monthLabel}</span>
             <span class="cl-weekday-label">${weekdayLabel}</span>
             ${item.year ? `<span class="cl-year-label">${item.year}</span>` : ''}
           </div>
           <div class="card-banner" style="background-image: url('${item.image}');">
-            <span class="card-city-badge">${item.cityName}</span>
+            <span class="card-city-badge">${cityDisplay}</span>
           </div>
           <div class="card-body">
             <div class="info-col">
               <h3 class="card-title">${title}</h3>
-              <div class="cl-venue-line"><i class="fa-solid fa-location-dot"></i> <span>${venueShort}</span></div>
+              <div class="cl-venue-line"><i class="fa-solid fa-location-dot"></i> <span>${item.venueName || item.venue}</span></div>
               <div class="cl-meta-pills">
                 <span class="cl-time-ticket"><i class="fa-regular fa-clock"></i> ${item.time}</span>
-                ${promoPillHtml}
+                ${statusBadgeHtml}
               </div>
             </div>
             <div class="cl-price-cta-col">
-              ${priceBoxHtml}
-              ${actionBtnHtml}
+              <div class="cl-price-box">${priceHtml}</div>
+              <button type="button" class="btn-buy" onclick="event.stopPropagation(); openStandaloneEvent('${item.slug}');">${buyLabel}${promoTagHtml}</button>
             </div>
           </div>
         `;
@@ -6405,120 +5762,783 @@
       return card;
     }
 
-    function renderEvents() {
-      const container = document.getElementById('eventsContainer');
-      const pastSection = document.getElementById('pastEventsSection');
-      const pastContainer = document.getElementById('pastEventsContainer');
+    function openStandaloneEvent(slug, explicitCityKey = null) {
+      const item = eventosData.find(e => e.slug === slug);
+      if (!item) return;
+
+      captureReturnOrigin(explicitCityKey);
+
+      currentStandaloneSlug = slug;
+      currentWaContext = { mode: 'event', eventItem: item, zoneKey: null, sectionKey: null };
+      updateWhatsAppLinks();
+      resetCloseBtnCycle();
+
+      document.querySelector('.main-home-section').style.display = 'none';
+      document.getElementById('socialMediaView').style.display = 'none';
+      document.getElementById('thanksModalView').style.display = 'none';
+      document.getElementById('paymentModalView').style.display = 'none';
+      document.getElementById('standaloneEventView').style.display = 'block';
+
+      document.body.classList.add('standalone-active', 'event-modal-open');
+      syncMobileFitWidgetClass(item);
+      setStickyBarHidden(false);
+
+      populateStandaloneEvent(item);
+      renderInteractiveVenueMap(item);
+      loadStandaloneEventbriteWidget(item);
+
+      programScrollCooldown = true;
+      clearTimeout(programScrollFallbackTimer);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      programScrollFallbackTimer = setTimeout(() => {
+        lastMobileScrollY = window.scrollY || window.pageYOffset || 0;
+        programScrollCooldown = false;
+      }, 900);
+    }
+
+    function openPaymentModalView(item, explicitCityKey = null) {
+      captureReturnOrigin(explicitCityKey);
+      currentStandaloneSlug = item ? item.slug : null;
+      currentWaContext = { mode: 'event', eventItem: item || null, zoneKey: null, sectionKey: null };
+      updateWhatsAppLinks();
+      resetCloseBtnCycle();
+
+      document.querySelector('.main-home-section').style.display = 'none';
+      document.getElementById('standaloneEventView').style.display = 'none';
+      document.getElementById('socialMediaView').style.display = 'none';
+      document.getElementById('thanksModalView').style.display = 'none';
+      document.getElementById('paymentModalView').style.display = 'block';
+
+      document.body.classList.add('standalone-active');
+      document.body.classList.remove('event-modal-open');
+      syncMobileFitWidgetClass(item);
+      setStickyBarHidden(false);
+
+      if (item && item.ebEventId) {
+        loadEventbriteWidgetInto('paymentEbWidgetWrapper', item.ebEventId, item.ebHeight || 740);
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openSocialMediaView() {
+      captureReturnOrigin();
+      currentStandaloneSlug = null;
+      currentWaContext = { mode: 'home', eventItem: null, zoneKey: null, sectionKey: null };
+      updateWhatsAppLinks();
+
+      document.querySelector('.main-home-section').style.display = 'none';
+      document.getElementById('standaloneEventView').style.display = 'none';
+      document.getElementById('thanksModalView').style.display = 'none';
+      document.getElementById('paymentModalView').style.display = 'none';
+      document.getElementById('socialMediaView').style.display = 'block';
+
+      document.body.classList.add('standalone-active');
+      document.body.classList.remove('event-modal-open', 'mobile-fit-widget-city');
+      document.documentElement.style.removeProperty('--fit-widget-h');
+      setStickyBarHidden(false);
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openThanksView() {
+      captureReturnOrigin();
+      currentStandaloneSlug = null;
+      currentWaContext = { mode: 'home', eventItem: null, zoneKey: null, sectionKey: null };
+      updateWhatsAppLinks();
+
+      document.querySelector('.main-home-section').style.display = 'none';
+      document.getElementById('standaloneEventView').style.display = 'none';
+      document.getElementById('socialMediaView').style.display = 'none';
+      document.getElementById('paymentModalView').style.display = 'none';
+      document.getElementById('thanksModalView').style.display = 'block';
+
+      document.body.classList.add('standalone-active');
+      document.body.classList.remove('event-modal-open', 'mobile-fit-widget-city');
+      document.documentElement.style.removeProperty('--fit-widget-h');
+      setStickyBarHidden(false);
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function closeStandaloneView() {
+      clearTimeout(programScrollFallbackTimer);
+      programScrollCooldown = false;
+      resetCloseBtnCycle();
+
+      pauseInactiveModalVideos(-1);
+      document.querySelectorAll('#modalSlideshowContainer video').forEach(v => v.pause());
+
+      currentStandaloneSlug = null;
+      activeMapItem = null;
+      activeHoveredZone = null;
+      currentWaContext = { mode: 'home', eventItem: null, zoneKey: null, sectionKey: null };
+      updateWhatsAppLinks();
+
+      document.getElementById('standaloneEventView').style.display = 'none';
+      document.getElementById('socialMediaView').style.display = 'none';
+      document.getElementById('thanksModalView').style.display = 'none';
+      document.getElementById('paymentModalView').style.display = 'none';
+      document.querySelector('.main-home-section').style.display = 'block';
+
+      document.body.classList.remove('standalone-active', 'event-modal-open', 'mobile-fit-widget-city');
+      document.documentElement.style.removeProperty('--fit-widget-h');
+      setStickyBarHidden(false);
+
+      if (modalReturnOrigin && modalReturnOrigin.type === 'city' && modalReturnOrigin.cityKey && modalReturnOrigin.cityKey !== 'all') {
+        const targetCity = modalReturnOrigin.cityKey;
+        const matchingBtn = Array.from(document.querySelectorAll('.city-btn')).find(
+          b => b.textContent.trim().toLowerCase() === (cityLabels[targetCity] || targetCity).toLowerCase()
+        );
+        filterCity(targetCity, matchingBtn || null);
+        if (window.location.hash && window.location.hash.replace('#', '').toLowerCase() !== targetCity) {
+          history.replaceState(null, '', `#${targetCity}`);
+        }
+        const controlsEl = document.getElementById('controlsSection');
+        if (controlsEl) {
+          controlsEl.scrollIntoView({ behavior: 'smooth' });
+        }
+      } else {
+        filterCity('all', document.querySelector('.city-btn'));
+        if (window.location.hash) {
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function populateStandaloneEvent(item) {
+      const isPast = isPastEvent(item);
+      const cityDisplay = cityLabels[item.cityKey] || item.cityName;
+
+      document.getElementById('stBadgeCity').textContent = cityDisplay;
+      document.getElementById('stTitle').textContent = currentLang === 'es' ? item.titleEs : item.titleEn;
+      document.getElementById('stDates').textContent = currentLang === 'es' ? item.datesEs : item.datesEn;
+      document.getElementById('stTime').textContent = item.time;
+
+      const venueEl = document.getElementById('stVenue');
+      if (item.mapsUrl) {
+        venueEl.innerHTML = `<a href="${item.mapsUrl}" target="_blank" rel="noopener">${item.venue} <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 10px;"></i></a>`;
+      } else {
+        venueEl.textContent = item.venue;
+      }
+
+      const urgencyBadge = document.getElementById('stUrgencyBadge');
+      urgencyBadge.classList.toggle('is-completed', isPast);
+      urgencyBadge.innerHTML = isPast
+        ? `<i class="fa-solid fa-clock-rotate-left" style="margin-right: 4px;"></i> ${currentLang === 'es' ? 'Evento pasado' : 'Past event'}`
+        : `<i class="fa-solid fa-fire" style="margin-right: 4px;"></i> ${currentLang === 'es' ? 'Pocos lugares' : 'Limited seats'}`;
+
+      const couponTag = document.getElementById('stCouponFloatingTag');
+      const couponText = document.getElementById('stCouponFloatingText');
+      if (couponTag && couponText) {
+        if (!isPast && hasCdmxPromo(item)) {
+          couponText.innerHTML = currentLang === 'es'
+            ? `Cupón <strong>-${CDMX_DISCOUNT_MXN} MXN</strong> en carrito`
+            : `<strong>-${CDMX_DISCOUNT_MXN} MXN</strong> coupon at checkout`;
+          couponTag.style.display = 'inline-flex';
+        } else {
+          couponTag.style.display = 'none';
+        }
+      }
+
+      currentModalSlides = buildModalSlidesForEvent(item);
+      currentModalSlideIndex = 0;
+      renderModalSlideshow();
+
+      const intro = programIntros[item.programKey] || programIntros.mj;
+      document.getElementById('stReview').textContent = currentLang === 'es' ? intro.reviewEs : intro.reviewEn;
+
+      const vCfg = venuesConfig[item.cityKey] || venuesConfig.cancun;
+      const extraInfoEl = document.getElementById('stVenueExtraInfo');
+      if (extraInfoEl) {
+        extraInfoEl.innerHTML = `
+          <div class="eb-highlights-grid">
+            <div class="venue-extra-row"><i class="fa-solid fa-square-parking"></i> <div>${currentLang === 'es' ? 'Estacionamiento' : 'Parking'}: <span>${vCfg.estacionamiento}</span></div></div>
+            <div class="venue-extra-row"><i class="fa-solid fa-wheelchair"></i> <div>${currentLang === 'es' ? 'Accesibilidad' : 'Accessibility'}: <span>${vCfg.accesibilidad}</span></div></div>
+            <div class="venue-extra-row"><i class="fa-solid fa-users"></i> <div>${currentLang === 'es' ? 'Público' : 'Audience'}: <span>${vCfg.todoPublico}</span></div></div>
+          </div>
+          <div class="venue-epilepsy-warning">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            ${currentLang === 'es'
+              ? '<strong>Aviso de iluminación:</strong> El espectáculo puede incluir luces estroboscópicas o cambios rápidos de iluminación. Si eres sensible o padeces epilepsia fotosensible, toma precauciones.'
+              : '<strong>Lighting notice:</strong> The show may feature strobe lighting or rapid light changes. If you are sensitive or have photosensitive epilepsy, please take precautions.'}
+          </div>
+        `;
+      }
+
+      const setlistUl = document.getElementById('stSetlistButtons');
+      const songs = setlistsByProgram[item.programKey] || setlistsByProgram.mj;
+      setlistUl.innerHTML = '';
+      songs.forEach((song, idx) => {
+        const li = document.createElement('li');
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'setlist-song-box';
+        btn.innerHTML = `
+          <span class="setlist-song-num">${idx + 1}</span>
+          <span class="setlist-song-title">${song}</span>
+          <i class="fa-solid fa-music setlist-song-note-icon"></i>
+        `;
+        btn.onclick = () => {
+          setlistUl.querySelectorAll('.setlist-song-box').forEach(b => b.classList.remove('is-selected'));
+          btn.classList.add('is-selected');
+        };
+        li.appendChild(btn);
+        setlistUl.appendChild(li);
+      });
+
+      const isHomeroArtist = item.artist && item.artist.toLowerCase().includes('homero');
+      const profile = isHomeroArtist ? artistProfiles.homero : artistProfiles.rodrigo;
+
+      document.getElementById('stArtist').textContent = profile.name;
+      const avatarCircle = document.getElementById('stArtistAvatarCircle');
+      if (avatarCircle) {
+        if (profile.hasPhoto) {
+          avatarCircle.innerHTML = `<img src="${PIANIST_PHOTO_URL}" alt="${profile.name}" class="artist-avatar-img">`;
+        } else {
+          avatarCircle.innerHTML = `<i class="fa-solid fa-user-tie"></i>`;
+        }
+      }
+
+      const roleSubEl = document.getElementById('stArtistRoleSub');
+      if (roleSubEl) {
+        const tributesHeadingText = currentLang === 'es'
+          ? 'Tributos que interpreta:'
+          : 'Tributes performed:';
+        const tributeItemsHtml = profile.tributes
+          .map(t => `<li><i class="fa-solid fa-circle"></i><span>${t}</span></li>`)
+          .join('');
+        roleSubEl.innerHTML = `
+          <div>${currentLang === 'es' ? profile.roleEs : profile.roleEn}</div>
+          <div class="artist-tributes-list-wrap">
+            <div class="artist-tributes-heading">${tributesHeadingText}</div>
+            <ul class="artist-tributes-ul">${tributeItemsHtml}</ul>
+          </div>
+        `;
+      }
+
+      const bioListEl = document.getElementById('stArtistBioList');
+      if (bioListEl) {
+        const bullets = currentLang === 'es' ? profile.bulletsEs : profile.bulletsEn;
+        bioListEl.innerHTML = bullets.map(b => `
+          <div class="artist-bio-item">
+            <i class="fa-solid fa-check"></i>
+            <span>${b}</span>
+          </div>
+        `).join('');
+      }
+
+      const faqEl = document.getElementById('stFaqAccordion');
+      const faqs = currentLang === 'es' ? [
+        { q: '¿Cuánto dura el concierto?', a: 'La función tiene una duración aproximada de 65 a 75 minutos.' },
+        { q: '¿Cómo se asignan los lugares?', a: 'Los lugares dentro de tu zona comprada se ocupan por orden de llegada el día del evento.' },
+        { q: '¿Puedo comprar boletos sin cargo por servicio?', a: `Sí, escríbenos directamente por <a href="${getWhatsAppHref()}" target="_blank" rel="noopener" class="faq-wa-inline-link">WhatsApp</a> para atención personalizada.` }
+      ] : [
+        { q: 'How long is the concert?', a: 'The performance lasts approximately 65 to 75 minutes.' },
+        { q: 'How are seats assigned?', a: 'Seating within your purchased zone is first-come, first-served on the day of the event.' },
+        { q: 'Can I buy tickets with zero service fees?', a: `Yes, message us directly on <a href="${getWhatsAppHref()}" target="_blank" rel="noopener" class="faq-wa-inline-link">WhatsApp</a> for direct assistance.` }
+      ];
+
+      faqEl.innerHTML = faqs.map((f, idx) => `
+        <div class="faq-item${idx === 0 ? ' open' : ''}">
+          <button type="button" class="faq-trigger" onclick="this.parentElement.classList.toggle('open')">
+            <span class="faq-question-text">${f.q}</span>
+            <span class="faq-toggle-btn">+</span>
+          </button>
+          <div class="faq-answer-panel">${f.a}</div>
+        </div>
+      `).join('');
+
+      goToInfoCardSlide(0);
+
+      const pricesWrapper = document.getElementById('stPricesBoxWrapper');
+      const pricesEl = document.getElementById('stPricesContent');
+      const mapNoteEl = document.getElementById('stMapNote');
+      const pricesPromoBadge = document.getElementById('stPricesPromoBadge');
+      const desktopSectionPromo = document.getElementById('stDesktopSectionPromo');
+
+      if (pricesPromoBadge) {
+        if (!isPast && hasCdmxPromo(item)) {
+          pricesPromoBadge.innerHTML = `<i class="fa-solid fa-tag"></i> ${currentLang === 'es' ? `-${CDMX_DISCOUNT_MXN} MXN con cupón` : `-${CDMX_DISCOUNT_MXN} MXN with coupon`}`;
+          pricesPromoBadge.style.display = 'inline-flex';
+        } else if (!isPast && item.hasGeneral2x1) {
+          pricesPromoBadge.innerHTML = `<i class="fa-solid fa-ticket"></i> ${currentLang === 'es' ? 'Promo 2x1 en General' : '2x1 Promo in General'}`;
+          pricesPromoBadge.style.display = 'inline-flex';
+        } else {
+          pricesPromoBadge.style.display = 'none';
+        }
+      }
+
+      if (desktopSectionPromo) {
+        if (!isPast && item.hasGeneral2x1) {
+          desktopSectionPromo.innerHTML = `<i class="fa-solid fa-ticket"></i> ${currentLang === 'es' ? 'PROMO 2X1 DISPONIBLE EN GENERAL' : '2X1 PROMO AVAILABLE IN GENERAL'}`;
+          desktopSectionPromo.style.display = 'inline-flex';
+        } else {
+          desktopSectionPromo.style.display = 'none';
+        }
+      }
+
+      if (item.zones && Object.keys(item.zones).length > 0) {
+        pricesWrapper.style.display = 'block';
+        pricesEl.innerHTML = '';
+        Object.entries(item.zones).forEach(([zKey, z]) => {
+          const pill = document.createElement('span');
+          pill.className = `price-zone-pill${z.soldOut ? ' is-soldout' : ''}`;
+          pill.setAttribute('data-zone', zKey);
+          const label = currentLang === 'es' ? z.labelEs : z.labelEn;
+          const effPrice = getEffectivePrice(item, z.price, z);
+          const showStrike = !isPast && hasCdmxPromo(item) && !z.soldOut && !z.noPromo;
+          const priceText = z.soldOut
+            ? `<span class="soldout-tag">${currentLang === 'es' ? 'Agotado' : 'Sold out'}</span>`
+            : `${showStrike ? `<span class="cdmx-old-price-strike">$${z.price}</span> ` : ''}$${effPrice} MXN`;
+          pill.innerHTML = `<span>${label}:</span> <strong>${priceText}</strong>`;
+          pill.onmouseenter = () => highlightZone(zKey);
+          pill.onmouseleave = () => clearZoneHighlight();
+          pill.onclick = () => {
+            currentWaContext.zoneKey = zKey;
+            updateWhatsAppLinks();
+            highlightZone(zKey);
+          };
+          pricesEl.appendChild(pill);
+        });
+      } else {
+        pricesWrapper.style.display = isPast ? 'none' : 'block';
+        pricesEl.innerHTML = `<span style="color: var(--text-muted);">${currentLang === 'es' ? 'Consulta disponibilidad y precios en el widget de boletos.' : 'Check availability and pricing in the ticket widget.'}</span>`;
+      }
+
+      mapNoteEl.innerHTML = currentLang === 'es' ? (item.mapNoteEs || '') : (item.mapNoteEn || '');
+
+      const rawLowest = getLowestPrice(item.zones);
+      const lowest = rawLowest !== null ? getEffectivePrice(item, rawLowest) : null;
+      const stickyPriceEl = document.getElementById('stStickyPriceLabel');
+      const sticky2x1El = document.getElementById('stSticky2x1Badge');
+      const stickyDateEl = document.getElementById('stStickyDateTime');
+      const stickyCtaText = document.getElementById('stStickyCtaText');
+      const desktopTitleText = document.getElementById('stDesktopSectionTitleText');
+
+      if (sticky2x1El) {
+        if (!isPast && !item.isPrivate && item.hasGeneral2x1) {
+          sticky2x1El.innerHTML = currentLang === 'es'
+            ? `<i class="fa-solid fa-ticket"></i> 2x1 General`
+            : `<i class="fa-solid fa-ticket"></i> 2x1 General`;
+          sticky2x1El.style.display = 'inline-flex';
+        } else {
+          sticky2x1El.style.display = 'none';
+        }
+      }
+
+      if (isPast) {
+        stickyPriceEl.innerHTML = currentLang === 'es' ? 'Evento finalizado' : 'Past event';
+        stickyCtaText.textContent = currentLang === 'es' ? 'Ver detalle' : 'View details';
+        if (desktopTitleText) desktopTitleText.textContent = currentLang === 'es' ? 'EVENTO FINALIZADO' : 'PAST EVENT';
+      } else if (item.isPrivate) {
+        stickyPriceEl.innerHTML = currentLang === 'es' ? 'Evento privado' : 'Private event';
+        stickyCtaText.textContent = currentLang === 'es' ? 'Más info' : 'More info';
+        if (desktopTitleText) desktopTitleText.textContent = currentLang === 'es' ? 'EVENTO PRIVADO' : 'PRIVATE EVENT';
+      } else {
+        const fromWord = currentLang === 'es' ? 'A partir de' : 'From';
+        const showStrikeSticky = hasCdmxPromo(item) && rawLowest !== null;
+        stickyPriceEl.innerHTML = lowest !== null
+          ? `${fromWord} ${showStrikeSticky ? `<span class="eb-sticky-old-price">$${rawLowest}</span> ` : ''}<span>$${lowest} MXN</span>`
+          : (currentLang === 'es' ? 'Boletos oficiales' : 'Official tickets');
+        stickyCtaText.textContent = currentLang === 'es' ? 'Conseguir boletos' : 'Get tickets';
+        if (desktopTitleText) desktopTitleText.textContent = currentLang === 'es' ? 'SELECCIONA TUS ENTRADAS' : 'SELECT YOUR TICKETS';
+      }
+
+      stickyDateEl.textContent = `${cityDisplay} • ${currentLang === 'es' ? item.dateEs : item.dateEn} • ${item.time}`;
+    }
+
+    function renderModalSlideshow() {
+      const container = document.getElementById('modalSlideshowContainer');
+      const dotsContainer = document.getElementById('modalSlideDots');
+      if (!container || !dotsContainer) return;
 
       container.innerHTML = '';
-      pastContainer.innerHTML = '';
+      dotsContainer.innerHTML = '';
 
-      container.className = `events-wrapper mode-${currentViewMode}`;
-      pastContainer.className = `events-wrapper mode-${currentViewMode} past-events-grid`;
+      currentModalSlides.forEach((slide, idx) => {
+        const div = document.createElement('div');
+        div.className = `modal-slide-item${idx === currentModalSlideIndex ? ' active' : ''}`;
+        div.setAttribute('data-slide-idx', String(idx));
 
-      const filtered = currentCityFilter === 'all'
-        ? eventosData
-        : eventosData.filter(e => e.cityKey === currentCityFilter);
+        if (slide.type === 'video') {
+          div.innerHTML = `
+            <video class="standalone-video-slide" controls playsinline preload="metadata" poster="${slide.poster || ''}">
+              <source src="${slide.src}" type="video/mp4">
+            </video>`;
+        } else {
+          div.innerHTML = `<img class="standalone-flyer" src="${slide.src}" alt="${slide.alt || 'Flyer'}">`;
+        }
 
-      const upcomingEvents = filtered
-        .filter(e => !isPastEvent(e))
-        .sort((a, b) => a.date.localeCompare(b.date));
+        container.appendChild(div);
 
-      const pastEvents = filtered
-        .filter(e => isPastEvent(e))
-        .sort((a, b) => b.date.localeCompare(a.date));
+        const dot = document.createElement('span');
+        dot.className = `modal-dot${idx === currentModalSlideIndex ? ' active' : ''}`;
+        dot.onclick = () => {
+          currentModalSlideIndex = idx;
+          renderModalSlideshow();
+        };
+        dotsContainer.appendChild(dot);
+      });
 
-      if (upcomingEvents.length === 0) {
-        container.className = 'events-wrapper mode-list';
-        container.innerHTML = `<div class="no-events-msg"><i class="fa-solid fa-calendar-xmark"></i> ${currentLang === 'es' ? 'Próximamente anunciaremos nuevas fechas en esta ciudad.' : 'We will announce new dates in this city soon.'}</div>`;
+      pauseInactiveModalVideos(currentModalSlideIndex);
+    }
+
+    function changeModalSlide(delta) {
+      if (!currentModalSlides.length) return;
+      currentModalSlideIndex = (currentModalSlideIndex + delta + currentModalSlides.length) % currentModalSlides.length;
+      renderModalSlideshow();
+    }
+
+    function goToInfoCardSlide(idx) {
+      const track = document.getElementById('infoCardsTrack');
+      const cards = track ? track.querySelectorAll('.info-slide-card') : [];
+      if (!track || !cards.length) return;
+      currentInfoSlideIndex = ((idx % cards.length) + cards.length) % cards.length;
+      const targetCard = cards[currentInfoSlideIndex];
+      track.scrollTo({ left: targetCard.offsetLeft - track.offsetLeft, behavior: 'smooth' });
+
+      document.querySelectorAll('#infoTabsBar .info-tab-pill').forEach((pill, i) => {
+        pill.classList.toggle('active', i === currentInfoSlideIndex);
+      });
+      document.querySelectorAll('#infoDotsRow .info-slide-dot').forEach((dot, i) => {
+        dot.classList.toggle('active', i === currentInfoSlideIndex);
+      });
+    }
+
+    function stepInfoCardSlide(delta) {
+      goToInfoCardSlide(currentInfoSlideIndex + delta);
+    }
+
+    function renderInteractiveVenueMap(item) {
+      activeMapItem = item;
+      activeHoveredZone = null;
+      const mapBox = document.getElementById('stInteractiveMapBox');
+      if (!mapBox) return;
+
+      const stageLabel = currentLang === 'es' ? 'ESCENARIO / PIANO' : 'STAGE / PIANO';
+      const vipLabel = currentLang === 'es' ? 'VIP' : 'VIP';
+      const prefLabel = currentLang === 'es' ? 'PREFERENTE' : 'PREFERENTE';
+      const genLabel = currentLang === 'es' ? 'GENERAL' : 'GENERAL';
+      const sideLabel = currentLang === 'es' ? 'GENERAL' : 'GENERAL';
+      const soldOutAttr = currentLang === 'es' ? 'AGOTADO' : 'SOLD OUT';
+
+      const zVipSold = item.zones && item.zones.vip && item.zones.vip.soldOut ? ' sold-out' : '';
+      const zPrefSold = item.zones && item.zones.preferente && item.zones.preferente.soldOut ? ' sold-out' : '';
+      const zGenSold = item.zones && item.zones.general && item.zones.general.soldOut ? ' sold-out' : '';
+
+      const layout = item.mapLayout || 'monterrey';
+
+      if (layout === 'cdmx') {
+        mapBox.innerHTML = `
+          <div class="map-stage-bar">${stageLabel}</div>
+          <div class="cdmx-body-grid">
+            <div class="cdmx-side-gen map-zone${zGenSold}" data-zone="general" data-soldout-label="${soldOutAttr}">${sideLabel}</div>
+            <div class="cdmx-center-col">
+              <div class="cdmx-rect-vip map-zone${zVipSold}" data-zone="vip" data-soldout-label="${soldOutAttr}">${vipLabel}</div>
+              <div class="cdmx-rect-pref map-zone${zPrefSold}" data-zone="preferente" data-soldout-label="${soldOutAttr}">${prefLabel}</div>
+              <div class="cdmx-rect-gen map-zone${zGenSold}" data-zone="general" data-soldout-label="${soldOutAttr}">${genLabel}</div>
+            </div>
+            <div class="cdmx-side-gen map-zone${zGenSold}" data-zone="general" data-soldout-label="${soldOutAttr}">${sideLabel}</div>
+          </div>
+        `;
+      } else if (layout === 'pdc') {
+        mapBox.innerHTML = `
+          <div class="map-stage-bar">${stageLabel}</div>
+          <div class="pdc-body-grid">
+            <div class="pdc-side-gen map-zone${zGenSold}" data-zone="general" data-soldout-label="${soldOutAttr}">${sideLabel}</div>
+            <div class="pdc-center-col">
+              <div class="map-block-vip map-zone${zVipSold}" data-zone="vip" data-soldout-label="${soldOutAttr}">${vipLabel}</div>
+              <div class="map-block-pref map-zone${zPrefSold}" data-zone="preferente" data-soldout-label="${soldOutAttr}">${prefLabel}</div>
+              <div class="map-block-gen map-zone${zGenSold}" data-zone="general" data-soldout-label="${soldOutAttr}">${genLabel}</div>
+            </div>
+            <div class="pdc-side-gen map-zone${zGenSold}" data-zone="general" data-soldout-label="${soldOutAttr}">${sideLabel}</div>
+          </div>
+        `;
       } else {
-        upcomingEvents.forEach((item) => {
-          container.appendChild(buildEventCardElement(item, false));
+        mapBox.innerHTML = `
+          <div class="map-stage-bar">${stageLabel}</div>
+          <div class="map-side-wrap">
+            <div class="map-side-butacas map-zone${zGenSold}" data-zone="general" data-soldout-label="${soldOutAttr}">${sideLabel}</div>
+            <div class="map-center-stack">
+              <div class="map-block-vip map-zone${zVipSold}" data-zone="vip" data-soldout-label="${soldOutAttr}">${vipLabel}</div>
+              <div class="map-block-pref map-zone${zPrefSold}" data-zone="preferente" data-soldout-label="${soldOutAttr}">${prefLabel}</div>
+              <div class="map-block-gen map-zone${zGenSold}" data-zone="general" data-soldout-label="${soldOutAttr}">${genLabel}</div>
+            </div>
+            <div class="map-side-butacas map-zone${zGenSold}" data-zone="general" data-soldout-label="${soldOutAttr}">${sideLabel}</div>
+          </div>
+        `;
+      }
+
+      mapBox.querySelectorAll('.map-zone').forEach(el => {
+        const zKey = el.getAttribute('data-zone');
+        el.onmouseenter = () => highlightZone(zKey);
+        el.onmouseleave = () => clearZoneHighlight();
+        el.onclick = () => {
+          currentWaContext.zoneKey = zKey;
+          updateWhatsAppLinks();
+          highlightZone(zKey);
+        };
+      });
+
+      resetZoneInspector(item);
+    }
+
+    function highlightZone(zoneKey) {
+      if (!activeMapItem) return;
+      activeHoveredZone = zoneKey;
+      const mapBox = document.getElementById('stInteractiveMapBox');
+      if (mapBox) {
+        mapBox.querySelectorAll('.map-zone').forEach(el => {
+          const match = el.getAttribute('data-zone') === zoneKey;
+          el.classList.toggle('highlighted', match);
+          el.classList.toggle('dimmed', !match);
         });
       }
+      document.querySelectorAll('#stPricesContent .price-zone-pill').forEach(pill => {
+        pill.classList.toggle('active-zone', pill.getAttribute('data-zone') === zoneKey);
+      });
+      updateZoneInspector(activeMapItem, zoneKey);
+    }
 
-      if (pastEvents.length > 0) {
-        pastSection.style.display = 'block';
-        pastEvents.forEach((item) => {
-          pastContainer.appendChild(buildEventCardElement(item, true));
+    function clearZoneHighlight() {
+      if (!activeMapItem) return;
+      activeHoveredZone = null;
+      const mapBox = document.getElementById('stInteractiveMapBox');
+      if (mapBox) {
+        mapBox.querySelectorAll('.map-zone').forEach(el => {
+          el.classList.remove('highlighted', 'dimmed');
         });
+      }
+      document.querySelectorAll('#stPricesContent .price-zone-pill').forEach(pill => {
+        pill.classList.remove('active-zone');
+      });
+      resetZoneInspector(activeMapItem);
+    }
+
+    function updateZoneInspector(item, zoneKey) {
+      const nameEl = document.getElementById('stZoneInspectorName');
+      const priceEl = document.getElementById('stZoneInspectorPrice');
+      const descEl = document.getElementById('stZoneInspectorDesc');
+      if (!nameEl || !priceEl || !descEl) return;
+
+      const z = item.zones && item.zones[zoneKey];
+      if (!z) return;
+
+      nameEl.textContent = currentLang === 'es' ? z.labelEs : z.labelEn;
+      const isPast = isPastEvent(item);
+      if (z.soldOut) {
+        priceEl.className = 'zone-inspector-price soldout';
+        priceEl.textContent = currentLang === 'es' ? 'Agotado' : 'Sold out';
+      } else if (typeof z.price === 'number') {
+        priceEl.className = 'zone-inspector-price';
+        const effPrice = getEffectivePrice(item, z.price, z);
+        const showStrike = !isPast && hasCdmxPromo(item) && !z.noPromo;
+        priceEl.innerHTML = `${showStrike ? `<span class="cdmx-old-price-strike">$${z.price}</span> ` : ''}$${effPrice} MXN <span style="font-size: 9.5px; font-weight: 500; color: var(--text-muted);">${currentLang === 'es' ? '+ cargo por servicio' : '+ service fee'}</span>`;
       } else {
-        pastSection.style.display = 'none';
+        priceEl.className = 'zone-inspector-price';
+        priceEl.textContent = '';
+      }
+      descEl.textContent = currentLang === 'es' ? (z.descEs || '') : (z.descEn || '');
+    }
+
+    function resetZoneInspector(item) {
+      const nameEl = document.getElementById('stZoneInspectorName');
+      const priceEl = document.getElementById('stZoneInspectorPrice');
+      const descEl = document.getElementById('stZoneInspectorDesc');
+      if (!nameEl || !priceEl || !descEl) return;
+
+      nameEl.textContent = currentLang === 'es' ? 'Inspector de zonas' : 'Zone inspector';
+      priceEl.className = 'zone-inspector-price';
+      priceEl.textContent = '';
+      descEl.textContent = currentLang === 'es'
+        ? 'Pasa el cursor o toca una zona del mapa o una etiqueta de precio para ver detalles.'
+        : 'Hover or tap a map zone or price pill to inspect seating details.';
+    }
+
+    function loadEventbriteWidgetInto(wrapperId, eventId, height) {
+      const wrapper = document.getElementById(wrapperId);
+      if (!wrapper) return;
+      wrapper.innerHTML = `
+        <div class="eb-loader">
+          <i class="fa-solid fa-circle-notch fa-spin"></i>
+          <span>${currentLang === 'es' ? 'Cargando boletos oficiales...' : 'Loading official tickets...'}</span>
+        </div>`;
+
+      const nodeId = `eb-node-${wrapperId}-${eventId}-${Date.now()}`;
+      const mountDiv = document.createElement('div');
+      mountDiv.id = nodeId;
+      wrapper.innerHTML = '';
+      wrapper.appendChild(mountDiv);
+
+      const renderWidget = () => {
+        if (window.EBWidgets && typeof window.EBWidgets.createWidget === 'function') {
+          window.EBWidgets.createWidget({
+            widgetType: 'checkout',
+            eventId: String(eventId),
+            iframeContainerId: nodeId,
+            iframeContainerHeight: height || 740,
+            onOrderComplete: function() {
+              openThanksView();
+            }
+          });
+        } else {
+          wrapper.innerHTML = `
+            <div style="padding: 24px; text-align: center;">
+              <p style="font-size: 12.5px; color: var(--text-muted); margin-bottom: 14px;">
+                ${currentLang === 'es' ? 'Si el selector no carga automáticamente, puedes completar tu compra directamente en Eventbrite:' : 'If the embedded checkout does not load automatically, complete your purchase on Eventbrite:'}
+              </p>
+              <a href="https://www.eventbrite.com.mx/e/${eventId}" target="_blank" rel="noopener" class="btn-return-home">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                <span>${currentLang === 'es' ? 'Ir a Eventbrite' : 'Go to Eventbrite'}</span>
+              </a>
+            </div>`;
+        }
+      };
+
+      if (window.EBWidgets) {
+        renderWidget();
+      } else {
+        setTimeout(renderWidget, 450);
       }
     }
 
-    function filterCity(city, btnElement) {
-      currentCityFilter = city;
-      document.querySelectorAll('.city-btn').forEach(btn => btn.classList.remove('active'));
-      if (btnElement) btnElement.classList.add('active');
-      const dropdown = document.getElementById('citySelectDropdown');
-      if (dropdown && dropdown.value !== city) dropdown.value = city;
-      renderEvents();
-      updateWhatsAppLinks({ mode: 'home', eventItem: null, zoneKey: null, sectionKey: null });
+    function loadStandaloneEventbriteWidget(item) {
+      const wrapper = document.getElementById('stEbWidgetWrapper');
+      if (!wrapper) return;
+
+      if (isPastEvent(item)) {
+        wrapper.innerHTML = `
+          <div class="past-event-closed-box">
+            <i class="fa-solid fa-calendar-check"></i>
+            <h4>${currentLang === 'es' ? 'Función realizada' : 'Event completed'}</h4>
+            <p>${currentLang === 'es'
+              ? 'Este concierto forma parte del historial de RE:SONAR LIVE y la venta de boletos ya concluyó.'
+              : 'This concert is part of the RE:SONAR LIVE archive and ticket sales have closed.'}</p>
+            <button type="button" class="btn-explore-more" onclick="closeStandaloneView()">
+              <i class="fa-solid fa-arrow-left"></i>
+              <span>${currentLang === 'es' ? 'Ver próximos eventos' : 'View upcoming events'}</span>
+            </button>
+          </div>`;
+        return;
+      }
+
+      if (item.isPrivate) {
+        wrapper.innerHTML = `
+          <div class="past-event-closed-box">
+            <i class="fa-solid fa-lock"></i>
+            <h4>${currentLang === 'es' ? 'Evento privado' : 'Private event'}</h4>
+            <p>${currentLang === 'es'
+              ? 'Esta función es privada o por invitación. Escríbenos por WhatsApp si deseas más información.'
+              : 'This event is private or by invitation. Message us on WhatsApp for more information.'}</p>
+            <a href="${getWhatsAppHref()}" target="_blank" rel="noopener" class="btn-return-home">
+              <i class="fa-brands fa-whatsapp"></i>
+              <span>WhatsApp</span>
+            </a>
+          </div>`;
+        return;
+      }
+
+      if (!item.ebEventId) {
+        wrapper.innerHTML = `
+          <div class="past-event-closed-box">
+            <i class="fa-solid fa-ticket"></i>
+            <h4>${currentLang === 'es' ? 'Boletos próximamente' : 'Tickets coming soon'}</h4>
+            <p>${currentLang === 'es'
+              ? 'La venta en línea se habilitará pronto o puedes apartar tus lugares directamente por WhatsApp.'
+              : 'Online ticket sales will open soon, or you can reserve directly via WhatsApp.'}</p>
+            <a href="${getWhatsAppHref()}" target="_blank" rel="noopener" class="btn-return-home">
+              <i class="fa-brands fa-whatsapp"></i>
+              <span>WhatsApp</span>
+            </a>
+          </div>`;
+        return;
+      }
+
+      loadEventbriteWidgetInto('stEbWidgetWrapper', item.ebEventId, item.ebHeight || 740);
     }
 
-    function filterCityDropdown(city) {
-      currentCityFilter = city;
-      document.querySelectorAll('.city-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.getAttribute('onclick')?.includes(`'${city}'`));
-      });
-      renderEvents();
-      updateWhatsAppLinks({ mode: 'home', eventItem: null, zoneKey: null, sectionKey: null });
+    function scrollToStandaloneEbWidget() {
+      const container = document.getElementById('standaloneEbContainer') || document.getElementById('stEbWidgetWrapper');
+      if (!container) return;
+
+      const rect = container.getBoundingClientRect();
+      const absBottom = rect.bottom + (window.scrollY || window.pageYOffset || 0);
+      const vh = window.innerHeight || document.documentElement.clientHeight || 740;
+      const bottomBuffer = window.innerWidth <= 768 ? 86 : 36;
+      const targetY = Math.max(0, Math.round(absBottom - vh + bottomBuffer));
+
+      programScrollCooldown = true;
+      clearTimeout(programScrollFallbackTimer);
+      window.scrollTo({ top: targetY, behavior: 'smooth' });
+      programScrollFallbackTimer = setTimeout(() => {
+        lastMobileScrollY = window.scrollY || window.pageYOffset || 0;
+        programScrollCooldown = false;
+      }, 950);
     }
 
-    function setViewMode(mode) {
-      currentViewMode = mode;
-      document.getElementById('btnList').classList.toggle('active', mode === 'list');
-      document.getElementById('btnSlideshow').classList.toggle('active', mode === 'slideshow');
-      renderEvents();
+    function handleSelectTicketsClick(e) {
+      if (e) e.preventDefault();
+      if (window.innerWidth <= 768) {
+        setStickyBarHidden(true);
+      }
+      scrollToStandaloneEbWidget();
     }
 
-    function scrollToEvents() {
-      const target = document.getElementById('controlsSection');
-      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    function handleStickyTicketBarClick() {
+      setStickyBarHidden(true);
+      scrollToStandaloneEbWidget();
     }
 
-    function toggleTheme() {
-      const isLight = document.body.classList.toggle('light-mode');
-      document.getElementById('themeIcon').className = isLight ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
-      document.getElementById('logoText').setAttribute('fill', isLight ? '#141418' : '#f5f5f7');
-    }
-
-    function toggleLanguage() {
-      currentLang = currentLang === 'es' ? 'en' : 'es';
-      document.getElementById('btnLangToggle').textContent = currentLang === 'es' ? 'EN' : 'ES';
-      document.querySelectorAll('.i18n').forEach(el => {
-        const text = el.getAttribute(`data-${currentLang}`);
-        if (text) el.textContent = text;
-      });
-      document.querySelectorAll('.i18n-html').forEach(el => {
-        const html = el.getAttribute(`data-${currentLang}`);
-        if (html) el.innerHTML = html;
-      });
-      renderEvents();
-      if (currentStandaloneSlug) {
-        openStandaloneView(currentStandaloneSlug, true);
-      } else {
-        updateWhatsAppLinks({ mode: 'home', eventItem: null, zoneKey: null, sectionKey: null });
+    function shareGeneralPage() {
+      const url = window.location.href;
+      if (navigator.share) {
+        navigator.share({ title: document.title, url }).catch(() => {});
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(url).catch(() => {});
       }
     }
 
-    window.addEventListener('hashchange', handleUrlRouting);
-    window.addEventListener('popstate', handleUrlRouting);
+    function shareCurrentStandaloneEvent() {
+      const item = eventosData.find(e => e.slug === currentStandaloneSlug);
+      const url = window.location.href;
+      const title = item ? (currentLang === 'es' ? item.titleEs : item.titleEn) : document.title;
+      if (navigator.share) {
+        navigator.share({ title, url }).catch(() => {});
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(url).catch(() => {});
+      }
+    }
+
     window.addEventListener('resize', () => {
-      const activeEv = eventosData.find(e => e.slug === currentStandaloneSlug);
-      syncMobileFitWidgetClass(activeEv);
+      const item = currentStandaloneSlug ? eventosData.find(e => e.slug === currentStandaloneSlug) : null;
+      syncMobileFitWidgetClass(item);
       syncStickyBarDisplayState();
     });
 
     document.addEventListener('DOMContentLoaded', () => {
-      initHeroBgVideo();
+      applyTranslations();
       renderEvents();
-      handleUrlRouting();
+      initHeroVideoAutoplay();
+      initDraggableFloatingWhatsApp();
       initHomeSectionContextObserver();
-      initDraggableWhatsAppButton();
       initMobileStickyBarScrollBehavior();
-      updateWhatsAppLinks({ mode: 'home', eventItem: null, zoneKey: null, sectionKey: null });
+
+      const hashSlug = window.location.hash.replace('#', '').trim().toLowerCase();
+      if (hashSlug) {
+        const matchedEvent = eventosData.find(e => e.slug.toLowerCase() === hashSlug);
+        if (matchedEvent) {
+          openStandaloneEvent(matchedEvent.slug);
+          return;
+        }
+        const cityBtn = Array.from(document.querySelectorAll('.city-btn')).find(
+          b => b.textContent.trim().toLowerCase() === (cityLabels[hashSlug] || hashSlug).toLowerCase()
+        );
+        if (cityBtn) {
+          filterCity(hashSlug, cityBtn);
+        }
+      }
     });
   </script>
 </body>
