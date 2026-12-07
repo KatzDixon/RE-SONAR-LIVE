@@ -100,6 +100,7 @@
       padding-top: calc(var(--wa-bar-height) + 66px);
     }
 
+    /* BARRA SUPERIOR WHATSAPP CON MARQUESINA DE DERECHA A IZQUIERDA */
     .whatsapp-top-bar {
       position: fixed;
       top: 0;
@@ -174,6 +175,7 @@
       100% { transform: translateX(-50%); }
     }
 
+    /* BOTÓN CIRCULAR FLOTANTE DE WHATSAPP CON EFECTO GLOW VIVO */
     @keyframes waAliveGlow {
       0%, 100% {
         box-shadow:
@@ -256,6 +258,7 @@
       filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25));
     }
 
+    /* HEADER */
     header {
       position: fixed;
       top: var(--wa-bar-height);
@@ -323,6 +326,7 @@
       background: var(--accent-gold-soft);
     }
 
+    /* HERO */
     .hero-banner {
       position: relative;
       width: 100%;
@@ -426,6 +430,7 @@
       filter: brightness(1.05);
     }
 
+    /* FILTROS Y CONTROLES DE VISTA */
     .controls-wrapper {
       max-width: var(--maxw);
       margin: 34px auto 20px auto;
@@ -442,7 +447,6 @@
       align-items: center;
       gap: 10px;
       min-width: 0;
-      flex: 1;
     }
 
     .city-filter-icon {
@@ -461,7 +465,6 @@
       gap: 4px;
       overflow-x: auto;
       scrollbar-width: none;
-      max-width: 100%;
     }
 
     .city-filter-container::-webkit-scrollbar { display: none; }
@@ -470,11 +473,11 @@
       background: transparent;
       border: none;
       color: var(--text-muted);
-      padding: 7px 14px;
+      padding: 7px 16px;
       border-radius: 999px;
-      font-size: 10.5px;
+      font-size: 11px;
       font-weight: 600;
-      letter-spacing: 0.8px;
+      letter-spacing: 0.9px;
       text-transform: uppercase;
       cursor: pointer;
       transition: background-color 0.2s ease, color 0.2s ease;
@@ -536,6 +539,7 @@
       color: var(--accent-gold);
     }
 
+    /* CARTELERA */
     .content-container {
       max-width: var(--maxw);
       margin: 0 auto;
@@ -603,15 +607,6 @@
       letter-spacing: 0.8px;
       color: var(--text-muted);
       margin-top: 2px;
-    }
-
-    .cl-year-label {
-      font-size: 9px;
-      font-weight: 700;
-      letter-spacing: 0.6px;
-      color: var(--text-muted);
-      margin-top: 2px;
-      opacity: 0.85;
     }
 
     .card-banner {
@@ -739,6 +734,7 @@
       margin-top: 1px;
     }
 
+    /* BOTÓN "CONSEGUIR BOLETOS" — LLAMATIVO CON MESURA */
     @keyframes subtleGoldSheen {
       0%, 76%, 100% {
         transform: translateX(-140%) skewX(-20deg);
@@ -826,6 +822,7 @@
       transform: translateY(0);
     }
 
+    /* ESTILOS DE PROMO */
     @keyframes cdmxCouponShine {
       0%, 82%, 100% {
         box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35), 0 0 0 0 rgba(231, 201, 107, 0);
@@ -925,23 +922,6 @@
       letter-spacing: 0.4px;
     }
 
-    .eb-sticky-2x1-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--accent-gold-gradient);
-      color: #09090c;
-      font-size: 10px;
-      font-weight: 900;
-      letter-spacing: 0.4px;
-      text-transform: uppercase;
-      line-height: 1.2;
-      white-space: nowrap;
-      box-shadow: 0 2px 8px rgba(212, 175, 55, 0.28);
-    }
-
     .events-wrapper.mode-list {
       display: flex;
       flex-direction: column;
@@ -977,7 +957,9 @@
 
     .events-wrapper.mode-list .card-title {
       font-size: 17px;
-      white-space: normal;
+      white-space: nowrap;
+      overflow: visible;
+      text-overflow: clip;
     }
 
     .cl-list-promo-pill {
@@ -988,22 +970,6 @@
       color: #09090c;
       font-size: 9.5px;
       font-weight: 900;
-      padding: 3px 9px;
-      border-radius: 999px;
-      letter-spacing: 0.4px;
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
-
-    .cl-private-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      background: rgba(230, 57, 70, 0.16);
-      border: 1px solid rgba(230, 57, 70, 0.45);
-      color: #ff8a93;
-      font-size: 9.5px;
-      font-weight: 700;
       padding: 3px 9px;
       border-radius: 999px;
       letter-spacing: 0.4px;
@@ -1103,11 +1069,6 @@
 
     .events-wrapper.mode-slideshow .cl-weekday-label {
       display: none;
-    }
-
-    .events-wrapper.mode-slideshow .cl-year-label {
-      font-size: 7.5px;
-      color: rgba(255, 255, 255, 0.75);
     }
 
     .events-wrapper.mode-slideshow .card-city-badge {
@@ -1236,6 +1197,7 @@
       display: block;
     }
 
+    /* SECCIÓN EVENTOS PASADOS */
     .past-events-section {
       margin-top: 38px;
       padding-top: 26px;
@@ -1257,45 +1219,14 @@
       margin: 0;
     }
 
-    .past-events-toggle-wrap {
-      margin-top: 16px;
-      display: flex;
-      justify-content: center;
-    }
-
-    .btn-past-toggle {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-glass);
-      color: var(--text-bright);
-      padding: 10px 22px;
-      border-radius: 999px;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.9px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
-    }
-
-    .btn-past-toggle:hover {
-      border-color: var(--accent-gold);
-      color: var(--accent-gold);
-      background: var(--accent-gold-soft);
-      transform: translateY(-1px);
-    }
-
     .event-card.is-past-event {
-      opacity: 0.8;
-      filter: grayscale(0.2);
+      opacity: 0.72;
+      filter: grayscale(0.35);
     }
 
     .event-card.is-past-event:hover {
-      opacity: 1;
-      filter: grayscale(0);
+      opacity: 0.95;
+      filter: grayscale(0.1);
     }
 
     .past-status-badge {
@@ -1344,6 +1275,8 @@
       line-height: 1.5;
     }
 
+
+    /* BANNER DE CONFIANZA Y PERFIL OFICIAL EN EVENTBRITE (HOME) */
     .eb-trust-banner-section {
       max-width: var(--maxw);
       margin: 12px auto 36px auto;
@@ -1457,6 +1390,7 @@
       color: var(--eb-orange);
     }
 
+    /* SECCIONES DE GALERÍA Y RESEÑAS */
     .past-gallery-section, .social-proof-section {
       max-width: var(--maxw);
       margin: 44px auto;
@@ -1608,6 +1542,7 @@
       letter-spacing: 0.6px;
     }
 
+    /* BOTÓN "SELECCIONA TUS ENTRADAS" EN ESCRITORIO */
     .eb-section-title {
       display: flex;
       flex-direction: column;
@@ -1702,14 +1637,14 @@
     .eb-sticky-price-info {
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 1px;
       min-width: 0;
     }
 
     .eb-sticky-price-row {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
+      align-items: baseline;
       gap: 6px;
     }
 
@@ -1800,6 +1735,7 @@
       font-weight: 800;
     }
 
+    /* VISTAS INDEPENDIENTES / MODALES */
     .standalone-event-container,
     .social-modal-container,
     .payment-modal-container,
@@ -1861,6 +1797,7 @@
       box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.22), 0 8px 20px rgba(0, 0, 0, 0.36);
     }
 
+    /* DISTRIBUCIÓN EN 2 COLUMNAS EN ESCRITORIO */
     .standalone-layout-grid {
       display: flex;
       flex-direction: column;
@@ -2057,12 +1994,6 @@
       z-index: 12;
     }
 
-    .st-badge-urgency.is-completed {
-      background: rgba(32, 34, 44, 0.92);
-      border: 1px solid rgba(212, 175, 55, 0.45);
-      color: #e7c96b;
-    }
-
     .eb-header-section {
       display: flex;
       flex-direction: column;
@@ -2232,6 +2163,7 @@
       color: var(--accent-gold);
     }
 
+    /* FICHAS DESLIZABLES */
     .info-cards-carousel-section {
       display: flex;
       flex-direction: column;
@@ -2678,6 +2610,7 @@
       background: var(--accent-gold);
     }
 
+    /* PRECIOS Y MAPA RECTANGULAR UNIFICADO */
     .standalone-prices-box {
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
@@ -2992,6 +2925,7 @@
       display: block;
     }
 
+    /* FAQ DENTRO DE FICHA DESLIZABLE */
     .faq-accordion-list {
       margin-top: 10px;
       display: flex;
@@ -3094,6 +3028,7 @@
       color: var(--accent-gold);
     }
 
+    /* MODALES SECUNDARIOS */
     .social-modal-header,
     .thanks-modal-header {
       text-align: center;
@@ -3252,6 +3187,7 @@
       letter-spacing: 1px;
     }
 
+    /* RESPONSIVE MÓVIL */
     @media (max-width: 768px) {
       html, body {
         overflow-x: clip;
@@ -3275,6 +3211,7 @@
         height: calc(740px * 1.3) !important;
       }
 
+      /* WIDGET 10% MÁS LARGO QUE EL ALTO DE PANTALLA EN MÓVIL PARA CDMX Y MTY */
       body.mobile-fit-widget-city .standalone-right-col,
       body.mobile-fit-widget-city .standalone-eb-container,
       body.mobile-fit-widget-city .payment-modal-wrapper,
@@ -3411,9 +3348,11 @@
 
       .events-wrapper.mode-list .card-title {
         font-size: 12px;
-        line-height: 1.25;
+        line-height: 1.2;
         margin-bottom: 3px;
-        white-space: normal;
+        white-space: nowrap;
+        overflow: visible;
+        text-overflow: clip;
         letter-spacing: -0.15px;
       }
 
@@ -3754,6 +3693,7 @@
 
   <div class="main-home-section">
     <section id="heroBanner" class="hero-banner">
+      <!-- VIDEO INDEPENDIENTE DEL ENCABEZADO (HEAD / HERO) — CAMBIA AQUÍ TU VIDEO PRINCIPAL -->
       <div class="hero-bg-video-wrapper" aria-hidden="true">
         <video
           id="heroBgVideo"
@@ -3790,11 +3730,6 @@
           <button class="city-btn" onclick="filterCity('cancun', this)">Cancún</button>
           <button class="city-btn" onclick="filterCity('playadelcarmen', this)">Playa del Carmen</button>
           <button class="city-btn" onclick="filterCity('monterrey', this)">Monterrey</button>
-          <button class="city-btn" onclick="filterCity('puebla', this)">Puebla</button>
-          <button class="city-btn" onclick="filterCity('toluca', this)">Toluca</button>
-          <button class="city-btn" onclick="filterCity('queretaro', this)">Querétaro</button>
-          <button class="city-btn" onclick="filterCity('aguascalientes', this)">Aguascalientes</button>
-          <button class="city-btn" onclick="filterCity('merida', this)">Mérida</button>
         </div>
         <select id="citySelectDropdown" aria-label="Filtrar por ciudad" class="city-select-dropdown" onchange="filterCityDropdown(this.value)">
           <option value="all" class="i18n" data-es="Todas las ciudades" data-en="All Cities">Todas las ciudades</option>
@@ -3802,11 +3737,6 @@
           <option value="cancun">Cancún</option>
           <option value="playadelcarmen">Playa del Carmen</option>
           <option value="monterrey">Monterrey</option>
-          <option value="puebla">Puebla</option>
-          <option value="toluca">Toluca</option>
-          <option value="queretaro">Querétaro</option>
-          <option value="aguascalientes">Aguascalientes</option>
-          <option value="merida">Mérida</option>
         </select>
       </div>
       <div class="view-controls">
@@ -3826,15 +3756,10 @@
           <h3 class="past-events-title i18n" data-es="Eventos pasados" data-en="Past events">Eventos pasados</h3>
         </div>
         <div id="pastEventsContainer" class="events-wrapper mode-list past-events-grid"></div>
-        <div id="pastEventsToggleWrap" class="past-events-toggle-wrap" style="display: none;">
-          <button type="button" id="btnTogglePastEvents" class="btn-past-toggle" onclick="togglePastEventsExpanded()">
-            <i id="pastEventsToggleIcon" class="fa-solid fa-chevron-down"></i>
-            <span id="pastEventsToggleText">Ver más eventos pasados</span>
-          </button>
-        </div>
       </section>
     </div>
 
+    <!-- BANNER DE CONFIANZA Y PERFIL OFICIAL DE EVENTBRITE -->
     <section class="eb-trust-banner-section" aria-label="Organizador oficial en Eventbrite">
       <a href="https://www.eventbrite.com.mx/o/74000773583" target="_blank" rel="noopener" class="eb-trust-card">
         <div class="eb-trust-left">
@@ -3913,6 +3838,7 @@
     </section>
   </div>
 
+  <!-- VISTA INDIVIDUAL DE EVENTO -->
   <div id="standaloneEventView" class="standalone-event-container" style="display: none;">
     <div class="standalone-card">
       <button id="stCloseModalBtn" class="standalone-fixed-close" aria-label="Cerrar vista" onclick="handleStandaloneCloseClick(this)">&times;</button>
@@ -3935,7 +3861,7 @@
               <button class="modal-slide-btn modal-slide-prev" onclick="changeModalSlide(-1)" aria-label="Anterior"><i class="fa-solid fa-chevron-left"></i></button>
               <button class="modal-slide-btn modal-slide-next" onclick="changeModalSlide(1)" aria-label="Siguiente"><i class="fa-solid fa-chevron-right"></i></button>
               <div class="modal-slide-dots" id="modalSlideDots"></div>
-              <span id="stUrgencyBadge" class="st-badge-urgency"><i class="fa-solid fa-fire" style="margin-right: 4px;"></i> <span class="i18n" data-es="Pocos lugares" data-en="Limited seats">Pocos lugares</span></span>
+              <span class="st-badge-urgency"><i class="fa-solid fa-fire" style="margin-right: 4px;"></i> <span class="i18n" data-es="Pocos lugares" data-en="Limited seats">Pocos lugares</span></span>
             </div>
 
             <div class="eb-header-section">
@@ -3977,6 +3903,7 @@
             </div>
           </div>
 
+          <!-- 4 FICHAS DESLIZABLES: ACERCA DEL EVENTO, SET LIST, ARTISTA Y PREGUNTAS FRECUENTES -->
           <div class="info-cards-carousel-section" aria-label="Detalles del concierto">
             <div class="info-cards-top-header">
               <span class="info-swipe-hint">
@@ -4040,7 +3967,16 @@
                         <i class="fa-solid fa-user-tie"></i>
                       </div>
                       <div class="artist-name-main" id="stArtist">Rodrigo Acevedo Traba</div>
-                      <div class="artist-role-sub" id="stArtistRoleSub"></div>
+                      <div class="artist-role-sub">
+                        <span class="i18n" data-es="Pianista en RE:SONAR desde 2026" data-en="Pianist at RE:SONAR since 2026">Pianista en RE:SONAR desde 2026</span>
+                        <div class="artist-tributes-list-wrap">
+                          <span class="artist-tributes-heading i18n" data-es="Tributos a:" data-en="Tributes to:">Tributos a:</span>
+                          <ul class="artist-tributes-ul">
+                            <li><i class="fa-solid fa-circle"></i> Michael Jackson</li>
+                            <li><i class="fa-solid fa-circle"></i> Coldplay</li>
+                          </ul>
+                        </div>
+                      </div>
                     </div>
                     <div id="stArtistBioList" class="artist-bio-bullets"></div>
                   </div>
@@ -4069,7 +4005,8 @@
             </div>
           </div>
 
-          <div class="standalone-prices-box" id="stPricesBoxWrapper">
+          <!-- PRECIOS Y MAPA VISIBLE FUERA DEL DESLIZABLE PARA FACILITAR LA COMPRA -->
+          <div class="standalone-prices-box">
             <div class="standalone-prices-title">
               <span class="standalone-prices-title-left">
                 <i class="fa-solid fa-tags"></i>
@@ -4091,7 +4028,7 @@
         </div>
 
         <div class="standalone-right-col" id="stCheckoutColumn">
-          <div class="eb-section-title" id="stDesktopSectionTitleBtn" role="button" tabindex="0" onclick="handleSelectTicketsClick(event)">
+          <div class="eb-section-title" role="button" tabindex="0" onclick="handleSelectTicketsClick(event)">
             <div class="eb-section-title-main">
               <i class="fa-solid fa-ticket-simple"></i>
               <span id="stDesktopSectionTitleText" class="i18n" data-es="SELECCIONA TUS ENTRADAS" data-en="SELECT YOUR TICKETS">SELECCIONA TUS ENTRADAS</span>
@@ -4109,12 +4046,12 @@
     </div>
   </div>
 
+  <!-- BARRA INFERIOR FIJA ESTILO EVENTBRITE EN MÓVIL -->
   <div id="ebStickyTicketBar" class="eb-sticky-ticket-bar" role="region" aria-label="Comprar boletos">
     <div class="eb-sticky-bar-inner">
       <div class="eb-sticky-price-info">
         <div class="eb-sticky-price-row">
           <span class="eb-sticky-price-main" id="stStickyPriceLabel">A partir de <span>$320 MXN</span></span>
-          <span id="stSticky2x1Badge" class="eb-sticky-2x1-badge" style="display: none;"><i class="fa-solid fa-ticket"></i> 2x1 General</span>
           <span class="eb-sticky-fee-small i18n" data-es="+ cargo por servicio" data-en="+ service fee">+ cargo por servicio</span>
         </div>
         <div class="eb-sticky-datetime" id="stStickyDateTime">--</div>
@@ -4129,6 +4066,7 @@
     </div>
   </div>
 
+  <!-- VISTA REDES SOCIALES (#redes) -->
   <div id="socialMediaView" class="social-modal-container" style="display: none;">
     <div class="social-modal-card">
       <button class="social-fixed-close" aria-label="Cerrar vista" onclick="closeStandaloneView()">&times;</button>
@@ -4149,6 +4087,7 @@
     </div>
   </div>
 
+  <!-- VISTA GRACIAS (#gracias) -->
   <div id="thanksModalView" class="thanks-modal-container" style="display: none;">
     <div class="thanks-modal-card">
       <button class="thanks-fixed-close" aria-label="Cerrar vista" onclick="closeStandaloneView()">&times;</button>
@@ -4172,6 +4111,7 @@
     </div>
   </div>
 
+  <!-- VISTA PAGO DIRECTO -->
   <div id="paymentModalView" class="payment-modal-container" style="display: none;">
     <div class="payment-modal-card">
       <button class="payment-fixed-close" aria-label="Cerrar vista" onclick="closeStandaloneView()">&times;</button>
@@ -4188,36 +4128,8 @@
 
   <script>
     const CDMX_DISCOUNT_MXN = 50;
-    const PAST_EVENTS_LIMIT = 3;
 
-    function createArchiveCoverSvg(title, subtitle, accentColor = '#d4af37', bgBottom = '#15151d') {
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750">
-        <defs>
-          <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#09090c"/>
-            <stop offset="100%" stop-color="${bgBottom}"/>
-          </linearGradient>
-        </defs>
-        <rect width="600" height="750" fill="url(#bg)"/>
-        <rect x="26" y="26" width="548" height="698" rx="18" fill="none" stroke="${accentColor}" stroke-opacity="0.45" stroke-width="2"/>
-        <text x="300" y="130" text-anchor="middle" fill="${accentColor}" font-family="Georgia, serif" font-size="22" letter-spacing="6">HOMERO LEZZAMA</text>
-        <line x1="180" y1="154" x2="420" y2="154" stroke="${accentColor}" stroke-opacity="0.4" stroke-width="1.5"/>
-        <text x="300" y="365" text-anchor="middle" fill="#f5f5f7" font-family="Georgia, serif" font-size="54" font-weight="bold" letter-spacing="4">${title}</text>
-        <text x="300" y="425" text-anchor="middle" fill="${accentColor}" font-family="Arial, sans-serif" font-size="22" font-weight="bold" letter-spacing="5">${subtitle}</text>
-        <text x="300" y="645" text-anchor="middle" fill="#9898a6" font-family="Arial, sans-serif" font-size="16" letter-spacing="4">RE:SONAR ARCHIVE</text>
-      </svg>`;
-      return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
-    }
-
-    const ARCHIVE_COVERS = {
-      metallicaBw: createArchiveCoverSvg('METALLICA', 'EN BLANCO Y NEGRO', '#e5e7eb', '#18181f'),
-      queenBw: createArchiveCoverSvg('QUEEN', 'EN BLANCO Y NEGRO', '#d4af37', '#201d18'),
-      metallicaPiano: createArchiveCoverSvg('METALLICA', 'EN PIANO', '#e07a3f', '#1c120e'),
-      queenPiano: createArchiveCoverSvg('QUEEN', 'EN PIANO', '#d4af37', '#241316'),
-      queenViolin: createArchiveCoverSvg('QUEEN', 'PIANO Y VIOLÍN', '#e7c96b', '#221418'),
-      animePiano: createArchiveCoverSvg('ANIME', 'EN PIANO', '#38bdf8', '#0e1b26')
-    };
-
+    // VIDEOS DE CADA PROGRAMA (SOLO PARA EL SLIDESHOW INTERNO DE CADA TARJETA/EVENTO)
     const videosByProgram = {
       mj: 'https://raw.githubusercontent.com/KatzDixon/RE-SONAR-LIVE/main/videos/MJ%20VID480.mov',
       coldplay: 'https://raw.githubusercontent.com/KatzDixon/RE-SONAR-LIVE/main/videos/CP%20VID480.mov'
@@ -4227,12 +4139,7 @@
       cancun: { estacionamiento: 'Gratuito', accesibilidad: 'Si, este venue es inclusivo', todoPublico: 'Sí' },
       cdmx: { estacionamiento: 'Valet Parking con costo', accesibilidad: 'Limitada', todoPublico: 'Sí' },
       playadelcarmen: { estacionamiento: 'Gratuito', accesibilidad: 'Si, este venue es inclusivo', todoPublico: 'Sí' },
-      monterrey: { estacionamiento: 'Gratuito, Limitado', accesibilidad: 'Si, este venue es inclusivo', todoPublico: 'Sí' },
-      puebla: { estacionamiento: 'En la zona / cercano al teatro', accesibilidad: 'Consultar acceso en teatro', todoPublico: 'Sí' },
-      toluca: { estacionamiento: 'En la zona / cercano al foro', accesibilidad: 'Consultar acceso en foro', todoPublico: 'Sí' },
-      queretaro: { estacionamiento: 'En el centro histórico', accesibilidad: 'Consultar acceso en recinto', todoPublico: 'Sí' },
-      aguascalientes: { estacionamiento: 'Cercano al teatro', accesibilidad: 'Si, este venue es inclusivo', todoPublico: 'Sí' },
-      merida: { estacionamiento: 'Cercano al centro cultural', accesibilidad: 'Si, este venue es inclusivo', todoPublico: 'Sí' }
+      monterrey: { estacionamiento: 'Gratuito, Limitado', accesibilidad: 'Si, este venue es inclusivo', todoPublico: 'Sí' }
     };
 
     const PIANIST_PHOTO_URL = 'https://raw.githubusercontent.com/KatzDixon/RE-SONAR-LIVE/refs/heads/main/Artists/rodrigoace.jpeg';
@@ -4241,49 +4148,21 @@
       cdmx: 'CDMX',
       cancun: 'Cancún',
       playadelcarmen: 'Playa del Carmen',
-      monterrey: 'Monterrey',
-      puebla: 'Puebla',
-      toluca: 'Toluca',
-      queretaro: 'Querétaro',
-      aguascalientes: 'Aguascalientes',
-      merida: 'Mérida'
+      monterrey: 'Monterrey'
     };
 
-    const artistProfiles = {
-      rodrigo: {
-        name: 'Rodrigo Acevedo Traba',
-        hasPhoto: true,
-        roleEs: 'Pianista en RE:SONAR desde 2026',
-        roleEn: 'Pianist at RE:SONAR since 2026',
-        tributes: ['Michael Jackson', 'Coldplay'],
-        bulletsEs: [
-          'Pianista con trayectoria internacional, formado en la UNAM y en la Academia Rainier III de Mónaco.',
-          'Se ha dedicado al rescate, grabación y difusión de música de compositores mexicanos.',
-          'Se ha presentado en las salas de concierto más importantes del país.'
-        ],
-        bulletsEn: [
-          'Internationally active pianist trained at UNAM and the Rainier III Academy of Monaco.',
-          'Dedicated to the preservation, recording, and promotion of works by Mexican composers.',
-          'Has performed in the most prominent concert halls across Mexico.'
-        ]
-      },
-      homero: {
-        name: 'Homero Lezzama',
-        hasPhoto: false,
-        roleEs: 'Pianista, compositor y arreglista en RE:SONAR LIVE',
-        roleEn: 'Pianist, composer & arranger at RE:SONAR LIVE',
-        tributes: ['Metallica', 'Queen', 'Anime en Piano'],
-        bulletsEs: [
-          'Pianista, tecladista, compositor y arreglista con más de 20 años de trayectoria en escenarios nacionales e internacionales.',
-          'Creador de los arreglos instrumentales y giras de tributos en piano de RE:SONAR LIVE.',
-          'Ha llevado espectáculos de piano solo y cámara a teatros, planetarios y centros culturales de todo México.'
-        ],
-        bulletsEn: [
-          'Pianist, keyboardist, composer, and arranger with over 20 years of national and international stage experience.',
-          'Creator of the instrumental arrangements and piano tribute tours of RE:SONAR LIVE.',
-          'Has performed solo piano and chamber shows in theaters, planetariums, and cultural centers across Mexico.'
-        ]
-      }
+    const artistBioData = {
+      name: 'Rodrigo Acevedo Traba',
+      bulletsEs: [
+        'Pianista con trayectoria internacional, formado en la UNAM y en la Academia Rainier III de Mónaco.',
+        'Se ha dedicado al rescate, grabación y difusión de música de compositores mexicanos.',
+        'Se ha presentado en las salas de concierto más importantes del país.'
+      ],
+      bulletsEn: [
+        'Internationally active pianist trained at UNAM and the Rainier III Academy of Monaco.',
+        'Dedicated to the preservation, recording, and promotion of works by Mexican composers.',
+        'Has performed in the most prominent concert halls across Mexico.'
+      ]
     };
 
     const programIntros = {
@@ -4294,18 +4173,6 @@
       coldplay: {
         reviewEs: 'Al piano, las canciones de Coldplay revelan una calidez especial: entre suspiros serenos y estribillos que invitan a soñar, cada acorde conserva esa nostalgia luminosa que convierte una noche en un recuerdo difícil de soltar.',
         reviewEn: 'On the piano, Coldplay’s songs reveal a quiet warmth: between gentle breaths and soaring choruses, every chord holds that luminous nostalgia that turns an evening into a memory hard to let go of.'
-      },
-      metallica: {
-        reviewEs: 'Los riffs más emblemáticos y las baladas monumentales de Metallica cobran una dimensión dramática y virtuosa al piano. Una experiencia intensa que transforma la energía del metal sinfónico en pura emoción acústica.',
-        reviewEn: 'Metallica’s most iconic riffs and monumental ballads take on a dramatic, virtuosic dimension on the piano. An intense experience that transforms heavy metal energy into pure acoustic emotion.'
-      },
-      queen: {
-        reviewEs: 'La teatralidad, elegancia y riqueza armónica de Queen encuentran en el piano su hogar natural. Un recorrido íntimo y vibrante por los himnos inolvidables de Freddie Mercury y compañía.',
-        reviewEn: 'The theatricality, elegance, and harmonic richness of Queen find their natural home on the piano. An intimate, vibrant journey through the unforgettable anthems of Freddie Mercury and band.'
-      },
-      anime: {
-        reviewEs: 'Las bandas sonoras y openings que marcaron generaciones cobran vida en un recital emotivo en piano instrumental, evocando nostalgia, aventura y épica en cada melodía.',
-        reviewEn: 'The soundtracks and openings that defined generations come alive in an emotional instrumental piano recital, evoking nostalgia, adventure, and epic moments in every melody.'
       }
     };
 
@@ -4334,41 +4201,6 @@
         'Speed of Sound',
         'Viva La Vida',
         'The Scientist'
-      ],
-      metallica: [
-        'Enter Sandman',
-        'Nothing Else Matters',
-        'Master of Puppets',
-        'One',
-        'The Unforgiven',
-        'Fade to Black',
-        'Sad But True',
-        'For Whom the Bell Tolls',
-        'Wherever I May Roam',
-        'Seek & Destroy'
-      ],
-      queen: [
-        'Bohemian Rhapsody',
-        'Love of My Life',
-        'Don’t Stop Me Now',
-        'Somebody to Love',
-        'We Are the Champions',
-        'Killer Queen',
-        'Under Pressure',
-        'Radio Ga Ga',
-        'The Show Must Go On',
-        'We Will Rock You'
-      ],
-      anime: [
-        'Gurenge (Demon Slayer)',
-        'Unravel (Tokyo Ghoul)',
-        'Blue Bird (Naruto Shippuden)',
-        'Cha-La Head-Cha-La (Dragon Ball Z)',
-        'A Cruel Angel’s Thesis (Neon Genesis Evangelion)',
-        'Shinzou wo Sasageyo! (Attack on Titan)',
-        'Sparkle (Your Name)',
-        'Merry-Go-Round of Life (Howl’s Moving Castle)',
-        'We Are! (One Piece)'
       ]
     };
 
@@ -4401,7 +4233,6 @@
     };
 
     const eventosData = [
-      // --- EVENTOS ACTIVO / TEMPORADA 2026 ---
       {
         slug: 'cancun-mjdic26',
         programKey: 'mj',
@@ -4615,467 +4446,6 @@
           preferente: { labelEs: 'Preferente Filas 3-5', labelEn: 'Preferente Rows 3-5', price: 400, soldOut: false, descEs: defaultZoneDescriptions.preferente.descEs, descEn: defaultZoneDescriptions.preferente.descEn },
           general: { labelEs: 'General', labelEn: 'General', price: 300, soldOut: false, descEs: defaultZoneDescriptions.general.descEs, descEn: defaultZoneDescriptions.general.descEn }
         }
-      },
-
-      // --- HISTORIAL DE EVENTOS PASADOS (2025 - 2024) ---
-      {
-        slug: 'pue-metallica-byn-dic25',
-        programKey: 'metallica',
-        cityKey: 'puebla', cityName: 'Puebla', date: '2025-12-14', year: '2025',
-        dayNum: '14', monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'DOM', weekdayEn: 'SUN',
-        dateEs: '14 Dic 2025', dateEn: 'Dec 14, 2025', time: '19:45 hrs CST',
-        datesEs: 'Domingo 14 de Diciembre, 2025', datesEn: 'Sunday, December 14, 2025',
-        titleEs: 'PUE: METALLICA en "Blanco y Negro"', titleEn: 'PUE: METALLICA in "Black & White"',
-        image: ARCHIVE_COVERS.metallicaBw,
-        artist: 'Homero Lezzama', venueName: 'Teatro Melpómene',
-        venue: 'Teatro Melpómene, Puebla',
-        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Teatro+Melpomene+Puebla',
-        isPrivate: true, isArchiveEvent: true,
-        mapLayout: 'monterrey',
-        mapNoteEs: '*Función realizada como parte de la gira Blanco y Negro 2025.',
-        mapNoteEn: '*Performance held as part of the 2025 Black & White tour.'
-      },
-      {
-        slug: 'pue-queen-byn-dic25',
-        programKey: 'queen',
-        cityKey: 'puebla', cityName: 'Puebla', date: '2025-12-14', year: '2025',
-        dayNum: '14', monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'DOM', weekdayEn: 'SUN',
-        dateEs: '14 Dic 2025', dateEn: 'Dec 14, 2025', time: '18:00 hrs CST',
-        datesEs: 'Domingo 14 de Diciembre, 2025', datesEn: 'Sunday, December 14, 2025',
-        titleEs: 'PUE: QUEEN en "Blanco y Negro"', titleEn: 'PUE: QUEEN in "Black & White"',
-        image: ARCHIVE_COVERS.queenBw,
-        artist: 'Homero Lezzama', venueName: 'Teatro Melpómene',
-        venue: 'Teatro Melpómene, Puebla',
-        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Teatro+Melpomene+Puebla',
-        isArchiveEvent: true,
-        mapLayout: 'monterrey',
-        mapNoteEs: '*Función realizada como parte de la gira Blanco y Negro 2025.',
-        mapNoteEn: '*Performance held as part of the 2025 Black & White tour.'
-      },
-      {
-        slug: 'cdmx-metallica-byn-dic25',
-        programKey: 'metallica',
-        cityKey: 'cdmx', cityName: 'CDMX', date: '2025-12-13', year: '2025',
-        dayNum: '13', monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'SÁB', weekdayEn: 'SAT',
-        dateEs: '13 Dic 2025', dateEn: 'Dec 13, 2025', time: '19:45 hrs CST',
-        datesEs: 'Sábado 13 de Diciembre, 2025', datesEn: 'Saturday, December 13, 2025',
-        titleEs: 'CDMX: METALLICA en "Blanco y Negro"', titleEn: 'CDMX: METALLICA in "Black & White"',
-        image: ARCHIVE_COVERS.metallicaBw,
-        artist: 'Homero Lezzama', venueName: 'Foro Lanzilotti, San Ángel',
-        venue: 'Nueva Carpa Geodésica, Foro Lanzilotti y Terraza Foro San Ángel, CDMX',
-        mapsUrl: 'https://maps.app.goo.gl/R1AK9Ueon3AXteFm8',
-        isArchiveEvent: true,
-        mapLayout: 'cdmx',
-        mapNoteEs: '*Función realizada como parte de la gira Blanco y Negro 2025.',
-        mapNoteEn: '*Performance held as part of the 2025 Black & White tour.'
-      },
-      {
-        slug: 'cdmx-queen-byn-dic25',
-        programKey: 'queen',
-        cityKey: 'cdmx', cityName: 'CDMX', date: '2025-12-13', year: '2025',
-        dayNum: '13', monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'SÁB', weekdayEn: 'SAT',
-        dateEs: '13 Dic 2025', dateEn: 'Dec 13, 2025', time: '18:00 hrs CST',
-        datesEs: 'Sábado 13 de Diciembre, 2025', datesEn: 'Saturday, December 13, 2025',
-        titleEs: 'CDMX: QUEEN en "Blanco y Negro"', titleEn: 'CDMX: QUEEN in "Black & White"',
-        image: ARCHIVE_COVERS.queenBw,
-        artist: 'Homero Lezzama', venueName: 'Foro Lanzilotti, San Ángel',
-        venue: 'Nueva Carpa Geodésica, Foro Lanzilotti y Terraza Foro San Ángel, CDMX',
-        mapsUrl: 'https://maps.app.goo.gl/R1AK9Ueon3AXteFm8',
-        isArchiveEvent: true,
-        mapLayout: 'cdmx',
-        mapNoteEs: '*Función realizada como parte de la gira Blanco y Negro 2025.',
-        mapNoteEn: '*Performance held as part of the 2025 Black & White tour.'
-      },
-      {
-        slug: 'tlc-metallica-byn-dic25',
-        programKey: 'metallica',
-        cityKey: 'toluca', cityName: 'Toluca', date: '2025-12-11', year: '2025',
-        dayNum: '11', monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'JUE', weekdayEn: 'THU',
-        dateEs: '11 Dic 2025', dateEn: 'Dec 11, 2025', time: '21:00 hrs CST',
-        datesEs: 'Jueves 11 de Diciembre, 2025', datesEn: 'Thursday, December 11, 2025',
-        titleEs: 'TLC: METALLICA en "Blanco y Negro"', titleEn: 'TLC: METALLICA in "Black & White"',
-        image: ARCHIVE_COVERS.metallicaBw,
-        artist: 'Homero Lezzama', venueName: 'Toro Music',
-        venue: 'Toro Music, Toluca',
-        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Toro+Music+Toluca',
-        isArchiveEvent: true,
-        mapLayout: 'monterrey',
-        mapNoteEs: '*Función realizada como parte de la gira Blanco y Negro 2025.',
-        mapNoteEn: '*Performance held as part of the 2025 Black & White tour.'
-      },
-      {
-        slug: 'tlc-queen-byn-dic25',
-        programKey: 'queen',
-        cityKey: 'toluca', cityName: 'Toluca', date: '2025-12-11', year: '2025',
-        dayNum: '11', monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'JUE', weekdayEn: 'THU',
-        dateEs: '11 Dic 2025', dateEn: 'Dec 11, 2025', time: '19:15 hrs CST',
-        datesEs: 'Jueves 11 de Diciembre, 2025', datesEn: 'Thursday, December 11, 2025',
-        titleEs: 'TLC: QUEEN en "Blanco y Negro"', titleEn: 'TLC: QUEEN in "Black & White"',
-        image: ARCHIVE_COVERS.queenBw,
-        artist: 'Homero Lezzama', venueName: 'Toro Music',
-        venue: 'Toro Music, Toluca',
-        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Toro+Music+Toluca',
-        isArchiveEvent: true,
-        mapLayout: 'monterrey',
-        mapNoteEs: '*Función realizada como parte de la gira Blanco y Negro 2025.',
-        mapNoteEn: '*Performance held as part of the 2025 Black & White tour.'
-      },
-      {
-        slug: 'mty-metallica-byn-dic25',
-        programKey: 'metallica',
-        cityKey: 'monterrey', cityName: 'Monterrey', date: '2025-12-07', year: '2025',
-        dayNum: '07', monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'DOM', weekdayEn: 'SUN',
-        dateEs: '7 Dic 2025', dateEn: 'Dec 7, 2025', time: '19:45 hrs CST',
-        datesEs: 'Domingo 7 de Diciembre, 2025', datesEn: 'Sunday, December 7, 2025',
-        titleEs: 'MTY: METALLICA en "Blanco y Negro"', titleEn: 'MTY: METALLICA in "Black & White"',
-        image: ARCHIVE_COVERS.metallicaBw,
-        artist: 'Homero Lezzama', venueName: 'Casa de la Cultura de Nuevo León',
-        venue: 'Casa de la Cultura de Nuevo León, Monterrey',
-        mapsUrl: 'https://maps.app.goo.gl/vd7R4jhWFDtiq2Ny5',
-        isArchiveEvent: true,
-        mapLayout: 'monterrey',
-        mapNoteEs: '*Función realizada como parte de la gira Blanco y Negro 2025.',
-        mapNoteEn: '*Performance held as part of the 2025 Black & White tour.'
-      },
-      {
-        slug: 'mty-queen-byn-dic25',
-        programKey: 'queen',
-        cityKey: 'monterrey', cityName: 'Monterrey', date: '2025-12-07', year: '2025',
-        dayNum: '07', monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'DOM', weekdayEn: 'SUN',
-        dateEs: '7 Dic 2025', dateEn: 'Dec 7, 2025', time: '18:00 hrs CST',
-        datesEs: 'Domingo 7 de Diciembre, 2025', datesEn: 'Sunday, December 7, 2025',
-        titleEs: 'MTY: QUEEN en "Blanco y Negro"', titleEn: 'MTY: QUEEN in "Black & White"',
-        image: ARCHIVE_COVERS.queenBw,
-        artist: 'Homero Lezzama', venueName: 'Casa de la Cultura de Nuevo León',
-        venue: 'Casa de la Cultura de Nuevo León, Monterrey',
-        mapsUrl: 'https://maps.app.goo.gl/vd7R4jhWFDtiq2Ny5',
-        isArchiveEvent: true,
-        mapLayout: 'monterrey',
-        mapNoteEs: '*Función realizada como parte de la gira Blanco y Negro 2025.',
-        mapNoteEn: '*Performance held as part of the 2025 Black & White tour.'
-      },
-      {
-        slug: 'qro-metallica-byn-dic25',
-        programKey: 'metallica',
-        cityKey: 'queretaro', cityName: 'Querétaro', date: '2025-12-05', year: '2025',
-        dayNum: '05', monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'VIE', weekdayEn: 'FRI',
-        dateEs: '5 Dic 2025', dateEn: 'Dec 5, 2025', time: '21:00 hrs CST',
-        datesEs: 'Viernes 5 de Diciembre, 2025', datesEn: 'Friday, December 5, 2025',
-        titleEs: 'QRO: METALLICA en "Blanco y Negro"', titleEn: 'QRO: METALLICA in "Black & White"',
-        image: ARCHIVE_COVERS.metallicaBw,
-        artist: 'Homero Lezzama', venueName: 'Centro Cultural El Árbol',
-        venue: 'Centro Cultural El Árbol, Querétaro',
-        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Centro+Cultural+El+Arbol+Queretaro',
-        isArchiveEvent: true,
-        mapLayout: 'monterrey',
-        mapNoteEs: '*Función realizada como parte de la gira Blanco y Negro 2025.',
-        mapNoteEn: '*Performance held as part of the 2025 Black & White tour.'
-      },
-      {
-        slug: 'qro-queen-byn-dic25',
-        programKey: 'queen',
-        cityKey: 'queretaro', cityName: 'Querétaro', date: '2025-12-05', year: '2025',
-        dayNum: '05', monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'VIE', weekdayEn: 'FRI',
-        dateEs: '5 Dic 2025', dateEn: 'Dec 5, 2025', time: '19:15 hrs CST',
-        datesEs: 'Viernes 5 de Diciembre, 2025', datesEn: 'Friday, December 5, 2025',
-        titleEs: 'QRO: QUEEN en "Blanco y Negro"', titleEn: 'QRO: QUEEN in "Black & White"',
-        image: ARCHIVE_COVERS.queenBw,
-        artist: 'Homero Lezzama', venueName: 'Centro Cultural El Árbol',
-        venue: 'Centro Cultural El Árbol, Querétaro',
-        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Centro+Cultural+El+Arbol+Queretaro',
-        isArchiveEvent: true,
-        mapLayout: 'monterrey',
-        mapNoteEs: '*Función realizada como parte de la gira Blanco y Negro 2025.',
-        mapNoteEn: '*Performance held as part of the 2025 Black & White tour.'
-      },
-      {
-        slug: 'cun-metallica-byn-nov25',
-        programKey: 'metallica',
-        cityKey: 'cancun', cityName: 'Cancún', date: '2025-11-29', year: '2025',
-        dayNum: '29', monthEs: 'NOV', monthEn: 'NOV', weekdayEs: 'SÁB', weekdayEn: 'SAT',
-        dateEs: '29 Nov 2025', dateEn: 'Nov 29, 2025', time: '19:45 hrs EST',
-        datesEs: 'Sábado 29 de Noviembre, 2025', datesEn: 'Saturday, November 29, 2025',
-        titleEs: 'CUN: METALLICA en "Blanco y Negro"', titleEn: 'CUN: METALLICA in "Black & White"',
-        image: ARCHIVE_COVERS.metallicaBw,
-        artist: 'Homero Lezzama', venueName: 'Casa de la Cultura de Cancún',
-        venue: 'Casa de la Cultura de Cancún',
-        mapsUrl: 'https://maps.app.goo.gl/sZXSZ7AJ5bESz3Xm8',
-        isArchiveEvent: true,
-        mapLayout: 'cancun',
-        mapNoteEs: '*Función realizada como parte de la gira Blanco y Negro 2025.',
-        mapNoteEn: '*Performance held as part of the 2025 Black & White tour.'
-      },
-      {
-        slug: 'cun-queen-byn-nov25',
-        programKey: 'queen',
-        cityKey: 'cancun', cityName: 'Cancún', date: '2025-11-29', year: '2025',
-        dayNum: '29', monthEs: 'NOV', monthEn: 'NOV', weekdayEs: 'SÁB', weekdayEn: 'SAT',
-        dateEs: '29 Nov 2025', dateEn: 'Nov 29, 2025', time: '18:00 hrs EST',
-        datesEs: 'Sábado 29 de Noviembre, 2025', datesEn: 'Saturday, November 29, 2025',
-        titleEs: 'CUN: QUEEN en "Blanco y Negro"', titleEn: 'CUN: QUEEN in "Black & White"',
-        image: ARCHIVE_COVERS.queenBw,
-        artist: 'Homero Lezzama', venueName: 'Casa de la Cultura de Cancún',
-        venue: 'Casa de la Cultura de Cancún',
-        mapsUrl: 'https://maps.app.goo.gl/sZXSZ7AJ5bESz3Xm8',
-        isArchiveEvent: true,
-        mapLayout: 'cancun',
-        mapNoteEs: '*Función realizada como parte de la gira Blanco y Negro 2025.',
-        mapNoteEn: '*Performance held as part of the 2025 Black & White tour.'
-      },
-      {
-        slug: 'cun-anime-dic24',
-        programKey: 'anime',
-        cityKey: 'cancun', cityName: 'Cancún', date: '2024-12-06', year: '2024',
-        dayNum: '06', monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'VIE', weekdayEn: 'FRI',
-        dateEs: '6 Dic 2024', dateEn: 'Dec 6, 2024', time: '19:45 hrs EST',
-        datesEs: 'Viernes 6 de Diciembre, 2024', datesEn: 'Friday, December 6, 2024',
-        titleEs: 'ANIME EN PIANO | Casa de la Cultura de Cancún', titleEn: 'ANIME ON PIANO | Casa de la Cultura de Cancún',
-        image: ARCHIVE_COVERS.animePiano,
-        artist: 'Homero Lezzama', venueName: 'Casa de la Cultura de Cancún',
-        venue: 'Casa de la Cultura de Cancún',
-        mapsUrl: 'https://maps.app.goo.gl/sZXSZ7AJ5bESz3Xm8',
-        isArchiveEvent: true,
-        mapLayout: 'cancun',
-        mapNoteEs: '*Función realizada en diciembre de 2024.',
-        mapNoteEn: '*Performance held in December 2024.'
-      },
-      {
-        slug: 'pdc-anime-sep24',
-        programKey: 'anime',
-        cityKey: 'playadelcarmen', cityName: 'Playa del Carmen', date: '2024-09-27', year: '2024',
-        dayNum: '27', monthEs: 'SEP', monthEn: 'SEP', weekdayEs: 'VIE', weekdayEn: 'FRI',
-        dateEs: '27 Sep 2024', dateEn: 'Sep 27, 2024', time: '18:00 hrs EST',
-        datesEs: 'Viernes 27 de Septiembre, 2024', datesEn: 'Friday, September 27, 2024',
-        titleEs: 'ANIME EN PIANO | Playa del Carmen, Casa de la Cultura', titleEn: 'ANIME ON PIANO | Playa del Carmen Cultural Center',
-        image: ARCHIVE_COVERS.animePiano,
-        artist: 'Homero Lezzama', venueName: 'Centro Cultural Playa Del Carmen IMCAS',
-        venue: 'Centro Cultural Playa Del Carmen IMCAS',
-        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Centro+Cultural+Playa+del+Carmen+IMCAS',
-        isArchiveEvent: true,
-        mapLayout: 'pdc',
-        mapNoteEs: '*Función realizada en septiembre de 2024.',
-        mapNoteEn: '*Performance held in September 2024.'
-      },
-      {
-        slug: 'ags-metallica-sep24',
-        programKey: 'metallica',
-        cityKey: 'aguascalientes', cityName: 'Aguascalientes', date: '2024-09-21', year: '2024',
-        dayNum: '21', monthEs: 'SEP', monthEn: 'SEP', weekdayEs: 'SÁB', weekdayEn: 'SAT',
-        dateEs: '21 Sep 2024', dateEn: 'Sep 21, 2024', time: '18:00 hrs CST',
-        datesEs: 'Sábado 21 de Septiembre, 2024', datesEn: 'Saturday, September 21, 2024',
-        titleEs: 'METALLICA EN PIANO | Teatro Antonio Leal y Romero, AGS', titleEn: 'METALLICA ON PIANO | Teatro Antonio Leal y Romero, AGS',
-        image: ARCHIVE_COVERS.metallicaPiano,
-        artist: 'Homero Lezzama', venueName: 'Teatro Antonio Leal y Romero',
-        venue: 'Teatro Antonio Leal y Romero, Aguascalientes',
-        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Teatro+Antonio+Leal+y+Romero+Aguascalientes',
-        isArchiveEvent: true,
-        mapLayout: 'monterrey',
-        mapNoteEs: '*Función realizada en septiembre de 2024.',
-        mapNoteEn: '*Performance held in September 2024.'
-      },
-      {
-        slug: 'ags-queen-sep24',
-        programKey: 'queen',
-        cityKey: 'aguascalientes', cityName: 'Aguascalientes', date: '2024-09-20', year: '2024',
-        dayNum: '20', monthEs: 'SEP', monthEn: 'SEP', weekdayEs: 'VIE', weekdayEn: 'FRI',
-        dateEs: '20 Sep 2024', dateEn: 'Sep 20, 2024', time: '17:00 hrs CST',
-        datesEs: 'Viernes 20 de Septiembre, 2024', datesEn: 'Friday, September 20, 2024',
-        titleEs: 'QUEEN EN PIANO | Teatro Antonio Leal y Romero, AGS', titleEn: 'QUEEN ON PIANO | Teatro Antonio Leal y Romero, AGS',
-        image: ARCHIVE_COVERS.queenPiano,
-        artist: 'Homero Lezzama', venueName: 'Teatro Antonio Leal y Romero',
-        venue: 'Teatro Antonio Leal y Romero, Aguascalientes',
-        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Teatro+Antonio+Leal+y+Romero+Aguascalientes',
-        isArchiveEvent: true,
-        mapLayout: 'monterrey',
-        mapNoteEs: '*Función realizada en septiembre de 2024.',
-        mapNoteEn: '*Performance held in September 2024.'
-      },
-      {
-        slug: 'ags-anime-sep24',
-        programKey: 'anime',
-        cityKey: 'aguascalientes', cityName: 'Aguascalientes', date: '2024-09-19', year: '2024',
-        dayNum: '19', monthEs: 'SEP', monthEn: 'SEP', weekdayEs: 'JUE', weekdayEn: 'THU',
-        dateEs: '19 Sep 2024', dateEn: 'Sep 19, 2024', time: '18:00 hrs CST',
-        datesEs: 'Jueves 19 de Septiembre, 2024', datesEn: 'Thursday, September 19, 2024',
-        titleEs: 'ANIME EN PIANO | Teatro Antonio Leal y Romero, AGS', titleEn: 'ANIME ON PIANO | Teatro Antonio Leal y Romero, AGS',
-        image: ARCHIVE_COVERS.animePiano,
-        artist: 'Homero Lezzama', venueName: 'Teatro Antonio Leal y Romero',
-        venue: 'Teatro Antonio Leal y Romero, Aguascalientes',
-        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Teatro+Antonio+Leal+y+Romero+Aguascalientes',
-        isArchiveEvent: true,
-        mapLayout: 'monterrey',
-        mapNoteEs: '*Función realizada en septiembre de 2024.',
-        mapNoteEn: '*Performance held in September 2024.'
-      },
-      {
-        slug: 'cun-metallica-sep24',
-        programKey: 'metallica',
-        cityKey: 'cancun', cityName: 'Cancún', date: '2024-09-07', year: '2024',
-        dayNum: '07', monthEs: 'SEP', monthEn: 'SEP', weekdayEs: 'SÁB', weekdayEn: 'SAT',
-        dateEs: '7 Sep 2024', dateEn: 'Sep 7, 2024', time: '18:00 hrs EST',
-        datesEs: 'Sábado 7 de Septiembre, 2024', datesEn: 'Saturday, September 7, 2024',
-        titleEs: 'METALLICA EN PIANO | Cancún, Casa de la Cultura', titleEn: 'METALLICA ON PIANO | Cancún Cultural Center',
-        image: ARCHIVE_COVERS.metallicaPiano,
-        artist: 'Homero Lezzama', venueName: 'Casa de la Cultura de Cancún',
-        venue: 'Casa de la Cultura de Cancún',
-        mapsUrl: 'https://maps.app.goo.gl/sZXSZ7AJ5bESz3Xm8',
-        isArchiveEvent: true,
-        mapLayout: 'cancun',
-        mapNoteEs: '*Función realizada en septiembre de 2024.',
-        mapNoteEn: '*Performance held in September 2024.'
-      },
-      {
-        slug: 'pdc-metallica-sep24',
-        programKey: 'metallica',
-        cityKey: 'playadelcarmen', cityName: 'Playa del Carmen', date: '2024-09-06', year: '2024',
-        dayNum: '06', monthEs: 'SEP', monthEn: 'SEP', weekdayEs: 'VIE', weekdayEn: 'FRI',
-        dateEs: '6 Sep 2024', dateEn: 'Sep 6, 2024', time: '18:00 hrs EST',
-        datesEs: 'Viernes 6 de Septiembre, 2024', datesEn: 'Friday, September 6, 2024',
-        titleEs: 'METALLICA EN PIANO | Playa del Carmen, Casa de la Cultura', titleEn: 'METALLICA ON PIANO | Playa del Carmen Cultural Center',
-        image: ARCHIVE_COVERS.metallicaPiano,
-        artist: 'Homero Lezzama', venueName: 'Centro Cultural Playa Del Carmen IMCAS',
-        venue: 'Centro Cultural Playa Del Carmen IMCAS',
-        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Centro+Cultural+Playa+del+Carmen+IMCAS',
-        isArchiveEvent: true,
-        mapLayout: 'pdc',
-        mapNoteEs: '*Función realizada en septiembre de 2024.',
-        mapNoteEn: '*Performance held in September 2024.'
-      },
-      {
-        slug: 'cun-queen-violin-jul24',
-        programKey: 'queen',
-        cityKey: 'cancun', cityName: 'Cancún', date: '2024-07-27', year: '2024',
-        dayNum: '27', monthEs: 'JUL', monthEn: 'JUL', weekdayEs: 'SÁB', weekdayEn: 'SAT',
-        dateEs: '27 Jul 2024', dateEn: 'Jul 27, 2024', time: '18:30 hrs EST',
-        datesEs: 'Sábado 27 de Julio, 2024', datesEn: 'Saturday, July 27, 2024',
-        titleEs: 'QUEEN PIANO Y VIOLÍN | Casa de la Cultura, Cancún', titleEn: 'QUEEN PIANO & VIOLIN | Casa de la Cultura, Cancún',
-        image: ARCHIVE_COVERS.queenViolin,
-        artist: 'Homero Lezzama', venueName: 'Casa de la Cultura de Cancún',
-        venue: 'Casa de la Cultura de Cancún',
-        mapsUrl: 'https://maps.app.goo.gl/sZXSZ7AJ5bESz3Xm8',
-        isArchiveEvent: true,
-        mapLayout: 'cancun',
-        mapNoteEs: '*Función realizada en julio de 2024.',
-        mapNoteEn: '*Performance held in July 2024.'
-      },
-      {
-        slug: 'pdc-queen-violin-jul24',
-        programKey: 'queen',
-        cityKey: 'playadelcarmen', cityName: 'Playa del Carmen', date: '2024-07-13', year: '2024',
-        dayNum: '13', monthEs: 'JUL', monthEn: 'JUL', weekdayEs: 'SÁB', weekdayEn: 'SAT',
-        dateEs: '13 Jul 2024', dateEn: 'Jul 13, 2024', time: '19:30 hrs EST',
-        datesEs: 'Sábado 13 de Julio, 2024', datesEn: 'Saturday, July 13, 2024',
-        titleEs: 'QUEEN PIANO Y VIOLÍN | Casa de la Cultura, Playa del Carmen', titleEn: 'QUEEN PIANO & VIOLIN | Playa del Carmen Cultural Center',
-        image: ARCHIVE_COVERS.queenViolin,
-        artist: 'Homero Lezzama', venueName: 'Centro Cultural Playa Del Carmen IMCAS',
-        venue: 'Centro Cultural Playa Del Carmen IMCAS',
-        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Centro+Cultural+Playa+del+Carmen+IMCAS',
-        isArchiveEvent: true,
-        mapLayout: 'pdc',
-        mapNoteEs: '*Función realizada en julio de 2024.',
-        mapNoteEn: '*Performance held in July 2024.'
-      },
-      {
-        slug: 'mid-queen-jun24',
-        programKey: 'queen',
-        cityKey: 'merida', cityName: 'Mérida', date: '2024-06-01', year: '2024',
-        dayNum: '01', monthEs: 'JUN', monthEn: 'JUN', weekdayEs: 'SÁB', weekdayEn: 'SAT',
-        dateEs: '1 Jun 2024', dateEn: 'Jun 1, 2024', time: '20:00 hrs CST',
-        datesEs: 'Sábado 1 de Junio, 2024', datesEn: 'Saturday, June 1, 2024',
-        titleEs: 'QUEEN EN PIANO | C.C. Olimpo, Mérida', titleEn: 'QUEEN ON PIANO | C.C. Olimpo, Mérida',
-        image: ARCHIVE_COVERS.queenPiano,
-        artist: 'Homero Lezzama', venueName: 'Centro Cultural Olimpo',
-        venue: 'Centro Cultural Olimpo, Mérida',
-        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Centro+Cultural+Olimpo+Merida',
-        isArchiveEvent: true,
-        mapLayout: 'monterrey',
-        mapNoteEs: '*Función realizada en junio de 2024.',
-        mapNoteEn: '*Performance held in June 2024.'
-      },
-      {
-        slug: 'mid-metallica-may24',
-        programKey: 'metallica',
-        cityKey: 'merida', cityName: 'Mérida', date: '2024-05-31', year: '2024',
-        dayNum: '31', monthEs: 'MAY', monthEn: 'MAY', weekdayEs: 'VIE', weekdayEn: 'FRI',
-        dateEs: '31 May 2024', dateEn: 'May 31, 2024', time: '20:00 hrs CST',
-        datesEs: 'Viernes 31 de Mayo, 2024', datesEn: 'Friday, May 31, 2024',
-        titleEs: 'METALLICA EN PIANO | C.C. Olimpo, Mérida', titleEn: 'METALLICA ON PIANO | C.C. Olimpo, Mérida',
-        image: ARCHIVE_COVERS.metallicaPiano,
-        artist: 'Homero Lezzama', venueName: 'Centro Cultural Olimpo',
-        venue: 'Centro Cultural Olimpo, Mérida',
-        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Centro+Cultural+Olimpo+Merida',
-        isArchiveEvent: true,
-        mapLayout: 'monterrey',
-        mapNoteEs: '*Función realizada en mayo de 2024.',
-        mapNoteEn: '*Performance held in May 2024.'
-      },
-      {
-        slug: 'cun-pdc-anime-may24',
-        programKey: 'anime',
-        cityKey: 'cancun', cityName: 'Cancún', date: '2024-05-17', year: '2024',
-        dayNum: '17–18', isRange: true, monthEs: 'MAY', monthEn: 'MAY', weekdayEs: 'VIE-SÁB', weekdayEn: 'FRI-SAT',
-        dateEs: '17 y 18 May 2024', dateEn: 'May 17 & 18, 2024', time: '19:30 hrs EST',
-        datesEs: '17 de Mayo (Cancún) y 18 de Mayo (PDC), 2024', datesEn: 'May 17 (Cancún) & May 18 (PDC), 2024',
-        titleEs: 'ANIME EN PIANO | Planetario Ka’Yok’ (CUN) y Sayab (PDC)', titleEn: 'ANIME ON PIANO | Ka’Yok’ (CUN) & Sayab (PDC) Planetariums',
-        image: ARCHIVE_COVERS.animePiano,
-        artist: 'Homero Lezzama', venueName: "Planetario Ka'Yok' / Planetario SAYAB",
-        venue: "Planetario Ka'Yok'-Cancún / Planetario Sayab-PDC",
-        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Planetario+Ka+Yok+Cancun',
-        isArchiveEvent: true,
-        mapLayout: 'cancun',
-        mapNoteEs: '*Funciones realizadas en mayo de 2024.',
-        mapNoteEn: '*Performances held in May 2024.'
-      },
-      {
-        slug: 'cun-metallica-kayok-1900-abr24',
-        programKey: 'metallica',
-        cityKey: 'cancun', cityName: 'Cancún', date: '2024-04-19', year: '2024',
-        dayNum: '19', monthEs: 'ABR', monthEn: 'APR', weekdayEs: 'VIE', weekdayEn: 'FRI',
-        dateEs: '19 Abr 2024', dateEn: 'Apr 19, 2024', time: '19:00 hrs EST',
-        datesEs: 'Viernes 19 de Abril, 2024', datesEn: 'Friday, April 19, 2024',
-        titleEs: "Tributo a METALLICA en Piano | Ka'Yok', CUN (19:00 hrs)", titleEn: "METALLICA Piano Tribute | Ka'Yok', CUN (7:00 PM)",
-        image: ARCHIVE_COVERS.metallicaPiano,
-        artist: 'Homero Lezzama', venueName: "Ka'Yok' Planetario de Cancún",
-        venue: "Ka'Yok' Planetario de Cancún",
-        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Planetario+Ka+Yok+Cancun',
-        isArchiveEvent: true,
-        mapLayout: 'cancun',
-        mapNoteEs: '*Función realizada en abril de 2024.',
-        mapNoteEn: '*Performance held in April 2024.'
-      },
-      {
-        slug: 'cun-metallica-kayok-doble-abr24',
-        programKey: 'metallica',
-        cityKey: 'cancun', cityName: 'Cancún', date: '2024-04-19', year: '2024',
-        dayNum: '19', monthEs: 'ABR', monthEn: 'APR', weekdayEs: 'VIE', weekdayEn: 'FRI',
-        dateEs: '19 Abr 2024', dateEn: 'Apr 19, 2024', time: '19:00 / 20:45 hrs',
-        datesEs: 'Viernes 19 de Abril, 2024 (Funciones 19:00 y 20:45 hrs)', datesEn: 'Friday, April 19, 2024 (7:00 PM & 8:45 PM)',
-        titleEs: "METALLICA EN PIANO | Planetario Ka'Yok', CUN (Doble función)", titleEn: "METALLICA ON PIANO | Ka'Yok' Planetarium, CUN (Double show)",
-        image: ARCHIVE_COVERS.metallicaPiano,
-        artist: 'Homero Lezzama', venueName: "Ka'Yok' Planetario de Cancún",
-        venue: "Ka'Yok' Planetario de Cancún",
-        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Planetario+Ka+Yok+Cancun',
-        isArchiveEvent: true,
-        mapLayout: 'cancun',
-        mapNoteEs: '*Funciones realizadas en abril de 2024.',
-        mapNoteEn: '*Performances held in April 2024.'
-      },
-      {
-        slug: 'pdc-metallica-sayab-mar24',
-        programKey: 'metallica',
-        cityKey: 'playadelcarmen', cityName: 'Playa del Carmen', date: '2024-03-16', year: '2024',
-        dayNum: '16', monthEs: 'MAR', monthEn: 'MAR', weekdayEs: 'SÁB', weekdayEn: 'SAT',
-        dateEs: '16 Mar 2024', dateEn: 'Mar 16, 2024', time: '19:30 hrs EST',
-        datesEs: 'Sábado 16 de Marzo, 2024', datesEn: 'Saturday, March 16, 2024',
-        titleEs: 'Tributo a METALLICA en Piano | SAYAB, PDC', titleEn: 'METALLICA Piano Tribute | SAYAB, PDC',
-        image: ARCHIVE_COVERS.metallicaPiano,
-        artist: 'Homero Lezzama', venueName: 'SAYAB Planetario de Playa del Carmen',
-        venue: 'SAYAB Planetario de Playa del Carmen',
-        mapsUrl: 'https://maps.app.goo.gl/NRNtND4upiXbLjQr7',
-        isArchiveEvent: true,
-        mapLayout: 'pdc',
-        mapNoteEs: '*Función realizada en marzo de 2024.',
-        mapNoteEn: '*Performance held in March 2024.'
       }
     ];
 
@@ -5089,8 +4459,6 @@
     let activeMapItem = null;
     let activeHoveredZone = null;
     let currentWaContext = { mode: 'home', eventItem: null, zoneKey: null, sectionKey: null };
-    let pastEventsExpanded = false;
-    let modalReturnOrigin = { type: 'home', cityKey: 'all' };
 
     let stickyBarHiddenForWidget = false;
     let lastMobileScrollY = 0;
@@ -5098,22 +4466,6 @@
     let programScrollFallbackTimer = null;
 
     let closeBtnReadyToExit = false;
-
-    function captureReturnOrigin(explicitCityKey = null) {
-      if (explicitCityKey && explicitCityKey !== 'all') {
-        modalReturnOrigin = { type: 'city', cityKey: explicitCityKey };
-        return;
-      }
-      const hash = window.location.hash.replace('#', '').trim().toLowerCase();
-      const cityKeys = ['cdmx', 'cancun', 'playadelcarmen', 'monterrey', 'puebla', 'toluca', 'queretaro', 'aguascalientes', 'merida'];
-      if (cityKeys.includes(hash)) {
-        modalReturnOrigin = { type: 'city', cityKey: hash };
-      } else if (currentCityFilter && currentCityFilter !== 'all') {
-        modalReturnOrigin = { type: 'city', cityKey: currentCityFilter };
-      } else {
-        modalReturnOrigin = { type: 'home', cityKey: 'all' };
-      }
-    }
 
     function buildModalSlidesForEvent(item) {
       const videoUrl = (videosByProgram[item.programKey] || '').trim();
@@ -5216,16 +4568,16 @@
       const bar = document.getElementById('ebStickyTicketBar');
       if (!bar) return;
       const isMobile = window.innerWidth <= 768;
-      const isModalOpen = document.body.classList.contains('standalone-active') && document.body.classList.contains('event-modal-open');
-      if (!isMobile || !isModalOpen) {
-        bar.style.display = 'none';
-        bar.classList.remove('bar-hidden');
-        document.body.classList.remove('sticky-bar-hidden');
-        return;
-      }
-      bar.style.display = 'block';
+      const isEventOpen = document.body.classList.contains('standalone-active') && document.body.classList.contains('event-modal-open');
+
       bar.classList.toggle('bar-hidden', stickyBarHiddenForWidget);
       document.body.classList.toggle('sticky-bar-hidden', stickyBarHiddenForWidget);
+
+      if (isMobile && isEventOpen) {
+        bar.style.display = 'block';
+      } else {
+        bar.style.display = 'none';
+      }
     }
 
     function setStickyBarHidden(hidden) {
@@ -5234,148 +4586,310 @@
     }
 
     function initMobileStickyBarScrollBehavior() {
+      if (window.__stickyBarScrollBound) return;
+      window.__stickyBarScrollBound = true;
+
       lastMobileScrollY = window.scrollY || window.pageYOffset || 0;
 
       window.addEventListener('scroll', () => {
+        const currentY = window.scrollY || window.pageYOffset || 0;
+
+        if (!programScrollCooldown && closeBtnReadyToExit) {
+          resetCloseBtnCycle();
+        }
+
         if (window.innerWidth > 768) {
-          setStickyBarHidden(false);
+          lastMobileScrollY = currentY;
+          syncStickyBarDisplayState();
           return;
         }
-        const isModalOpen = document.body.classList.contains('standalone-active') && document.body.classList.contains('event-modal-open');
-        if (!isModalOpen) {
-          setStickyBarHidden(false);
-          lastMobileScrollY = window.scrollY || window.pageYOffset || 0;
+        if (!document.body.classList.contains('standalone-active') || !document.body.classList.contains('event-modal-open')) {
+          lastMobileScrollY = currentY;
+          syncStickyBarDisplayState();
           return;
         }
 
-        const currentY = window.scrollY || window.pageYOffset || 0;
-        const delta = currentY - lastMobileScrollY;
+        const deltaY = currentY - lastMobileScrollY;
+        const docHeight = Math.max(
+          document.body.scrollHeight,
+          document.documentElement.scrollHeight
+        );
+        const distanceToBottom = docHeight - (currentY + window.innerHeight);
+        const reappearThreshold = docHeight * 0.15;
 
         if (programScrollCooldown) {
-          if (Math.abs(delta) > 2) {
-            programScrollCooldown = false;
-            clearTimeout(programScrollFallbackTimer);
-            resetCloseBtnCycle();
-          } else {
-            lastMobileScrollY = currentY;
-            return;
-          }
-        }
-
-        if (currentY <= 24) {
-          resetCloseBtnCycle();
-          setStickyBarHidden(false);
+          setStickyBarHidden(true);
           lastMobileScrollY = currentY;
           return;
         }
 
-        if (Math.abs(delta) >= 6) {
-          resetCloseBtnCycle();
-        }
-
-        if (delta > 6) {
+        if (distanceToBottom <= reappearThreshold) {
           setStickyBarHidden(true);
-        } else if (delta < -6) {
+        } else if (currentY <= 12 || (deltaY < -6 && distanceToBottom > reappearThreshold)) {
           setStickyBarHidden(false);
+        } else {
+          syncStickyBarDisplayState();
         }
 
         lastMobileScrollY = currentY;
       }, { passive: true });
     }
 
-    function getWhatsAppHref() {
-      const baseNum = '529842408513';
-      const ctx = currentWaContext || { mode: 'home', eventItem: null, zoneKey: null, sectionKey: null };
+    function renderArtistAvatar(containerEl, artistName) {
+      if (!containerEl) return;
+      const trimmedUrl = (PIANIST_PHOTO_URL || '').trim();
+      if (trimmedUrl) {
+        containerEl.innerHTML = `<img class="artist-avatar-img" src="${trimmedUrl}" alt="${artistName}" loading="lazy">`;
+      } else {
+        containerEl.innerHTML = `<i class="fa-solid fa-user-tie"></i>`;
+      }
+    }
 
-      if (ctx.mode === 'event' && ctx.eventItem) {
-        const ev = ctx.eventItem;
-        const evTitle = currentLang === 'es' ? ev.titleEs : ev.titleEn;
-        const evCity = cityLabels[ev.cityKey] || ev.cityName || '';
-        const evDate = currentLang === 'es' ? ev.datesEs : ev.datesEn;
-        const evTime = ev.time || '';
+    function getMinAvailablePrice(ev) {
+      if (!ev || !ev.zones) return 320;
+      const prices = Object.values(ev.zones)
+        .filter(z => !z.soldOut && !z.isDoublePass && typeof z.price === 'number')
+        .map(z => getEffectivePrice(ev, z.price, z));
+      if (prices.length > 0) return Math.min(...prices);
+      const allPrices = Object.values(ev.zones).filter(z => !z.isDoublePass).map(z => getEffectivePrice(ev, z.price, z) || 320);
+      return allPrices.length > 0 ? Math.min(...allPrices) : 320;
+    }
 
-        let zoneText = '';
-        if (ctx.zoneKey && ev.zones && ev.zones[ctx.zoneKey]) {
-          const z = ev.zones[ctx.zoneKey];
-          const zLabel = currentLang === 'es' ? z.labelEs : z.labelEn;
-          const effPrice = getEffectivePrice(ev, z.price, z);
-          const priceStr = z.soldOut ? (currentLang === 'es' ? 'Agotado' : 'Sold out') : `$${effPrice} MXN`;
-          zoneText = currentLang === 'es'
-            ? ` (zona: ${zLabel} - ${priceStr})`
-            : ` (zone: ${zLabel} - ${priceStr})`;
+    function getMinOriginalPrice(ev) {
+      if (!ev || !ev.zones) return 320;
+      const eligible = Object.values(ev.zones)
+        .filter(z => !z.soldOut && !z.isDoublePass && typeof z.price === 'number');
+      if (eligible.length > 0) {
+        eligible.sort((a, b) => getEffectivePrice(ev, a.price, a) - getEffectivePrice(ev, b.price, b));
+        return Number(eligible[0].price);
+      }
+      const allEligible = Object.values(ev.zones).filter(z => !z.isDoublePass);
+      if (allEligible.length > 0) {
+        allEligible.sort((a, b) => getEffectivePrice(ev, a.price, a) - getEffectivePrice(ev, b.price, b));
+        return Number(allEligible[0].price) || 320;
+      }
+      return 320;
+    }
+
+    function triggerShare(shareData) {
+      if (navigator.share) {
+        navigator.share(shareData).catch((err) => console.log('Error al compartir:', err));
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(shareData.url).catch(() => {});
+      }
+    }
+
+    function shareGeneralPage() {
+      triggerShare({
+        title: 'RE:SONAR LIVE',
+        text: currentLang === 'es' ? 'Descubre los próximos conciertos y tributos instrumentales en piano.' : 'Discover upcoming concerts and instrumental piano tributes.',
+        url: window.location.origin + window.location.pathname
+      });
+    }
+
+    function shareCurrentStandaloneEvent() {
+      const foundItem = eventosData.find(e => e.slug === currentStandaloneSlug);
+      if (!foundItem) return;
+      const title = currentLang === 'es' ? foundItem.titleEs : foundItem.titleEn;
+      triggerShare({
+        title: `${title} — RE:SONAR LIVE`,
+        text: currentLang === 'es' ? `Boletos e información para ${title} en ${foundItem.cityName}.` : `Tickets and info for ${title} in ${foundItem.cityName}.`,
+        url: window.location.origin + window.location.pathname + '#' + foundItem.slug
+      });
+    }
+
+    function updateInfoCardsIndicators(activeIdx) {
+      currentInfoSlideIndex = activeIdx;
+      document.querySelectorAll('#infoTabsBar .info-tab-pill').forEach((btn, idx) => {
+        btn.classList.toggle('active', idx === activeIdx);
+      });
+      document.querySelectorAll('#infoDotsRow .info-slide-dot').forEach((dot, idx) => {
+        dot.classList.toggle('active', idx === activeIdx);
+      });
+    }
+
+    function goToInfoCardSlide(index) {
+      const track = document.getElementById('infoCardsTrack');
+      if (!track) return;
+      const cards = track.querySelectorAll('.info-slide-card');
+      const clamped = Math.max(0, Math.min(index, cards.length - 1));
+      const targetCard = cards[clamped];
+      if (targetCard) {
+        track.scrollTo({
+          left: targetCard.offsetLeft - track.offsetLeft,
+          behavior: 'smooth'
+        });
+      }
+      updateInfoCardsIndicators(clamped);
+    }
+
+    function stepInfoCardSlide(direction) {
+      const total = 4;
+      const next = (currentInfoSlideIndex + direction + total) % total;
+      goToInfoCardSlide(next);
+    }
+
+    function initInfoCardsScrollSync() {
+      const track = document.getElementById('infoCardsTrack');
+      if (!track || track.dataset.scrollBound) return;
+      track.dataset.scrollBound = '1';
+
+      track.addEventListener('scroll', () => {
+        const cards = track.querySelectorAll('.info-slide-card');
+        if (!cards.length) return;
+        let closestIdx = 0;
+        let minDistance = Infinity;
+        const trackCenter = track.scrollLeft + track.clientWidth * 0.45;
+        cards.forEach((card, idx) => {
+          const cardCenter = (card.offsetLeft - track.offsetLeft) + card.offsetWidth * 0.5;
+          const dist = Math.abs(trackCenter - cardCenter);
+          if (dist < minDistance) {
+            minDistance = dist;
+            closestIdx = idx;
+          }
+        });
+        if (closestIdx !== currentInfoSlideIndex) {
+          updateInfoCardsIndicators(closestIdx);
         }
-
-        const msgEs = `Hola, me interesa comprar boletos sin cargo por servicio para ${evTitle} en ${evCity} (${evDate}, ${evTime})${zoneText}.`;
-        const msgEn = `Hi, I'm interested in buying tickets with zero service fees for ${evTitle} in ${evCity} (${evDate}, ${evTime})${zoneText}.`;
-        return `https://wa.me/${baseNum}?text=${encodeURIComponent(currentLang === 'es' ? msgEs : msgEn)}`;
-      }
-
-      if (ctx.sectionKey === 'gallery') {
-        const msgEs = 'Hola, vi la galería de Momentos RE:SONAR y me gustaría información sobre boletos y próximos conciertos.';
-        const msgEn = "Hi, I saw the RE:SONAR Moments gallery and I'd like info on tickets and upcoming concerts.";
-        return `https://wa.me/${baseNum}?text=${encodeURIComponent(currentLang === 'es' ? msgEs : msgEn)}`;
-      }
-
-      if (ctx.sectionKey === 'reviews') {
-        const msgEs = 'Hola, leí las reseñas de RE:SONAR LIVE y me interesa conseguir boletos para una función.';
-        const msgEn = "Hi, I read the RE:SONAR LIVE reviews and I'm interested in getting tickets for a show.";
-        return `https://wa.me/${baseNum}?text=${encodeURIComponent(currentLang === 'es' ? msgEs : msgEn)}`;
-      }
-
-      const defaultMsgEs = 'Hola, me interesa comprar boletos para los eventos de RE:SONAR.';
-      const defaultMsgEn = "Hi, I'm interested in buying tickets for RE:SONAR events.";
-      return `https://wa.me/${baseNum}?text=${encodeURIComponent(currentLang === 'es' ? defaultMsgEs : defaultMsgEn)}`;
+      }, { passive: true });
     }
 
-    function updateWhatsAppLinks() {
-      const href = getWhatsAppHref();
-      const topBar = document.getElementById('whatsappTopBar');
-      const floatBtn = document.getElementById('whatsappFloatingBtn');
-      if (topBar) topBar.href = href;
-      if (floatBtn) floatBtn.href = href;
-    }
+    function construirMensajeWhatsApp(ctx = currentWaContext) {
+      const ev = ctx.eventItem;
+      const evTitle = ev ? (currentLang === 'es' ? ev.titleEs : ev.titleEn) : '';
+      const evDates = ev ? (currentLang === 'es' ? ev.datesEs : ev.datesEn) : '';
+      const zoneInfo = (ev && ctx.zoneKey) ? getZoneDisplayData(ev, ctx.zoneKey) : null;
 
-    function initHomeSectionContextObserver() {
-      const observedSections = document.querySelectorAll('.main-home-section [data-wa-section]');
-      if (!observedSections.length || !('IntersectionObserver' in window)) return;
+      if (ctx.mode === 'payment' && ev) {
+        return currentLang === 'es'
+          ? `Hola, estaba en el checkout de ${evTitle} (${ev.cityName}, ${evDates} • ${ev.time}) y quiero comprar mis boletos sin cargos por servicio por WhatsApp.`
+          : `Hi, I was on the checkout for ${evTitle} (${ev.cityName}, ${evDates} • ${ev.time}) and want to buy tickets with zero service fees via WhatsApp.`;
+      }
 
-      const observer = new IntersectionObserver((entries) => {
-        if (currentWaContext.mode !== 'home') return;
-        const visibleEntry = entries
-          .filter(e => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-
-        if (visibleEntry) {
-          currentWaContext.sectionKey = visibleEntry.target.getAttribute('data-wa-section');
-        } else {
-          currentWaContext.sectionKey = null;
+      if (ctx.mode === 'event' && ev) {
+        if (zoneInfo) {
+          return currentLang === 'es'
+            ? `Hola, me interesa comprar boletos en zona ${zoneInfo.label} (${zoneInfo.priceText}) para ${evTitle} en ${ev.cityName} (${evDates} • ${ev.time}).`
+            : `Hi, I'm interested in ${zoneInfo.label} (${zoneInfo.priceText}) tickets for ${evTitle} in ${ev.cityName} (${evDates} • ${ev.time}).`;
         }
-        updateWhatsAppLinks();
-      }, { threshold: [0.25, 0.5] });
+        return currentLang === 'es'
+          ? `Hola, me interesa comprar boletos para el concierto de ${ev.whatsappKey || evTitle} (${evDates} • ${ev.time}).`
+          : `Hi, I'm interested in buying tickets for ${evTitle} in ${ev.cityName} (${evDates} • ${ev.time}).`;
+      }
 
-      observedSections.forEach(sec => observer.observe(sec));
+      if (ctx.mode === 'redes') {
+        return currentLang === 'es'
+          ? 'Hola, vi sus redes sociales de RE:SONAR LIVE y quiero información sobre próximos conciertos y boletos.'
+          : 'Hi, I saw RE:SONAR LIVE social media and would like info on upcoming concerts and tickets.';
+      }
+
+      if (ctx.mode === 'gracias') {
+        return currentLang === 'es'
+          ? 'Hola, acabo de realizar una compra de boletos en RE:SONAR LIVE y quería confirmar detalles de mi acceso.'
+          : 'Hi, I just completed a ticket purchase on RE:SONAR LIVE and wanted to confirm my admission details.';
+      }
+
+      if (ctx.mode === 'gallery') {
+        return currentLang === 'es'
+          ? 'Hola, vi la galería de Momentos RE:SONAR y me gustaría asistir a la próxima función.'
+          : 'Hi, I checked out the RE:SONAR Moments gallery and would love to attend the next show.';
+      }
+
+      if (ctx.mode === 'reviews') {
+        return currentLang === 'es'
+          ? 'Hola, leí las reseñas de RE:SONAR LIVE y me interesa comprar boletos para los próximos conciertos.'
+          : 'Hi, I read the RE:SONAR LIVE reviews and want to get tickets for upcoming shows.';
+      }
+
+      if (currentCityFilter && currentCityFilter !== 'all' && cityLabels[currentCityFilter]) {
+        return currentLang === 'es'
+          ? `Hola, me interesa comprar boletos para los eventos de RE:SONAR. Estaba viendo los eventos de ${cityLabels[currentCityFilter]}.`
+          : `Hi, I'm interested in buying tickets for RE:SONAR events. I was checking out the shows in ${cityLabels[currentCityFilter]}.`;
+      }
+
+      return currentLang === 'es'
+        ? 'Hola, me interesa comprar boletos para los eventos de RE:SONAR.'
+        : 'Hi, I am interested in buying tickets for RE:SONAR events.';
     }
 
-    function initDraggableFloatingWhatsApp() {
+    function actualizarBotonWhatsApp(modalKey, extraContext = null) {
+      const numeroTelefono = "529842408513";
+
+      if (extraContext && typeof extraContext === 'object') {
+        currentWaContext = { ...currentWaContext, ...extraContext };
+      } else if (modalKey === 'Payment') {
+        const foundPayment = eventosData.find(e => e.whatsappKey === currentWaContext.eventItem?.whatsappKey) || currentWaContext.eventItem || null;
+        currentWaContext = { mode: 'payment', eventItem: foundPayment, zoneKey: null, sectionKey: null };
+      } else if (modalKey === 'Redes') {
+        currentWaContext = { mode: 'redes', eventItem: null, zoneKey: null, sectionKey: 'redes' };
+      } else if (modalKey === 'Gracias') {
+        currentWaContext = { mode: 'gracias', eventItem: null, zoneKey: null, sectionKey: 'gracias' };
+      } else if (modalKey && modalKey !== 'Home') {
+        const foundByKey = eventosData.find(e => e.whatsappKey === modalKey || e.slug === modalKey);
+        currentWaContext = { mode: 'event', eventItem: foundByKey || null, zoneKey: null, sectionKey: null };
+      } else {
+        currentWaContext = { mode: 'home', eventItem: null, zoneKey: null, sectionKey: null };
+      }
+
+      const mensaje = construirMensajeWhatsApp(currentWaContext);
+      const waUrl = `https://wa.me/${numeroTelefono}?text=${encodeURIComponent(mensaje)}`;
+
+      const barraWp = document.getElementById("whatsappTopBar");
+      if (barraWp) barraWp.href = waUrl;
+
+      const floatingBtn = document.getElementById("whatsappFloatingBtn");
+      if (floatingBtn) floatingBtn.href = waUrl;
+    }
+
+    function setupSectionWhatsAppListeners() {
+      document.querySelectorAll('[data-wa-section]').forEach(sec => {
+        if (sec.dataset.waBound) return;
+        sec.dataset.waBound = '1';
+        const sectionKey = sec.getAttribute('data-wa-section');
+        sec.addEventListener('pointerdown', () => {
+          if (!document.body.classList.contains('standalone-active')) {
+            actualizarBotonWhatsApp('Home', { mode: sectionKey, sectionKey });
+          }
+        }, { passive: true });
+      });
+    }
+
+    function setupDraggableFloatingButton() {
       const btn = document.getElementById('whatsappFloatingBtn');
-      if (!btn) return;
+      if (!btn || btn.dataset.draggableBound) return;
+      btn.dataset.draggableBound = '1';
 
       let isPointerDown = false;
-      let hasDragged = false;
-      let startX = 0, startY = 0;
-      let startLeft = 0, startTop = 0;
-      let suppressNextClick = false;
-      const DRAG_THRESHOLD = 6;
+      let hasMoved = false;
+      let startX = 0;
+      let startY = 0;
+      let originLeft = 0;
+      let originTop = 0;
+      const dragThreshold = 6;
+
+      const clampPosition = (left, top) => {
+        const rect = btn.getBoundingClientRect();
+        const width = rect.width || 58;
+        const height = rect.height || 58;
+        const minLeft = 8;
+        const minTop = 44;
+        const maxLeft = Math.max(minLeft, window.innerWidth - width - 8);
+        const maxTop = Math.max(minTop, window.innerHeight - height - 8);
+        return {
+          left: Math.min(Math.max(left, minLeft), maxLeft),
+          top: Math.min(Math.max(top, minTop), maxTop)
+        };
+      };
 
       btn.addEventListener('pointerdown', (e) => {
-        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
+        const rect = btn.getBoundingClientRect();
         isPointerDown = true;
-        hasDragged = false;
+        hasMoved = false;
         startX = e.clientX;
         startY = e.clientY;
-        const rect = btn.getBoundingClientRect();
-        startLeft = rect.left;
-        startTop = rect.top;
+        originLeft = rect.left;
+        originTop = rect.top;
         btn.setPointerCapture(e.pointerId);
       });
 
@@ -5384,1160 +4898,1119 @@
         const dx = e.clientX - startX;
         const dy = e.clientY - startY;
 
-        if (!hasDragged && Math.hypot(dx, dy) >= DRAG_THRESHOLD) {
-          hasDragged = true;
+        if (!hasMoved && Math.hypot(dx, dy) > dragThreshold) {
+          hasMoved = true;
           btn.classList.add('is-dragging');
-          btn.style.left = `${startLeft}px`;
-          btn.style.top = `${startTop}px`;
           btn.style.right = 'auto';
           btn.style.bottom = 'auto';
           btn.style.transform = 'none';
+          btn.style.left = `${originLeft}px`;
+          btn.style.top = `${originTop}px`;
         }
 
-        if (hasDragged) {
-          const rect = btn.getBoundingClientRect();
-          const btnW = rect.width || 58;
-          const btnH = rect.height || 58;
-          const margin = 8;
-          const waBarH = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--wa-bar-height'), 10) || 36;
-          const minTop = waBarH + margin;
-          const maxLeft = Math.max(margin, window.innerWidth - btnW - margin);
-          const maxTop = Math.max(minTop, window.innerHeight - btnH - margin);
-
-          const clampedLeft = Math.min(Math.max(startLeft + dx, margin), maxLeft);
-          const clampedTop = Math.min(Math.max(startTop + dy, minTop), maxTop);
-
-          btn.style.left = `${clampedLeft}px`;
-          btn.style.top = `${clampedTop}px`;
+        if (hasMoved) {
+          const clamped = clampPosition(originLeft + dx, originTop + dy);
+          btn.style.left = `${clamped.left}px`;
+          btn.style.top = `${clamped.top}px`;
         }
       });
 
-      const endDrag = (e) => {
+      const finishPointer = (e) => {
         if (!isPointerDown) return;
         isPointerDown = false;
         if (btn.hasPointerCapture && btn.hasPointerCapture(e.pointerId)) {
           btn.releasePointerCapture(e.pointerId);
         }
-        if (hasDragged) {
+        if (hasMoved) {
           btn.classList.remove('is-dragging');
-          suppressNextClick = true;
-          setTimeout(() => { suppressNextClick = false; }, 120);
+          setTimeout(() => {
+            hasMoved = false;
+          }, 0);
         }
-        hasDragged = false;
       };
 
-      btn.addEventListener('pointerup', endDrag);
-      btn.addEventListener('pointercancel', endDrag);
+      btn.addEventListener('pointerup', finishPointer);
+      btn.addEventListener('pointercancel', finishPointer);
 
       btn.addEventListener('click', (e) => {
-        if (suppressNextClick) {
+        if (hasMoved) {
           e.preventDefault();
           e.stopPropagation();
         }
       });
-    }
 
-    function initHeroVideoAutoplay() {
-      const vid = document.getElementById('heroBgVideo');
-      if (!vid) return;
-      vid.muted = true;
-      vid.defaultMuted = true;
-      vid.playsInline = true;
-      vid.loop = true;
-
-      const tryPlay = () => {
-        const p = vid.play();
-        if (p && typeof p.catch === 'function') {
-          p.catch(() => {});
-        }
-      };
-
-      tryPlay();
-      vid.addEventListener('loadedmetadata', tryPlay, { once: true });
-      vid.addEventListener('canplay', tryPlay, { once: true });
-
-      const unlockOnce = () => {
-        tryPlay();
-        document.removeEventListener('touchstart', unlockOnce);
-        document.removeEventListener('click', unlockOnce);
-      };
-      document.addEventListener('touchstart', unlockOnce, { passive: true });
-      document.addEventListener('click', unlockOnce, { passive: true });
-    }
-
-    function isPastEvent(item) {
-      if (!item || !item.date) return false;
-      if (item.isArchiveEvent) return true;
-      const today = new Date();
-      const todayStr = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
-      return item.date < todayStr;
-    }
-
-    function getLowestPrice(zones) {
-      if (!zones) return null;
-      const prices = Object.values(zones)
-        .filter(z => !z.soldOut && typeof z.price === 'number')
-        .map(z => z.price);
-      if (!prices.length) return null;
-      return Math.min(...prices);
-    }
-
-    function hasAnySoldOutZone(zones) {
-      if (!zones) return false;
-      return Object.values(zones).some(z => Boolean(z.soldOut));
-    }
-
-    function getEventStatusBadgeText(item, isPast) {
-      if (isPast) {
-        return currentLang === 'es' ? 'Evento pasado' : 'Past event';
-      }
-      if (item.isPrivate) {
-        return currentLang === 'es' ? 'Evento privado' : 'Private event';
-      }
-      if (hasAnySoldOutZone(item.zones)) {
-        return currentLang === 'es' ? '¡Pocos lugares!' : 'Few seats left!';
-      }
-      return currentLang === 'es' ? 'Boletos disponibles' : 'Tickets available';
-    }
-
-    function applyTranslations() {
-      document.querySelectorAll('.i18n').forEach(el => {
-        const text = el.getAttribute(`data-${currentLang}`);
-        if (text !== null) el.textContent = text;
-      });
-      document.querySelectorAll('.i18n-html').forEach(el => {
-        const html = el.getAttribute(`data-${currentLang}`);
-        if (html !== null) el.innerHTML = html;
-      });
-      document.getElementById('btnLangToggle').textContent = currentLang === 'es' ? 'EN' : 'ES';
-      updateWhatsAppLinks();
-      syncCloseBtnVisualState();
-    }
-
-    function toggleLanguage() {
-      currentLang = currentLang === 'es' ? 'en' : 'es';
-      applyTranslations();
-      renderEvents();
-      if (currentStandaloneSlug) {
-        const item = eventosData.find(e => e.slug === currentStandaloneSlug);
-        if (item) {
-          populateStandaloneEvent(item);
-          if (activeMapItem && activeMapItem.slug === item.slug) {
-            renderInteractiveVenueMap(item);
-            if (activeHoveredZone) {
-              updateZoneInspector(item, activeHoveredZone);
-            } else {
-              resetZoneInspector(item);
-            }
+      window.addEventListener('resize', () => {
+        if (btn.style.left && btn.style.top) {
+          const currentLeft = parseFloat(btn.style.left);
+          const currentTop = parseFloat(btn.style.top);
+          if (!Number.isNaN(currentLeft) && !Number.isNaN(currentTop)) {
+            const clamped = clampPosition(currentLeft, currentTop);
+            btn.style.left = `${clamped.left}px`;
+            btn.style.top = `${clamped.top}px`;
           }
         }
-      }
-    }
-
-    function toggleTheme() {
-      document.body.classList.toggle('light-mode');
-      const isLight = document.body.classList.contains('light-mode');
-      const icon = document.getElementById('themeIcon');
-      if (icon) icon.className = isLight ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
-      const logoText = document.getElementById('logoText');
-      if (logoText) logoText.setAttribute('fill', isLight ? '#141418' : '#f5f5f7');
-    }
-
-    function scrollToEvents() {
-      const target = document.getElementById('controlsSection');
-      if (target) target.scrollIntoView({ behavior: 'smooth' });
-    }
-
-    function setViewMode(mode) {
-      currentViewMode = mode;
-      pastEventsExpanded = false;
-      document.getElementById('btnList').classList.toggle('active', mode === 'list');
-      document.getElementById('btnSlideshow').classList.toggle('active', mode === 'slideshow');
-      renderEvents();
-    }
-
-    function filterCity(city, btnElement) {
-      currentCityFilter = city;
-      pastEventsExpanded = false;
-      document.querySelectorAll('.city-btn').forEach(b => b.classList.remove('active'));
-      if (btnElement) btnElement.classList.add('active');
-      const dd = document.getElementById('citySelectDropdown');
-      if (dd) dd.value = city;
-      renderEvents();
-    }
-
-    function filterCityDropdown(city) {
-      currentCityFilter = city;
-      pastEventsExpanded = false;
-      document.querySelectorAll('.city-btn').forEach(b => {
-        const match = (city === 'all' && b.textContent.trim().toLowerCase().includes('todas')) ||
-                      b.textContent.trim().toLowerCase() === (cityLabels[city] || city).toLowerCase();
-        b.classList.toggle('active', match);
       });
-      renderEvents();
     }
 
-    function togglePastEventsExpanded() {
-      pastEventsExpanded = !pastEventsExpanded;
-      renderEvents();
+    function toggleFaqItem(triggerBtn) {
+      const item = triggerBtn.closest('.faq-item');
+      if (!item) return;
+      const isOpen = item.classList.toggle('open');
+      triggerBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
     }
 
-    function updatePastEventsToggleButton(totalPastCount) {
-      const wrap = document.getElementById('pastEventsToggleWrap');
-      const textEl = document.getElementById('pastEventsToggleText');
-      const iconEl = document.getElementById('pastEventsToggleIcon');
-      if (!wrap || !textEl || !iconEl) return;
+    function renderModalFaqs() {
+      const container = document.getElementById('stFaqAccordion');
+      if (!container) return;
 
-      if (totalPastCount <= PAST_EVENTS_LIMIT) {
-        wrap.style.display = 'none';
+      const topBarHref = document.getElementById('whatsappTopBar')?.href || 'https://wa.me/529842408513';
+
+      const faqs = currentLang === 'es' ? [
+        {
+          q: '¿Elijo mi butaca?',
+          a: 'Los asistentes pueden elegir cualquier lugar dentro de la zona marcada en tu boleto, respetando el orden de llegada. Te recomendamos llegar con anticipación para elegir el mejor lugar disponible dentro de tu sección.'
+        },
+        {
+          q: '¿Cómo recibo mis boletos?',
+          a: 'Una vez confirmado tu pago, recibirás tus boletos oficiales de Eventbrite con código QR en tu correo electrónico. Solo muéstralos desde tu celular en la entrada; no necesitas imprimir nada.'
+        },
+        {
+          q: '¿Qué incluye el cargo por servicio?',
+          a: `Es un porcentaje aplicado en boletera que cubre la plataforma de venta, el procesamiento del pago y la emisión digital de tus boletos. Puedes evitar este cargo comprando directamente por nuestro WhatsApp <a href="${topBarHref}" target="_blank" rel="noopener" class="faq-wa-inline-link">984 240 8513</a>.`
+        },
+        {
+          q: '¿A qué hora abren las puertas?',
+          a: 'Las puertas abren 20 minutos antes de que inicie la función.'
+        }
+      ] : [
+        {
+          q: 'Do I choose my exact seat?',
+          a: 'Seating is first-come, first-served within the zone you selected when purchasing your ticket. We recommend arriving early to get the best spot available in your section.'
+        },
+        {
+          q: 'How do I receive my tickets?',
+          a: 'Once your payment is confirmed, your official Eventbrite tickets with a QR code will be sent to your email. Simply show them on your phone at the entrance—no printing required.'
+        },
+        {
+          q: 'What does the service fee cover?',
+          a: `It is a ticketing platform percentage that covers the sales platform, payment processing, and digital ticket delivery. You can save this fee by buying directly on our WhatsApp <a href="${topBarHref}" target="_blank" rel="noopener" class="faq-wa-inline-link">984 240 8513</a>.`
+        },
+        {
+          q: 'What time do doors open?',
+          a: 'Doors open 20 minutes before the show begins.'
+        }
+      ];
+
+      container.innerHTML = faqs.map((faq, idx) => `
+        <div class="faq-item${idx === 0 ? ' open' : ''}">
+          <button type="button" class="faq-trigger" aria-expanded="${idx === 0 ? 'true' : 'false'}" onclick="toggleFaqItem(this)">
+            <span class="faq-question-text">${faq.q}</span>
+            <span class="faq-toggle-btn" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer-panel">${faq.a}</div>
+        </div>
+      `).join('');
+    }
+
+    function getZoneDisplayData(item, zoneKey) {
+      const fallbackDesc = defaultZoneDescriptions[zoneKey] || { descEs: '', descEn: '' };
+      const z = item.zones?.[zoneKey] || { labelEs: zoneKey, labelEn: zoneKey, price: 0, soldOut: false };
+      const label = currentLang === 'es' ? z.labelEs : z.labelEn;
+      const desc = currentLang === 'es' ? (z.descEs || fallbackDesc.descEs) : (z.descEn || fallbackDesc.descEn);
+      const soldOutText = currentLang === 'es' ? 'Agotado' : 'Sold Out';
+      const origNum = Number(z.price) || 0;
+      const isPromo = hasCdmxPromo(item) && !z.soldOut && !z.noPromo;
+      const finalNum = isPromo ? getEffectivePrice(item, origNum, z) : origNum;
+
+      const priceText = z.soldOut
+        ? `$${finalNum.toLocaleString('es-MX')} MXN (${soldOutText})`
+        : (isPromo
+            ? `$${finalNum.toLocaleString('es-MX')} MXN (antes $${origNum.toLocaleString('es-MX')} • -$${CDMX_DISCOUNT_MXN} promo)`
+            : `$${finalNum.toLocaleString('es-MX')} MXN`);
+
+      return { ...z, label, desc, soldOutText, priceText, origNum, finalNum, isPromo };
+    }
+
+    function updateZoneInspector(item, zoneKey) {
+      if (!item || activeHoveredZone === zoneKey) return;
+      activeHoveredZone = zoneKey;
+
+      const nameEl = document.getElementById('stZoneInspectorName');
+      const priceEl = document.getElementById('stZoneInspectorPrice');
+      const descEl = document.getElementById('stZoneInspectorDesc');
+      const mapBox = document.getElementById('stInteractiveMapBox');
+      const pricesBox = document.getElementById('stPricesContent');
+
+      if (pricesBox) {
+        pricesBox.querySelectorAll('.price-zone-pill.active-zone').forEach(p => p.classList.remove('active-zone'));
+      }
+      if (mapBox) {
+        mapBox.querySelectorAll('.map-zone.highlighted, .map-zone.dimmed').forEach(z => z.classList.remove('highlighted', 'dimmed'));
+      }
+
+      if (!zoneKey) {
+        nameEl.textContent = currentLang === 'es' ? 'Selecciona o pasa el cursor sobre una zona o precio' : 'Select or hover over a zone or price';
+        priceEl.innerHTML = '';
+        priceEl.classList.remove('soldout');
+        if (descEl) descEl.textContent = '';
+        actualizarBotonWhatsApp(item.whatsappKey, { mode: 'event', eventItem: item, zoneKey: null });
         return;
       }
 
-      wrap.style.display = 'flex';
-      const remaining = totalPastCount - PAST_EVENTS_LIMIT;
-      if (pastEventsExpanded) {
-        textEl.textContent = currentLang === 'es'
-          ? 'Ver menos eventos pasados'
-          : 'Show fewer past events';
-        iconEl.className = 'fa-solid fa-chevron-up';
+      const data = getZoneDisplayData(item, zoneKey);
+      nameEl.textContent = data.label;
+      priceEl.classList.toggle('soldout', Boolean(data.soldOut));
+
+      if (data.soldOut) {
+        priceEl.textContent = `$${data.finalNum.toLocaleString('es-MX')} MXN • ${data.soldOutText}`;
+      } else if (data.isPromo) {
+        priceEl.innerHTML = `
+          <span class="cdmx-old-price-strike">$${data.origNum.toLocaleString('es-MX')}</span>
+          <span>$${data.finalNum.toLocaleString('es-MX')} MXN</span>
+          <span class="cdmx-promo-pill">-$${CDMX_DISCOUNT_MXN} promo</span>
+        `;
       } else {
-        textEl.textContent = currentLang === 'es'
-          ? `Ver más eventos pasados (${remaining})`
-          : `Show more past events (${remaining})`;
-        iconEl.className = 'fa-solid fa-chevron-down';
-      }
-    }
-
-    function renderEvents() {
-      const container = document.getElementById('eventsContainer');
-      const pastSection = document.getElementById('pastEventsSection');
-      const pastContainer = document.getElementById('pastEventsContainer');
-      if (!container) return;
-
-      container.className = `events-wrapper mode-${currentViewMode}`;
-      if (pastContainer) {
-        pastContainer.className = `events-wrapper mode-${currentViewMode} past-events-grid`;
+        priceEl.textContent = `$${data.finalNum.toLocaleString('es-MX')} MXN`;
       }
 
-      const filtered = currentCityFilter === 'all'
-        ? eventosData
-        : eventosData.filter(e => e.cityKey === currentCityFilter);
+      if (descEl) descEl.textContent = data.desc || '';
 
-      const upcomingList = filtered.filter(e => !isPastEvent(e));
-      const pastList = filtered.filter(e => isPastEvent(e));
+      if (pricesBox) {
+        const activePill = pricesBox.querySelector(`.price-zone-pill[data-zone="${zoneKey}"]`);
+        if (activePill) activePill.classList.add('active-zone');
+      }
 
-      container.innerHTML = '';
-
-      if (upcomingList.length === 0) {
-        const cityLabel = currentCityFilter === 'all' ? '' : ` en ${cityLabels[currentCityFilter] || currentCityFilter}`;
-        const msgEs = `Próximamente anunciaremos nuevas fechas${cityLabel}. ¡Mantente atento!`;
-        const msgEn = `New dates${cityLabel ? ` in ${cityLabels[currentCityFilter] || currentCityFilter}` : ''} will be announced soon. Stay tuned!`;
-        container.innerHTML = `
-          <div class="no-events-msg">
-            <i class="fa-solid fa-calendar-xmark"></i>
-            <div>${currentLang === 'es' ? msgEs : msgEn}</div>
-          </div>`;
-      } else {
-        upcomingList.forEach(item => {
-          container.appendChild(createEventCardElement(item, false));
+      const mapTargetZone = (zoneKey === 'generalDoble' || zoneKey === 'preventaGeneral') ? 'general' : zoneKey;
+      if (mapBox) {
+        mapBox.querySelectorAll('.map-zone').forEach(z => {
+          if (z.getAttribute('data-zone') === mapTargetZone) {
+            z.classList.add('highlighted');
+          } else {
+            z.classList.add('dimmed');
+          }
         });
       }
 
-      if (pastSection && pastContainer) {
-        pastContainer.innerHTML = '';
-        if (pastList.length > 0) {
-          pastSection.style.display = 'block';
-          const visiblePastList = pastEventsExpanded
-            ? pastList
-            : pastList.slice(0, PAST_EVENTS_LIMIT);
-          visiblePastList.forEach(item => {
-            pastContainer.appendChild(createEventCardElement(item, true));
-          });
-          updatePastEventsToggleButton(pastList.length);
-        } else {
-          pastSection.style.display = 'none';
-          updatePastEventsToggleButton(0);
-        }
-      }
+      actualizarBotonWhatsApp(item.whatsappKey, { mode: 'event', eventItem: item, zoneKey });
     }
 
-    function createEventCardElement(item, isPast) {
-      const card = document.createElement('div');
-      card.className = `event-card${isPast ? ' is-past-event' : ''}`;
-      card.onclick = () => openStandaloneEvent(item.slug);
-
-      const title = currentLang === 'es' ? item.titleEs : item.titleEn;
-      const monthLabel = currentLang === 'es' ? item.monthEs : item.monthEn;
-      const weekdayLabel = currentLang === 'es' ? item.weekdayEs : item.weekdayEn;
-      const cityDisplay = cityLabels[item.cityKey] || item.cityName;
-
-      const rawLowest = getLowestPrice(item.zones);
-      const lowest = rawLowest !== null ? getEffectivePrice(item, rawLowest) : null;
-      const hasPromo = hasCdmxPromo(item);
-      const has2x1 = Boolean(item.hasGeneral2x1);
-
-      const buyLabel = isPast
-        ? (currentLang === 'es' ? 'Ver detalle' : 'View details')
-        : (item.isPrivate
-            ? (currentLang === 'es' ? 'Ver info' : 'View info')
-            : (currentLang === 'es' ? 'Conseguir boletos' : 'Get tickets'));
-
-      const statusBadgeHtml = isPast
-        ? `<span class="past-status-badge"><i class="fa-solid fa-clock-rotate-left"></i> ${currentLang === 'es' ? 'Finalizado' : 'Completed'}</span>`
-        : (item.isPrivate
-            ? `<span class="cl-private-pill"><i class="fa-solid fa-lock"></i> ${currentLang === 'es' ? 'Privado' : 'Private'}</span>`
-            : (has2x1
-                ? `<span class="cl-list-promo-pill"><i class="fa-solid fa-ticket"></i> 2x1</span>`
-                : ''));
-
-      const priceHtml = isPast
-        ? `<span class="cl-price-from">${item.year || ''}</span><span class="cl-price-amount" style="font-size: 13px; color: var(--text-muted);">${currentLang === 'es' ? 'Función pasada' : 'Past event'}</span>`
-        : (item.isPrivate
-            ? `<span class="cl-price-from">${currentLang === 'es' ? 'Acceso' : 'Access'}</span><span class="cl-price-amount" style="font-size: 13px; color: var(--text-muted);">${currentLang === 'es' ? 'Evento privado' : 'Private event'}</span>`
-            : (lowest !== null
-                ? `<span class="cl-price-from">${currentLang === 'es' ? 'Desde' : 'From'}</span>
-                   <span class="cl-price-amount">${hasPromo ? `<span class="cdmx-old-price-strike">$${rawLowest}</span> ` : ''}$${lowest} MXN</span>
-                   <span class="cl-price-fee-note">${currentLang === 'es' ? '+ cargo por servicio' : '+ service fee'}</span>`
-                : `<span class="cl-price-from">${currentLang === 'es' ? 'Taquilla' : 'Box office'}</span><span class="cl-price-amount">${currentLang === 'es' ? 'Consultar' : 'Inquire'}</span>`));
-
-      const promoTagHtml = (!isPast && !item.isPrivate && has2x1)
-        ? `<span class="btn-buy-promo-tag">2x1</span>`
-        : '';
-
-      if (currentViewMode === 'slideshow') {
-        card.innerHTML = `
-          <div class="cl-card-top-media">
-            <div class="card-banner" style="background-image: url('${item.image}');"></div>
-            <span class="card-city-badge">${cityDisplay}</span>
-            <div class="cl-date-col">
-              <span class="cl-day-num${item.isRange ? ' is-range' : ''}">${item.dayNum}</span>
-              <span class="cl-month-label">${monthLabel}</span>
-              <span class="cl-weekday-label">${weekdayLabel}</span>
-              ${item.year ? `<span class="cl-year-label">${item.year}</span>` : ''}
-            </div>
-            <div class="cl-flyer-bottom-strip">
-              <span class="cl-flyer-time-chip"><i class="fa-regular fa-clock"></i> ${item.time}</span>
-              ${statusBadgeHtml}
-            </div>
-          </div>
-          <div class="card-body">
-            <div class="info-col">
-              <h3 class="card-title">${title}</h3>
-              <div class="cl-venue-line"><i class="fa-solid fa-location-dot"></i> <span>${item.venueName || item.venue}</span></div>
-            </div>
-            <div class="cl-price-cta-col">
-              <div class="cl-price-box">${priceHtml}</div>
-              <button type="button" class="btn-buy" onclick="event.stopPropagation(); openStandaloneEvent('${item.slug}');">${buyLabel}${promoTagHtml}</button>
-            </div>
-          </div>
-        `;
-      } else {
-        card.innerHTML = `
-          <div class="cl-date-col">
-            <span class="cl-day-num${item.isRange ? ' is-range' : ''}">${item.dayNum}</span>
-            <span class="cl-month-label">${monthLabel}</span>
-            <span class="cl-weekday-label">${weekdayLabel}</span>
-            ${item.year ? `<span class="cl-year-label">${item.year}</span>` : ''}
-          </div>
-          <div class="card-banner" style="background-image: url('${item.image}');">
-            <span class="card-city-badge">${cityDisplay}</span>
-          </div>
-          <div class="card-body">
-            <div class="info-col">
-              <h3 class="card-title">${title}</h3>
-              <div class="cl-venue-line"><i class="fa-solid fa-location-dot"></i> <span>${item.venueName || item.venue}</span></div>
-              <div class="cl-meta-pills">
-                <span class="cl-time-ticket"><i class="fa-regular fa-clock"></i> ${item.time}</span>
-                ${statusBadgeHtml}
-              </div>
-            </div>
-            <div class="cl-price-cta-col">
-              <div class="cl-price-box">${priceHtml}</div>
-              <button type="button" class="btn-buy" onclick="event.stopPropagation(); openStandaloneEvent('${item.slug}');">${buyLabel}${promoTagHtml}</button>
-            </div>
-          </div>
-        `;
-      }
-
-      return card;
-    }
-
-    function openStandaloneEvent(slug, explicitCityKey = null) {
-      const item = eventosData.find(e => e.slug === slug);
-      if (!item) return;
-
-      captureReturnOrigin(explicitCityKey);
-
-      currentStandaloneSlug = slug;
-      currentWaContext = { mode: 'event', eventItem: item, zoneKey: null, sectionKey: null };
-      updateWhatsAppLinks();
-      resetCloseBtnCycle();
-
-      document.querySelector('.main-home-section').style.display = 'none';
-      document.getElementById('socialMediaView').style.display = 'none';
-      document.getElementById('thanksModalView').style.display = 'none';
-      document.getElementById('paymentModalView').style.display = 'none';
-      document.getElementById('standaloneEventView').style.display = 'block';
-
-      document.body.classList.add('standalone-active', 'event-modal-open');
-      syncMobileFitWidgetClass(item);
-      setStickyBarHidden(false);
-
-      populateStandaloneEvent(item);
-      renderInteractiveVenueMap(item);
-      loadStandaloneEventbriteWidget(item);
-
-      programScrollCooldown = true;
-      clearTimeout(programScrollFallbackTimer);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      programScrollFallbackTimer = setTimeout(() => {
-        lastMobileScrollY = window.scrollY || window.pageYOffset || 0;
-        programScrollCooldown = false;
-      }, 900);
-    }
-
-    function openPaymentModalView(item, explicitCityKey = null) {
-      captureReturnOrigin(explicitCityKey);
-      currentStandaloneSlug = item ? item.slug : null;
-      currentWaContext = { mode: 'event', eventItem: item || null, zoneKey: null, sectionKey: null };
-      updateWhatsAppLinks();
-      resetCloseBtnCycle();
-
-      document.querySelector('.main-home-section').style.display = 'none';
-      document.getElementById('standaloneEventView').style.display = 'none';
-      document.getElementById('socialMediaView').style.display = 'none';
-      document.getElementById('thanksModalView').style.display = 'none';
-      document.getElementById('paymentModalView').style.display = 'block';
-
-      document.body.classList.add('standalone-active');
-      document.body.classList.remove('event-modal-open');
-      syncMobileFitWidgetClass(item);
-      setStickyBarHidden(false);
-
-      if (item && item.ebEventId) {
-        loadEventbriteWidgetInto('paymentEbWidgetWrapper', item.ebEventId, item.ebHeight || 740);
-      }
-
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function openSocialMediaView() {
-      captureReturnOrigin();
-      currentStandaloneSlug = null;
-      currentWaContext = { mode: 'home', eventItem: null, zoneKey: null, sectionKey: null };
-      updateWhatsAppLinks();
-
-      document.querySelector('.main-home-section').style.display = 'none';
-      document.getElementById('standaloneEventView').style.display = 'none';
-      document.getElementById('thanksModalView').style.display = 'none';
-      document.getElementById('paymentModalView').style.display = 'none';
-      document.getElementById('socialMediaView').style.display = 'block';
-
-      document.body.classList.add('standalone-active');
-      document.body.classList.remove('event-modal-open', 'mobile-fit-widget-city');
-      document.documentElement.style.removeProperty('--fit-widget-h');
-      setStickyBarHidden(false);
-
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function openThanksView() {
-      captureReturnOrigin();
-      currentStandaloneSlug = null;
-      currentWaContext = { mode: 'home', eventItem: null, zoneKey: null, sectionKey: null };
-      updateWhatsAppLinks();
-
-      document.querySelector('.main-home-section').style.display = 'none';
-      document.getElementById('standaloneEventView').style.display = 'none';
-      document.getElementById('socialMediaView').style.display = 'none';
-      document.getElementById('paymentModalView').style.display = 'none';
-      document.getElementById('thanksModalView').style.display = 'block';
-
-      document.body.classList.add('standalone-active');
-      document.body.classList.remove('event-modal-open', 'mobile-fit-widget-city');
-      document.documentElement.style.removeProperty('--fit-widget-h');
-      setStickyBarHidden(false);
-
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function closeStandaloneView() {
-      clearTimeout(programScrollFallbackTimer);
-      programScrollCooldown = false;
-      resetCloseBtnCycle();
-
-      pauseInactiveModalVideos(-1);
-      document.querySelectorAll('#modalSlideshowContainer video').forEach(v => v.pause());
-
-      currentStandaloneSlug = null;
-      activeMapItem = null;
-      activeHoveredZone = null;
-      currentWaContext = { mode: 'home', eventItem: null, zoneKey: null, sectionKey: null };
-      updateWhatsAppLinks();
-
-      document.getElementById('standaloneEventView').style.display = 'none';
-      document.getElementById('socialMediaView').style.display = 'none';
-      document.getElementById('thanksModalView').style.display = 'none';
-      document.getElementById('paymentModalView').style.display = 'none';
-      document.querySelector('.main-home-section').style.display = 'block';
-
-      document.body.classList.remove('standalone-active', 'event-modal-open', 'mobile-fit-widget-city');
-      document.documentElement.style.removeProperty('--fit-widget-h');
-      setStickyBarHidden(false);
-
-      if (modalReturnOrigin && modalReturnOrigin.type === 'city' && modalReturnOrigin.cityKey && modalReturnOrigin.cityKey !== 'all') {
-        const targetCity = modalReturnOrigin.cityKey;
-        const matchingBtn = Array.from(document.querySelectorAll('.city-btn')).find(
-          b => b.textContent.trim().toLowerCase() === (cityLabels[targetCity] || targetCity).toLowerCase()
-        );
-        filterCity(targetCity, matchingBtn || null);
-        if (window.location.hash && window.location.hash.replace('#', '').toLowerCase() !== targetCity) {
-          history.replaceState(null, '', `#${targetCity}`);
-        }
-        const controlsEl = document.getElementById('controlsSection');
-        if (controlsEl) {
-          controlsEl.scrollIntoView({ behavior: 'smooth' });
-        }
-      } else {
-        filterCity('all', document.querySelector('.city-btn'));
-        if (window.location.hash) {
-          history.replaceState(null, '', window.location.pathname + window.location.search);
-        }
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-    }
-
-    function populateStandaloneEvent(item) {
-      const isPast = isPastEvent(item);
-      const cityDisplay = cityLabels[item.cityKey] || item.cityName;
-
-      document.getElementById('stBadgeCity').textContent = cityDisplay;
-      document.getElementById('stTitle').textContent = currentLang === 'es' ? item.titleEs : item.titleEn;
-      document.getElementById('stDates').textContent = currentLang === 'es' ? item.datesEs : item.datesEn;
-      document.getElementById('stTime').textContent = item.time;
-
-      const venueEl = document.getElementById('stVenue');
-      if (item.mapsUrl) {
-        venueEl.innerHTML = `<a href="${item.mapsUrl}" target="_blank" rel="noopener">${item.venue} <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 10px;"></i></a>`;
-      } else {
-        venueEl.textContent = item.venue;
-      }
-
-      const urgencyBadge = document.getElementById('stUrgencyBadge');
-      urgencyBadge.classList.toggle('is-completed', isPast);
-      urgencyBadge.innerHTML = isPast
-        ? `<i class="fa-solid fa-clock-rotate-left" style="margin-right: 4px;"></i> ${currentLang === 'es' ? 'Evento pasado' : 'Past event'}`
-        : `<i class="fa-solid fa-fire" style="margin-right: 4px;"></i> ${currentLang === 'es' ? 'Pocos lugares' : 'Limited seats'}`;
-
-      const couponTag = document.getElementById('stCouponFloatingTag');
-      const couponText = document.getElementById('stCouponFloatingText');
-      if (couponTag && couponText) {
-        if (!isPast && hasCdmxPromo(item)) {
-          couponText.innerHTML = currentLang === 'es'
-            ? `Cupón <strong>-${CDMX_DISCOUNT_MXN} MXN</strong> en carrito`
-            : `<strong>-${CDMX_DISCOUNT_MXN} MXN</strong> coupon at checkout`;
-          couponTag.style.display = 'inline-flex';
-        } else {
-          couponTag.style.display = 'none';
-        }
-      }
-
-      currentModalSlides = buildModalSlidesForEvent(item);
-      currentModalSlideIndex = 0;
-      renderModalSlideshow();
-
-      const intro = programIntros[item.programKey] || programIntros.mj;
-      document.getElementById('stReview').textContent = currentLang === 'es' ? intro.reviewEs : intro.reviewEn;
-
-      const vCfg = venuesConfig[item.cityKey] || venuesConfig.cancun;
-      const extraInfoEl = document.getElementById('stVenueExtraInfo');
-      if (extraInfoEl) {
-        extraInfoEl.innerHTML = `
-          <div class="eb-highlights-grid">
-            <div class="venue-extra-row"><i class="fa-solid fa-square-parking"></i> <div>${currentLang === 'es' ? 'Estacionamiento' : 'Parking'}: <span>${vCfg.estacionamiento}</span></div></div>
-            <div class="venue-extra-row"><i class="fa-solid fa-wheelchair"></i> <div>${currentLang === 'es' ? 'Accesibilidad' : 'Accessibility'}: <span>${vCfg.accesibilidad}</span></div></div>
-            <div class="venue-extra-row"><i class="fa-solid fa-users"></i> <div>${currentLang === 'es' ? 'Público' : 'Audience'}: <span>${vCfg.todoPublico}</span></div></div>
-          </div>
-          <div class="venue-epilepsy-warning">
-            <i class="fa-solid fa-circle-exclamation"></i>
-            ${currentLang === 'es'
-              ? '<strong>Aviso de iluminación:</strong> El espectáculo puede incluir luces estroboscópicas o cambios rápidos de iluminación. Si eres sensible o padeces epilepsia fotosensible, toma precauciones.'
-              : '<strong>Lighting notice:</strong> The show may feature strobe lighting or rapid light changes. If you are sensitive or have photosensitive epilepsy, please take precautions.'}
-          </div>
-        `;
-      }
-
-      const setlistUl = document.getElementById('stSetlistButtons');
-      const songs = setlistsByProgram[item.programKey] || setlistsByProgram.mj;
-      setlistUl.innerHTML = '';
-      songs.forEach((song, idx) => {
-        const li = document.createElement('li');
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'setlist-song-box';
-        btn.innerHTML = `
-          <span class="setlist-song-num">${idx + 1}</span>
-          <span class="setlist-song-title">${song}</span>
-          <i class="fa-solid fa-music setlist-song-note-icon"></i>
-        `;
-        btn.onclick = () => {
-          setlistUl.querySelectorAll('.setlist-song-box').forEach(b => b.classList.remove('is-selected'));
-          btn.classList.add('is-selected');
-        };
-        li.appendChild(btn);
-        setlistUl.appendChild(li);
-      });
-
-      const isHomeroArtist = item.artist && item.artist.toLowerCase().includes('homero');
-      const profile = isHomeroArtist ? artistProfiles.homero : artistProfiles.rodrigo;
-
-      document.getElementById('stArtist').textContent = profile.name;
-      const avatarCircle = document.getElementById('stArtistAvatarCircle');
-      if (avatarCircle) {
-        if (profile.hasPhoto) {
-          avatarCircle.innerHTML = `<img src="${PIANIST_PHOTO_URL}" alt="${profile.name}" class="artist-avatar-img">`;
-        } else {
-          avatarCircle.innerHTML = `<i class="fa-solid fa-user-tie"></i>`;
-        }
-      }
-
-      const roleSubEl = document.getElementById('stArtistRoleSub');
-      if (roleSubEl) {
-        const tributesHeadingText = currentLang === 'es'
-          ? 'Tributos que interpreta:'
-          : 'Tributes performed:';
-        const tributeItemsHtml = profile.tributes
-          .map(t => `<li><i class="fa-solid fa-circle"></i><span>${t}</span></li>`)
-          .join('');
-        roleSubEl.innerHTML = `
-          <div>${currentLang === 'es' ? profile.roleEs : profile.roleEn}</div>
-          <div class="artist-tributes-list-wrap">
-            <div class="artist-tributes-heading">${tributesHeadingText}</div>
-            <ul class="artist-tributes-ul">${tributeItemsHtml}</ul>
-          </div>
-        `;
-      }
-
-      const bioListEl = document.getElementById('stArtistBioList');
-      if (bioListEl) {
-        const bullets = currentLang === 'es' ? profile.bulletsEs : profile.bulletsEn;
-        bioListEl.innerHTML = bullets.map(b => `
-          <div class="artist-bio-item">
-            <i class="fa-solid fa-check"></i>
-            <span>${b}</span>
-          </div>
-        `).join('');
-      }
-
-      const faqEl = document.getElementById('stFaqAccordion');
-      const faqs = currentLang === 'es' ? [
-        { q: '¿Cuánto dura el concierto?', a: 'La función tiene una duración aproximada de 60 minutos.' },
-        { q: '¿Cómo se asignan los lugares?', a: 'Los lugares dentro de tu zona comprada se eligen por orden de llegada el día del evento, se les pide a los asistentes no dejar espacios.' },
-        { q: '¿Puedo comprar boletos sin cargo por servicio?', a: `Sí, escríbenos directamente por <a href="${getWhatsAppHref()}" target="_blank" rel="noopener" class="faq-wa-inline-link">WhatsApp</a> para atención personalizada.` }
-      ] : [
-        { q: 'How long is the concert?', a: 'The performance lasts approximately 60 minutes.' },
-        { q: 'How are seats assigned?', a: 'Seating within your purchased zone are chosen on a first-come, first-served basis on the day of the event; attendees are asked not to leave any gaps.' },
-        { q: 'Can I buy tickets with zero service fees?', a: `Yes, message us directly on <a href="${getWhatsAppHref()}" target="_blank" rel="noopener" class="faq-wa-inline-link">WhatsApp</a> for direct assistance.` }
-      ];
-
-      faqEl.innerHTML = faqs.map((f, idx) => `
-        <div class="faq-item${idx === 0 ? ' open' : ''}">
-          <button type="button" class="faq-trigger" onclick="this.parentElement.classList.toggle('open')">
-            <span class="faq-question-text">${f.q}</span>
-            <span class="faq-toggle-btn">+</span>
-          </button>
-          <div class="faq-answer-panel">${f.a}</div>
-        </div>
-      `).join('');
-
-      goToInfoCardSlide(0);
-
-      const pricesWrapper = document.getElementById('stPricesBoxWrapper');
-      const pricesEl = document.getElementById('stPricesContent');
-      const mapNoteEl = document.getElementById('stMapNote');
-      const pricesPromoBadge = document.getElementById('stPricesPromoBadge');
-      const desktopSectionPromo = document.getElementById('stDesktopSectionPromo');
-
-      if (pricesPromoBadge) {
-        if (!isPast && hasCdmxPromo(item)) {
-          pricesPromoBadge.innerHTML = `<i class="fa-solid fa-tag"></i> ${currentLang === 'es' ? `-${CDMX_DISCOUNT_MXN} MXN con cupón` : `-${CDMX_DISCOUNT_MXN} MXN with coupon`}`;
-          pricesPromoBadge.style.display = 'inline-flex';
-        } else if (!isPast && item.hasGeneral2x1) {
-          pricesPromoBadge.innerHTML = `<i class="fa-solid fa-ticket"></i> ${currentLang === 'es' ? 'Promo 2x1 en General' : '2x1 Promo in General'}`;
-          pricesPromoBadge.style.display = 'inline-flex';
-        } else {
-          pricesPromoBadge.style.display = 'none';
-        }
-      }
-
-      if (desktopSectionPromo) {
-        if (!isPast && item.hasGeneral2x1) {
-          desktopSectionPromo.innerHTML = `<i class="fa-solid fa-ticket"></i> ${currentLang === 'es' ? 'PROMO 2X1 DISPONIBLE EN GENERAL' : '2X1 PROMO AVAILABLE IN GENERAL'}`;
-          desktopSectionPromo.style.display = 'inline-flex';
-        } else {
-          desktopSectionPromo.style.display = 'none';
-        }
-      }
-
-      if (item.zones && Object.keys(item.zones).length > 0) {
-        pricesWrapper.style.display = 'block';
-        pricesEl.innerHTML = '';
-        Object.entries(item.zones).forEach(([zKey, z]) => {
-          const pill = document.createElement('span');
-          pill.className = `price-zone-pill${z.soldOut ? ' is-soldout' : ''}`;
-          pill.setAttribute('data-zone', zKey);
-          const label = currentLang === 'es' ? z.labelEs : z.labelEn;
-          const effPrice = getEffectivePrice(item, z.price, z);
-          const showStrike = !isPast && hasCdmxPromo(item) && !z.soldOut && !z.noPromo;
-          const priceText = z.soldOut
-            ? `<span class="soldout-tag">${currentLang === 'es' ? 'Agotado' : 'Sold out'}</span>`
-            : `${showStrike ? `<span class="cdmx-old-price-strike">$${z.price}</span> ` : ''}$${effPrice} MXN`;
-          pill.innerHTML = `<span>${label}:</span> <strong>${priceText}</strong>`;
-          pill.onmouseenter = () => highlightZone(zKey);
-          pill.onmouseleave = () => clearZoneHighlight();
-          pill.onclick = () => {
-            currentWaContext.zoneKey = zKey;
-            updateWhatsAppLinks();
-            highlightZone(zKey);
-          };
-          pricesEl.appendChild(pill);
-        });
-      } else {
-        pricesWrapper.style.display = isPast ? 'none' : 'block';
-        pricesEl.innerHTML = `<span style="color: var(--text-muted);">${currentLang === 'es' ? 'Consulta disponibilidad y precios en el widget de boletos.' : 'Check availability and pricing in the ticket widget.'}</span>`;
-      }
-
-      mapNoteEl.innerHTML = currentLang === 'es' ? (item.mapNoteEs || '') : (item.mapNoteEn || '');
-
-      const rawLowest = getLowestPrice(item.zones);
-      const lowest = rawLowest !== null ? getEffectivePrice(item, rawLowest) : null;
-      const stickyPriceEl = document.getElementById('stStickyPriceLabel');
-      const sticky2x1El = document.getElementById('stSticky2x1Badge');
-      const stickyDateEl = document.getElementById('stStickyDateTime');
-      const stickyCtaText = document.getElementById('stStickyCtaText');
-      const desktopTitleText = document.getElementById('stDesktopSectionTitleText');
-
-      if (sticky2x1El) {
-        if (!isPast && !item.isPrivate && item.hasGeneral2x1) {
-          sticky2x1El.innerHTML = currentLang === 'es'
-            ? `<i class="fa-solid fa-ticket"></i> 2x1 General`
-            : `<i class="fa-solid fa-ticket"></i> 2x1 General`;
-          sticky2x1El.style.display = 'inline-flex';
-        } else {
-          sticky2x1El.style.display = 'none';
-        }
-      }
-
-      if (isPast) {
-        stickyPriceEl.innerHTML = currentLang === 'es' ? 'Evento finalizado' : 'Past event';
-        stickyCtaText.textContent = currentLang === 'es' ? 'Ver detalle' : 'View details';
-        if (desktopTitleText) desktopTitleText.textContent = currentLang === 'es' ? 'EVENTO FINALIZADO' : 'PAST EVENT';
-      } else if (item.isPrivate) {
-        stickyPriceEl.innerHTML = currentLang === 'es' ? 'Evento privado' : 'Private event';
-        stickyCtaText.textContent = currentLang === 'es' ? 'Más info' : 'More info';
-        if (desktopTitleText) desktopTitleText.textContent = currentLang === 'es' ? 'EVENTO PRIVADO' : 'PRIVATE EVENT';
-      } else {
-        const fromWord = currentLang === 'es' ? 'A partir de' : 'From';
-        const showStrikeSticky = hasCdmxPromo(item) && rawLowest !== null;
-        stickyPriceEl.innerHTML = lowest !== null
-          ? `${fromWord} ${showStrikeSticky ? `<span class="eb-sticky-old-price">$${rawLowest}</span> ` : ''}<span>$${lowest} MXN</span>`
-          : (currentLang === 'es' ? 'Boletos oficiales' : 'Official tickets');
-        stickyCtaText.textContent = currentLang === 'es' ? 'Conseguir boletos' : 'Get tickets';
-        if (desktopTitleText) desktopTitleText.textContent = currentLang === 'es' ? 'SELECCIONA TUS ENTRADAS' : 'SELECT YOUR TICKETS';
-      }
-
-      stickyDateEl.textContent = `${cityDisplay} • ${currentLang === 'es' ? item.dateEs : item.dateEn} • ${item.time}`;
-    }
-
-    function renderModalSlideshow() {
-      const container = document.getElementById('modalSlideshowContainer');
-      const dotsContainer = document.getElementById('modalSlideDots');
-      if (!container || !dotsContainer) return;
-
-      container.innerHTML = '';
-      dotsContainer.innerHTML = '';
-
-      currentModalSlides.forEach((slide, idx) => {
-        const div = document.createElement('div');
-        div.className = `modal-slide-item${idx === currentModalSlideIndex ? ' active' : ''}`;
-        div.setAttribute('data-slide-idx', String(idx));
-
-        if (slide.type === 'video') {
-          div.innerHTML = `
-            <video class="standalone-video-slide" controls playsinline preload="metadata" poster="${slide.poster || ''}">
-              <source src="${slide.src}" type="video/mp4">
-            </video>`;
-        } else {
-          div.innerHTML = `<img class="standalone-flyer" src="${slide.src}" alt="${slide.alt || 'Flyer'}">`;
-        }
-
-        container.appendChild(div);
-
-        const dot = document.createElement('span');
-        dot.className = `modal-dot${idx === currentModalSlideIndex ? ' active' : ''}`;
-        dot.onclick = () => {
-          currentModalSlideIndex = idx;
-          renderModalSlideshow();
-        };
-        dotsContainer.appendChild(dot);
-      });
-
-      pauseInactiveModalVideos(currentModalSlideIndex);
-    }
-
-    function changeModalSlide(delta) {
-      if (!currentModalSlides.length) return;
-      currentModalSlideIndex = (currentModalSlideIndex + delta + currentModalSlides.length) % currentModalSlides.length;
-      renderModalSlideshow();
-    }
-
-    function goToInfoCardSlide(idx) {
-      const track = document.getElementById('infoCardsTrack');
-      const cards = track ? track.querySelectorAll('.info-slide-card') : [];
-      if (!track || !cards.length) return;
-      currentInfoSlideIndex = ((idx % cards.length) + cards.length) % cards.length;
-      const targetCard = cards[currentInfoSlideIndex];
-      track.scrollTo({ left: targetCard.offsetLeft - track.offsetLeft, behavior: 'smooth' });
-
-      document.querySelectorAll('#infoTabsBar .info-tab-pill').forEach((pill, i) => {
-        pill.classList.toggle('active', i === currentInfoSlideIndex);
-      });
-      document.querySelectorAll('#infoDotsRow .info-slide-dot').forEach((dot, i) => {
-        dot.classList.toggle('active', i === currentInfoSlideIndex);
-      });
-    }
-
-    function stepInfoCardSlide(delta) {
-      goToInfoCardSlide(currentInfoSlideIndex + delta);
-    }
-
-    function renderInteractiveVenueMap(item) {
+    function renderInteractiveMapForEvent(item) {
       activeMapItem = item;
       activeHoveredZone = null;
       const mapBox = document.getElementById('stInteractiveMapBox');
       if (!mapBox) return;
 
-      const stageLabel = currentLang === 'es' ? 'ESCENARIO / PIANO' : 'STAGE / PIANO';
-      const vipLabel = currentLang === 'es' ? 'VIP' : 'VIP';
-      const prefLabel = currentLang === 'es' ? 'PREFERENTE' : 'PREFERENTE';
-      const genLabel = currentLang === 'es' ? 'GENERAL' : 'GENERAL';
-      const sideLabel = currentLang === 'es' ? 'GENERAL' : 'GENERAL';
-      const soldOutAttr = currentLang === 'es' ? 'AGOTADO' : 'SOLD OUT';
+      const soldOutLabel = currentLang === 'es' ? 'AGOTADO' : 'SOLD OUT';
+      const stageLabel = item.mapLayout === 'monterrey' ? 'PIANO' : (currentLang === 'es' ? 'ESCENARIO' : 'STAGE');
+      const seatsLabel = currentLang === 'es' ? 'Butacas' : 'Seats';
 
-      const zVipSold = item.zones && item.zones.vip && item.zones.vip.soldOut ? ' sold-out' : '';
-      const zPrefSold = item.zones && item.zones.preferente && item.zones.preferente.soldOut ? ' sold-out' : '';
-      const zGenSold = item.zones && item.zones.general && item.zones.general.soldOut ? ' sold-out' : '';
+      const vip = getZoneDisplayData(item, 'vip');
+      const pref = getZoneDisplayData(item, 'preferente');
+      const gen = getZoneDisplayData(item, 'general');
 
-      const layout = item.mapLayout || 'monterrey';
+      const vipSoldClass = vip.soldOut ? ' sold-out' : '';
+      const prefSoldClass = pref.soldOut ? ' sold-out' : '';
+      const genSoldClass = gen.soldOut ? ' sold-out' : '';
 
-      if (layout === 'cdmx') {
+      if (item.mapLayout === 'cdmx') {
         mapBox.innerHTML = `
           <div class="map-stage-bar">${stageLabel}</div>
           <div class="cdmx-body-grid">
-            <div class="cdmx-side-gen map-zone${zGenSold}" data-zone="general" data-soldout-label="${soldOutAttr}">${sideLabel}</div>
+            <div class="map-zone cdmx-side-gen${genSoldClass}" data-zone="general" data-soldout-label="${soldOutLabel}">${gen.label}</div>
             <div class="cdmx-center-col">
-              <div class="cdmx-rect-vip map-zone${zVipSold}" data-zone="vip" data-soldout-label="${soldOutAttr}">${vipLabel}</div>
-              <div class="cdmx-rect-pref map-zone${zPrefSold}" data-zone="preferente" data-soldout-label="${soldOutAttr}">${prefLabel}</div>
-              <div class="cdmx-rect-gen map-zone${zGenSold}" data-zone="general" data-soldout-label="${soldOutAttr}">${genLabel}</div>
+              <div class="map-zone cdmx-rect-vip${vipSoldClass}" data-zone="vip" data-soldout-label="${soldOutLabel}">${vip.label}</div>
+              <div class="map-zone cdmx-rect-pref${prefSoldClass}" data-zone="preferente" data-soldout-label="${soldOutLabel}">${pref.label} (Filas 2 - 3)</div>
+              <div class="map-zone cdmx-rect-gen${genSoldClass}" data-zone="general" data-soldout-label="${soldOutLabel}">${gen.label}</div>
             </div>
-            <div class="cdmx-side-gen map-zone${zGenSold}" data-zone="general" data-soldout-label="${soldOutAttr}">${sideLabel}</div>
+            <div class="map-zone cdmx-side-gen${genSoldClass}" data-zone="general" data-soldout-label="${soldOutLabel}">${gen.label}</div>
           </div>
         `;
-      } else if (layout === 'pdc') {
+      } else if (item.mapLayout === 'pdc') {
         mapBox.innerHTML = `
           <div class="map-stage-bar">${stageLabel}</div>
           <div class="pdc-body-grid">
-            <div class="pdc-side-gen map-zone${zGenSold}" data-zone="general" data-soldout-label="${soldOutAttr}">${sideLabel}</div>
+            <div class="map-zone pdc-side-gen${genSoldClass}" data-zone="general" data-soldout-label="${soldOutLabel}">${gen.label}</div>
             <div class="pdc-center-col">
-              <div class="map-block-vip map-zone${zVipSold}" data-zone="vip" data-soldout-label="${soldOutAttr}">${vipLabel}</div>
-              <div class="map-block-pref map-zone${zPrefSold}" data-zone="preferente" data-soldout-label="${soldOutAttr}">${prefLabel}</div>
-              <div class="map-block-gen map-zone${zGenSold}" data-zone="general" data-soldout-label="${soldOutAttr}">${genLabel}</div>
+              <div class="map-zone map-block-vip${vipSoldClass}" data-zone="vip" data-soldout-label="${soldOutLabel}">${vip.label}</div>
+              <div class="map-zone map-block-pref${prefSoldClass}" data-zone="preferente" data-soldout-label="${soldOutLabel}">${pref.label}</div>
+              <div class="map-zone map-block-gen${genSoldClass}" data-zone="general" data-soldout-label="${soldOutLabel}">${gen.label}</div>
             </div>
-            <div class="pdc-side-gen map-zone${zGenSold}" data-zone="general" data-soldout-label="${soldOutAttr}">${sideLabel}</div>
+            <div class="map-zone pdc-side-gen${genSoldClass}" data-zone="general" data-soldout-label="${soldOutLabel}">${gen.label}</div>
           </div>
         `;
       } else {
         mapBox.innerHTML = `
           <div class="map-stage-bar">${stageLabel}</div>
           <div class="map-side-wrap">
-            <div class="map-side-butacas map-zone${zGenSold}" data-zone="general" data-soldout-label="${soldOutAttr}">${sideLabel}</div>
+            <div class="map-side-butacas">${seatsLabel}</div>
             <div class="map-center-stack">
-              <div class="map-block-vip map-zone${zVipSold}" data-zone="vip" data-soldout-label="${soldOutAttr}">${vipLabel}</div>
-              <div class="map-block-pref map-zone${zPrefSold}" data-zone="preferente" data-soldout-label="${soldOutAttr}">${prefLabel}</div>
-              <div class="map-block-gen map-zone${zGenSold}" data-zone="general" data-soldout-label="${soldOutAttr}">${genLabel}</div>
+              <div class="map-zone map-block-vip${vipSoldClass}" data-zone="vip" data-soldout-label="${soldOutLabel}">${vip.label}</div>
+              <div class="map-zone map-block-pref${prefSoldClass}" data-zone="preferente" data-soldout-label="${soldOutLabel}">${pref.label}</div>
+              <div class="map-zone map-block-gen${genSoldClass}" data-zone="general" data-soldout-label="${soldOutLabel}">${gen.label}</div>
             </div>
-            <div class="map-side-butacas map-zone${zGenSold}" data-zone="general" data-soldout-label="${soldOutAttr}">${sideLabel}</div>
+            <div class="map-side-butacas">${seatsLabel}</div>
           </div>
         `;
       }
-
-      mapBox.querySelectorAll('.map-zone').forEach(el => {
-        const zKey = el.getAttribute('data-zone');
-        el.onmouseenter = () => highlightZone(zKey);
-        el.onmouseleave = () => clearZoneHighlight();
-        el.onclick = () => {
-          currentWaContext.zoneKey = zKey;
-          updateWhatsAppLinks();
-          highlightZone(zKey);
-        };
-      });
-
-      resetZoneInspector(item);
     }
 
-    function highlightZone(zoneKey) {
-      if (!activeMapItem) return;
-      activeHoveredZone = zoneKey;
+    function setupZoneDelegation() {
+      const pricesContainer = document.getElementById('stPricesContent');
       const mapBox = document.getElementById('stInteractiveMapBox');
-      if (mapBox) {
-        mapBox.querySelectorAll('.map-zone').forEach(el => {
-          const match = el.getAttribute('data-zone') === zoneKey;
-          el.classList.toggle('highlighted', match);
-          el.classList.toggle('dimmed', !match);
+
+      if (pricesContainer && !pricesContainer.dataset.delegated) {
+        pricesContainer.dataset.delegated = '1';
+        pricesContainer.addEventListener('pointerover', (e) => {
+          const pill = e.target.closest('.price-zone-pill[data-zone]');
+          if (pill && activeMapItem) updateZoneInspector(activeMapItem, pill.getAttribute('data-zone'));
+        });
+        pricesContainer.addEventListener('pointerleave', () => {
+          if (activeMapItem) updateZoneInspector(activeMapItem, null);
+        });
+        pricesContainer.addEventListener('click', (e) => {
+          const pill = e.target.closest('.price-zone-pill[data-zone]');
+          if (pill && activeMapItem) updateZoneInspector(activeMapItem, pill.getAttribute('data-zone'));
         });
       }
-      document.querySelectorAll('#stPricesContent .price-zone-pill').forEach(pill => {
-        pill.classList.toggle('active-zone', pill.getAttribute('data-zone') === zoneKey);
-      });
-      updateZoneInspector(activeMapItem, zoneKey);
-    }
 
-    function clearZoneHighlight() {
-      if (!activeMapItem) return;
-      activeHoveredZone = null;
-      const mapBox = document.getElementById('stInteractiveMapBox');
-      if (mapBox) {
-        mapBox.querySelectorAll('.map-zone').forEach(el => {
-          el.classList.remove('highlighted', 'dimmed');
+      if (mapBox && !mapBox.dataset.delegated) {
+        mapBox.dataset.delegated = '1';
+        mapBox.addEventListener('pointerover', (e) => {
+          const target = e.target.closest('[data-zone]');
+          if (target && activeMapItem) updateZoneInspector(activeMapItem, target.getAttribute('data-zone'));
+        });
+        mapBox.addEventListener('pointerleave', () => {
+          if (activeMapItem) updateZoneInspector(activeMapItem, null);
+        });
+        mapBox.addEventListener('click', (e) => {
+          const target = e.target.closest('[data-zone]');
+          if (target && activeMapItem) updateZoneInspector(activeMapItem, target.getAttribute('data-zone'));
         });
       }
-      document.querySelectorAll('#stPricesContent .price-zone-pill').forEach(pill => {
-        pill.classList.remove('active-zone');
-      });
-      resetZoneInspector(activeMapItem);
     }
 
-    function updateZoneInspector(item, zoneKey) {
-      const nameEl = document.getElementById('stZoneInspectorName');
-      const priceEl = document.getElementById('stZoneInspectorPrice');
-      const descEl = document.getElementById('stZoneInspectorDesc');
-      if (!nameEl || !priceEl || !descEl) return;
+    function scrollToEvents() {
+      document.getElementById('controlsSection').scrollIntoView({ behavior: 'smooth' });
+    }
 
-      const z = item.zones && item.zones[zoneKey];
-      if (!z) return;
+    function toggleTheme() {
+      document.body.classList.toggle('light-mode');
+      const icon = document.getElementById('themeIcon');
+      icon.className = document.body.classList.contains('light-mode') ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
+    }
 
-      nameEl.textContent = currentLang === 'es' ? z.labelEs : z.labelEn;
-      const isPast = isPastEvent(item);
-      if (z.soldOut) {
-        priceEl.className = 'zone-inspector-price soldout';
-        priceEl.textContent = currentLang === 'es' ? 'Agotado' : 'Sold out';
-      } else if (typeof z.price === 'number') {
-        priceEl.className = 'zone-inspector-price';
-        const effPrice = getEffectivePrice(item, z.price, z);
-        const showStrike = !isPast && hasCdmxPromo(item) && !z.noPromo;
-        priceEl.innerHTML = `${showStrike ? `<span class="cdmx-old-price-strike">$${z.price}</span> ` : ''}$${effPrice} MXN <span style="font-size: 9.5px; font-weight: 500; color: var(--text-muted);">${currentLang === 'es' ? '+ cargo por servicio' : '+ service fee'}</span>`;
+    function toggleLanguage() {
+      currentLang = currentLang === 'es' ? 'en' : 'es';
+      document.getElementById('btnLangToggle').innerText = currentLang === 'es' ? 'EN' : 'ES';
+      document.querySelectorAll('.i18n').forEach(el => el.innerText = el.getAttribute('data-' + currentLang));
+      document.querySelectorAll('.i18n-html').forEach(el => el.innerHTML = el.getAttribute('data-' + currentLang));
+      syncCloseBtnVisualState();
+      renderEvents();
+
+      const rawHash = window.location.hash.replace('#', '');
+      const cleanHash = decodeURIComponent(rawHash).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+      const foundItem = eventosData.find(e => e.slug === cleanHash);
+      if (foundItem) {
+        updateStandaloneContent(foundItem);
       } else {
-        priceEl.className = 'zone-inspector-price';
-        priceEl.textContent = '';
+        actualizarBotonWhatsApp('Home', currentWaContext);
       }
-      descEl.textContent = currentLang === 'es' ? (z.descEs || '') : (z.descEn || '');
     }
 
-    function resetZoneInspector(item) {
-      const nameEl = document.getElementById('stZoneInspectorName');
-      const priceEl = document.getElementById('stZoneInspectorPrice');
-      const descEl = document.getElementById('stZoneInspectorDesc');
-      if (!nameEl || !priceEl || !descEl) return;
-
-      nameEl.textContent = currentLang === 'es' ? 'Inspector de zonas' : 'Zone inspector';
-      priceEl.className = 'zone-inspector-price';
-      priceEl.textContent = '';
-      descEl.textContent = currentLang === 'es'
-        ? 'Pasa el cursor o toca una zona del mapa o una etiqueta de precio para ver detalles.'
-        : 'Hover or tap a map zone or price pill to inspect seating details.';
+    function setViewMode(mode) {
+      currentViewMode = mode;
+      document.getElementById('btnList').classList.toggle('active', mode === 'list');
+      document.getElementById('btnSlideshow').classList.toggle('active', mode === 'slideshow');
+      document.getElementById('eventsContainer').className = `events-wrapper mode-${mode}`;
+      renderEvents();
     }
 
-    function loadEventbriteWidgetInto(wrapperId, eventId, height) {
-      const wrapper = document.getElementById(wrapperId);
-      if (!wrapper) return;
-      wrapper.innerHTML = `
-        <div class="eb-loader">
-          <i class="fa-solid fa-circle-notch fa-spin"></i>
-          <span>${currentLang === 'es' ? 'Cargando boletos oficiales...' : 'Loading official tickets...'}</span>
-        </div>`;
+    function filterCity(city, btn, updateHistory = true) {
+      document.querySelectorAll('.city-btn').forEach(b => b.classList.remove('active'));
+      if (btn) {
+        btn.classList.add('active');
+      } else {
+        const targetBtn = document.querySelector(`.city-btn[onclick*="${city}"]`);
+        if (targetBtn) targetBtn.classList.add('active');
+      }
+      document.getElementById('citySelectDropdown').value = city;
+      currentCityFilter = city;
+      actualizarBotonWhatsApp('Home');
 
-      const nodeId = `eb-node-${wrapperId}-${eventId}-${Date.now()}`;
-      const mountDiv = document.createElement('div');
-      mountDiv.id = nodeId;
-      wrapper.innerHTML = '';
-      wrapper.appendChild(mountDiv);
+      if (updateHistory) {
+        if (city === 'all') {
+          history.pushState('', document.title, window.location.pathname + window.location.search);
+        } else {
+          history.pushState('', document.title, '#' + city);
+        }
+      }
+      renderEvents();
+    }
 
-      const renderWidget = () => {
-        if (window.EBWidgets && typeof window.EBWidgets.createWidget === 'function') {
-          window.EBWidgets.createWidget({
-            widgetType: 'checkout',
-            eventId: String(eventId),
-            iframeContainerId: nodeId,
-            iframeContainerHeight: height || 740,
-            onOrderComplete: function() {
-              openThanksView();
+    function filterCityDropdown(val) { filterCity(val, null, true); }
+
+    function isPastEvent(ev) {
+      const refDateStr = ev.endDate || ev.date;
+      if (!refDateStr) return false;
+      const parts = refDateStr.split('-').map(Number);
+      if (parts.length !== 3) return false;
+      const eventEndOfDay = new Date(parts[0], parts[1] - 1, parts[2], 23, 59, 59, 999);
+      return Date.now() > eventEndOfDay.getTime();
+    }
+
+    function buildEventCardHtml(ev, isPast) {
+      const title = currentLang === 'es' ? ev.titleEs : ev.titleEn;
+      const monthLbl = currentLang === 'es' ? ev.monthEs : ev.monthEn;
+      const weekdayLbl = currentLang === 'es' ? ev.weekdayEs : ev.weekdayEn;
+      const fromLabel = currentLang === 'es' ? 'Desde' : 'From';
+      const feeSmall = currentLang === 'es' ? '+ cargo por servicio' : '+ service fee';
+      const ctaText = currentLang === 'es' ? 'Conseguir boletos' : 'Get tickets';
+      const pastBadgeText = currentLang === 'es' ? 'Realizado' : 'Completed';
+      const pastBtnText = currentLang === 'es' ? 'Ver ficha' : 'View details';
+      const isMobile = window.innerWidth <= 768;
+
+      const minPrice = getMinAvailablePrice(ev);
+      const minOrigPrice = getMinOriginalPrice(ev);
+      const isPromoCard = !isPast && hasCdmxPromo(ev);
+      const promo2x1Badge = (!isPast && ev.hasGeneral2x1)
+        ? `<span class="btn-buy-promo-tag">${currentLang === 'es' ? '2x1 GENERAL' : '2x1 GENERAL'}</span>`
+        : '';
+
+      const dateBlockHtml = `
+        <div class="cl-date-col">
+          <span class="cl-day-num${ev.isRange ? ' is-range' : ''}">${ev.dayNum}</span>
+          <span class="cl-month-label">${monthLbl}</span>
+          <span class="cl-weekday-label">${weekdayLbl}</span>
+        </div>
+      `;
+
+      const bannerHtml = `
+        <div class="card-banner" style="background-image: url('${ev.image}');">
+          <div class="card-city-badge">${ev.cityName}</div>
+        </div>
+      `;
+
+      const useTopMedia = currentViewMode === 'slideshow';
+      const flyerPromoBadge = (!isPast && ev.hasGeneral2x1)
+        ? `<span class="cl-list-promo-pill"><i class="fa-solid fa-tag"></i> 2x1 General</span>`
+        : ((!isPast && isPromoCard) ? `<span class="cdmx-promo-pill">-$${CDMX_DISCOUNT_MXN}</span>` : '');
+      const flyerBottomStrip = useTopMedia
+        ? `<div class="cl-flyer-bottom-strip">
+             <span class="cl-flyer-time-chip"><i class="fa-regular fa-clock"></i> ${ev.time}</span>
+             ${flyerPromoBadge}
+           </div>`
+        : '';
+      const topMediaHtml = useTopMedia
+        ? `<div class="cl-card-top-media">${bannerHtml}${dateBlockHtml}${flyerBottomStrip}</div>`
+        : `${dateBlockHtml}${bannerHtml}`;
+
+      const rightActionHtml = isPast
+        ? `
+          <div class="cl-price-cta-col">
+            <span class="past-status-badge"><i class="fa-solid fa-check"></i> ${pastBadgeText}</span>
+            <button type="button" class="btn-buy" onclick="event.stopPropagation(); resetCloseBtnCycle(); goToStandalonePage('${ev.slug}')">
+              ${pastBtnText}
+            </button>
+          </div>
+        `
+        : `
+          <div class="cl-price-cta-col">
+            <div class="cl-price-box">
+              <span class="cl-price-from">${fromLabel}</span>
+              <span class="cl-price-amount">${(isPromoCard && minOrigPrice > minPrice) ? `<span class="cdmx-old-price-strike" style="font-size:11px;margin-right:3px;">$${Number(minOrigPrice).toLocaleString('es-MX')}</span>` : ''}$${Number(minPrice).toLocaleString('es-MX')}${isMobile ? '' : ' MXN'}${isPromoCard ? ` <span class="cdmx-promo-pill" style="vertical-align:middle;">-$${CDMX_DISCOUNT_MXN}</span>` : ''}</span>
+              <span class="cl-price-fee-note">${feeSmall}</span>
+            </div>
+            <button type="button" class="btn-buy" onclick="event.stopPropagation(); resetCloseBtnCycle(); goToStandalonePage('${ev.slug}')">
+              <i class="fa-solid fa-ticket"></i> ${ctaText} ${promo2x1Badge}
+            </button>
+          </div>
+        `;
+
+      return `
+        <div class="event-card${isPast ? ' is-past-event' : ''}" onclick="resetCloseBtnCycle(); goToStandalonePage('${ev.slug}')">
+          ${topMediaHtml}
+          <div class="card-body">
+            <div class="info-col">
+              <h3 class="card-title">${title}</h3>
+              <div class="cl-venue-line">
+                <i class="fa-solid fa-landmark"></i>
+                <span>${ev.venueName} • ${ev.cityName}</span>
+              </div>
+              <div class="cl-meta-pills">
+                <span class="cl-time-ticket"><i class="fa-regular fa-clock"></i> ${ev.time}</span>
+                ${(!isPast && ev.hasGeneral2x1) ? `<span class="cl-list-promo-pill"><i class="fa-solid fa-tag"></i> ${currentLang === 'es' ? '2x1 General' : '2x1 General'}</span>` : ''}
+                ${isPromoCard ? `<span class="cdmx-promo-pill">-$${CDMX_DISCOUNT_MXN} MXN</span>` : ''}
+              </div>
+            </div>
+            ${rightActionHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderEvents() {
+      const container = document.getElementById('eventsContainer');
+      const pastSection = document.getElementById('pastEventsSection');
+      const pastContainer = document.getElementById('pastEventsContainer');
+
+      const filteredByCity = (currentCityFilter === 'all'
+        ? eventosData
+        : eventosData.filter(e => e.cityKey === currentCityFilter)
+      ).filter(e => !e.slug.includes('combo'));
+
+      const upcomingEvents = filteredByCity.filter(e => !isPastEvent(e));
+      const pastEvents = filteredByCity.filter(e => isPastEvent(e));
+
+      if (upcomingEvents.length === 0) {
+        container.innerHTML = `
+          <div class="no-events-msg">
+            <i class="fa-solid fa-calendar-xmark"></i>
+            <p>${currentLang === 'es' ? 'Próximamente tendremos fechas y eventos disponibles en esta ciudad.' : 'Upcoming dates and events will be available in this city soon.'}</p>
+          </div>
+        `;
+      } else {
+        container.innerHTML = upcomingEvents.map(ev => buildEventCardHtml(ev, false)).join('');
+      }
+
+      if (pastSection && pastContainer) {
+        if (pastEvents.length > 0) {
+          pastSection.style.display = 'block';
+          pastContainer.className = `events-wrapper mode-${currentViewMode} past-events-grid`;
+          pastContainer.innerHTML = pastEvents.map(ev => buildEventCardHtml(ev, true)).join('');
+        } else {
+          pastSection.style.display = 'none';
+          pastContainer.innerHTML = '';
+        }
+      }
+    }
+
+    let resizeRenderTimer = null;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeRenderTimer);
+      resizeRenderTimer = setTimeout(() => {
+        renderEvents();
+        const activeEv = eventosData.find(e => e.slug === currentStandaloneSlug) || null;
+        syncMobileFitWidgetClass(activeEv);
+        if (activeEv && window.innerWidth <= 768 && isFitWidgetCity(activeEv)) {
+          const targetH = getMobileFitWidgetHeight();
+          ['stEbWidgetWrapper', 'paymentEbWidgetWrapper'].forEach(wId => {
+            const wEl = document.getElementById(wId);
+            if (wEl) {
+              wEl.style.minHeight = `${targetH}px`;
+              wEl.style.height = `${targetH}px`;
+              const nodeDiv = wEl.querySelector('div[id^="eb-node-"]');
+              if (nodeDiv) {
+                nodeDiv.style.minHeight = `${targetH}px`;
+                nodeDiv.style.height = `${targetH}px`;
+              }
+              const ifr = wEl.querySelector('iframe');
+              if (ifr) {
+                ifr.style.setProperty('height', `${targetH}px`, 'important');
+                ifr.style.setProperty('min-height', `${targetH}px`, 'important');
+              }
             }
           });
+        }
+        if (window.innerWidth > 768) {
+          setStickyBarHidden(false);
         } else {
-          wrapper.innerHTML = `
-            <div style="padding: 24px; text-align: center;">
-              <p style="font-size: 12.5px; color: var(--text-muted); margin-bottom: 14px;">
-                ${currentLang === 'es' ? 'Si el selector no carga automáticamente, puedes completar tu compra directamente en Eventbrite:' : 'If the embedded checkout does not load automatically, complete your purchase on Eventbrite:'}
-              </p>
-              <a href="https://www.eventbrite.com.mx/e/${eventId}" target="_blank" rel="noopener" class="btn-return-home">
-                <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                <span>${currentLang === 'es' ? 'Ir a Eventbrite' : 'Go to Eventbrite'}</span>
-              </a>
-            </div>`;
+          syncStickyBarDisplayState();
+        }
+      }, 120);
+    });
+
+    function goToStandalonePage(slug) {
+      resetCloseBtnCycle();
+      window.location.hash = '#' + slug;
+    }
+
+    function injectEventbriteWidget(targetContainerId, eventId, height, ev = null) {
+      const container = document.getElementById(targetContainerId);
+      const isMobileView = window.innerWidth <= 768;
+      const fitToScreen = isMobileView && isFitWidgetCity(ev);
+
+      syncMobileFitWidgetClass(ev);
+
+      const finalHeight = fitToScreen
+        ? getMobileFitWidgetHeight()
+        : (isMobileView ? Math.round((Number(height) || 740) * 1.3) : (Number(height) || 740));
+
+      container.style.width = '100%';
+      container.style.maxWidth = '100%';
+      container.style.overflow = 'visible';
+      container.style.minHeight = `${finalHeight}px`;
+      if (fitToScreen) {
+        container.style.height = `${finalHeight}px`;
+      } else {
+        container.style.height = '';
+      }
+
+      container.innerHTML = `
+        <div class="eb-loader"><i class="fa-solid fa-spinner fa-spin"></i> ${currentLang === 'es' ? 'Cargando módulo de compra...' : 'Loading checkout module...'}</div>
+        <div id="eb-node-${eventId}" style="width:100%;max-width:${fitToScreen ? '100%' : 'none'};overflow:visible;min-height:${finalHeight}px;${fitToScreen ? `height:${finalHeight}px;` : ''}"></div>
+      `;
+
+      const applyIframeDimensions = () => {
+        const iframe = container.querySelector('iframe');
+        if (iframe && isMobileView) {
+          const currentTargetH = fitToScreen ? getMobileFitWidgetHeight() : finalHeight;
+          iframe.style.setProperty('width', '100%', 'important');
+          iframe.style.setProperty('max-width', fitToScreen ? '100%' : 'none', 'important');
+          iframe.style.setProperty('height', `${currentTargetH}px`, 'important');
+          iframe.style.setProperty('min-height', `${currentTargetH}px`, 'important');
         }
       };
 
-      if (window.EBWidgets) {
-        renderWidget();
-      } else {
-        setTimeout(renderWidget, 450);
-      }
+      const buildWidget = () => {
+        if (window.EBWidgets) {
+          window.EBWidgets.createWidget({
+            widgetType: 'checkout',
+            eventId: eventId,
+            iframeContainerId: `eb-node-${eventId}`,
+            iframeContainerHeight: finalHeight,
+            onOrderComplete: function() {
+              window.location.hash = '#gracias';
+            }
+          });
+          setTimeout(() => {
+            const loader = container.querySelector('.eb-loader');
+            if (loader) loader.style.display = 'none';
+            applyIframeDimensions();
+          }, 350);
+          setTimeout(applyIframeDimensions, 1000);
+          setTimeout(applyIframeDimensions, 2200);
+        } else {
+          setTimeout(buildWidget, 100);
+        }
+      };
+      buildWidget();
     }
 
-    function loadStandaloneEventbriteWidget(item) {
-      const wrapper = document.getElementById('stEbWidgetWrapper');
-      if (!wrapper) return;
+    function closeStandaloneView() {
+      pauseInactiveModalVideos(-1);
+      clearTimeout(programScrollFallbackTimer);
+      programScrollCooldown = false;
+      resetCloseBtnCycle();
+      let targetCity = 'all';
+      if (currentStandaloneSlug) {
+        const foundItem = eventosData.find(e => e.slug === currentStandaloneSlug);
+        if (foundItem) targetCity = foundItem.cityKey;
+      }
+
+      document.body.classList.remove('standalone-active');
+      document.body.classList.remove('event-modal-open');
+      document.body.classList.remove('embed-expanded-mobile');
+      document.body.classList.remove('mobile-fit-widget-city');
+      setStickyBarHidden(false);
+
+      if (history.pushState) {
+        history.pushState('', document.title, window.location.pathname + window.location.search + '#' + targetCity);
+      } else {
+        window.location.hash = '#' + targetCity;
+      }
+      checkHashRouting();
+    }
+
+    // SLIDESHOW DEL MODAL DE CADA EVENTO: [0] Flyer -> [1] Video del programa -> [2..] Fotos de galería
+    function updateModalSlideshow(slides) {
+      const container = document.getElementById('modalSlideshowContainer');
+      const dotsContainer = document.getElementById('modalSlideDots');
+      currentModalSlides = Array.isArray(slides) ? slides : [];
+      currentModalSlideIndex = 0;
+
+      container.innerHTML = currentModalSlides.map((slide, index) => {
+        if (slide.type === 'video') {
+          return `
+            <div class="modal-slide-item ${index === 0 ? 'active' : ''}" data-slide-idx="${index}">
+              <video class="standalone-video-slide" src="${slide.src}" poster="${slide.poster || ''}" controls autoplay muted loop playsinline preload="metadata"></video>
+            </div>
+          `;
+        }
+        return `
+          <div class="modal-slide-item ${index === 0 ? 'active' : ''}" data-slide-idx="${index}">
+            <img class="standalone-flyer" src="${slide.src}" alt="${slide.alt || 'Flyer o Momento RE:SONAR'}" loading="lazy" decoding="async"/>
+          </div>
+        `;
+      }).join('');
+
+      dotsContainer.innerHTML = currentModalSlides.map((_, index) => `
+        <span class="modal-dot ${index === 0 ? 'active' : ''}" onclick="setModalSlide(${index})"></span>
+      `).join('');
+    }
+
+    function changeModalSlide(direction) {
+      if (!currentModalSlides.length) return;
+      currentModalSlideIndex = (currentModalSlideIndex + direction + currentModalSlides.length) % currentModalSlides.length;
+      updateModalSlideUI();
+    }
+
+    function setModalSlide(index) {
+      if (!currentModalSlides.length) return;
+      currentModalSlideIndex = Math.max(0, Math.min(index, currentModalSlides.length - 1));
+      updateModalSlideUI();
+    }
+
+    function isElementInViewport(el) {
+      if (!el) return false;
+      const rect = el.getBoundingClientRect();
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      const vw = window.innerWidth || document.documentElement.clientWidth;
+      return rect.bottom > 0 && rect.top < vh && rect.right > 0 && rect.left < vw;
+    }
+
+    function syncActiveVideoPlayback() {
+      document.querySelectorAll('#modalSlideshowContainer video').forEach((vid) => {
+        const slideEl = vid.closest('.modal-slide-item');
+        const slideIdx = slideEl ? Number(slideEl.getAttribute('data-slide-idx')) : -1;
+        const isActiveSlide = slideIdx === currentModalSlideIndex;
+        if (isActiveSlide && isElementInViewport(vid)) {
+          vid.muted = true;
+          const playPromise = vid.play();
+          if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch(() => {});
+          }
+        } else {
+          vid.pause();
+        }
+      });
+    }
+
+    function updateModalSlideUI() {
+      document.querySelectorAll('.modal-slide-item').forEach((slide, idx) => {
+        slide.classList.toggle('active', idx === currentModalSlideIndex);
+      });
+      document.querySelectorAll('.modal-dot').forEach((dot, idx) => {
+        dot.classList.toggle('active', idx === currentModalSlideIndex);
+      });
+      pauseInactiveModalVideos(currentModalSlideIndex);
+      syncActiveVideoPlayback();
+    }
+
+    function updateStandaloneContent(item) {
+      currentStandaloneSlug = item.slug;
+      clearTimeout(programScrollFallbackTimer);
+      programScrollCooldown = false;
+      resetCloseBtnCycle();
+      document.body.classList.add('standalone-active');
+      document.body.classList.add('event-modal-open');
+      setStickyBarHidden(false);
+
+      const modalSlides = buildModalSlidesForEvent(item);
+      updateModalSlideshow(modalSlides);
+
+      const isPromo = hasCdmxPromo(item);
+      const is2x1General = Boolean(item.hasGeneral2x1);
+      const couponTag = document.getElementById('stCouponFloatingTag');
+      const couponText = document.getElementById('stCouponFloatingText');
+      const pricesPromoBadge = document.getElementById('stPricesPromoBadge');
+      const desktopSectionPromo = document.getElementById('stDesktopSectionPromo');
+      const desktopSectionTitleText = document.getElementById('stDesktopSectionTitleText');
+      const stickyCtaText = document.getElementById('stStickyCtaText');
+
+      if (desktopSectionTitleText) {
+        desktopSectionTitleText.innerText = is2x1General
+          ? (currentLang === 'es' ? 'SELECCIONA TUS ENTRADAS • 2x1 GENERAL' : 'SELECT YOUR TICKETS • 2x1 GENERAL')
+          : (currentLang === 'es' ? 'SELECCIONA TUS ENTRADAS' : 'SELECT YOUR TICKETS');
+      }
+
+      if (stickyCtaText) {
+        stickyCtaText.innerText = is2x1General
+          ? (currentLang === 'es' ? 'Conseguir boletos • 2x1 General' : 'Get tickets • 2x1 General')
+          : (currentLang === 'es' ? 'Conseguir boletos' : 'Get tickets');
+      }
+
+      if (is2x1General) {
+        if (couponTag && couponText) {
+          couponText.innerHTML = currentLang === 'es'
+            ? `Promo CDMX: <strong>2x1 en General</strong>`
+            : `CDMX Promo: <strong>2x1 General</strong>`;
+          couponTag.style.display = 'inline-flex';
+        }
+        if (pricesPromoBadge) {
+          pricesPromoBadge.innerHTML = `<i class="fa-solid fa-tag"></i> ${currentLang === 'es' ? 'Promo 2x1 en General activa' : '2x1 General promo active'}`;
+          pricesPromoBadge.style.display = 'inline-flex';
+        }
+        if (desktopSectionPromo) {
+          desktopSectionPromo.innerHTML = `<i class="fa-solid fa-tag"></i> ${currentLang === 'es' ? 'PROMOCIÓN: BOLETOS GENERAL AL 2x1' : 'PROMOTION: 2x1 GENERAL TICKETS'}`;
+          desktopSectionPromo.style.display = 'inline-flex';
+        }
+      } else if (isPromo) {
+        if (couponTag && couponText) {
+          couponText.innerHTML = currentLang === 'es'
+            ? `Cupón CDMX: <strong>-$${CDMX_DISCOUNT_MXN} MXN</strong>`
+            : `CDMX Coupon: <strong>-$${CDMX_DISCOUNT_MXN} MXN</strong>`;
+          couponTag.style.display = 'inline-flex';
+        }
+        if (pricesPromoBadge) {
+          pricesPromoBadge.innerHTML = `<i class="fa-solid fa-tag"></i> ${currentLang === 'es' ? `Promo -$${CDMX_DISCOUNT_MXN} MXN activa` : `-$${CDMX_DISCOUNT_MXN} MXN promo active`}`;
+          pricesPromoBadge.style.display = 'inline-flex';
+        }
+        if (desktopSectionPromo) {
+          desktopSectionPromo.innerHTML = `<i class="fa-solid fa-tag"></i> ${currentLang === 'es' ? `PROMO CDMX: -$${CDMX_DISCOUNT_MXN} MXN DE DESCUENTO` : `CDMX PROMO: -$${CDMX_DISCOUNT_MXN} MXN OFF`}`;
+          desktopSectionPromo.style.display = 'inline-flex';
+        }
+      } else {
+        if (couponTag) couponTag.style.display = 'none';
+        if (pricesPromoBadge) pricesPromoBadge.style.display = 'none';
+        if (desktopSectionPromo) desktopSectionPromo.style.display = 'none';
+      }
+
+      const introInfo = programIntros[item.programKey] || programIntros.mj;
+      document.getElementById('stBadgeCity').innerText = item.cityName;
+      document.getElementById('stTitle').innerText = currentLang === 'es' ? item.titleEs : item.titleEn;
+      document.getElementById('stReview').innerText = currentLang === 'es' ? introInfo.reviewEs : introInfo.reviewEn;
+
+      const setlistButtonsContainer = document.getElementById('stSetlistButtons');
+      if (setlistButtonsContainer) {
+        const songs = setlistsByProgram[item.programKey] || [];
+        setlistButtonsContainer.innerHTML = songs.map((song, idx) => `
+          <li>
+            <button type="button" class="setlist-song-box" onclick="this.classList.toggle('is-selected')">
+              <span class="setlist-song-num">${idx + 1}</span>
+              <span class="setlist-song-title">${song}</span>
+              <i class="fa-solid fa-music setlist-song-note-icon" aria-hidden="true"></i>
+            </button>
+          </li>
+        `).join('');
+      }
+
+      document.getElementById('stDates').innerText = currentLang === 'es' ? item.datesEs : item.datesEn;
+      document.getElementById('stTime').innerText = item.time;
+      document.getElementById('stVenue').innerHTML = `<a href="${item.mapsUrl}" target="_blank" rel="noopener">${item.venue} <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:11px;"></i></a>`;
+
+      const artistDisplayName = item.artist || artistBioData.name;
+      document.getElementById('stArtist').innerText = artistDisplayName;
+      renderArtistAvatar(document.getElementById('stArtistAvatarCircle'), artistDisplayName);
+
+      const artistBioList = document.getElementById('stArtistBioList');
+      if (artistBioList) {
+        const bullets = currentLang === 'es' ? artistBioData.bulletsEs : artistBioData.bulletsEn;
+        artistBioList.innerHTML = bullets.map(b => `
+          <div class="artist-bio-item">
+            <i class="fa-solid fa-award"></i>
+            <span>${b}</span>
+          </div>
+        `).join('');
+      }
+
+      renderModalFaqs();
+
+      initInfoCardsScrollSync();
+      const infoTrack = document.getElementById('infoCardsTrack');
+      if (infoTrack) infoTrack.scrollLeft = 0;
+      updateInfoCardsIndicators(0);
+
+      const minPrice = getMinAvailablePrice(item);
+      const minOrigPrice = getMinOriginalPrice(item);
+      const stickyPriceEl = document.getElementById('stStickyPriceLabel');
+      const stickyDateTimeEl = document.getElementById('stStickyDateTime');
+
+      if (stickyPriceEl) {
+        if (isPromo) {
+          const strikeHtml = minOrigPrice > minPrice ? `<span class="eb-sticky-old-price">$${Number(minOrigPrice).toLocaleString('es-MX')}</span>` : '';
+          stickyPriceEl.innerHTML = currentLang === 'es'
+            ? `<span class="eb-sticky-price-promo-wrap">${strikeHtml}<span>${minOrigPrice === minPrice ? 'A partir de ' : ''}$${Number(minPrice).toLocaleString('es-MX')} MXN</span><span class="cdmx-promo-pill">-$${CDMX_DISCOUNT_MXN} cupón</span></span>`
+            : `<span class="eb-sticky-price-promo-wrap">${strikeHtml}<span>${minOrigPrice === minPrice ? 'From ' : ''}$${Number(minPrice).toLocaleString('es-MX')} MXN</span><span class="cdmx-promo-pill">-$${CDMX_DISCOUNT_MXN} off</span></span>`;
+        } else {
+          stickyPriceEl.innerHTML = currentLang === 'es'
+            ? `A partir de <span>$${Number(minPrice).toLocaleString('es-MX')} MXN</span>`
+            : `From <span>$${Number(minPrice).toLocaleString('es-MX')} MXN</span>`;
+        }
+      }
+
+      if (stickyDateTimeEl) {
+        const shortDate = currentLang === 'es' ? item.dateEs : item.dateEn;
+        stickyDateTimeEl.textContent = `${shortDate} • ${item.time} • ${item.cityName}`;
+      }
+
+      actualizarBotonWhatsApp(item.whatsappKey, { mode: 'event', eventItem: item, zoneKey: null });
+
+      const venueInfo = venuesConfig[item.cityKey] || { estacionamiento: 'Valet Parking con costo', accesibilidad: 'Limitada', todoPublico: 'Sí' };
+      const lblDuracion = currentLang === 'es' ? 'Duración' : 'Duration';
+      const valDuracion = currentLang === 'es' ? '1 hora (60 min)' : '1 hour (60 min)';
+      const lblEstacionamiento = currentLang === 'es' ? 'Estacionamiento' : 'Parking';
+      const lblAccesibilidad = currentLang === 'es' ? 'Accesibilidad' : 'Accessibility';
+      const lblAptoEdades = currentLang === 'es' ? 'Público' : 'Ages';
+      const valAptoEdades = currentLang === 'es' ? 'Todas las edades' : 'All ages';
+      const lblAvisoEpilepsia = currentLang === 'es'
+        ? '<strong>Aviso:</strong> Este espectáculo contiene efectos visuales y de luces que pueden afectar a personas con epilepsia fotosensible o sensibilidad a la luz.'
+        : '<strong>Notice:</strong> This show contains visual and lighting effects that may affect people with photosensitive epilepsy or light sensitivity.';
+
+      document.getElementById('stVenueExtraInfo').innerHTML = `
+        <div class="eb-highlights-grid">
+          <div class="venue-extra-row"><i class="fa-regular fa-clock"></i> ${lblDuracion}: <span>${valDuracion}</span></div>
+          <div class="venue-extra-row"><i class="fa-solid fa-users"></i> ${lblAptoEdades}: <span>${valAptoEdades}</span></div>
+          <div class="venue-extra-row"><i class="fa-solid fa-car"></i> ${lblEstacionamiento}: <span>${venueInfo.estacionamiento}</span></div>
+          <div class="venue-extra-row"><i class="fa-solid fa-wheelchair"></i> ${lblAccesibilidad}: <span>${venueInfo.accesibilidad}</span></div>
+        </div>
+        <div class="venue-epilepsy-warning"><i class="fa-solid fa-triangle-exclamation"></i> ${lblAvisoEpilepsia}</div>
+      `;
+
+      const zoneKeys = ['preventaGeneral', 'general', 'generalDoble', 'preferente', 'vip'].filter(k => Boolean(item.zones && item.zones[k]));
+      document.getElementById('stPricesContent').innerHTML = zoneKeys.map(zKey => {
+        const zData = getZoneDisplayData(item, zKey);
+        const soldBadge = zData.soldOut ? `<span class="soldout-tag">${zData.soldOutText}</span>` : '';
+        const priceMarkup = zData.isPromo
+          ? `<span class="cdmx-old-price-strike">$${zData.origNum.toLocaleString('es-MX')}</span> <strong>$${zData.finalNum.toLocaleString('es-MX')}</strong> <span class="cdmx-promo-pill">-$${CDMX_DISCOUNT_MXN}</span>`
+          : `<strong>$${zData.finalNum.toLocaleString('es-MX')}</strong>`;
+
+        return `
+          <span class="price-zone-pill${zData.soldOut ? ' is-soldout' : ''}" data-zone="${zKey}">
+            ${zData.label}: ${priceMarkup} ${soldBadge}
+          </span>
+        `;
+      }).join('');
+
+      renderInteractiveMapForEvent(item);
+      setupZoneDelegation();
+      updateZoneInspector(item, null);
+
+      const mapNoteEl = document.getElementById('stMapNote');
+      if (mapNoteEl) mapNoteEl.innerHTML = currentLang === 'es' ? item.mapNoteEs : item.mapNoteEn;
 
       if (isPastEvent(item)) {
-        wrapper.innerHTML = `
-          <div class="past-event-closed-box">
-            <i class="fa-solid fa-calendar-check"></i>
-            <h4>${currentLang === 'es' ? 'Función realizada' : 'Event completed'}</h4>
-            <p>${currentLang === 'es'
-              ? 'Este concierto forma parte del historial de RE:SONAR LIVE y la venta de boletos ya concluyó.'
-              : 'This concert is part of the RE:SONAR LIVE archive and ticket sales have closed.'}</p>
-            <button type="button" class="btn-explore-more" onclick="closeStandaloneView()">
-              <i class="fa-solid fa-arrow-left"></i>
-              <span>${currentLang === 'es' ? 'Ver próximos eventos' : 'View upcoming events'}</span>
-            </button>
-          </div>`;
-        return;
-      }
-
-      if (item.isPrivate) {
-        wrapper.innerHTML = `
-          <div class="past-event-closed-box">
-            <i class="fa-solid fa-lock"></i>
-            <h4>${currentLang === 'es' ? 'Evento privado' : 'Private event'}</h4>
-            <p>${currentLang === 'es'
-              ? 'Esta función es privada o por invitación. Escríbenos por WhatsApp si deseas más información.'
-              : 'This event is private or by invitation. Message us on WhatsApp for more information.'}</p>
-            <a href="${getWhatsAppHref()}" target="_blank" rel="noopener" class="btn-return-home">
-              <i class="fa-brands fa-whatsapp"></i>
-              <span>WhatsApp</span>
-            </a>
-          </div>`;
-        return;
-      }
-
-      if (!item.ebEventId) {
-        wrapper.innerHTML = `
-          <div class="past-event-closed-box">
-            <i class="fa-solid fa-ticket"></i>
-            <h4>${currentLang === 'es' ? 'Boletos próximamente' : 'Tickets coming soon'}</h4>
-            <p>${currentLang === 'es'
-              ? 'La venta en línea se habilitará pronto o puedes apartar tus lugares directamente por WhatsApp.'
-              : 'Online ticket sales will open soon, or you can reserve directly via WhatsApp.'}</p>
-            <a href="${getWhatsAppHref()}" target="_blank" rel="noopener" class="btn-return-home">
-              <i class="fa-brands fa-whatsapp"></i>
-              <span>WhatsApp</span>
-            </a>
-          </div>`;
-        return;
-      }
-
-      loadEventbriteWidgetInto('stEbWidgetWrapper', item.ebEventId, item.ebHeight || 740);
-    }
-
-    function scrollToStandaloneEbWidget() {
-      const container = document.getElementById('standaloneEbContainer') || document.getElementById('stEbWidgetWrapper');
-      if (!container) return;
-
-      const rect = container.getBoundingClientRect();
-      const absBottom = rect.bottom + (window.scrollY || window.pageYOffset || 0);
-      const vh = window.innerHeight || document.documentElement.clientHeight || 740;
-      const bottomBuffer = window.innerWidth <= 768 ? 86 : 36;
-      const targetY = Math.max(0, Math.round(absBottom - vh + bottomBuffer));
-
-      programScrollCooldown = true;
-      clearTimeout(programScrollFallbackTimer);
-      window.scrollTo({ top: targetY, behavior: 'smooth' });
-      programScrollFallbackTimer = setTimeout(() => {
-        lastMobileScrollY = window.scrollY || window.pageYOffset || 0;
-        programScrollCooldown = false;
-      }, 950);
-    }
-
-    function handleSelectTicketsClick(e) {
-      if (e) e.preventDefault();
-      if (window.innerWidth <= 768) {
+        const ebWrapper = document.getElementById('stEbWidgetWrapper');
+        if (ebWrapper) {
+          ebWrapper.style.minHeight = 'auto';
+          ebWrapper.style.height = 'auto';
+          ebWrapper.innerHTML = `
+            <div class="past-event-closed-box">
+              <i class="fa-solid fa-calendar-check"></i>
+              <h4>${currentLang === 'es' ? 'Función realizada' : 'Event completed'}</h4>
+              <p>${currentLang === 'es' ? 'Este concierto ya se llevó a cabo. Explora nuestras próximas fechas disponibles en cartelera.' : 'This concert has already taken place. Explore our upcoming scheduled dates.'}</p>
+              <button type="button" class="btn-return-home" onclick="closeStandaloneView()">
+                ${currentLang === 'es' ? 'Ver próximos eventos' : 'View upcoming events'}
+              </button>
+            </div>
+          `;
+        }
         setStickyBarHidden(true);
+      } else {
+        injectEventbriteWidget('stEbWidgetWrapper', item.ebEventId, item.ebHeight, item);
       }
-      scrollToStandaloneEbWidget();
+
+      if (typeof fbq === 'function') {
+        fbq('track', 'InitiateCheckout', {
+          content_ids: [item.ebEventId],
+          content_name: currentLang === 'es' ? item.titleEs : item.titleEn,
+          content_category: item.cityName
+        });
+      }
     }
 
     function handleStickyTicketBarClick() {
+      resetCloseBtnCycle();
+      const foundItem = eventosData.find(ev => ev.slug === currentStandaloneSlug);
+      if (foundItem && typeof fbq === 'function') {
+        fbq('track', 'Lead', {
+          content_ids: [foundItem.ebEventId],
+          content_name: currentLang === 'es' ? foundItem.titleEs : foundItem.titleEn,
+          content_category: foundItem.cityName,
+          action: 'Sticky Get Tickets Click'
+        });
+      }
+
       setStickyBarHidden(true);
-      scrollToStandaloneEbWidget();
+
+      const wrapper = document.getElementById('stEbWidgetWrapper') || document.getElementById('standaloneEbContainer');
+      if (!wrapper) return;
+
+      const iframe = wrapper.querySelector('iframe');
+      const targetEl = iframe || wrapper;
+      const rect = targetEl.getBoundingClientRect();
+      const viewportH = window.innerHeight || document.documentElement.clientHeight;
+      const docHeight = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
+      const maxScrollY = Math.max(0, docHeight - viewportH);
+      const bottomAlignedY = Math.ceil(rect.bottom + window.scrollY - viewportH + 16);
+      const targetY = Math.max(0, Math.min(bottomAlignedY, maxScrollY));
+
+      programScrollCooldown = true;
+      clearTimeout(programScrollFallbackTimer);
+
+      const finishProgramScroll = () => {
+        clearTimeout(programScrollFallbackTimer);
+        lastMobileScrollY = window.scrollY || window.pageYOffset || 0;
+        programScrollCooldown = false;
+        const docHeight = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
+        const distanceToBottom = docHeight - ((window.scrollY || window.pageYOffset || 0) + window.innerHeight);
+        if (distanceToBottom <= docHeight * 0.15) {
+          setStickyBarHidden(true);
+        }
+      };
+
+      if ('onscrollend' in window) {
+        window.addEventListener('scrollend', finishProgramScroll, { once: true });
+      }
+
+      window.scrollTo({
+        top: targetY,
+        behavior: 'smooth'
+      });
+
+      programScrollFallbackTimer = setTimeout(finishProgramScroll, 1100);
     }
 
-    function shareGeneralPage() {
-      const url = window.location.href;
-      if (navigator.share) {
-        navigator.share({ title: document.title, url }).catch(() => {});
-      } else if (navigator.clipboard) {
-        navigator.clipboard.writeText(url).catch(() => {});
+    function handleSelectTicketsClick() {
+      resetCloseBtnCycle();
+      const wrapper = document.getElementById('stEbWidgetWrapper') || document.getElementById('standaloneEbContainer');
+      if (wrapper) {
+        const y = wrapper.getBoundingClientRect().top + window.scrollY - 125;
+        window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
       }
     }
 
-    function shareCurrentStandaloneEvent() {
-      const item = eventosData.find(e => e.slug === currentStandaloneSlug);
-      const url = window.location.href;
-      const title = item ? (currentLang === 'es' ? item.titleEs : item.titleEn) : document.title;
-      if (navigator.share) {
-        navigator.share({ title, url }).catch(() => {});
-      } else if (navigator.clipboard) {
-        navigator.clipboard.writeText(url).catch(() => {});
-      }
+    function initHeroBackgroundVideo() {
+      const heroVideo = document.getElementById('heroBgVideo');
+      if (!heroVideo) return;
+
+      heroVideo.muted = true;
+      heroVideo.defaultMuted = true;
+      heroVideo.loop = true;
+      heroVideo.controls = false;
+      heroVideo.removeAttribute('controls');
+
+      const tryPlay = () => {
+        if (heroVideo.paused) {
+          heroVideo.muted = true;
+          const p = heroVideo.play();
+          if (p && typeof p.catch === 'function') {
+            p.catch(() => {});
+          }
+        }
+      };
+
+      tryPlay();
+      heroVideo.addEventListener('loadeddata', tryPlay);
+      heroVideo.addEventListener('pause', () => {
+        if (!document.hidden && !document.body.classList.contains('standalone-active')) {
+          tryPlay();
+        }
+      });
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && !document.body.classList.contains('standalone-active')) {
+          tryPlay();
+        }
+      });
     }
 
-    window.addEventListener('resize', () => {
-      const item = currentStandaloneSlug ? eventosData.find(e => e.slug === currentStandaloneSlug) : null;
-      syncMobileFitWidgetClass(item);
-      syncStickyBarDisplayState();
-    });
+    function checkHashRouting() {
+      const rawHash = window.location.hash.replace('#', '');
+      const cleanHash = decodeURIComponent(rawHash).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
 
-    document.addEventListener('DOMContentLoaded', () => {
-      applyTranslations();
-      renderEvents();
-      initHeroVideoAutoplay();
-      initDraggableFloatingWhatsApp();
-      initHomeSectionContextObserver();
-      initMobileStickyBarScrollBehavior();
+      const standaloneContainer = document.getElementById('standaloneEventView');
+      const socialModalContainer = document.getElementById('socialMediaView');
+      const paymentModalContainer = document.getElementById('paymentModalView');
+      const thanksModalContainer = document.getElementById('thanksModalView');
+      const mainHomeSections = document.querySelectorAll('.main-home-section');
 
-      const hashSlug = window.location.hash.replace('#', '').trim().toLowerCase();
-      if (hashSlug) {
-        const matchedEvent = eventosData.find(e => e.slug.toLowerCase() === hashSlug);
-        if (matchedEvent) {
-          openStandaloneEvent(matchedEvent.slug);
+      standaloneContainer.style.display = 'none';
+      socialModalContainer.style.display = 'none';
+      paymentModalContainer.style.display = 'none';
+      thanksModalContainer.style.display = 'none';
+      document.body.classList.remove('event-modal-open');
+      document.body.classList.remove('mobile-fit-widget-city');
+
+      const paymentRoutes = {
+        'cunpagocp': 'cancun-cpdic26',
+        'cunpagomj': 'cancun-mjdic26',
+        'cdmxpagocp': 'cdmx-cpdic26',
+        'cdmcpagomj': 'cdmx-mjdic26',
+        'mtypagocp': 'mty-cpdic26',
+        'mtypagomj': 'mty-mjdic26'
+      };
+
+      if (paymentRoutes[cleanHash]) {
+        const foundItem = eventosData.find(e => e.slug === paymentRoutes[cleanHash]);
+        if (foundItem) {
+          mainHomeSections.forEach(sec => sec.style.display = 'none');
+          paymentModalContainer.style.display = 'block';
+          document.body.classList.add('standalone-active');
+          setStickyBarHidden(false);
+          injectEventbriteWidget('paymentEbWidgetWrapper', foundItem.ebEventId, foundItem.ebHeight, foundItem);
+          actualizarBotonWhatsApp('Payment', { mode: 'payment', eventItem: foundItem, zoneKey: null, sectionKey: null });
+          window.scrollTo({ top: 0, behavior: 'instant' });
           return;
         }
-        const cityBtn = Array.from(document.querySelectorAll('.city-btn')).find(
-          b => b.textContent.trim().toLowerCase() === (cityLabels[hashSlug] || hashSlug).toLowerCase()
-        );
-        if (cityBtn) {
-          filterCity(hashSlug, cityBtn);
+      }
+
+      if (cleanHash === 'redes') {
+        mainHomeSections.forEach(sec => sec.style.display = 'none');
+        socialModalContainer.style.display = 'block';
+        document.body.classList.add('standalone-active');
+        setStickyBarHidden(false);
+        actualizarBotonWhatsApp('Redes');
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        return;
+      }
+
+      if (cleanHash === 'gracias') {
+        mainHomeSections.forEach(sec => sec.style.display = 'none');
+        thanksModalContainer.style.display = 'block';
+        document.body.classList.add('standalone-active');
+        setStickyBarHidden(false);
+        actualizarBotonWhatsApp('Gracias');
+        if (typeof fbq === 'function') {
+          fbq('track', 'Purchase', { currency: 'MXN' });
         }
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        return;
+      }
+
+      const foundItem = eventosData.find(e => e.slug === cleanHash);
+      if (foundItem) {
+        mainHomeSections.forEach(sec => sec.style.display = 'none');
+        standaloneContainer.style.display = 'block';
+        updateStandaloneContent(foundItem);
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        lastMobileScrollY = 0;
+        setTimeout(syncActiveVideoPlayback, 80);
+        return;
+      }
+
+      pauseInactiveModalVideos(-1);
+      currentStandaloneSlug = null;
+      document.body.classList.remove('standalone-active');
+      document.body.classList.remove('event-modal-open');
+      document.body.classList.remove('embed-expanded-mobile');
+      document.body.classList.remove('mobile-fit-widget-city');
+      setStickyBarHidden(false);
+      mainHomeSections.forEach(sec => sec.style.display = 'block');
+      initHeroBackgroundVideo();
+
+      const cityAliases = {
+        'cdmx': 'cdmx',
+        'cancun': 'cancun',
+        'playadelcarmen': 'playadelcarmen',
+        'playa del carmen': 'playadelcarmen',
+        'pdc': 'playadelcarmen',
+        'monterrey': 'monterrey',
+        'mty': 'monterrey',
+        'all': 'all'
+      };
+
+      if (cityAliases[cleanHash]) {
+        filterCity(cityAliases[cleanHash], null, false);
+        actualizarBotonWhatsApp('Home');
+      } else {
+        currentCityFilter = 'all';
+        document.querySelectorAll('.city-btn').forEach(b => b.classList.remove('active'));
+        const allBtn = document.querySelector('.city-btn[onclick*="all"]');
+        if (allBtn) allBtn.classList.add('active');
+        document.getElementById('citySelectDropdown').value = 'all';
+        renderEvents();
+        actualizarBotonWhatsApp('Home');
+      }
+    }
+
+    window.addEventListener('hashchange', checkHashRouting);
+    window.addEventListener('DOMContentLoaded', () => {
+      initHeroBackgroundVideo();
+      initMobileStickyBarScrollBehavior();
+      setupDraggableFloatingButton();
+      setupSectionWhatsAppListeners();
+      checkHashRouting();
+      if (typeof fbq === 'function') {
+        fbq('track', 'ViewContent', { content_name: 'RE:SONAR LIVE Home' });
       }
     });
   </script>
