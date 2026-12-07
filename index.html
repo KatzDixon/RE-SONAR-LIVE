@@ -440,6 +440,8 @@
       align-items: center;
       gap: 16px;
       scroll-margin-top: 120px;
+      position: relative;
+      z-index: 60;
     }
 
     .city-filter-group {
@@ -447,6 +449,7 @@
       align-items: center;
       gap: 10px;
       min-width: 0;
+      position: relative;
     }
 
     .city-filter-icon {
@@ -455,57 +458,154 @@
       flex-shrink: 0;
     }
 
-    .city-filter-container {
-      display: inline-flex;
-      align-items: center;
-      background: var(--bg-surface);
-      padding: 4px;
-      border-radius: 999px;
-      border: 1px solid var(--border-subtle);
-      gap: 4px;
-      overflow-x: auto;
-      scrollbar-width: none;
+    /* MENÚ DESPLEGABLE CON BÚSQUEDA PARA ESCRITORIO Y MÓVIL */
+    .city-combobox {
+      position: relative;
+      min-width: 240px;
+      max-width: 310px;
     }
 
-    .city-filter-container::-webkit-scrollbar { display: none; }
+    .city-combobox-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-bright);
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-    .city-btn {
+    .city-combobox.is-open .city-combobox-trigger,
+    .city-combobox-trigger:hover {
+      border-color: var(--accent-gold);
+      box-shadow: 0 4px 16px rgba(212, 175, 55, 0.14);
+    }
+
+    .city-combobox-trigger i {
+      color: var(--accent-gold);
+      font-size: 11px;
+      transition: transform 0.2s ease;
+    }
+
+    .city-combobox.is-open .city-combobox-trigger i {
+      transform: rotate(180deg);
+    }
+
+    .city-combobox-panel {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      width: 100%;
+      min-width: 260px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-glass);
+      border-radius: 14px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      padding: 8px;
+      display: none;
+      z-index: 200;
+    }
+
+    .city-combobox.is-open .city-combobox-panel {
+      display: block;
+    }
+
+    .city-search-wrap {
+      position: relative;
+      margin-bottom: 6px;
+    }
+
+    .city-search-wrap i {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 11.5px;
+      pointer-events: none;
+    }
+
+    .city-search-input {
+      width: 100%;
+      background: var(--bg-main);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-bright);
+      border-radius: 9px;
+      padding: 8px 10px 8px 30px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      outline: none;
+    }
+
+    .city-search-input:focus {
+      border-color: var(--accent-gold);
+    }
+
+    .city-options-list {
+      max-height: 240px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .city-options-list::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .city-options-list::-webkit-scrollbar-thumb {
+      background: var(--border-glass);
+      border-radius: 999px;
+    }
+
+    .city-option-btn {
+      width: 100%;
+      text-align: left;
       background: transparent;
       border: none;
-      color: var(--text-muted);
-      padding: 7px 16px;
-      border-radius: 999px;
-      font-size: 11px;
+      color: var(--text-bright);
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
       font-weight: 600;
-      letter-spacing: 0.9px;
-      text-transform: uppercase;
       cursor: pointer;
-      transition: background-color 0.2s ease, color 0.2s ease;
-      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background-color 0.15s ease, color 0.15s ease;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    .city-btn.active {
+    .city-option-btn:hover {
+      background: var(--accent-gold-soft);
+      color: var(--accent-gold);
+    }
+
+    .city-option-btn.active {
       background: var(--accent-gold-gradient);
       color: #09090c;
       font-weight: 700;
     }
 
-    .city-btn:hover:not(.active) {
-      color: var(--text-bright);
-    }
-
-    .city-select-dropdown {
-      display: none;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-bright);
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 600;
-      text-transform: uppercase;
-      outline: none;
-      cursor: pointer;
+    .city-no-match {
+      padding: 12px 10px;
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--text-muted);
     }
 
     .view-controls {
@@ -734,7 +834,7 @@
       margin-top: 1px;
     }
 
-    /* BOTÓN "CONSEGUIR BOLETOS" — LLAMATIVO CON MESURA */
+    /* BOTÓN "CONSEGUIR BOLETOS" */
     @keyframes subtleGoldSheen {
       0%, 76%, 100% {
         transform: translateX(-140%) skewX(-20deg);
@@ -958,8 +1058,8 @@
     .events-wrapper.mode-list .card-title {
       font-size: 17px;
       white-space: nowrap;
-      overflow: visible;
-      text-overflow: clip;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .cl-list-promo-pill {
@@ -1220,13 +1320,11 @@
     }
 
     .event-card.is-past-event {
-      opacity: 0.72;
-      filter: grayscale(0.35);
+      opacity: 0.85;
     }
 
     .event-card.is-past-event:hover {
-      opacity: 0.95;
-      filter: grayscale(0.1);
+      opacity: 1;
     }
 
     .past-status-badge {
@@ -1242,6 +1340,36 @@
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid var(--border-subtle);
       color: var(--text-muted);
+    }
+
+    .past-toggle-wrap {
+      display: flex;
+      justify-content: center;
+      margin-top: 18px;
+    }
+
+    .btn-past-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-glass);
+      color: var(--accent-gold);
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-past-toggle:hover {
+      background: var(--accent-gold-gradient);
+      color: #09090c;
+      transform: translateY(-1px);
     }
 
     .past-event-closed-box {
@@ -1274,7 +1402,6 @@
       margin: 0;
       line-height: 1.5;
     }
-
 
     /* BANNER DE CONFIANZA Y PERFIL OFICIAL EN EVENTBRITE (HOME) */
     .eb-trust-banner-section {
@@ -1739,7 +1866,8 @@
     .standalone-event-container,
     .social-modal-container,
     .payment-modal-container,
-    .thanks-modal-container {
+    .thanks-modal-container,
+    .links-modal-container {
       max-width: 1220px;
       margin: 18px auto 96px auto;
       padding: 0 20px;
@@ -1749,7 +1877,8 @@
     .standalone-card,
     .social-modal-card,
     .payment-modal-card,
-    .thanks-modal-card {
+    .thanks-modal-card,
+    .links-modal-card {
       background: var(--bg-card);
       border: 1px solid var(--border-glass);
       border-radius: 18px;
@@ -1761,7 +1890,8 @@
     .standalone-card > .standalone-fixed-close,
     .social-modal-card > .social-fixed-close,
     .payment-modal-card > .payment-fixed-close,
-    .thanks-modal-card > .thanks-fixed-close {
+    .thanks-modal-card > .thanks-fixed-close,
+    .links-modal-card > .links-fixed-close {
       position: fixed;
       top: 46px;
       right: 24px;
@@ -1784,7 +1914,8 @@
     .standalone-card > .standalone-fixed-close:hover,
     .social-modal-card > .social-fixed-close:hover,
     .payment-modal-card > .payment-fixed-close:hover,
-    .thanks-modal-card > .thanks-fixed-close:hover {
+    .thanks-modal-card > .thanks-fixed-close:hover,
+    .links-modal-card > .links-fixed-close:hover {
       border-color: var(--accent-gold);
       color: var(--accent-gold);
       transform: scale(1.04);
@@ -1795,6 +1926,72 @@
       background: var(--accent-gold-soft);
       color: var(--accent-gold);
       box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.22), 0 8px 20px rgba(0, 0, 0, 0.36);
+    }
+
+    /* ESTILOS DE #LINKS */
+    .links-directory-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .links-category-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .links-category-title {
+      font-family: 'Cinzel', serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--accent-gold);
+      margin: 0 0 12px 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 8px;
+    }
+
+    .links-items-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 10px;
+    }
+
+    .links-hash-item {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      text-decoration: none;
+      color: var(--text-bright);
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .links-hash-item:hover {
+      border-color: var(--accent-gold);
+      transform: translateY(-1px);
+    }
+
+    .links-hash-code {
+      font-family: monospace;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent-gold);
+    }
+
+    .links-hash-label {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.35;
     }
 
     /* DISTRIBUCIÓN EN 2 COLUMNAS EN ESCRITORIO */
@@ -3211,7 +3408,6 @@
         height: calc(740px * 1.3) !important;
       }
 
-      /* WIDGET 10% MÁS LARGO QUE EL ALTO DE PANTALLA EN MÓVIL PARA CDMX Y MTY */
       body.mobile-fit-widget-city .standalone-right-col,
       body.mobile-fit-widget-city .standalone-eb-container,
       body.mobile-fit-widget-city .payment-modal-wrapper,
@@ -3262,6 +3458,16 @@
       .logo-provisional { width: 175px; }
       .hero-banner { min-height: 340px; padding: 38px 18px 34px 18px; }
       .controls-wrapper, .content-container, .past-gallery-section, .social-proof-section, .eb-trust-banner-section { padding-left: 16px; padding-right: 16px; }
+
+      .city-combobox {
+        min-width: 190px;
+        max-width: 235px;
+      }
+
+      .city-combobox-trigger {
+        font-size: 10.5px;
+        padding: 8px 12px;
+      }
 
       .eb-trust-card {
         flex-direction: column;
@@ -3351,8 +3557,8 @@
         line-height: 1.2;
         margin-bottom: 3px;
         white-space: nowrap;
-        overflow: visible;
-        text-overflow: clip;
+        overflow: hidden;
+        text-overflow: ellipsis;
         letter-spacing: -0.15px;
       }
 
@@ -3545,21 +3751,20 @@
         border-radius: 7px;
       }
 
-      .city-filter-container { display: none; }
-      .city-select-dropdown { display: inline-block; }
-
       body.standalone-active header,
       body.standalone-active footer { display: none; }
       body.standalone-active { padding-top: calc(var(--wa-bar-height) + 8px); }
       body.standalone-active .standalone-event-container,
       body.standalone-active .social-modal-container,
       body.standalone-active .payment-modal-container,
-      body.standalone-active .thanks-modal-container { margin: 0; padding: 0; max-width: 100%; }
+      body.standalone-active .thanks-modal-container,
+      body.standalone-active .links-modal-container { margin: 0; padding: 0; max-width: 100%; }
 
       body.standalone-active .standalone-card,
       body.standalone-active .social-modal-card,
       body.standalone-active .payment-modal-card,
-      body.standalone-active .thanks-modal-card {
+      body.standalone-active .thanks-modal-card,
+      body.standalone-active .links-modal-card {
         width: 100%;
         min-height: calc(100dvh - var(--wa-bar-height));
         border-radius: 0;
@@ -3572,7 +3777,8 @@
       .standalone-card > .standalone-fixed-close,
       .social-modal-card > .social-fixed-close,
       .payment-modal-card > .payment-fixed-close,
-      .thanks-modal-card > .thanks-fixed-close {
+      .thanks-modal-card > .thanks-fixed-close,
+      .links-modal-card > .links-fixed-close {
         top: 44px;
         right: 12px;
         width: 34px;
@@ -3684,16 +3890,16 @@
         </svg>
       </div>
       <div class="nav-actions">
-        <button class="btn-circle" aria-label="Compartir página" onclick="shareGeneralPage()"><i class="fa-solid fa-share-nodes"></i></button>
-        <button class="btn-circle" aria-label="Cambiar Tema" onclick="toggleTheme()"><i id="themeIcon" class="fa-solid fa-sun"></i></button>
-        <button id="btnLangToggle" class="btn-circle" aria-label="Cambiar Idioma" onclick="toggleLanguage()">EN</button>
+        <button class="btn-circle" aria-label="Redes Sociales" title="Redes Sociales" onclick="openSocialModal()"><i class="fa-solid fa-icons"></i></button>
+        <button class="btn-circle" aria-label="Compartir página" title="Compartir" onclick="shareGeneralPage()"><i class="fa-solid fa-share-nodes"></i></button>
+        <button class="btn-circle" aria-label="Cambiar Tema" title="Tema" onclick="toggleTheme()"><i id="themeIcon" class="fa-solid fa-sun"></i></button>
+        <button id="btnLangToggle" class="btn-circle" aria-label="Cambiar Idioma" title="Idioma" onclick="toggleLanguage()">EN</button>
       </div>
     </div>
   </header>
 
   <div class="main-home-section">
     <section id="heroBanner" class="hero-banner">
-      <!-- VIDEO INDEPENDIENTE DEL ENCABEZADO (HEAD / HERO) — CAMBIA AQUÍ TU VIDEO PRINCIPAL -->
       <div class="hero-bg-video-wrapper" aria-hidden="true">
         <video
           id="heroBgVideo"
@@ -3724,20 +3930,19 @@
     <div class="controls-wrapper" id="controlsSection">
       <div class="city-filter-group">
         <i class="fa-solid fa-location-dot city-filter-icon"></i>
-        <div class="city-filter-container">
-          <button class="city-btn active i18n" onclick="filterCity('all', this)" data-es="Todas" data-en="All">Todas</button>
-          <button class="city-btn" onclick="filterCity('cdmx', this)">CDMX</button>
-          <button class="city-btn" onclick="filterCity('cancun', this)">Cancún</button>
-          <button class="city-btn" onclick="filterCity('playadelcarmen', this)">Playa del Carmen</button>
-          <button class="city-btn" onclick="filterCity('monterrey', this)">Monterrey</button>
+        <div class="city-combobox" id="cityCombobox">
+          <button type="button" class="city-combobox-trigger" id="cityComboboxTrigger" aria-haspopup="listbox" aria-expanded="false">
+            <span id="cityComboboxLabel">Todas las ciudades</span>
+            <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+          </button>
+          <div class="city-combobox-panel" id="cityComboboxPanel" role="listbox">
+            <div class="city-search-wrap">
+              <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+              <input type="text" id="citySearchInput" class="city-search-input" placeholder="Buscar ciudad..." aria-label="Filtrar ciudades" autocomplete="off" />
+            </div>
+            <div class="city-options-list" id="cityOptionsList"></div>
+          </div>
         </div>
-        <select id="citySelectDropdown" aria-label="Filtrar por ciudad" class="city-select-dropdown" onchange="filterCityDropdown(this.value)">
-          <option value="all" class="i18n" data-es="Todas las ciudades" data-en="All Cities">Todas las ciudades</option>
-          <option value="cdmx">CDMX</option>
-          <option value="cancun">Cancún</option>
-          <option value="playadelcarmen">Playa del Carmen</option>
-          <option value="monterrey">Monterrey</option>
-        </select>
       </div>
       <div class="view-controls">
         <div class="view-btn-group">
@@ -3756,6 +3961,7 @@
           <h3 class="past-events-title i18n" data-es="Eventos pasados" data-en="Past events">Eventos pasados</h3>
         </div>
         <div id="pastEventsContainer" class="events-wrapper mode-list past-events-grid"></div>
+        <div id="pastEventsToggleWrap" class="past-toggle-wrap" style="display: none;"></div>
       </section>
     </div>
 
@@ -3861,7 +4067,7 @@
               <button class="modal-slide-btn modal-slide-prev" onclick="changeModalSlide(-1)" aria-label="Anterior"><i class="fa-solid fa-chevron-left"></i></button>
               <button class="modal-slide-btn modal-slide-next" onclick="changeModalSlide(1)" aria-label="Siguiente"><i class="fa-solid fa-chevron-right"></i></button>
               <div class="modal-slide-dots" id="modalSlideDots"></div>
-              <span class="st-badge-urgency"><i class="fa-solid fa-fire" style="margin-right: 4px;"></i> <span class="i18n" data-es="Pocos lugares" data-en="Limited seats">Pocos lugares</span></span>
+              <span id="stUrgencyBadge" class="st-badge-urgency"><i class="fa-solid fa-fire" style="margin-right: 4px;"></i> <span class="i18n" data-es="Pocos lugares" data-en="Limited seats">Pocos lugares</span></span>
             </div>
 
             <div class="eb-header-section">
@@ -3903,7 +4109,7 @@
             </div>
           </div>
 
-          <!-- 4 FICHAS DESLIZABLES: ACERCA DEL EVENTO, SET LIST, ARTISTA Y PREGUNTAS FRECUENTES -->
+          <!-- 4 FICHAS DESLIZABLES -->
           <div class="info-cards-carousel-section" aria-label="Detalles del concierto">
             <div class="info-cards-top-header">
               <span class="info-swipe-hint">
@@ -4005,8 +4211,8 @@
             </div>
           </div>
 
-          <!-- PRECIOS Y MAPA VISIBLE FUERA DEL DESLIZABLE PARA FACILITAR LA COMPRA -->
-          <div class="standalone-prices-box">
+          <!-- PRECIOS Y MAPA -->
+          <div id="stPricesSectionBox" class="standalone-prices-box">
             <div class="standalone-prices-title">
               <span class="standalone-prices-title-left">
                 <i class="fa-solid fa-tags"></i>
@@ -4087,6 +4293,19 @@
     </div>
   </div>
 
+  <!-- VISTA OCULTA DE DIRECTORIO DE HASHES (#links) -->
+  <div id="linksModalView" class="links-modal-container" style="display: none;">
+    <div class="links-modal-card">
+      <button class="links-fixed-close" aria-label="Cerrar vista" onclick="closeStandaloneView()">&times;</button>
+      <div class="social-modal-header">
+        <div style="margin-bottom: 10px; color: var(--accent-gold); font-size: 24px;"><i class="fa-solid fa-link"></i></div>
+        <h2 class="social-modal-title i18n" data-es="Directorio de Enlaces y Hashes" data-en="Links & Hashes Directory">Directorio de Enlaces y Hashes</h2>
+        <p class="social-modal-subtitle i18n" data-es="Lista organizada de todos los hashes directos disponibles en RE:SONAR LIVE." data-en="Organized list of all direct hashes available on RE:SONAR LIVE.">Lista organizada de todos los hashes directos disponibles en RE:SONAR LIVE.</p>
+      </div>
+      <div id="linksDirectoryContent" class="links-directory-grid"></div>
+    </div>
+  </div>
+
   <!-- VISTA GRACIAS (#gracias) -->
   <div id="thanksModalView" class="thanks-modal-container" style="display: none;">
     <div class="thanks-modal-card">
@@ -4136,19 +4355,42 @@
     };
 
     const venuesConfig = {
+      aguascalientes: { estacionamiento: 'Estacionamiento cercano', accesibilidad: 'Sí, acceso disponible', todoPublico: 'Sí' },
       cancun: { estacionamiento: 'Gratuito', accesibilidad: 'Si, este venue es inclusivo', todoPublico: 'Sí' },
       cdmx: { estacionamiento: 'Valet Parking con costo', accesibilidad: 'Limitada', todoPublico: 'Sí' },
+      merida: { estacionamiento: 'Estacionamiento cercano', accesibilidad: 'Sí, acceso disponible', todoPublico: 'Sí' },
+      monterrey: { estacionamiento: 'Gratuito, Limitado', accesibilidad: 'Si, este venue es inclusivo', todoPublico: 'Sí' },
       playadelcarmen: { estacionamiento: 'Gratuito', accesibilidad: 'Si, este venue es inclusivo', todoPublico: 'Sí' },
-      monterrey: { estacionamiento: 'Gratuito, Limitado', accesibilidad: 'Si, este venue es inclusivo', todoPublico: 'Sí' }
+      puebla: { estacionamiento: 'Estacionamiento cercano', accesibilidad: 'Sí, acceso disponible', todoPublico: 'Sí' },
+      queretaro: { estacionamiento: 'Estacionamiento cercano', accesibilidad: 'Sí, acceso disponible', todoPublico: 'Sí' },
+      toluca: { estacionamiento: 'Estacionamiento cercano', accesibilidad: 'Sí, acceso disponible', todoPublico: 'Sí' }
     };
 
     const PIANIST_PHOTO_URL = 'https://raw.githubusercontent.com/KatzDixon/RE-SONAR-LIVE/refs/heads/main/Artists/rodrigoace.jpeg';
 
+    // CIUDADES EN ORDEN ALFABÉTICO
+    const cityOptionsOrdered = [
+      { key: 'aguascalientes', label: 'Aguascalientes' },
+      { key: 'cancun', label: 'Cancún' },
+      { key: 'cdmx', label: 'CDMX' },
+      { key: 'merida', label: 'Mérida' },
+      { key: 'monterrey', label: 'Monterrey' },
+      { key: 'playadelcarmen', label: 'Playa del Carmen' },
+      { key: 'puebla', label: 'Puebla' },
+      { key: 'queretaro', label: 'Querétaro' },
+      { key: 'toluca', label: 'Toluca' }
+    ];
+
     const cityLabels = {
-      cdmx: 'CDMX',
+      aguascalientes: 'Aguascalientes',
       cancun: 'Cancún',
+      cdmx: 'CDMX',
+      merida: 'Mérida',
+      monterrey: 'Monterrey',
       playadelcarmen: 'Playa del Carmen',
-      monterrey: 'Monterrey'
+      puebla: 'Puebla',
+      queretaro: 'Querétaro',
+      toluca: 'Toluca'
     };
 
     const artistBioData = {
@@ -4173,6 +4415,18 @@
       coldplay: {
         reviewEs: 'Al piano, las canciones de Coldplay revelan una calidez especial: entre suspiros serenos y estribillos que invitan a soñar, cada acorde conserva esa nostalgia luminosa que convierte una noche en un recuerdo difícil de soltar.',
         reviewEn: 'On the piano, Coldplay’s songs reveal a quiet warmth: between gentle breaths and soaring choruses, every chord holds that luminous nostalgia that turns an evening into a memory hard to let go of.'
+      },
+      metallica: {
+        reviewEs: 'La intensidad sinfónica del metal trasladada al piano de concierto: arreglos que conservan toda la fuerza rítmica y melódica de Metallica en una atmósfera íntima y elegante.',
+        reviewEn: 'The symphonic intensity of metal brought to the concert piano: arrangements preserving Metallica’s rhythmic drive and melodic depth in an intimate, elegant setting.'
+      },
+      queen: {
+        reviewEs: 'Un recorrido emotivo por los himnos inolvidables de Queen, reinterpretados con virtuosismo y matices clásicos que resaltan la grandeza de cada melodía.',
+        reviewEn: 'An emotional journey through Queen’s unforgettable anthems, reimagined with classical virtuosity that highlights the grandeur of every melody.'
+      },
+      anime: {
+        reviewEs: 'Las bandas sonoras y temas más icónicos del anime cobran vida en piano instrumental, evocando nostalgia, emoción y épicas historias en cada acorde.',
+        reviewEn: 'Iconic anime soundtracks and themes come alive on instrumental piano, evoking nostalgia, emotion, and epic stories in every chord.'
       }
     };
 
@@ -4201,6 +4455,30 @@
         'Speed of Sound',
         'Viva La Vida',
         'The Scientist'
+      ],
+      metallica: [
+        'Nothing Else Matters',
+        'Master of Puppets',
+        'Enter Sandman',
+        'One',
+        'Fade to Black',
+        'The Unforgiven'
+      ],
+      queen: [
+        'Bohemian Rhapsody',
+        'Don’t Stop Me Now',
+        'Somebody to Love',
+        'Love of My Life',
+        'We Are the Champions',
+        'The Show Must Go On'
+      ],
+      anime: [
+        'Unravel (Tokyo Ghoul)',
+        'Gurenge (Demon Slayer)',
+        'Blue Bird (Naruto)',
+        'Shinzou wo Sasageyo (Attack on Titan)',
+        'Merry-Go-Round of Life (Howl’s Moving Castle)',
+        'Sparkle (Your Name)'
       ]
     };
 
@@ -4227,12 +4505,97 @@
         descEn: 'Full concert admission with clear overall seating in the venue.'
       },
       preventaGeneral: {
-        descEs: 'Etapa de preventa para la zona General (agotada).',
-        descEn: 'Presale tier for the General zone (sold out).'
+        descEs: 'Etapa de preventa para la zona General.',
+        descEn: 'Presale tier for the General zone.'
       }
     };
 
+    // GENERADOR DE IMÁGENES SVG ELEGANTE PARA EVENTOS PASADOS ACORDE A LAS CAPTURAS Y ESTILO RE:SONAR
+    const pastArtworkCache = {};
+    function generatePastEventArtwork(themeKey, labelTop, labelBottom) {
+      const cacheKey = `${themeKey}|${labelTop}|${labelBottom}`;
+      if (pastArtworkCache[cacheKey]) return pastArtworkCache[cacheKey];
+
+      const themes = {
+        'metallica-bn': {
+          bg1: '#07070a', bg2: '#17171d', glow: 'rgba(229,231,235,0.22)',
+          accent: '#e5e7eb', gold: '#d4af37', text: '#ffffff', sub: '#b4b4c0',
+          motif: `<path d="M210 55 L175 150 L205 150 L185 245 L245 130 L212 130 Z" fill="rgba(255,255,255,0.08)" stroke="#e5e7eb" stroke-opacity="0.35" stroke-width="1.5"/>`
+        },
+        'queen-bn': {
+          bg1: '#f2eee4', bg2: '#dfd8c8', glow: 'rgba(20,20,24,0.12)',
+          accent: '#18181f', gold: '#a67c12', text: '#141418', sub: '#4a4a55',
+          motif: `<path d="M165 108 L175 74 L196 92 L210 66 L224 92 L245 74 L255 108 Z" fill="rgba(166,124,18,0.16)" stroke="#a67c12" stroke-width="2"/>`
+        },
+        'anime': {
+          bg1: '#051520', bg2: '#0b2f3d', glow: 'rgba(56,189,248,0.30)',
+          accent: '#38bdf8', gold: '#e7c96b', text: '#f0f9ff', sub: '#7dd3fc',
+          motif: `<circle cx="210" cy="115" r="56" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.5"/><path d="M210 68 L216 106 L254 112 L216 118 L210 156 L204 118 L166 112 L204 106 Z" fill="#e7c96b" fill-opacity="0.55"/>`
+        },
+        'metallica-2024': {
+          bg1: '#1a0a05', bg2: '#4d1b08', glow: 'rgba(245,158,11,0.34)',
+          accent: '#f59e0b', gold: '#fbbf24', text: '#fff7ed', sub: '#fdba74',
+          motif: `<path d="M210 58 L176 146 L206 146 L188 232 L244 128 L212 128 Z" fill="rgba(251,191,36,0.18)" stroke="#f59e0b" stroke-width="1.8"/>`
+        },
+        'queen-2024': {
+          bg1: '#230509', bg2: '#5c0e18', glow: 'rgba(212,175,55,0.28)',
+          accent: '#d4af37', gold: '#e7c96b', text: '#fff5f5', sub: '#fca5a5',
+          motif: `<path d="M165 110 L175 76 L196 94 L210 68 L224 94 L245 76 L255 110 Z" fill="rgba(231,201,107,0.22)" stroke="#e7c96b" stroke-width="2"/>`
+        }
+      };
+
+      const t = themes[themeKey] || themes['metallica-bn'];
+      const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const topTxt = esc(labelTop);
+      const botTxt = esc(labelBottom);
+
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 420">
+          <defs>
+            <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="${t.bg1}"/>
+              <stop offset="100%" stop-color="${t.bg2}"/>
+            </linearGradient>
+            <radialGradient id="gl" cx="50%" cy="42%" r="55%">
+              <stop offset="0%" stop-color="${t.glow}"/>
+              <stop offset="100%" stop-color="transparent"/>
+            </radialGradient>
+          </defs>
+          <rect width="420" height="420" fill="url(#bg)"/>
+          <rect width="420" height="420" fill="url(#gl)"/>
+          <rect x="16" y="16" width="388" height="388" rx="14" fill="none" stroke="${t.gold}" stroke-opacity="0.45" stroke-width="1.5"/>
+          <rect x="24" y="24" width="372" height="372" rx="10" fill="none" stroke="${t.accent}" stroke-opacity="0.2" stroke-width="1"/>
+          ${t.motif}
+          <!-- Teclas de piano minimalistas -->
+          <g opacity="0.28" transform="translate(115, 292)">
+            <rect x="0" y="0" width="22" height="62" rx="2" fill="${t.text}"/>
+            <rect x="24" y="0" width="22" height="62" rx="2" fill="${t.text}"/>
+            <rect x="48" y="0" width="22" height="62" rx="2" fill="${t.text}"/>
+            <rect x="72" y="0" width="22" height="62" rx="2" fill="${t.text}"/>
+            <rect x="96" y="0" width="22" height="62" rx="2" fill="${t.text}"/>
+            <rect x="120" y="0" width="22" height="62" rx="2" fill="${t.text}"/>
+            <rect x="144" y="0" width="22" height="62" rx="2" fill="${t.text}"/>
+            <rect x="168" y="0" width="22" height="62" rx="2" fill="${t.text}"/>
+            <rect x="16" y="0" width="14" height="38" rx="1.5" fill="${t.bg1}"/>
+            <rect x="40" y="0" width="14" height="38" rx="1.5" fill="${t.bg1}"/>
+            <rect x="88" y="0" width="14" height="38" rx="1.5" fill="${t.bg1}"/>
+            <rect x="112" y="0" width="14" height="38" rx="1.5" fill="${t.bg1}"/>
+            <rect x="136" y="0" width="14" height="38" rx="1.5" fill="${t.bg1}"/>
+          </g>
+          <text x="210" y="54" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="11" font-weight="700" letter-spacing="4" fill="${t.gold}">RE:SONAR ARCHIVO</text>
+          <text x="210" y="205" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-size="28" font-weight="700" letter-spacing="2" fill="${t.text}">${topTxt}</text>
+          <line x1="120" y1="224" x2="300" y2="224" stroke="${t.gold}" stroke-opacity="0.65" stroke-width="1.2"/>
+          <text x="210" y="252" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="14" font-weight="600" letter-spacing="2.5" fill="${t.sub}">${botTxt}</text>
+        </svg>
+      `.trim();
+
+      const uri = `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+      pastArtworkCache[cacheKey] = uri;
+      return uri;
+    }
+
     const eventosData = [
+      // PRÓXIMOS EVENTOS (2026)
       {
         slug: 'cancun-mjdic26',
         programKey: 'mj',
@@ -4417,8 +4780,9 @@
         mapNoteEn: '*You choose your seat on a first-come, first-served basis within the zone you have purchased.',
         zones: {
           vip: { labelEs: 'VIP Filas 1-2', labelEn: 'VIP Rows 1-2', price: 500, soldOut: false, descEs: defaultZoneDescriptions.vip.descEs, descEn: defaultZoneDescriptions.vip.descEn },
-          preferente: { labelEs: 'Preferente Filas 3-4', labelEn: 'Preferente Rows 3-4', price: 400, soldOut: false, descEs: defaultZoneDescriptions.preferente.descEs, descEn: defaultZoneDescriptions.preferente.descEn },
-          general: { labelEs: 'General', labelEn: 'General', price: 300, soldOut: false, descEs: defaultZoneDescriptions.general.descEs, descEn: defaultZoneDescriptions.general.descEn }
+          preferente: { labelEs: 'Preferente Filas 3-4', labelEn: 'Preferente Rows 3-4', price: 420, soldOut: false, descEs: defaultZoneDescriptions.preferente.descEs, descEn: defaultZoneDescriptions.preferente.descEn },
+          general: { labelEs: 'General', labelEn: 'General', price: 350, soldOut: false, descEs: defaultZoneDescriptions.general.descEs, descEn: defaultZoneDescriptions.general.descEn },
+          preventaGeneral: { labelEs: 'General Preventa', labelEn: 'General Presale', price: 300, soldOut: false, descEs: defaultZoneDescriptions.preventaGeneral.descEs, descEn: defaultZoneDescriptions.preventaGeneral.descEn }
         }
       },
       {
@@ -4443,13 +4807,288 @@
         mapNoteEn: '*You choose your seat on a first-come, first-served basis within the zone you have purchased.',
         zones: {
           vip: { labelEs: 'VIP Filas 1-2', labelEn: 'VIP Rows 1-2', price: 500, soldOut: false, descEs: defaultZoneDescriptions.vip.descEs, descEn: defaultZoneDescriptions.vip.descEn },
-          preferente: { labelEs: 'Preferente Filas 3-5', labelEn: 'Preferente Rows 3-5', price: 400, soldOut: false, descEs: defaultZoneDescriptions.preferente.descEs, descEn: defaultZoneDescriptions.preferente.descEn },
-          general: { labelEs: 'General', labelEn: 'General', price: 300, soldOut: false, descEs: defaultZoneDescriptions.general.descEs, descEn: defaultZoneDescriptions.general.descEn }
+          preferente: { labelEs: 'Preferente Filas 3-5', labelEn: 'Preferente Rows 3-5', price: 420, soldOut: false, descEs: defaultZoneDescriptions.preferente.descEs, descEn: defaultZoneDescriptions.preferente.descEn },
+          general: { labelEs: 'General', labelEn: 'General', price: 350, soldOut: false, descEs: defaultZoneDescriptions.general.descEs, descEn: defaultZoneDescriptions.general.descEn },
+          preventaGeneral: { labelEs: 'General Preventa', labelEn: 'General Presale', price: 300, soldOut: false, descEs: defaultZoneDescriptions.preventaGeneral.descEs, descEn: defaultZoneDescriptions.preventaGeneral.descEn }
         }
+      },
+
+      // EVENTOS PASADOS (CAPTURAS 2025 & 2024)
+      {
+        slug: 'pue-metdic25', programKey: 'metallica', cityKey: 'puebla', cityName: 'Puebla', date: '2025-12-14',
+        dayNum: '14', monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'DOM', weekdayEn: 'SUN',
+        dateEs: '14 Dic 2025', dateEn: 'Dec 14, 2025', time: '19:45 hrs',
+        datesEs: 'Domingo 14 de Diciembre, 2025', datesEn: 'Sunday, December 14, 2025',
+        titleEs: 'PUE: METALLICA en "Blanco y Negro"', titleEn: 'PUE: METALLICA in "Black & White"',
+        image: generatePastEventArtwork('metallica-bn', 'METALLICA', 'BLANCO Y NEGRO • PUEBLA'),
+        artist: 'RE:SONAR LIVE', venueName: 'Teatro Melpómene', venue: 'Teatro Melpómene, Puebla',
+        mapsUrl: 'https://maps.google.com/?q=Teatro+Melpomene+Puebla', isPast: true, mapLayout: 'monterrey'
+      },
+      {
+        slug: 'pue-qndic25', programKey: 'queen', cityKey: 'puebla', cityName: 'Puebla', date: '2025-12-14',
+        dayNum: '14', monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'DOM', weekdayEn: 'SUN',
+        dateEs: '14 Dic 2025', dateEn: 'Dec 14, 2025', time: '18:00 hrs',
+        datesEs: 'Domingo 14 de Diciembre, 2025', datesEn: 'Sunday, December 14, 2025',
+        titleEs: 'PUE: QUEEN en "Blanco y Negro"', titleEn: 'PUE: QUEEN in "Black & White"',
+        image: generatePastEventArtwork('queen-bn', 'QUEEN', 'BLANCO Y NEGRO • PUEBLA'),
+        artist: 'RE:SONAR LIVE', venueName: 'Teatro Melpómene', venue: 'Teatro Melpómene, Puebla',
+        mapsUrl: 'https://maps.google.com/?q=Teatro+Melpomene+Puebla', isPast: true, mapLayout: 'monterrey'
+      },
+      {
+        slug: 'cdmx-metdic25', programKey: 'metallica', cityKey: 'cdmx', cityName: 'CDMX', date: '2025-12-13',
+        dayNum: '13', monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'SÁB', weekdayEn: 'SAT',
+        dateEs: '13 Dic 2025', dateEn: 'Dec 13, 2025', time: '19:45 hrs',
+        datesEs: 'Sábado 13 de Diciembre, 2025', datesEn: 'Saturday, December 13, 2025',
+        titleEs: 'CDMX: METALLICA en "Blanco y Negro"', titleEn: 'CDMX: METALLICA in "Black & White"',
+        image: generatePastEventArtwork('metallica-bn', 'METALLICA', 'BLANCO Y NEGRO • CDMX'),
+        artist: 'RE:SONAR LIVE', venueName: 'Foro San Ángel / Foro Lanzilotti', venue: 'Nueva Carpa Geodésica, Foro Lanzilotti y Terraza Foro San Ángel',
+        mapsUrl: 'https://maps.app.goo.gl/R1AK9Ueon3AXteFm8', isPast: true, mapLayout: 'cdmx'
+      },
+      {
+        slug: 'cdmx-qndic25', programKey: 'queen', cityKey: 'cdmx', cityName: 'CDMX', date: '2025-12-13',
+        dayNum: '13', monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'SÁB', weekdayEn: 'SAT',
+        dateEs: '13 Dic 2025', dateEn: 'Dec 13, 2025', time: '18:00 hrs',
+        datesEs: 'Sábado 13 de Diciembre, 2025', datesEn: 'Saturday, December 13, 2025',
+        titleEs: 'CDMX: QUEEN en "Blanco y Negro"', titleEn: 'CDMX: QUEEN in "Black & White"',
+        image: generatePastEventArtwork('queen-bn', 'QUEEN', 'BLANCO Y NEGRO • CDMX'),
+        artist: 'RE:SONAR LIVE', venueName: 'Foro San Ángel / Foro Lanzilotti', venue: 'Nueva Carpa Geodésica, Foro Lanzilotti y Terraza Foro San Ángel',
+        mapsUrl: 'https://maps.app.goo.gl/R1AK9Ueon3AXteFm8', isPast: true, mapLayout: 'cdmx'
+      },
+      {
+        slug: 'tlc-metdic25', programKey: 'metallica', cityKey: 'toluca', cityName: 'Toluca', date: '2025-12-11',
+        dayNum: '11', monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'JUE', weekdayEn: 'THU',
+        dateEs: '11 Dic 2025', dateEn: 'Dec 11, 2025', time: '21:00 hrs',
+        datesEs: 'Jueves 11 de Diciembre, 2025', datesEn: 'Thursday, December 11, 2025',
+        titleEs: 'TLC: METALLICA en "Blanco y Negro"', titleEn: 'TLC: METALLICA in "Black & White"',
+        image: generatePastEventArtwork('metallica-bn', 'METALLICA', 'BLANCO Y NEGRO • TOLUCA'),
+        artist: 'RE:SONAR LIVE', venueName: 'Toro Music', venue: 'Toro Music, Toluca',
+        mapsUrl: 'https://maps.google.com/?q=Toro+Music+Toluca', isPast: true, mapLayout: 'monterrey'
+      },
+      {
+        slug: 'tlc-qndic25', programKey: 'queen', cityKey: 'toluca', cityName: 'Toluca', date: '2025-12-11',
+        dayNum: '11', monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'JUE', weekdayEn: 'THU',
+        dateEs: '11 Dic 2025', dateEn: 'Dec 11, 2025', time: '19:15 hrs',
+        datesEs: 'Jueves 11 de Diciembre, 2025', datesEn: 'Thursday, December 11, 2025',
+        titleEs: 'TLC: QUEEN en "Blanco y Negro"', titleEn: 'TLC: QUEEN in "Black & White"',
+        image: generatePastEventArtwork('queen-bn', 'QUEEN', 'BLANCO Y NEGRO • TOLUCA'),
+        artist: 'RE:SONAR LIVE', venueName: 'Toro Music', venue: 'Toro Music, Toluca',
+        mapsUrl: 'https://maps.google.com/?q=Toro+Music+Toluca', isPast: true, mapLayout: 'monterrey'
+      },
+      {
+        slug: 'mty-metdic25', programKey: 'metallica', cityKey: 'monterrey', cityName: 'Monterrey', date: '2025-12-07',
+        dayNum: '07', monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'DOM', weekdayEn: 'SUN',
+        dateEs: '7 Dic 2025', dateEn: 'Dec 7, 2025', time: '19:45 hrs',
+        datesEs: 'Domingo 7 de Diciembre, 2025', datesEn: 'Sunday, December 7, 2025',
+        titleEs: 'MTY: METALLICA en "Blanco y Negro"', titleEn: 'MTY: METALLICA in "Black & White"',
+        image: generatePastEventArtwork('metallica-bn', 'METALLICA', 'BLANCO Y NEGRO • MONTERREY'),
+        artist: 'RE:SONAR LIVE', venueName: 'Casa de la Cultura de Nuevo León', venue: 'Casa de la Cultura de Nuevo León, Monterrey',
+        mapsUrl: 'https://maps.app.goo.gl/vd7R4jhWFDtiq2Ny5', isPast: true, mapLayout: 'monterrey'
+      },
+      {
+        slug: 'mty-qndic25', programKey: 'queen', cityKey: 'monterrey', cityName: 'Monterrey', date: '2025-12-07',
+        dayNum: '07', monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'DOM', weekdayEn: 'SUN',
+        dateEs: '7 Dic 2025', dateEn: 'Dec 7, 2025', time: '18:00 hrs',
+        datesEs: 'Domingo 7 de Diciembre, 2025', datesEn: 'Sunday, December 7, 2025',
+        titleEs: 'MTY: QUEEN en "Blanco y Negro"', titleEn: 'MTY: QUEEN in "Black & White"',
+        image: generatePastEventArtwork('queen-bn', 'QUEEN', 'BLANCO Y NEGRO • MONTERREY'),
+        artist: 'RE:SONAR LIVE', venueName: 'Casa de la Cultura de Nuevo León', venue: 'Casa de la Cultura de Nuevo León, Monterrey',
+        mapsUrl: 'https://maps.app.goo.gl/vd7R4jhWFDtiq2Ny5', isPast: true, mapLayout: 'monterrey'
+      },
+      {
+        slug: 'qro-metdic25', programKey: 'metallica', cityKey: 'queretaro', cityName: 'Querétaro', date: '2025-12-05',
+        dayNum: '05', monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'VIE', weekdayEn: 'FRI',
+        dateEs: '5 Dic 2025', dateEn: 'Dec 5, 2025', time: '21:00 hrs',
+        datesEs: 'Viernes 5 de Diciembre, 2025', datesEn: 'Friday, December 5, 2025',
+        titleEs: 'QRO: METALLICA en "Blanco y Negro"', titleEn: 'QRO: METALLICA in "Black & White"',
+        image: generatePastEventArtwork('metallica-bn', 'METALLICA', 'BLANCO Y NEGRO • QUERÉTARO'),
+        artist: 'RE:SONAR LIVE', venueName: 'Centro Cultural El Árbol', venue: 'Centro Cultural El Árbol, Querétaro',
+        mapsUrl: 'https://maps.google.com/?q=Centro+Cultural+El+Arbol+Queretaro', isPast: true, mapLayout: 'monterrey'
+      },
+      {
+        slug: 'qro-qndic25', programKey: 'queen', cityKey: 'queretaro', cityName: 'Querétaro', date: '2025-12-05',
+        dayNum: '05', monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'VIE', weekdayEn: 'FRI',
+        dateEs: '5 Dic 2025', dateEn: 'Dec 5, 2025', time: '19:15 hrs',
+        datesEs: 'Viernes 5 de Diciembre, 2025', datesEn: 'Friday, December 5, 2025',
+        titleEs: 'QRO: QUEEN en "Blanco y Negro"', titleEn: 'QRO: QUEEN in "Black & White"',
+        image: generatePastEventArtwork('queen-bn', 'QUEEN', 'BLANCO Y NEGRO • QUERÉTARO'),
+        artist: 'RE:SONAR LIVE', venueName: 'Centro Cultural El Árbol', venue: 'Centro Cultural El Árbol, Querétaro',
+        mapsUrl: 'https://maps.google.com/?q=Centro+Cultural+El+Arbol+Queretaro', isPast: true, mapLayout: 'monterrey'
+      },
+      {
+        slug: 'cun-metnov25', programKey: 'metallica', cityKey: 'cancun', cityName: 'Cancún', date: '2025-11-29',
+        dayNum: '29', monthEs: 'NOV', monthEn: 'NOV', weekdayEs: 'SÁB', weekdayEn: 'SAT',
+        dateEs: '29 Nov 2025', dateEn: 'Nov 29, 2025', time: '19:45 hrs',
+        datesEs: 'Sábado 29 de Noviembre, 2025', datesEn: 'Saturday, November 29, 2025',
+        titleEs: 'CUN: METALLICA en "Blanco y Negro"', titleEn: 'CUN: METALLICA in "Black & White"',
+        image: generatePastEventArtwork('metallica-bn', 'METALLICA', 'BLANCO Y NEGRO • CANCÚN'),
+        artist: 'RE:SONAR LIVE', venueName: 'Casa de la Cultura de Cancún', venue: 'Casa de la Cultura de Cancún',
+        mapsUrl: 'https://maps.app.goo.gl/sZXSZ7AJ5bESz3Xm8', isPast: true, mapLayout: 'cancun'
+      },
+      {
+        slug: 'cun-qnnov25', programKey: 'queen', cityKey: 'cancun', cityName: 'Cancún', date: '2025-11-29',
+        dayNum: '29', monthEs: 'NOV', monthEn: 'NOV', weekdayEs: 'SÁB', weekdayEn: 'SAT',
+        dateEs: '29 Nov 2025', dateEn: 'Nov 29, 2025', time: '18:00 hrs',
+        datesEs: 'Sábado 29 de Noviembre, 2025', datesEn: 'Saturday, November 29, 2025',
+        titleEs: 'CUN: QUEEN en "Blanco y Negro"', titleEn: 'CUN: QUEEN in "Black & White"',
+        image: generatePastEventArtwork('queen-bn', 'QUEEN', 'BLANCO Y NEGRO • CANCÚN'),
+        artist: 'RE:SONAR LIVE', venueName: 'Casa de la Cultura de Cancún', venue: 'Casa de la Cultura de Cancún',
+        mapsUrl: 'https://maps.app.goo.gl/sZXSZ7AJ5bESz3Xm8', isPast: true, mapLayout: 'cancun'
+      },
+      {
+        slug: 'cun-animedic24', programKey: 'anime', cityKey: 'cancun', cityName: 'Cancún', date: '2024-12-06',
+        dayNum: '06', monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'VIE', weekdayEn: 'FRI',
+        dateEs: '6 Dic 2024', dateEn: 'Dec 6, 2024', time: '19:45 hrs',
+        datesEs: 'Viernes 6 de Diciembre, 2024', datesEn: 'Friday, December 6, 2024',
+        titleEs: 'ANIME EN PIANO | Casa de la Cultura de Cancún', titleEn: 'ANIME ON PIANO | Casa de la Cultura Cancún',
+        image: generatePastEventArtwork('anime', 'ANIME EN PIANO', 'CANCÚN • DIC 2024'),
+        artist: 'RE:SONAR LIVE', venueName: 'Casa de la Cultura de Cancún', venue: 'Casa de la Cultura de Cancún',
+        mapsUrl: 'https://maps.app.goo.gl/sZXSZ7AJ5bESz3Xm8', isPast: true, mapLayout: 'cancun'
+      },
+      {
+        slug: 'pdc-animesep24', programKey: 'anime', cityKey: 'playadelcarmen', cityName: 'Playa del Carmen', date: '2024-09-27',
+        dayNum: '27', monthEs: 'SEP', monthEn: 'SEP', weekdayEs: 'VIE', weekdayEn: 'FRI',
+        dateEs: '27 Sep 2024', dateEn: 'Sep 27, 2024', time: '18:00 hrs',
+        datesEs: 'Viernes 27 de Septiembre, 2024', datesEn: 'Friday, September 27, 2024',
+        titleEs: 'ANIME EN PIANO | Playa del Carmen IMCAS', titleEn: 'ANIME ON PIANO | Playa del Carmen IMCAS',
+        image: generatePastEventArtwork('anime', 'ANIME EN PIANO', 'PLAYA DEL CARMEN • SEP 2024'),
+        artist: 'RE:SONAR LIVE', venueName: 'Centro Cultural Playa Del Carmen IMCAS', venue: 'Centro Cultural Playa Del Carmen IMCAS',
+        mapsUrl: 'https://maps.google.com/?q=Centro+Cultural+Playa+del+Carmen+IMCAS', isPast: true, mapLayout: 'pdc'
+      },
+      {
+        slug: 'ags-metsep24', programKey: 'metallica', cityKey: 'aguascalientes', cityName: 'Aguascalientes', date: '2024-09-21',
+        dayNum: '21', monthEs: 'SEP', monthEn: 'SEP', weekdayEs: 'SÁB', weekdayEn: 'SAT',
+        dateEs: '21 Sep 2024', dateEn: 'Sep 21, 2024', time: '18:00 hrs',
+        datesEs: 'Sábado 21 de Septiembre, 2024', datesEn: 'Saturday, September 21, 2024',
+        titleEs: 'METALLICA EN PIANO | Teatro Antonio Leal y Romero, AGS', titleEn: 'METALLICA ON PIANO | Teatro Antonio Leal y Romero, AGS',
+        image: generatePastEventArtwork('metallica-2024', 'METALLICA', 'EN PIANO • AGUASCALIENTES'),
+        artist: 'RE:SONAR LIVE', venueName: 'Teatro Antonio Leal y Romero', venue: 'Teatro Antonio Leal y Romero, Aguascalientes',
+        mapsUrl: 'https://maps.google.com/?q=Teatro+Antonio+Leal+y+Romero+Aguascalientes', isPast: true, mapLayout: 'monterrey'
+      },
+      {
+        slug: 'ags-qnsep24', programKey: 'queen', cityKey: 'aguascalientes', cityName: 'Aguascalientes', date: '2024-09-20',
+        dayNum: '20', monthEs: 'SEP', monthEn: 'SEP', weekdayEs: 'VIE', weekdayEn: 'FRI',
+        dateEs: '20 Sep 2024', dateEn: 'Sep 20, 2024', time: '17:00 hrs',
+        datesEs: 'Viernes 20 de Septiembre, 2024', datesEn: 'Friday, September 20, 2024',
+        titleEs: 'QUEEN EN PIANO | Teatro Antonio Leal y Romero, AGS', titleEn: 'QUEEN ON PIANO | Teatro Antonio Leal y Romero, AGS',
+        image: generatePastEventArtwork('queen-2024', 'QUEEN', 'EN PIANO • AGUASCALIENTES'),
+        artist: 'RE:SONAR LIVE', venueName: 'Teatro Antonio Leal y Romero', venue: 'Teatro Antonio Leal y Romero, Aguascalientes',
+        mapsUrl: 'https://maps.google.com/?q=Teatro+Antonio+Leal+y+Romero+Aguascalientes', isPast: true, mapLayout: 'monterrey'
+      },
+      {
+        slug: 'ags-animesep24', programKey: 'anime', cityKey: 'aguascalientes', cityName: 'Aguascalientes', date: '2024-09-19',
+        dayNum: '19', monthEs: 'SEP', monthEn: 'SEP', weekdayEs: 'JUE', weekdayEn: 'THU',
+        dateEs: '19 Sep 2024', dateEn: 'Sep 19, 2024', time: '18:00 hrs',
+        datesEs: 'Jueves 19 de Septiembre, 2024', datesEn: 'Thursday, September 19, 2024',
+        titleEs: 'ANIME EN PIANO | Teatro Antonio Leal y Romero, AGS', titleEn: 'ANIME ON PIANO | Teatro Antonio Leal y Romero, AGS',
+        image: generatePastEventArtwork('anime', 'ANIME EN PIANO', 'AGUASCALIENTES • SEP 2024'),
+        artist: 'RE:SONAR LIVE', venueName: 'Teatro Antonio Leal y Romero', venue: 'Teatro Antonio Leal y Romero, Aguascalientes',
+        mapsUrl: 'https://maps.google.com/?q=Teatro+Antonio+Leal+y+Romero+Aguascalientes', isPast: true, mapLayout: 'monterrey'
+      },
+      {
+        slug: 'cun-metsep24', programKey: 'metallica', cityKey: 'cancun', cityName: 'Cancún', date: '2024-09-07',
+        dayNum: '07', monthEs: 'SEP', monthEn: 'SEP', weekdayEs: 'SÁB', weekdayEn: 'SAT',
+        dateEs: '7 Sep 2024', dateEn: 'Sep 7, 2024', time: '18:00 hrs',
+        datesEs: 'Sábado 7 de Septiembre, 2024', datesEn: 'Saturday, September 7, 2024',
+        titleEs: 'METALLICA EN PIANO | Cancún, Casa de la Cultura', titleEn: 'METALLICA ON PIANO | Cancún, Casa de la Cultura',
+        image: generatePastEventArtwork('metallica-2024', 'METALLICA', 'EN PIANO • CANCÚN'),
+        artist: 'RE:SONAR LIVE', venueName: 'Casa de la Cultura de Cancún', venue: 'Casa de la Cultura de Cancún',
+        mapsUrl: 'https://maps.app.goo.gl/sZXSZ7AJ5bESz3Xm8', isPast: true, mapLayout: 'cancun'
+      },
+      {
+        slug: 'pdc-metsep24', programKey: 'metallica', cityKey: 'playadelcarmen', cityName: 'Playa del Carmen', date: '2024-09-06',
+        dayNum: '06', monthEs: 'SEP', monthEn: 'SEP', weekdayEs: 'VIE', weekdayEn: 'FRI',
+        dateEs: '6 Sep 2024', dateEn: 'Sep 6, 2024', time: '18:00 hrs',
+        datesEs: 'Viernes 6 de Septiembre, 2024', datesEn: 'Friday, September 6, 2024',
+        titleEs: 'METALLICA EN PIANO | Playa del Carmen IMCAS', titleEn: 'METALLICA ON PIANO | Playa del Carmen IMCAS',
+        image: generatePastEventArtwork('metallica-2024', 'METALLICA', 'EN PIANO • PLAYA DEL CARMEN'),
+        artist: 'RE:SONAR LIVE', venueName: 'Centro Cultural Playa Del Carmen IMCAS', venue: 'Centro Cultural Playa Del Carmen IMCAS',
+        mapsUrl: 'https://maps.google.com/?q=Centro+Cultural+Playa+del+Carmen+IMCAS', isPast: true, mapLayout: 'pdc'
+      },
+      {
+        slug: 'cun-qnjul24', programKey: 'queen', cityKey: 'cancun', cityName: 'Cancún', date: '2024-07-27',
+        dayNum: '27', monthEs: 'JUL', monthEn: 'JUL', weekdayEs: 'SÁB', weekdayEn: 'SAT',
+        dateEs: '27 Jul 2024', dateEn: 'Jul 27, 2024', time: '18:30 hrs',
+        datesEs: 'Sábado 27 de Julio, 2024', datesEn: 'Saturday, July 27, 2024',
+        titleEs: 'QUEEN PIANO Y VIOLÍN | Casa de la Cultura, Cancún', titleEn: 'QUEEN PIANO & VIOLIN | Casa de la Cultura, Cancún',
+        image: generatePastEventArtwork('queen-2024', 'QUEEN', 'PIANO Y VIOLÍN • CANCÚN'),
+        artist: 'RE:SONAR LIVE', venueName: 'Casa de la Cultura de Cancún', venue: 'Casa de la Cultura de Cancún',
+        mapsUrl: 'https://maps.app.goo.gl/sZXSZ7AJ5bESz3Xm8', isPast: true, mapLayout: 'cancun'
+      },
+      {
+        slug: 'pdc-qnjul24', programKey: 'queen', cityKey: 'playadelcarmen', cityName: 'Playa del Carmen', date: '2024-07-13',
+        dayNum: '13', monthEs: 'JUL', monthEn: 'JUL', weekdayEs: 'SÁB', weekdayEn: 'SAT',
+        dateEs: '13 Jul 2024', dateEn: 'Jul 13, 2024', time: '19:30 hrs',
+        datesEs: 'Sábado 13 de Julio, 2024', datesEn: 'Saturday, July 13, 2024',
+        titleEs: 'QUEEN PIANO Y VIOLÍN | Playa del Carmen IMCAS', titleEn: 'QUEEN PIANO & VIOLIN | Playa del Carmen IMCAS',
+        image: generatePastEventArtwork('queen-2024', 'QUEEN', 'PIANO Y VIOLÍN • PDC'),
+        artist: 'RE:SONAR LIVE', venueName: 'Centro Cultural Playa Del Carmen IMCAS', venue: 'Centro Cultural Playa Del Carmen IMCAS',
+        mapsUrl: 'https://maps.google.com/?q=Centro+Cultural+Playa+del+Carmen+IMCAS', isPast: true, mapLayout: 'pdc'
+      },
+      {
+        slug: 'mid-qnjun24', programKey: 'queen', cityKey: 'merida', cityName: 'Mérida', date: '2024-06-01',
+        dayNum: '01', monthEs: 'JUN', monthEn: 'JUN', weekdayEs: 'SÁB', weekdayEn: 'SAT',
+        dateEs: '1 Jun 2024', dateEn: 'Jun 1, 2024', time: '20:00 hrs',
+        datesEs: 'Sábado 1 de Junio, 2024', datesEn: 'Saturday, June 1, 2024',
+        titleEs: 'QUEEN EN PIANO | C.C. Olimpo, Mérida', titleEn: 'QUEEN ON PIANO | C.C. Olimpo, Mérida',
+        image: generatePastEventArtwork('queen-2024', 'QUEEN', 'EN PIANO • MÉRIDA'),
+        artist: 'RE:SONAR LIVE', venueName: 'Centro Cultural Olimpo', venue: 'Centro Cultural Olimpo, Mérida',
+        mapsUrl: 'https://maps.google.com/?q=Centro+Cultural+Olimpo+Merida', isPast: true, mapLayout: 'monterrey'
+      },
+      {
+        slug: 'mid-metmay24', programKey: 'metallica', cityKey: 'merida', cityName: 'Mérida', date: '2024-05-31',
+        dayNum: '31', monthEs: 'MAY', monthEn: 'MAY', weekdayEs: 'VIE', weekdayEn: 'FRI',
+        dateEs: '31 May 2024', dateEn: 'May 31, 2024', time: '20:00 hrs',
+        datesEs: 'Viernes 31 de Mayo, 2024', datesEn: 'Friday, May 31, 2024',
+        titleEs: 'METALLICA EN PIANO | C.C. Olimpo, Mérida', titleEn: 'METALLICA ON PIANO | C.C. Olimpo, Mérida',
+        image: generatePastEventArtwork('metallica-2024', 'METALLICA', 'EN PIANO • MÉRIDA'),
+        artist: 'RE:SONAR LIVE', venueName: 'Centro Cultural Olimpo', venue: 'Centro Cultural Olimpo, Mérida',
+        mapsUrl: 'https://maps.google.com/?q=Centro+Cultural+Olimpo+Merida', isPast: true, mapLayout: 'monterrey'
+      },
+      {
+        slug: 'cun-animemay24', programKey: 'anime', cityKey: 'cancun', cityName: 'Cancún', date: '2024-05-17',
+        dayNum: '17', monthEs: 'MAY', monthEn: 'MAY', weekdayEs: 'VIE', weekdayEn: 'FRI',
+        dateEs: '17 May 2024', dateEn: 'May 17, 2024', time: '19:30 hrs',
+        datesEs: 'Viernes 17 de Mayo, 2024', datesEn: 'Friday, May 17, 2024',
+        titleEs: 'ANIME EN PIANO | Planetario Ka’Yok’ Cancún & SAYAB PDC', titleEn: 'ANIME ON PIANO | Planetario Ka’Yok’ Cancún & SAYAB PDC',
+        image: generatePastEventArtwork('anime', 'ANIME EN PIANO', 'CANCÚN & PDC • MAY 2024'),
+        artist: 'RE:SONAR LIVE', venueName: "Planetario Ka'Yok' / SAYAB", venue: "Planetario Ka'Yok'-Cancún | Planetario SAYAB-PDC",
+        mapsUrl: 'https://maps.google.com/?q=Planetario+Ka+Yok+Cancun', isPast: true, mapLayout: 'cancun'
+      },
+      {
+        slug: 'cun-metabr24-1', programKey: 'metallica', cityKey: 'cancun', cityName: 'Cancún', date: '2024-04-19',
+        dayNum: '19', monthEs: 'ABR', monthEn: 'APR', weekdayEs: 'VIE', weekdayEn: 'FRI',
+        dateEs: '19 Abr 2024', dateEn: 'Apr 19, 2024', time: '19:00 hrs',
+        datesEs: 'Viernes 19 de Abril, 2024', datesEn: 'Friday, April 19, 2024',
+        titleEs: "Tributo a METALLICA en Piano | Ka'Yok' Cancún (7:00 pm)", titleEn: "METALLICA Piano Tribute | Ka'Yok' Cancún (7:00 pm)",
+        image: generatePastEventArtwork('metallica-2024', 'METALLICA', "KA'YOK' • CANCÚN"),
+        artist: 'RE:SONAR LIVE', venueName: "Ka'Yok' Planetario de Cancún", venue: "Ka'Yok' Planetario de Cancún",
+        mapsUrl: 'https://maps.google.com/?q=Planetario+Ka+Yok+Cancun', isPast: true, mapLayout: 'cancun'
+      },
+      {
+        slug: 'cun-metabr24-2', programKey: 'metallica', cityKey: 'cancun', cityName: 'Cancún', date: '2024-04-19',
+        dayNum: '19', monthEs: 'ABR', monthEn: 'APR', weekdayEs: 'VIE', weekdayEn: 'FRI',
+        dateEs: '19 Abr 2024', dateEn: 'Apr 19, 2024', time: '19:00 / 20:45 hrs',
+        datesEs: 'Viernes 19 de Abril, 2024', datesEn: 'Friday, April 19, 2024',
+        titleEs: "METALLICA EN PIANO | Ka'Yok' Cancún (Funciones 19:00 / 20:45)", titleEn: "METALLICA ON PIANO | Ka'Yok' Cancún (19:00 / 20:45)",
+        image: generatePastEventArtwork('metallica-2024', 'METALLICA', "DOBLE FUNCIÓN • KA'YOK'"),
+        artist: 'RE:SONAR LIVE', venueName: "Ka'Yok' Planetario de Cancún", venue: "Ka'Yok' Planetario de Cancún",
+        mapsUrl: 'https://maps.google.com/?q=Planetario+Ka+Yok+Cancun', isPast: true, mapLayout: 'cancun'
+      },
+      {
+        slug: 'pdc-metmar24', programKey: 'metallica', cityKey: 'playadelcarmen', cityName: 'Playa del Carmen', date: '2024-03-16',
+        dayNum: '16', monthEs: 'MAR', monthEn: 'MAR', weekdayEs: 'SÁB', weekdayEn: 'SAT',
+        dateEs: '16 Mar 2024', dateEn: 'Mar 16, 2024', time: '19:30 hrs',
+        datesEs: 'Sábado 16 de Marzo, 2024', datesEn: 'Saturday, March 16, 2024',
+        titleEs: 'Tributo a METALLICA en Piano | SAYAB, PDC', titleEn: 'METALLICA Piano Tribute | SAYAB, PDC',
+        image: generatePastEventArtwork('metallica-2024', 'METALLICA', 'SAYAB • PLAYA DEL CARMEN'),
+        artist: 'RE:SONAR LIVE', venueName: 'SAYAB Planetario de Playa del Carmen', venue: 'SAYAB Planetario de Playa del Carmen',
+        mapsUrl: 'https://maps.app.goo.gl/NRNtND4upiXbLjQr7', isPast: true, mapLayout: 'pdc'
       }
     ];
 
     let currentCityFilter = 'all';
+    let lastNonModalCity = 'all';
+    let showAllPastEvents = false;
     let currentViewMode = 'list';
     let currentLang = 'es';
     let currentStandaloneSlug = null;
@@ -4464,8 +5103,109 @@
     let lastMobileScrollY = 0;
     let programScrollCooldown = false;
     let programScrollFallbackTimer = null;
-
     let closeBtnReadyToExit = false;
+
+    function normalizeText(str) {
+      return String(str || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+    }
+
+    function openSocialModal() {
+      window.location.hash = '#redes';
+    }
+
+    function updateCityComboboxLabel() {
+      const labelEl = document.getElementById('cityComboboxLabel');
+      const searchInput = document.getElementById('citySearchInput');
+      if (labelEl) {
+        if (currentCityFilter === 'all') {
+          labelEl.textContent = currentLang === 'es' ? 'Todas las ciudades' : 'All Cities';
+        } else {
+          labelEl.textContent = cityLabels[currentCityFilter] || currentCityFilter;
+        }
+      }
+      if (searchInput) {
+        searchInput.placeholder = currentLang === 'es' ? 'Buscar ciudad...' : 'Search city...';
+      }
+    }
+
+    function renderCityOptions(filterQuery = '') {
+      const listEl = document.getElementById('cityOptionsList');
+      if (!listEl) return;
+
+      const q = normalizeText(filterQuery);
+      const allLabel = currentLang === 'es' ? 'Todas las ciudades' : 'All Cities';
+      const allOption = { key: 'all', label: allLabel };
+
+      const ordered = [...cityOptionsOrdered].sort((a, b) => a.label.localeCompare(b.label, 'es'));
+      const candidates = [allOption, ...ordered];
+
+      const matches = q
+        ? candidates.filter(c => normalizeText(c.label).includes(q) || normalizeText(c.key).includes(q))
+        : candidates;
+
+      if (!matches.length) {
+        listEl.innerHTML = `<div class="city-no-match">${currentLang === 'es' ? 'Sin resultados' : 'No results'}</div>`;
+        return;
+      }
+
+      listEl.innerHTML = matches.map(c => `
+        <button type="button" class="city-option-btn${currentCityFilter === c.key ? ' active' : ''}" data-city-key="${c.key}" role="option" aria-selected="${currentCityFilter === c.key}">
+          <span>${c.label}</span>
+          ${currentCityFilter === c.key ? '<i class="fa-solid fa-check"></i>' : ''}
+        </button>
+      `).join('');
+    }
+
+    function closeCityCombobox() {
+      const box = document.getElementById('cityCombobox');
+      const trigger = document.getElementById('cityComboboxTrigger');
+      if (box) box.classList.remove('is-open');
+      if (trigger) trigger.setAttribute('aria-expanded', 'false');
+    }
+
+    function initCityCombobox() {
+      const box = document.getElementById('cityCombobox');
+      const trigger = document.getElementById('cityComboboxTrigger');
+      const searchInput = document.getElementById('citySearchInput');
+      const optionsList = document.getElementById('cityOptionsList');
+      if (!box || !trigger || !searchInput || !optionsList || box.dataset.bound) return;
+      box.dataset.bound = '1';
+
+      trigger.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = box.classList.toggle('is-open');
+        trigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        if (isOpen) {
+          searchInput.value = '';
+          renderCityOptions('');
+          setTimeout(() => searchInput.focus(), 20);
+        }
+      });
+
+      searchInput.addEventListener('click', (e) => e.stopPropagation());
+      searchInput.addEventListener('input', () => {
+        renderCityOptions(searchInput.value);
+      });
+
+      optionsList.addEventListener('click', (e) => {
+        const btn = e.target.closest('.city-option-btn[data-city-key]');
+        if (!btn) return;
+        e.stopPropagation();
+        const selectedCity = btn.getAttribute('data-city-key');
+        closeCityCombobox();
+        filterCity(selectedCity, null, true);
+        const controls = document.getElementById('controlsSection');
+        if (controls) {
+          controls.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!box.contains(e.target)) {
+          closeCityCombobox();
+        }
+      });
+    }
 
     function buildModalSlidesForEvent(item) {
       const videoUrl = (videosByProgram[item.programKey] || '').trim();
@@ -4503,12 +5243,8 @@
     }
 
     function resetCloseBtnCycle() {
-      if (closeBtnReadyToExit) {
-        closeBtnReadyToExit = false;
-        syncCloseBtnVisualState();
-      } else {
-        syncCloseBtnVisualState();
-      }
+      closeBtnReadyToExit = false;
+      syncCloseBtnVisualState();
     }
 
     function handleStandaloneCloseClick(btnEl) {
@@ -5205,6 +5941,8 @@
       document.querySelectorAll('.i18n').forEach(el => el.innerText = el.getAttribute('data-' + currentLang));
       document.querySelectorAll('.i18n-html').forEach(el => el.innerHTML = el.getAttribute('data-' + currentLang));
       syncCloseBtnVisualState();
+      updateCityComboboxLabel();
+      renderCityOptions(document.getElementById('citySearchInput')?.value || '');
       renderEvents();
 
       const rawHash = window.location.hash.replace('#', '');
@@ -5226,15 +5964,11 @@
     }
 
     function filterCity(city, btn, updateHistory = true) {
-      document.querySelectorAll('.city-btn').forEach(b => b.classList.remove('active'));
-      if (btn) {
-        btn.classList.add('active');
-      } else {
-        const targetBtn = document.querySelector(`.city-btn[onclick*="${city}"]`);
-        if (targetBtn) targetBtn.classList.add('active');
-      }
-      document.getElementById('citySelectDropdown').value = city;
       currentCityFilter = city;
+      lastNonModalCity = city;
+      showAllPastEvents = false;
+      updateCityComboboxLabel();
+      renderCityOptions(document.getElementById('citySearchInput')?.value || '');
       actualizarBotonWhatsApp('Home');
 
       if (updateHistory) {
@@ -5247,15 +5981,19 @@
       renderEvents();
     }
 
-    function filterCityDropdown(val) { filterCity(val, null, true); }
-
     function isPastEvent(ev) {
+      if (ev.isPast) return true;
       const refDateStr = ev.endDate || ev.date;
       if (!refDateStr) return false;
       const parts = refDateStr.split('-').map(Number);
       if (parts.length !== 3) return false;
       const eventEndOfDay = new Date(parts[0], parts[1] - 1, parts[2], 23, 59, 59, 999);
       return Date.now() > eventEndOfDay.getTime();
+    }
+
+    function togglePastEventsShowAll() {
+      showAllPastEvents = !showAllPastEvents;
+      renderEvents();
     }
 
     function buildEventCardHtml(ev, isPast) {
@@ -5352,6 +6090,7 @@
       const container = document.getElementById('eventsContainer');
       const pastSection = document.getElementById('pastEventsSection');
       const pastContainer = document.getElementById('pastEventsContainer');
+      const pastToggleWrap = document.getElementById('pastEventsToggleWrap');
 
       const filteredByCity = (currentCityFilter === 'all'
         ? eventosData
@@ -5372,14 +6111,35 @@
         container.innerHTML = upcomingEvents.map(ev => buildEventCardHtml(ev, false)).join('');
       }
 
-      if (pastSection && pastContainer) {
+      if (pastSection && pastContainer && pastToggleWrap) {
         if (pastEvents.length > 0) {
           pastSection.style.display = 'block';
           pastContainer.className = `events-wrapper mode-${currentViewMode} past-events-grid`;
-          pastContainer.innerHTML = pastEvents.map(ev => buildEventCardHtml(ev, true)).join('');
+          const visiblePast = showAllPastEvents ? pastEvents : pastEvents.slice(0, 3);
+          pastContainer.innerHTML = visiblePast.map(ev => buildEventCardHtml(ev, true)).join('');
+
+          if (pastEvents.length > 3) {
+            const remaining = pastEvents.length - 3;
+            const btnLabel = showAllPastEvents
+              ? (currentLang === 'es' ? 'Ver menos' : 'Show less')
+              : (currentLang === 'es' ? `Ver más (${remaining} más)` : `Show more (${remaining} more)`);
+            const btnIcon = showAllPastEvents ? 'fa-chevron-up' : 'fa-chevron-down';
+            pastToggleWrap.style.display = 'flex';
+            pastToggleWrap.innerHTML = `
+              <button type="button" class="btn-past-toggle" onclick="togglePastEventsShowAll()">
+                <span>${btnLabel}</span>
+                <i class="fa-solid ${btnIcon}"></i>
+              </button>
+            `;
+          } else {
+            pastToggleWrap.style.display = 'none';
+            pastToggleWrap.innerHTML = '';
+          }
         } else {
           pastSection.style.display = 'none';
           pastContainer.innerHTML = '';
+          pastToggleWrap.style.display = 'none';
+          pastToggleWrap.innerHTML = '';
         }
       }
     }
@@ -5491,11 +6251,8 @@
       clearTimeout(programScrollFallbackTimer);
       programScrollCooldown = false;
       resetCloseBtnCycle();
-      let targetCity = 'all';
-      if (currentStandaloneSlug) {
-        const foundItem = eventosData.find(e => e.slug === currentStandaloneSlug);
-        if (foundItem) targetCity = foundItem.cityKey;
-      }
+
+      const targetCity = lastNonModalCity || 'all';
 
       document.body.classList.remove('standalone-active');
       document.body.classList.remove('event-modal-open');
@@ -5504,14 +6261,17 @@
       setStickyBarHidden(false);
 
       if (history.pushState) {
-        history.pushState('', document.title, window.location.pathname + window.location.search + '#' + targetCity);
+        if (targetCity === 'all') {
+          history.pushState('', document.title, window.location.pathname + window.location.search);
+        } else {
+          history.pushState('', document.title, window.location.pathname + window.location.search + '#' + targetCity);
+        }
       } else {
-        window.location.hash = '#' + targetCity;
+        window.location.hash = targetCity === 'all' ? '' : '#' + targetCity;
       }
       checkHashRouting();
     }
 
-    // SLIDESHOW DEL MODAL DE CADA EVENTO: [0] Flyer -> [1] Video del programa -> [2..] Fotos de galería
     function updateModalSlideshow(slides) {
       const container = document.getElementById('modalSlideshowContainer');
       const dotsContainer = document.getElementById('modalSlideDots');
@@ -5595,6 +6355,13 @@
       document.body.classList.add('event-modal-open');
       setStickyBarHidden(false);
 
+      const pastFlag = isPastEvent(item);
+      const urgencyBadge = document.getElementById('stUrgencyBadge');
+      if (urgencyBadge) urgencyBadge.style.display = pastFlag ? 'none' : 'inline-flex';
+
+      const pricesSectionBox = document.getElementById('stPricesSectionBox');
+      if (pricesSectionBox) pricesSectionBox.style.display = (pastFlag || !item.zones) ? 'none' : 'block';
+
       const modalSlides = buildModalSlidesForEvent(item);
       updateModalSlideshow(modalSlides);
 
@@ -5619,7 +6386,7 @@
           : (currentLang === 'es' ? 'Conseguir boletos' : 'Get tickets');
       }
 
-      if (is2x1General) {
+      if (is2x1General && !pastFlag) {
         if (couponTag && couponText) {
           couponText.innerHTML = currentLang === 'es'
             ? `Promo CDMX: <strong>2x1 en General</strong>`
@@ -5634,7 +6401,7 @@
           desktopSectionPromo.innerHTML = `<i class="fa-solid fa-tag"></i> ${currentLang === 'es' ? 'PROMOCIÓN: BOLETOS GENERAL AL 2x1' : 'PROMOTION: 2x1 GENERAL TICKETS'}`;
           desktopSectionPromo.style.display = 'inline-flex';
         }
-      } else if (isPromo) {
+      } else if (isPromo && !pastFlag) {
         if (couponTag && couponText) {
           couponText.innerHTML = currentLang === 'es'
             ? `Cupón CDMX: <strong>-$${CDMX_DISCOUNT_MXN} MXN</strong>`
@@ -5723,9 +6490,9 @@
         stickyDateTimeEl.textContent = `${shortDate} • ${item.time} • ${item.cityName}`;
       }
 
-      actualizarBotonWhatsApp(item.whatsappKey, { mode: 'event', eventItem: item, zoneKey: null });
+      actualizarBotonWhatsApp(item.whatsappKey || item.slug, { mode: 'event', eventItem: item, zoneKey: null });
 
-      const venueInfo = venuesConfig[item.cityKey] || { estacionamiento: 'Valet Parking con costo', accesibilidad: 'Limitada', todoPublico: 'Sí' };
+      const venueInfo = venuesConfig[item.cityKey] || { estacionamiento: 'Estacionamiento cercano', accesibilidad: 'Sí, acceso disponible', todoPublico: 'Sí' };
       const lblDuracion = currentLang === 'es' ? 'Duración' : 'Duration';
       const valDuracion = currentLang === 'es' ? '1 hora (60 min)' : '1 hour (60 min)';
       const lblEstacionamiento = currentLang === 'es' ? 'Estacionamiento' : 'Parking';
@@ -5746,29 +6513,31 @@
         <div class="venue-epilepsy-warning"><i class="fa-solid fa-triangle-exclamation"></i> ${lblAvisoEpilepsia}</div>
       `;
 
-      const zoneKeys = ['preventaGeneral', 'general', 'generalDoble', 'preferente', 'vip'].filter(k => Boolean(item.zones && item.zones[k]));
-      document.getElementById('stPricesContent').innerHTML = zoneKeys.map(zKey => {
-        const zData = getZoneDisplayData(item, zKey);
-        const soldBadge = zData.soldOut ? `<span class="soldout-tag">${zData.soldOutText}</span>` : '';
-        const priceMarkup = zData.isPromo
-          ? `<span class="cdmx-old-price-strike">$${zData.origNum.toLocaleString('es-MX')}</span> <strong>$${zData.finalNum.toLocaleString('es-MX')}</strong> <span class="cdmx-promo-pill">-$${CDMX_DISCOUNT_MXN}</span>`
-          : `<strong>$${zData.finalNum.toLocaleString('es-MX')}</strong>`;
+      if (!pastFlag && item.zones) {
+        const zoneKeys = ['preventaGeneral', 'general', 'generalDoble', 'preferente', 'vip'].filter(k => Boolean(item.zones && item.zones[k]));
+        document.getElementById('stPricesContent').innerHTML = zoneKeys.map(zKey => {
+          const zData = getZoneDisplayData(item, zKey);
+          const soldBadge = zData.soldOut ? `<span class="soldout-tag">${zData.soldOutText}</span>` : '';
+          const priceMarkup = zData.isPromo
+            ? `<span class="cdmx-old-price-strike">$${zData.origNum.toLocaleString('es-MX')}</span> <strong>$${zData.finalNum.toLocaleString('es-MX')}</strong> <span class="cdmx-promo-pill">-$${CDMX_DISCOUNT_MXN}</span>`
+            : `<strong>$${zData.finalNum.toLocaleString('es-MX')}</strong>`;
 
-        return `
-          <span class="price-zone-pill${zData.soldOut ? ' is-soldout' : ''}" data-zone="${zKey}">
-            ${zData.label}: ${priceMarkup} ${soldBadge}
-          </span>
-        `;
-      }).join('');
+          return `
+            <span class="price-zone-pill${zData.soldOut ? ' is-soldout' : ''}" data-zone="${zKey}">
+              ${zData.label}: ${priceMarkup} ${soldBadge}
+            </span>
+          `;
+        }).join('');
 
-      renderInteractiveMapForEvent(item);
-      setupZoneDelegation();
-      updateZoneInspector(item, null);
+        renderInteractiveMapForEvent(item);
+        setupZoneDelegation();
+        updateZoneInspector(item, null);
+      }
 
       const mapNoteEl = document.getElementById('stMapNote');
-      if (mapNoteEl) mapNoteEl.innerHTML = currentLang === 'es' ? item.mapNoteEs : item.mapNoteEn;
+      if (mapNoteEl) mapNoteEl.innerHTML = item.mapNoteEs ? (currentLang === 'es' ? item.mapNoteEs : item.mapNoteEn) : '';
 
-      if (isPastEvent(item)) {
+      if (pastFlag) {
         const ebWrapper = document.getElementById('stEbWidgetWrapper');
         if (ebWrapper) {
           ebWrapper.style.minHeight = 'auto';
@@ -5789,7 +6558,7 @@
         injectEventbriteWidget('stEbWidgetWrapper', item.ebEventId, item.ebHeight, item);
       }
 
-      if (typeof fbq === 'function') {
+      if (typeof fbq === 'function' && item.ebEventId) {
         fbq('track', 'InitiateCheckout', {
           content_ids: [item.ebEventId],
           content_name: currentLang === 'es' ? item.titleEs : item.titleEn,
@@ -5893,6 +6662,85 @@
       });
     }
 
+    const paymentRoutes = {
+      'cunpagocp': 'cancun-cpdic26',
+      'cunpagomj': 'cancun-mjdic26',
+      'cdmxpagocp': 'cdmx-cpdic26',
+      'cdmcpagomj': 'cdmx-mjdic26',
+      'mtypagocp': 'mty-cpdic26',
+      'mtypagomj': 'mty-mjdic26'
+    };
+
+    const cityAliases = {
+      'aguascalientes': 'aguascalientes',
+      'ags': 'aguascalientes',
+      'cancun': 'cancun',
+      'cdmx': 'cdmx',
+      'merida': 'merida',
+      'mid': 'merida',
+      'monterrey': 'monterrey',
+      'mty': 'monterrey',
+      'playadelcarmen': 'playadelcarmen',
+      'playa del carmen': 'playadelcarmen',
+      'pdc': 'playadelcarmen',
+      'puebla': 'puebla',
+      'pue': 'puebla',
+      'queretaro': 'queretaro',
+      'qro': 'queretaro',
+      'toluca': 'toluca',
+      'tlc': 'toluca',
+      'all': 'all'
+    };
+
+    function renderLinksDirectory() {
+      const container = document.getElementById('linksDirectoryContent');
+      if (!container) return;
+
+      const upcoming = eventosData.filter(e => !isPastEvent(e));
+      const past = eventosData.filter(e => isPastEvent(e));
+
+      const cityHashItems = [
+        { hash: '#all', label: 'Todas las ciudades' },
+        ...cityOptionsOrdered.map(c => ({ hash: `#${c.key}`, label: c.label }))
+      ];
+
+      const paymentHashItems = Object.entries(paymentRoutes).map(([h, slug]) => {
+        const ev = eventosData.find(e => e.slug === slug);
+        return {
+          hash: `#${h}`,
+          label: ev ? `${ev.cityName} — ${ev.titleEs}` : slug
+        };
+      });
+
+      const specialHashItems = [
+        { hash: '#redes', label: 'Redes Sociales Oficiales' },
+        { hash: '#gracias', label: 'Página de Agradecimiento' },
+        { hash: '#links', label: 'Este directorio de hashes' }
+      ];
+
+      const renderGroup = (icon, title, items) => `
+        <div class="links-category-card">
+          <h3 class="links-category-title"><i class="${icon}"></i> ${title}</h3>
+          <div class="links-items-grid">
+            ${items.map(it => `
+              <a href="${it.hash}" class="links-hash-item">
+                <span class="links-hash-code">${it.hash}</span>
+                <span class="links-hash-label">${it.label}</span>
+              </a>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      container.innerHTML = [
+        renderGroup('fa-solid fa-location-dot', 'Ciudades (Filtros de Cartelera)', cityHashItems),
+        renderGroup('fa-solid fa-calendar-star', 'Próximos Eventos (Fichas)', upcoming.map(e => ({ hash: `#${e.slug}`, label: `${e.cityName} • ${e.titleEs} (${e.dateEs})` }))),
+        renderGroup('fa-solid fa-credit-card', 'Pago Directo (Checkout)', paymentHashItems),
+        renderGroup('fa-solid fa-clock-rotate-left', 'Eventos Pasados (Archivo)', past.map(e => ({ hash: `#${e.slug}`, label: `${e.cityName} • ${e.titleEs} (${e.dateEs})` }))),
+        renderGroup('fa-solid fa-star', 'Vistas Especiales', specialHashItems)
+      ].join('');
+    }
+
     function checkHashRouting() {
       const rawHash = window.location.hash.replace('#', '');
       const cleanHash = decodeURIComponent(rawHash).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
@@ -5901,23 +6749,26 @@
       const socialModalContainer = document.getElementById('socialMediaView');
       const paymentModalContainer = document.getElementById('paymentModalView');
       const thanksModalContainer = document.getElementById('thanksModalView');
+      const linksModalContainer = document.getElementById('linksModalView');
       const mainHomeSections = document.querySelectorAll('.main-home-section');
 
       standaloneContainer.style.display = 'none';
       socialModalContainer.style.display = 'none';
       paymentModalContainer.style.display = 'none';
       thanksModalContainer.style.display = 'none';
+      linksModalContainer.style.display = 'none';
       document.body.classList.remove('event-modal-open');
       document.body.classList.remove('mobile-fit-widget-city');
 
-      const paymentRoutes = {
-        'cunpagocp': 'cancun-cpdic26',
-        'cunpagomj': 'cancun-mjdic26',
-        'cdmxpagocp': 'cdmx-cpdic26',
-        'cdmcpagomj': 'cdmx-mjdic26',
-        'mtypagocp': 'mty-cpdic26',
-        'mtypagomj': 'mty-mjdic26'
-      };
+      if (cleanHash === 'links') {
+        mainHomeSections.forEach(sec => sec.style.display = 'none');
+        renderLinksDirectory();
+        linksModalContainer.style.display = 'block';
+        document.body.classList.add('standalone-active');
+        setStickyBarHidden(false);
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        return;
+      }
 
       if (paymentRoutes[cleanHash]) {
         const foundItem = eventosData.find(e => e.slug === paymentRoutes[cleanHash]);
@@ -5977,26 +6828,14 @@
       mainHomeSections.forEach(sec => sec.style.display = 'block');
       initHeroBackgroundVideo();
 
-      const cityAliases = {
-        'cdmx': 'cdmx',
-        'cancun': 'cancun',
-        'playadelcarmen': 'playadelcarmen',
-        'playa del carmen': 'playadelcarmen',
-        'pdc': 'playadelcarmen',
-        'monterrey': 'monterrey',
-        'mty': 'monterrey',
-        'all': 'all'
-      };
-
       if (cityAliases[cleanHash]) {
         filterCity(cityAliases[cleanHash], null, false);
         actualizarBotonWhatsApp('Home');
       } else {
         currentCityFilter = 'all';
-        document.querySelectorAll('.city-btn').forEach(b => b.classList.remove('active'));
-        const allBtn = document.querySelector('.city-btn[onclick*="all"]');
-        if (allBtn) allBtn.classList.add('active');
-        document.getElementById('citySelectDropdown').value = 'all';
+        lastNonModalCity = 'all';
+        updateCityComboboxLabel();
+        renderCityOptions('');
         renderEvents();
         actualizarBotonWhatsApp('Home');
       }
@@ -6004,6 +6843,7 @@
 
     window.addEventListener('hashchange', checkHashRouting);
     window.addEventListener('DOMContentLoaded', () => {
+      initCityCombobox();
       initHeroBackgroundVideo();
       initMobileStickyBarScrollBehavior();
       setupDraggableFloatingButton();
