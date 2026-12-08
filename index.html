@@ -7,7 +7,7 @@
     !function(f,b,e,v,n,t,s)
     {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
     n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    if(!f._f)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
     n.queue=[];t=b.createElement(e);t.async=!0;
     t.src=v;s=b.getElementsByTagName(e)[0];
     s.parentNode.insertBefore(t,s)}(window, document,'script',
@@ -301,6 +301,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
     }
 
     .brand-container {
@@ -308,6 +309,7 @@
       align-items: center;
       cursor: pointer;
       user-select: none;
+      flex-shrink: 0;
     }
 
     .logo-provisional {
@@ -337,9 +339,42 @@
       font-weight: 700;
       letter-spacing: 0.4px;
       transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+      flex-shrink: 0;
     }
 
     .btn-circle:hover {
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
+      background: var(--accent-gold-soft);
+    }
+
+    .btn-social-pill {
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-bright);
+      height: 34px;
+      padding: 0 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.35px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn-social-pill i {
+      color: var(--accent-gold);
+      font-size: 12px;
+    }
+
+    .btn-social-pill:hover {
       border-color: var(--accent-gold);
       color: var(--accent-gold);
       background: var(--accent-gold-soft);
@@ -3475,8 +3510,17 @@
       .whatsapp-floating-btn i {
         font-size: 23px;
       }
-      header { padding: 0 16px; }
-      .logo-provisional { width: 175px; }
+      header { padding: 0 12px; }
+      .logo-provisional { width: 132px; }
+      .nav-actions { gap: 6px; }
+      .btn-circle { width: 30px; height: 30px; font-size: 10px; }
+      .btn-social-pill {
+        height: 30px;
+        padding: 0 9px;
+        font-size: 9.5px;
+        gap: 5px;
+      }
+      .btn-social-pill i { font-size: 10px; }
       .hero-banner { min-height: 340px; padding: 38px 18px 34px 18px; }
       .controls-wrapper, .content-container, .past-gallery-section, .social-proof-section, .eb-trust-banner-section { padding-left: 16px; padding-right: 16px; }
 
@@ -3913,7 +3957,10 @@
         </svg>
       </div>
       <div class="nav-actions">
-        <button class="btn-circle" aria-label="Redes Sociales" title="Redes Sociales" onclick="openSocialModal()"><i class="fa-solid fa-icons"></i></button>
+        <button class="btn-social-pill" aria-label="Sigue nuestras redes" title="Sigue nuestras redes" onclick="openSocialModal()">
+          <i class="fa-solid fa-icons" aria-hidden="true"></i>
+          <span class="i18n" data-es="Sigue nuestras redes" data-en="Follow our socials">Sigue nuestras redes</span>
+        </button>
         <button class="btn-circle" aria-label="Compartir página" title="Compartir" onclick="shareGeneralPage()"><i class="fa-solid fa-share-nodes"></i></button>
         <button class="btn-circle" aria-label="Cambiar Tema" title="Tema" onclick="toggleTheme()"><i id="themeIcon" class="fa-solid fa-sun"></i></button>
         <button id="btnLangToggle" class="btn-circle" aria-label="Cambiar Idioma" title="Idioma" onclick="toggleLanguage()">EN</button>
@@ -4784,10 +4831,10 @@
       {
         slug: 'mty-mjdic26',
         programKey: 'mj',
-        cityKey: 'monterrey', cityName: 'Monterrey', date: '2026-12-18', endDate: '2026-12-19',
-        dayNum: '18–19', isRange: true, monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'VIE-SÁB', weekdayEn: 'FRI-SAT',
-        dateEs: '18 y 19 Dic', dateEn: 'Dec 18 & 19', time: '19:00 hrs',
-        datesEs: '18 y 19 de Diciembre, 2026', datesEn: 'December 18 & 19, 2026',
+        cityKey: 'monterrey', cityName: 'Monterrey', date: '2026-12-19',
+        dayNum: '19', isRange: false, monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'SÁB', weekdayEn: 'SAT',
+        dateEs: '19 Dic', dateEn: 'Dec 19', time: '19:00 hrs',
+        datesEs: 'Sábado 19 de Diciembre, 2026', datesEn: 'Saturday, December 19, 2026',
         titleEs: 'Tributo a Michael Jackson', titleEn: 'Michael Jackson Tribute',
         image: 'https://raw.githubusercontent.com/KatzDixon/RE-SONAR-LIVE/main/images/MJ11.jpg',
         artist: 'Rodrigo Acevedo Traba', venueName: 'Casa de la Cultura de N.L.',
