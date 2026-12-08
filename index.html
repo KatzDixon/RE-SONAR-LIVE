@@ -2044,20 +2044,7 @@
         top: 112px;
         align-self: start;
         z-index: 40;
-        max-height: calc(100vh - 124px);
-        overflow-y: auto;
-        scrollbar-width: thin;
-        scrollbar-color: var(--border-glass) transparent;
-        padding-right: 4px;
-      }
-
-      .standalone-right-col::-webkit-scrollbar {
-        width: 5px;
-      }
-
-      .standalone-right-col::-webkit-scrollbar-thumb {
-        background: var(--border-glass);
-        border-radius: 999px;
+        overflow: visible;
       }
 
       .standalone-right-col .eb-section-title {
@@ -2066,7 +2053,7 @@
 
       .standalone-eb-container {
         display: block !important;
-        min-height: 860px;
+        min-height: 0;
       }
     }
 
@@ -3391,7 +3378,7 @@
     #eb-widget-wrapper,
     #stEbWidgetWrapper {
       width: 100%;
-      min-height: 860px;
+      min-height: 420px;
       position: relative;
       border-radius: 12px;
       overflow: visible;
@@ -3403,7 +3390,6 @@
     div[id^="eb-node-"] iframe {
       width: 100% !important;
       max-width: 100% !important;
-      min-height: 860px;
     }
 
     .eb-loader {
@@ -4647,7 +4633,7 @@
         mapsUrl: 'https://maps.app.goo.gl/sZXSZ7AJ5bESz3Xm8',
         addressText: 'Casa de la Cultura de Cancún • Av. Yaxchilán 21-21, 77505 Cancún, Q.R.',
         eventbriteUrl: 'https://www.eventbrite.com.mx/e/2002285821793',
-        ebEventId: '2002285821793', ebHeight: 860,
+        ebEventId: '2002285821793', ebHeight: 740,
         whatsappKey: 'Michael Jackson en Piano en Cancún',
         isCombo: false,
         mapLayout: 'cancun',
@@ -4674,7 +4660,7 @@
         mapsUrl: 'https://maps.app.goo.gl/sZXSZ7AJ5bESz3Xm8',
         addressText: 'Casa de la Cultura de Cancún • Av. Yaxchilán 21-21, 77505 Cancún, Q.R.',
         eventbriteUrl: 'https://www.eventbrite.com.mx/e/2002786313778',
-        ebEventId: '2002786313778', ebHeight: 860,
+        ebEventId: '2002786313778', ebHeight: 740,
         whatsappKey: 'Coldplay en Piano en Cancún',
         isCombo: false,
         mapLayout: 'cancun',
@@ -4701,7 +4687,7 @@
         mapsUrl: 'https://maps.app.goo.gl/NRNtND4upiXbLjQr7',
         addressText: 'Planetario SAYAB, Playa del Carmen, Q.R.',
         eventbriteUrl: 'https://www.eventbrite.com.mx/e/resonar-michael-jackson-en-piano-playa-del-carmen-tickets-2003618964258',
-        ebEventId: '2003618964258', ebHeight: 860,
+        ebEventId: '2003618964258', ebHeight: 740,
         whatsappKey: 'Michael Jackson en Piano en Playa del Carmen',
         isCombo: false,
         mapLayout: 'pdc',
@@ -4728,7 +4714,7 @@
         mapsUrl: 'https://maps.app.goo.gl/NRNtND4upiXbLjQr7',
         addressText: 'Planetario SAYAB, Playa del Carmen, Q.R.',
         eventbriteUrl: 'https://www.eventbrite.com.mx/e/resonar-coldplay-en-piano-playa-del-carmen-tickets-2003619846898',
-        ebEventId: '2003619846898', ebHeight: 860,
+        ebEventId: '2003619846898', ebHeight: 740,
         whatsappKey: 'Coldplay en Piano en Playa del Carmen',
         isCombo: false,
         mapLayout: 'pdc',
@@ -4755,7 +4741,7 @@
         mapsUrl: 'https://maps.app.goo.gl/R1AK9Ueon3AXteFm8',
         addressText: 'Foro Lanzilotti • Av. Insurgentes Sur 2135, San Ángel, CDMX (a una cuadra del Metrobús La Bombilla)',
         eventbriteUrl: 'https://www.eventbrite.com.mx/e/2002243538322',
-        ebEventId: '2002243538322', ebHeight: 860,
+        ebEventId: '2002243538322', ebHeight: 740,
         whatsappKey: 'Michael Jackson en Piano en CDMX',
         isCombo: false,
         hasGeneral2x1: true,
@@ -4782,7 +4768,7 @@
         mapsUrl: 'https://maps.app.goo.gl/R1AK9Ueon3AXteFm8',
         addressText: 'Foro Lanzilotti • Av. Insurgentes Sur 2135, San Ángel, CDMX (a una cuadra del Metrobús La Bombilla)',
         eventbriteUrl: 'https://www.eventbrite.com.mx/e/2002786319796',
-        ebEventId: '2002786319796', ebHeight: 860,
+        ebEventId: '2002786319796', ebHeight: 740,
         whatsappKey: 'Coldplay en Piano en CDMX',
         isCombo: false,
         hasGeneral2x1: true,
@@ -4809,7 +4795,7 @@
         mapsUrl: 'https://maps.app.goo.gl/vd7R4jhWFDtiq2Ny5',
         addressText: 'Eje Metropolitano 30, Av. Colón 400 Ote, Centro, Mty. N.L.',
         eventbriteUrl: 'https://www.eventbrite.com.mx/e/2003120357913',
-        ebEventId: '2003120357913', ebHeight: 860,
+        ebEventId: '2003120357913', ebHeight: 740,
         whatsappKey: 'Michael Jackson en Piano en MTY',
         isCombo: false,
         mapLayout: 'monterrey',
@@ -4836,7 +4822,7 @@
         mapsUrl: 'https://maps.app.goo.gl/vd7R4jhWFDtiq2Ny5',
         addressText: 'Eje Metropolitano 30, Av. Colón 400 Ote, Centro, Mty. N.L.',
         eventbriteUrl: 'https://www.eventbrite.com.mx/e/2003120820296',
-        ebEventId: '2003120820296', ebHeight: 860,
+        ebEventId: '2003120820296', ebHeight: 740,
         whatsappKey: 'Coldplay en Piano en MTY',
         isCombo: false,
         mapLayout: 'monterrey',
@@ -5200,6 +5186,17 @@
           }
         }, 500 + idx * 450);
       });
+    }
+
+    function getDesktopFitWidgetHeight(targetContainerId) {
+      const vh = window.innerHeight || document.documentElement.clientHeight || 800;
+      if (targetContainerId === 'paymentEbWidgetWrapper') {
+        return Math.max(420, Math.floor(vh - 175));
+      }
+      const titleEl = document.querySelector('.standalone-right-col .eb-section-title');
+      const titleRectH = titleEl ? titleEl.getBoundingClientRect().height : 0;
+      const titleH = titleRectH > 0 ? (titleRectH + 14) : 88;
+      return Math.max(420, Math.floor(vh - 112 - titleH - 20));
     }
 
     function normalizeText(str) {
@@ -6271,6 +6268,24 @@
               }
             }
           });
+        } else if (window.innerWidth > 768 && document.body.classList.contains('standalone-active')) {
+          ['stEbWidgetWrapper', 'paymentEbWidgetWrapper'].forEach(wId => {
+            const wEl = document.getElementById(wId);
+            if (!wEl || !wEl.querySelector('iframe')) return;
+            const targetH = getDesktopFitWidgetHeight(wId);
+            wEl.style.minHeight = `${targetH}px`;
+            wEl.style.height = `${targetH}px`;
+            const nodeDiv = wEl.querySelector('div[id^="eb-node-"]');
+            if (nodeDiv) {
+              nodeDiv.style.minHeight = `${targetH}px`;
+              nodeDiv.style.height = `${targetH}px`;
+            }
+            const ifr = wEl.querySelector('iframe');
+            if (ifr) {
+              ifr.style.setProperty('height', `${targetH}px`, 'important');
+              ifr.style.setProperty('min-height', `${targetH}px`, 'important');
+            }
+          });
         }
         if (window.innerWidth > 768) {
           setStickyBarHidden(false);
@@ -6298,13 +6313,13 @@
         ? getMobileFitWidgetHeight()
         : (isMobileView
             ? Math.round((Number(height) || 740) * 1.3)
-            : Math.max(Number(height) || 860, 860));
+            : getDesktopFitWidgetHeight(targetContainerId));
 
       container.style.width = '100%';
       container.style.maxWidth = '100%';
       container.style.overflow = 'visible';
       container.style.minHeight = `${finalHeight}px`;
-      if (fitToScreen) {
+      if (fitToScreen || !isMobileView) {
         container.style.height = `${finalHeight}px`;
       } else {
         container.style.height = '';
@@ -6313,7 +6328,7 @@
       const nodeId = `eb-node-${eventId}-${Date.now()}`;
       container.innerHTML = `
         <div class="eb-loader"><i class="fa-solid fa-spinner fa-spin"></i> ${currentLang === 'es' ? 'Cargando módulo de compra...' : 'Loading checkout module...'}</div>
-        <div id="${nodeId}" style="width:100%;max-width:${fitToScreen ? '100%' : 'none'};overflow:visible;min-height:${finalHeight}px;${fitToScreen ? `height:${finalHeight}px;` : ''}"></div>
+        <div id="${nodeId}" style="width:100%;max-width:${(fitToScreen || !isMobileView) ? '100%' : 'none'};overflow:visible;min-height:${finalHeight}px;${(fitToScreen || !isMobileView) ? `height:${finalHeight}px;` : ''}"></div>
       `;
 
       const applyIframeDimensions = () => {
@@ -6326,10 +6341,18 @@
           iframe.style.setProperty('height', `${currentTargetH}px`, 'important');
           iframe.style.setProperty('min-height', `${currentTargetH}px`, 'important');
         } else {
+          const desktopH = getDesktopFitWidgetHeight(targetContainerId);
+          container.style.minHeight = `${desktopH}px`;
+          container.style.height = `${desktopH}px`;
+          const nodeEl = document.getElementById(nodeId);
+          if (nodeEl) {
+            nodeEl.style.minHeight = `${desktopH}px`;
+            nodeEl.style.height = `${desktopH}px`;
+          }
           iframe.style.setProperty('width', '100%', 'important');
           iframe.style.setProperty('max-width', '100%', 'important');
-          iframe.style.setProperty('min-height', `${finalHeight}px`, 'important');
-          iframe.style.setProperty('height', `${finalHeight}px`, 'important');
+          iframe.style.setProperty('min-height', `${desktopH}px`, 'important');
+          iframe.style.setProperty('height', `${desktopH}px`, 'important');
         }
       };
 
