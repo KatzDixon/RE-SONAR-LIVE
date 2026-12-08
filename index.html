@@ -31,15 +31,21 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://connect.facebook.net">
-  <link rel="preconnect" href="https://www.eventbrite.com">
+  <link rel="preconnect" href="https://www.eventbrite.com" crossorigin>
+  <link rel="preconnect" href="https://www.eventbrite.com.mx" crossorigin>
+  <link rel="preconnect" href="https://cdn.evbstatic.com" crossorigin>
+  <link rel="dns-prefetch" href="https://www.eventbrite.com">
+  <link rel="dns-prefetch" href="https://www.eventbrite.com.mx">
+  <link rel="dns-prefetch" href="https://cdn.evbstatic.com">
 
   <link rel="preload" as="image" href="https://raw.githubusercontent.com/KatzDixon/RE-SONAR-LIVE/main/images/Gallery/G1.jpg">
+  <link rel="preload" as="script" href="https://www.eventbrite.com/static/widgets/eb_widgets.js">
 
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"></noscript>
 
-  <script src="https://www.eventbrite.com/static/widgets/eb_widgets.js" defer></script>
+  <script id="ebWidgetsScript" src="https://www.eventbrite.com/static/widgets/eb_widgets.js" async></script>
 
   <style>
     :root {
@@ -98,6 +104,19 @@
 
     body {
       padding-top: calc(var(--wa-bar-height) + 66px);
+    }
+
+    /* CONTENEDOR OCULTO DE PRECARGA DE EVENTBRITE */
+    #ebPreloadPool {
+      position: fixed;
+      left: -9999px;
+      top: -9999px;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      opacity: 0;
+      pointer-events: none;
+      visibility: hidden;
     }
 
     /* BARRA SUPERIOR WHATSAPP CON MARQUESINA DE DERECHA A IZQUIERDA */
@@ -2022,9 +2041,23 @@
 
       .standalone-right-col {
         position: sticky;
-        top: 116px;
+        top: 112px;
         align-self: start;
         z-index: 40;
+        max-height: calc(100vh - 124px);
+        overflow-y: auto;
+        scrollbar-width: thin;
+        scrollbar-color: var(--border-glass) transparent;
+        padding-right: 4px;
+      }
+
+      .standalone-right-col::-webkit-scrollbar {
+        width: 5px;
+      }
+
+      .standalone-right-col::-webkit-scrollbar-thumb {
+        background: var(--border-glass);
+        border-radius: 999px;
       }
 
       .standalone-right-col .eb-section-title {
@@ -2033,6 +2066,7 @@
 
       .standalone-eb-container {
         display: block !important;
+        min-height: 860px;
       }
     }
 
@@ -3357,7 +3391,7 @@
     #eb-widget-wrapper,
     #stEbWidgetWrapper {
       width: 100%;
-      min-height: 580px;
+      min-height: 860px;
       position: relative;
       border-radius: 12px;
       overflow: visible;
@@ -3369,6 +3403,7 @@
     div[id^="eb-node-"] iframe {
       width: 100% !important;
       max-width: 100% !important;
+      min-height: 860px;
     }
 
     .eb-loader {
@@ -3854,6 +3889,8 @@
   </style>
 </head>
 <body>
+
+  <div id="ebPreloadPool" aria-hidden="true"></div>
 
   <a id="whatsappTopBar" href="https://wa.me/529842408513?text=Hola,%20me%20interesa%20comprar%20boletos%20para%20los%20eventos%20de%20RE:SONAR." class="whatsapp-top-bar" aria-label="100% DESCUENTO en cargos por servicio comprando en Whatsapp 984 240 8513 clic aquí" target="_blank" rel="noopener">
     <div class="whatsapp-marquee-track">
@@ -4610,7 +4647,7 @@
         mapsUrl: 'https://maps.app.goo.gl/sZXSZ7AJ5bESz3Xm8',
         addressText: 'Casa de la Cultura de Cancún • Av. Yaxchilán 21-21, 77505 Cancún, Q.R.',
         eventbriteUrl: 'https://www.eventbrite.com.mx/e/2002285821793',
-        ebEventId: '2002285821793', ebHeight: 740,
+        ebEventId: '2002285821793', ebHeight: 860,
         whatsappKey: 'Michael Jackson en Piano en Cancún',
         isCombo: false,
         mapLayout: 'cancun',
@@ -4637,7 +4674,7 @@
         mapsUrl: 'https://maps.app.goo.gl/sZXSZ7AJ5bESz3Xm8',
         addressText: 'Casa de la Cultura de Cancún • Av. Yaxchilán 21-21, 77505 Cancún, Q.R.',
         eventbriteUrl: 'https://www.eventbrite.com.mx/e/2002786313778',
-        ebEventId: '2002786313778', ebHeight: 740,
+        ebEventId: '2002786313778', ebHeight: 860,
         whatsappKey: 'Coldplay en Piano en Cancún',
         isCombo: false,
         mapLayout: 'cancun',
@@ -4664,7 +4701,7 @@
         mapsUrl: 'https://maps.app.goo.gl/NRNtND4upiXbLjQr7',
         addressText: 'Planetario SAYAB, Playa del Carmen, Q.R.',
         eventbriteUrl: 'https://www.eventbrite.com.mx/e/resonar-michael-jackson-en-piano-playa-del-carmen-tickets-2003618964258',
-        ebEventId: '2003618964258', ebHeight: 740,
+        ebEventId: '2003618964258', ebHeight: 860,
         whatsappKey: 'Michael Jackson en Piano en Playa del Carmen',
         isCombo: false,
         mapLayout: 'pdc',
@@ -4691,7 +4728,7 @@
         mapsUrl: 'https://maps.app.goo.gl/NRNtND4upiXbLjQr7',
         addressText: 'Planetario SAYAB, Playa del Carmen, Q.R.',
         eventbriteUrl: 'https://www.eventbrite.com.mx/e/resonar-coldplay-en-piano-playa-del-carmen-tickets-2003619846898',
-        ebEventId: '2003619846898', ebHeight: 740,
+        ebEventId: '2003619846898', ebHeight: 860,
         whatsappKey: 'Coldplay en Piano en Playa del Carmen',
         isCombo: false,
         mapLayout: 'pdc',
@@ -4718,7 +4755,7 @@
         mapsUrl: 'https://maps.app.goo.gl/R1AK9Ueon3AXteFm8',
         addressText: 'Foro Lanzilotti • Av. Insurgentes Sur 2135, San Ángel, CDMX (a una cuadra del Metrobús La Bombilla)',
         eventbriteUrl: 'https://www.eventbrite.com.mx/e/2002243538322',
-        ebEventId: '2002243538322', ebHeight: 740,
+        ebEventId: '2002243538322', ebHeight: 860,
         whatsappKey: 'Michael Jackson en Piano en CDMX',
         isCombo: false,
         hasGeneral2x1: true,
@@ -4745,7 +4782,7 @@
         mapsUrl: 'https://maps.app.goo.gl/R1AK9Ueon3AXteFm8',
         addressText: 'Foro Lanzilotti • Av. Insurgentes Sur 2135, San Ángel, CDMX (a una cuadra del Metrobús La Bombilla)',
         eventbriteUrl: 'https://www.eventbrite.com.mx/e/2002786319796',
-        ebEventId: '2002786319796', ebHeight: 740,
+        ebEventId: '2002786319796', ebHeight: 860,
         whatsappKey: 'Coldplay en Piano en CDMX',
         isCombo: false,
         hasGeneral2x1: true,
@@ -4772,7 +4809,7 @@
         mapsUrl: 'https://maps.app.goo.gl/vd7R4jhWFDtiq2Ny5',
         addressText: 'Eje Metropolitano 30, Av. Colón 400 Ote, Centro, Mty. N.L.',
         eventbriteUrl: 'https://www.eventbrite.com.mx/e/2003120357913',
-        ebEventId: '2003120357913', ebHeight: 740,
+        ebEventId: '2003120357913', ebHeight: 860,
         whatsappKey: 'Michael Jackson en Piano en MTY',
         isCombo: false,
         mapLayout: 'monterrey',
@@ -4799,7 +4836,7 @@
         mapsUrl: 'https://maps.app.goo.gl/vd7R4jhWFDtiq2Ny5',
         addressText: 'Eje Metropolitano 30, Av. Colón 400 Ote, Centro, Mty. N.L.',
         eventbriteUrl: 'https://www.eventbrite.com.mx/e/2003120820296',
-        ebEventId: '2003120820296', ebHeight: 740,
+        ebEventId: '2003120820296', ebHeight: 860,
         whatsappKey: 'Coldplay en Piano en MTY',
         isCombo: false,
         mapLayout: 'monterrey',
@@ -5104,6 +5141,66 @@
     let programScrollCooldown = false;
     let programScrollFallbackTimer = null;
     let closeBtnReadyToExit = false;
+
+    // PRECALENTAMIENTO DE WIDGETS DE EVENTBRITE (CACHÉ DE ACTIVOS + INSTANCIA LISTA)
+    const ebPrewarmedIds = new Set();
+    let ebWidgetsReadyPromise = null;
+
+    function waitForEBWidgets() {
+      if (window.EBWidgets) return Promise.resolve(window.EBWidgets);
+      if (ebWidgetsReadyPromise) return ebWidgetsReadyPromise;
+
+      ebWidgetsReadyPromise = new Promise((resolve) => {
+        const scriptEl = document.getElementById('ebWidgetsScript');
+        if (scriptEl) {
+          scriptEl.addEventListener('load', () => {
+            if (window.EBWidgets) resolve(window.EBWidgets);
+          }, { once: true });
+        }
+        const check = () => {
+          if (window.EBWidgets) {
+            resolve(window.EBWidgets);
+          } else {
+            setTimeout(check, 40);
+          }
+        };
+        check();
+      });
+      return ebWidgetsReadyPromise;
+    }
+
+    function prewarmEventbriteEvent(eventId) {
+      if (!eventId || ebPrewarmedIds.has(eventId)) return;
+      ebPrewarmedIds.add(eventId);
+
+      const pool = document.getElementById('ebPreloadPool');
+      if (!pool) return;
+
+      const iframe = document.createElement('iframe');
+      iframe.tabIndex = -1;
+      iframe.setAttribute('aria-hidden', 'true');
+      iframe.loading = 'eager';
+      iframe.width = '1';
+      iframe.height = '1';
+      iframe.src = `https://www.eventbrite.com/checkout-external?eid=${encodeURIComponent(eventId)}`;
+      pool.appendChild(iframe);
+    }
+
+    function scheduleUpcomingPrewarm() {
+      const upcoming = eventosData.filter(e => !isPastEvent(e) && e.ebEventId);
+      const prioritized = currentCityFilter === 'all'
+        ? upcoming
+        : [...upcoming.filter(e => e.cityKey === currentCityFilter), ...upcoming.filter(e => e.cityKey !== currentCityFilter)];
+
+      const toWarm = prioritized.slice(0, 4);
+      toWarm.forEach((ev, idx) => {
+        setTimeout(() => {
+          if (!document.body.classList.contains('standalone-active')) {
+            prewarmEventbriteEvent(ev.ebEventId);
+          }
+        }, 500 + idx * 450);
+      });
+    }
 
     function normalizeText(str) {
       return String(str || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
@@ -6064,8 +6161,12 @@
           </div>
         `;
 
+      const prewarmAttr = (!isPast && ev.ebEventId)
+        ? ` onpointerenter="prewarmEventbriteEvent('${ev.ebEventId}')" ontouchstart="prewarmEventbriteEvent('${ev.ebEventId}')"`
+        : '';
+
       return `
-        <div class="event-card${isPast ? ' is-past-event' : ''}" onclick="resetCloseBtnCycle(); goToStandalonePage('${ev.slug}')">
+        <div class="event-card${isPast ? ' is-past-event' : ''}"${prewarmAttr} onclick="resetCloseBtnCycle(); goToStandalonePage('${ev.slug}')">
           ${topMediaHtml}
           <div class="card-body">
             <div class="info-col">
@@ -6186,6 +6287,8 @@
 
     function injectEventbriteWidget(targetContainerId, eventId, height, ev = null) {
       const container = document.getElementById(targetContainerId);
+      if (!container || !eventId) return;
+
       const isMobileView = window.innerWidth <= 768;
       const fitToScreen = isMobileView && isFitWidgetCity(ev);
 
@@ -6193,7 +6296,9 @@
 
       const finalHeight = fitToScreen
         ? getMobileFitWidgetHeight()
-        : (isMobileView ? Math.round((Number(height) || 740) * 1.3) : (Number(height) || 740));
+        : (isMobileView
+            ? Math.round((Number(height) || 740) * 1.3)
+            : Math.max(Number(height) || 860, 860));
 
       container.style.width = '100%';
       container.style.maxWidth = '100%';
@@ -6205,45 +6310,67 @@
         container.style.height = '';
       }
 
+      const nodeId = `eb-node-${eventId}-${Date.now()}`;
       container.innerHTML = `
         <div class="eb-loader"><i class="fa-solid fa-spinner fa-spin"></i> ${currentLang === 'es' ? 'Cargando módulo de compra...' : 'Loading checkout module...'}</div>
-        <div id="eb-node-${eventId}" style="width:100%;max-width:${fitToScreen ? '100%' : 'none'};overflow:visible;min-height:${finalHeight}px;${fitToScreen ? `height:${finalHeight}px;` : ''}"></div>
+        <div id="${nodeId}" style="width:100%;max-width:${fitToScreen ? '100%' : 'none'};overflow:visible;min-height:${finalHeight}px;${fitToScreen ? `height:${finalHeight}px;` : ''}"></div>
       `;
 
       const applyIframeDimensions = () => {
         const iframe = container.querySelector('iframe');
-        if (iframe && isMobileView) {
+        if (!iframe) return;
+        if (isMobileView) {
           const currentTargetH = fitToScreen ? getMobileFitWidgetHeight() : finalHeight;
           iframe.style.setProperty('width', '100%', 'important');
           iframe.style.setProperty('max-width', fitToScreen ? '100%' : 'none', 'important');
           iframe.style.setProperty('height', `${currentTargetH}px`, 'important');
           iframe.style.setProperty('min-height', `${currentTargetH}px`, 'important');
+        } else {
+          iframe.style.setProperty('width', '100%', 'important');
+          iframe.style.setProperty('max-width', '100%', 'important');
+          iframe.style.setProperty('min-height', `${finalHeight}px`, 'important');
+          iframe.style.setProperty('height', `${finalHeight}px`, 'important');
         }
       };
 
-      const buildWidget = () => {
-        if (window.EBWidgets) {
-          window.EBWidgets.createWidget({
-            widgetType: 'checkout',
-            eventId: eventId,
-            iframeContainerId: `eb-node-${eventId}`,
-            iframeContainerHeight: finalHeight,
-            onOrderComplete: function() {
-              window.location.hash = '#gracias';
-            }
-          });
-          setTimeout(() => {
-            const loader = container.querySelector('.eb-loader');
-            if (loader) loader.style.display = 'none';
-            applyIframeDimensions();
-          }, 350);
-          setTimeout(applyIframeDimensions, 1000);
-          setTimeout(applyIframeDimensions, 2200);
-        } else {
-          setTimeout(buildWidget, 100);
-        }
+      const hideLoader = () => {
+        const loader = container.querySelector('.eb-loader');
+        if (loader) loader.style.display = 'none';
       };
-      buildWidget();
+
+      waitForEBWidgets().then((EBWidgets) => {
+        const targetNode = document.getElementById(nodeId);
+        if (!targetNode) return;
+
+        const observer = new MutationObserver(() => {
+          const iframe = targetNode.querySelector('iframe');
+          if (iframe) {
+            applyIframeDimensions();
+            iframe.addEventListener('load', () => {
+              hideLoader();
+              applyIframeDimensions();
+            }, { once: true });
+            observer.disconnect();
+          }
+        });
+        observer.observe(targetNode, { childList: true, subtree: true });
+
+        EBWidgets.createWidget({
+          widgetType: 'checkout',
+          eventId: eventId,
+          iframeContainerId: nodeId,
+          iframeContainerHeight: finalHeight,
+          onOrderComplete: function() {
+            window.location.hash = '#gracias';
+          }
+        });
+
+        setTimeout(() => {
+          hideLoader();
+          applyIframeDimensions();
+        }, 450);
+        setTimeout(applyIframeDimensions, 1100);
+      });
     }
 
     function closeStandaloneView() {
@@ -6356,6 +6483,12 @@
       setStickyBarHidden(false);
 
       const pastFlag = isPastEvent(item);
+
+      // INYECTAR EVENTBRITE INMEDIATAMENTE PARA INICIAR CARGA EN PARALELO
+      if (!pastFlag && item.ebEventId) {
+        injectEventbriteWidget('stEbWidgetWrapper', item.ebEventId, item.ebHeight, item);
+      }
+
       const urgencyBadge = document.getElementById('stUrgencyBadge');
       if (urgencyBadge) urgencyBadge.style.display = pastFlag ? 'none' : 'inline-flex';
 
@@ -6554,8 +6687,6 @@
           `;
         }
         setStickyBarHidden(true);
-      } else {
-        injectEventbriteWidget('stEbWidgetWrapper', item.ebEventId, item.ebHeight, item);
       }
 
       if (typeof fbq === 'function' && item.ebEventId) {
@@ -6851,6 +6982,14 @@
       checkHashRouting();
       if (typeof fbq === 'function') {
         fbq('track', 'ViewContent', { content_name: 'RE:SONAR LIVE Home' });
+      }
+    });
+
+    window.addEventListener('load', () => {
+      if ('requestIdleCallback' in window) {
+        requestIdleCallback(() => scheduleUpcomingPrewarm(), { timeout: 1500 });
+      } else {
+        setTimeout(scheduleUpcomingPrewarm, 500);
       }
     });
   </script>
