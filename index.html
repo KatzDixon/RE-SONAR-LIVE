@@ -277,84 +277,6 @@
       filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25));
     }
 
-    /* BURBUJA DE MENSAJE DE 6 SEGUNDOS JUNTO AL BOTÓN DE WHATSAPP */
-    .whatsapp-floating-tooltip {
-      position: fixed;
-      z-index: 9979;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 9px 13px;
-      border-radius: 12px;
-      background: rgba(14, 24, 19, 0.96);
-      border: 1px solid rgba(37, 211, 102, 0.68);
-      color: #e9fff2;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: 0.2px;
-      line-height: 1.3;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), 0 0 16px rgba(37, 211, 102, 0.28);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      text-decoration: none;
-      white-space: nowrap;
-      opacity: 0;
-      transform: translateY(6px) scale(0.96);
-      pointer-events: none;
-      transition: opacity 0.32s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    body.light-mode .whatsapp-floating-tooltip {
-      background: rgba(255, 255, 255, 0.98);
-      color: #0e4d2c;
-      border-color: rgba(22, 163, 74, 0.55);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14), 0 0 14px rgba(37, 211, 102, 0.2);
-    }
-
-    .whatsapp-floating-tooltip.is-visible {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-      pointer-events: auto;
-    }
-
-    .whatsapp-floating-tooltip::after {
-      content: '';
-      position: absolute;
-      right: -6px;
-      top: 50%;
-      width: 10px;
-      height: 10px;
-      background: inherit;
-      border-right: 1px solid rgba(37, 211, 102, 0.68);
-      border-top: 1px solid rgba(37, 211, 102, 0.68);
-      transform: translateY(-50%) rotate(45deg);
-    }
-
-    .wa-tooltip-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--wa-green);
-      box-shadow: 0 0 8px var(--wa-green);
-      flex-shrink: 0;
-    }
-
-    .wa-tooltip-close {
-      background: transparent;
-      border: none;
-      color: inherit;
-      opacity: 0.65;
-      font-size: 13px;
-      line-height: 1;
-      padding: 0 0 0 4px;
-      cursor: pointer;
-    }
-
-    .wa-tooltip-close:hover {
-      opacity: 1;
-    }
-
     /* HEADER */
     header {
       position: fixed;
@@ -458,6 +380,119 @@
       background: var(--accent-gold-soft);
     }
 
+    /* SELLO COMPACTO DE VERIFICACIÓN EVENTBRITE (PARTE SUPERIOR) */
+    .eb-verify-strip {
+      display: flex;
+      justify-content: center;
+      padding: 10px 16px;
+      background: var(--bg-main);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .eb-verify-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 5px 12px 5px 6px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(240, 85, 55, 0.10) 0%, rgba(212, 175, 55, 0.08) 100%);
+      border: 1px solid var(--border-glass);
+      text-decoration: none;
+      color: var(--text-bright);
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.2;
+      max-width: 100%;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .eb-verify-chip:hover {
+      border-color: var(--eb-orange);
+      transform: translateY(-1px);
+    }
+
+    .eb-verify-chip .eb-verify-logo {
+      background: #ffffff;
+      color: var(--eb-orange);
+      font-weight: 800;
+      font-size: 11px;
+      letter-spacing: -0.3px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+      flex-shrink: 0;
+    }
+
+    .eb-verify-chip .eb-verify-text {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .eb-verify-chip .eb-verify-text i {
+      color: var(--eb-orange);
+      font-size: 11px;
+    }
+
+    .eb-verify-chip .eb-verify-ext {
+      color: var(--text-muted);
+      font-size: 9.5px;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 768px) {
+      .eb-verify-strip { padding: 8px 12px; }
+      .eb-verify-chip { font-size: 10px; gap: 7px; padding: 4px 10px 4px 5px; }
+      .eb-verify-chip .eb-verify-logo { font-size: 10px; padding: 2px 7px; }
+    }
+
+    /* BURBUJA DE MENSAJE EN EL BOTÓN FLOTANTE DE WHATSAPP */
+    .wa-float-bubble {
+      position: fixed;
+      z-index: 9981;
+      max-width: 220px;
+      padding: 9px 13px;
+      border-radius: 14px;
+      background: #ffffff;
+      color: #0e4d2c;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.3;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4), 0 0 0 1.5px rgba(37, 211, 102, 0.7);
+      opacity: 0;
+      transform: translateY(6px) scale(0.96);
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .wa-float-bubble.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+      cursor: pointer;
+    }
+
+    .wa-float-bubble strong { color: #0b8a42; font-weight: 800; }
+
+    .wa-float-bubble::after {
+      content: '';
+      position: absolute;
+      width: 11px;
+      height: 11px;
+      background: #ffffff;
+      transform: rotate(45deg);
+      bottom: -5px;
+      right: var(--arrow-right, 22px);
+      box-shadow: 2px 2px 0 0 rgba(37, 211, 102, 0.55);
+    }
+
+    .wa-float-bubble.arrow-left::after { right: auto; left: 22px; }
+    .wa-float-bubble.arrow-top::after { bottom: auto; top: -5px; box-shadow: -2px -2px 0 0 rgba(37, 211, 102, 0.55); }
+
     /* HERO */
     .hero-banner {
       position: relative;
@@ -513,14 +548,6 @@
       z-index: 3;
     }
 
-    .hero-top-meta-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px 14px;
-      margin-bottom: 12px;
-    }
-
     .hero-kicker {
       display: inline-flex;
       align-items: center;
@@ -530,60 +557,7 @@
       text-transform: uppercase;
       letter-spacing: 2.2px;
       color: #e7c96b;
-      margin-bottom: 0;
-    }
-
-    /* VERIFICACIÓN COMPACTA DE EVENTBRITE EN PARTE SUPERIOR (HOME Y CIUDAD) */
-    .eb-top-verify-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(14, 14, 19, 0.84);
-      border: 1px solid rgba(240, 85, 55, 0.55);
-      color: #f5f5f7;
-      text-decoration: none;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.3px;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
-    }
-
-    .eb-top-verify-pill:hover {
-      border-color: var(--eb-orange);
-      background: rgba(24, 24, 32, 0.96);
-      transform: translateY(-1px);
-    }
-
-    .eb-top-verify-brand {
-      background: #ffffff;
-      color: var(--eb-orange);
-      font-weight: 800;
-      font-size: 9.5px;
-      letter-spacing: -0.3px;
-      padding: 1.5px 6px;
-      border-radius: 5px;
-      line-height: 1.2;
-    }
-
-    .eb-top-verify-check {
-      color: #2ee673;
-      font-size: 10px;
-    }
-
-    .eb-top-verify-pill.is-card-header {
-      background: var(--bg-surface);
-      color: var(--text-bright);
-      border-color: rgba(240, 85, 55, 0.48);
-    }
-
-    .eb-top-verify-pill.is-card-header:hover {
-      border-color: var(--eb-orange);
-      background: var(--bg-card-hover);
+      margin-bottom: 12px;
     }
 
     .hero-title {
@@ -2249,15 +2223,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .standalone-top-right-group {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
+      gap: 10px;
     }
 
     .eb-event-hero-card {
@@ -3657,10 +3623,6 @@
       .whatsapp-floating-btn i {
         font-size: 23px;
       }
-      .whatsapp-floating-tooltip {
-        font-size: 10.5px;
-        padding: 7px 10px;
-      }
       header { padding: 0 12px; }
       .logo-provisional { width: 132px; }
       .nav-actions { gap: 6px; }
@@ -3673,13 +3635,6 @@
       }
       .btn-social-pill i { font-size: 10px; }
       .hero-banner { min-height: 340px; padding: 38px 18px 34px 18px; }
-      .eb-top-verify-pill {
-        font-size: 9px;
-        padding: 3.5px 8px;
-      }
-      .eb-top-verify-brand {
-        font-size: 8.8px;
-      }
       .controls-wrapper, .content-container, .past-gallery-section, .social-proof-section, .eb-trust-banner-section { padding-left: 16px; padding-right: 16px; }
 
       .city-combobox {
@@ -4009,10 +3964,6 @@
         font-size: 19px;
       }
 
-      .standalone-top-actions {
-        padding-right: 40px;
-      }
-
       .st-coupon-floating-tag {
         top: 8px;
         right: 8px;
@@ -4105,16 +4056,10 @@
     </div>
   </a>
 
-  <!-- BURBUJA DE 6 SEGUNDOS DEL BOTÓN DE WHATSAPP -->
-  <div id="whatsappFloatingTooltip" class="whatsapp-floating-tooltip" role="status" aria-live="polite">
-    <span class="wa-tooltip-dot" aria-hidden="true"></span>
-    <span id="waTooltipText" class="i18n" data-es="Aplica tu DESCUENTO, solo WhatsApp" data-en="Apply your discount, WhatsApp only">Aplica tu descuento, solo WhatsApp</span>
-    <button type="button" class="wa-tooltip-close" aria-label="Cerrar mensaje" onclick="hideWhatsAppTooltip(event)">&times;</button>
-  </div>
-
   <a id="whatsappFloatingBtn" href="https://wa.me/525610969852?text=Hola,%20me%20interesa%20comprar%20boletos%20para%20los%20eventos%20de%20RE:SONAR." class="whatsapp-floating-btn" aria-label="Comprar boletos por WhatsApp" target="_blank" rel="noopener">
     <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
   </a>
+  <div id="waFloatBubble" class="wa-float-bubble" role="status" aria-live="polite"><span class="i18n-html" data-es="Aplica tu <strong>DESCUENTO</strong>, solo WhatsApp" data-en="Apply your <strong>DISCOUNT</strong>, WhatsApp only">Aplica tu <strong>DESCUENTO</strong>, solo WhatsApp</span></div>
 
   <header>
     <div class="header-wrapper">
@@ -4138,6 +4083,13 @@
   </header>
 
   <div class="main-home-section">
+    <div class="eb-verify-strip">
+      <a class="eb-verify-chip" href="https://www.eventbrite.com.mx/o/74000773583" target="_blank" rel="noopener" aria-label="Organizador verificado en Eventbrite">
+        <span class="eb-verify-logo">eventbrite</span>
+        <span class="eb-verify-text"><i class="fa-solid fa-circle-check"></i> <span class="i18n" data-es="Organizador verificado • Compra protegida" data-en="Verified organizer • Protected checkout">Organizador verificado • Compra protegida</span></span>
+        <i class="fa-solid fa-arrow-up-right-from-square eb-verify-ext" aria-hidden="true"></i>
+      </a>
+    </div>
     <section id="heroBanner" class="hero-banner">
       <div class="hero-bg-video-wrapper" aria-hidden="true">
         <video
@@ -4159,15 +4111,7 @@
       </div>
 
       <div class="hero-content">
-        <div class="hero-top-meta-row">
-          <div class="hero-kicker i18n" data-es="Temporada en Piano Instrumental" data-en="Instrumental Piano Season">Temporada en Piano Instrumental</div>
-          <!-- VERIFICACIÓN COMPACTA EVENTBRITE EN LA PARTE SUPERIOR DE LA PÁGINA PRINCIPAL -->
-          <a href="https://www.eventbrite.com.mx/o/74000773583" target="_blank" rel="noopener" class="eb-top-verify-pill" aria-label="Organizador oficial verificado en Eventbrite">
-            <span class="eb-top-verify-brand">eventbrite</span>
-            <i class="fa-solid fa-circle-check eb-top-verify-check" aria-hidden="true"></i>
-            <span class="i18n" data-es="Organizador verificado" data-en="Verified organizer">Organizador verificado</span>
-          </a>
-        </div>
+        <div class="hero-kicker i18n" data-es="Temporada en Piano Instrumental" data-en="Instrumental Piano Season">Temporada en Piano Instrumental</div>
         <h1 class="hero-title i18n" data-es="Los éxitos del pasado vuelven a RE:SONAR" data-en="Past hits resonate once again">Los éxitos del pasado vuelven a RE:SONAR</h1>
         <p class="hero-subtitle i18n" data-es="Homenajes instrumentales a las leyendas de la música" data-en="Instrumental tributes to music legends">Homenajes instrumentales a las leyendas de la música</p>
         <button class="hero-cta i18n" onclick="scrollToEvents()" data-es="Ver Cartelera y Boletos" data-en="View Events & Tickets">Ver Cartelera y Boletos</button>
@@ -4212,7 +4156,7 @@
       </section>
     </div>
 
-    <!-- BANNER DE CONFIANZA Y PERFIL OFICIAL DE EVENTBRITE (HOME) -->
+    <!-- BANNER DE CONFIANZA Y PERFIL OFICIAL DE EVENTBRITE -->
     <section class="eb-trust-banner-section" aria-label="Organizador oficial en Eventbrite">
       <a href="https://www.eventbrite.com.mx/o/74000773583" target="_blank" rel="noopener" class="eb-trust-card">
         <div class="eb-trust-left">
@@ -4291,7 +4235,7 @@
     </section>
   </div>
 
-  <!-- VISTA INDIVIDUAL DE EVENTO / CIUDAD -->
+  <!-- VISTA INDIVIDUAL DE EVENTO -->
   <div id="standaloneEventView" class="standalone-event-container" style="display: none;">
     <div class="standalone-card">
       <button id="stCloseModalBtn" class="standalone-fixed-close" aria-label="Cerrar vista" onclick="handleStandaloneCloseClick(this)">&times;</button>
@@ -4300,15 +4244,7 @@
         <div class="standalone-left-col">
           <div class="standalone-top-actions">
             <button class="btn-explore-more" onclick="closeStandaloneView()"><i class="fa-solid fa-arrow-left"></i> <span class="i18n" data-es="Ver todos los eventos" data-en="See all the events">Ver todos los eventos</span></button>
-            <div class="standalone-top-right-group">
-              <!-- VERIFICACIÓN COMPACTA EVENTBRITE EN LA PARTE SUPERIOR DE LA PÁGINA DE CADA CIUDAD/EVENTO -->
-              <a href="https://www.eventbrite.com.mx/o/74000773583" target="_blank" rel="noopener" class="eb-top-verify-pill is-card-header" aria-label="Organizador oficial verificado en Eventbrite">
-                <span class="eb-top-verify-brand">eventbrite</span>
-                <i class="fa-solid fa-circle-check eb-top-verify-check" aria-hidden="true"></i>
-                <span class="i18n" data-es="Verificado" data-en="Verified">Verificado</span>
-              </a>
-              <button class="btn-share-standalone" onclick="shareCurrentStandaloneEvent()"><i class="fa-solid fa-share-nodes"></i> <span class="i18n" data-es="Compartir" data-en="Share">Compartir</span></button>
-            </div>
+            <button class="btn-share-standalone" onclick="shareCurrentStandaloneEvent()"><i class="fa-solid fa-share-nodes"></i> <span class="i18n" data-es="Compartir" data-en="Share">Compartir</span></button>
           </div>
 
           <div class="eb-event-hero-card">
@@ -5254,926 +5190,1217 @@
         dayNum: '06', monthEs: 'SEP', monthEn: 'SEP', weekdayEs: 'VIE', weekdayEn: 'FRI',
         dateEs: '6 Sep 2024', dateEn: 'Sep 6, 2024', time: '18:00 hrs',
         datesEs: 'Viernes 6 de Septiembre, 2024', datesEn: 'Friday, September 6, 2024',
-        titleEs: 'METALLICA EN PIANO | Playa del Carmen, Teatro de la Ciudad', titleEn: 'METALLICA ON PIANO | Playa del Carmen, Teatro de la Ciudad',
+        titleEs: 'METALLICA EN PIANO | Playa del Carmen IMCAS', titleEn: 'METALLICA ON PIANO | Playa del Carmen IMCAS',
         image: generatePastEventArtwork('metallica-2024', 'METALLICA', 'EN PIANO • PLAYA DEL CARMEN'),
-        artist: 'RE:SONAR LIVE', venueName: 'Teatro de la Ciudad Playa del Carmen', venue: 'Teatro de la Ciudad, Playa del Carmen',
-        mapsUrl: 'https://maps.google.com/?q=Teatro+de+la+Ciudad+Playa+del+Carmen', isPast: true, mapLayout: 'pdc'
+        artist: 'RE:SONAR LIVE', venueName: 'Centro Cultural Playa Del Carmen IMCAS', venue: 'Centro Cultural Playa Del Carmen IMCAS',
+        mapsUrl: 'https://maps.google.com/?q=Centro+Cultural+Playa+del+Carmen+IMCAS', isPast: true, mapLayout: 'pdc'
       },
       {
-        slug: 'mid-metago24', programKey: 'metallica', cityKey: 'merida', cityName: 'Mérida', date: '2024-08-31',
-        dayNum: '31', monthEs: 'AGO', monthEn: 'AUG', weekdayEs: 'SÁB', weekdayEn: 'SAT',
-        dateEs: '31 Ago 2024', dateEn: 'Aug 31, 2024', time: '18:00 hrs',
-        datesEs: 'Sábado 31 de Agosto, 2024', datesEn: 'Saturday, August 31, 2024',
-        titleEs: 'METALLICA EN PIANO | Mérida, Yuc. Centro Cultural Olimpo', titleEn: 'METALLICA ON PIANO | Mérida, Yuc. Centro Cultural Olimpo',
-        image: generatePastEventArtwork('metallica-2024', 'METALLICA', 'EN PIANO • MÉRIDA'),
-        artist: 'RE:SONAR LIVE', venueName: 'Centro Cultural Olimpo', venue: 'Centro Cultural Olimpo, Mérida, Yucatán',
-        mapsUrl: 'https://maps.google.com/?q=Centro+Cultural+Olimpo+Merida', isPast: true, mapLayout: 'monterrey'
-      },
-      {
-        slug: 'cun-qnago24', programKey: 'queen', cityKey: 'cancun', cityName: 'Cancún', date: '2024-08-03',
-        dayNum: '03', monthEs: 'AGO', monthEn: 'AUG', weekdayEs: 'SÁB', weekdayEn: 'SAT',
-        dateEs: '3 Ago 2024', dateEn: 'Aug 3, 2024', time: '18:00 hrs',
-        datesEs: 'Sábado 3 de Agosto, 2024', datesEn: 'Saturday, August 3, 2024',
-        titleEs: 'QUEEN EN PIANO | Cancún, Casa de la Cultura', titleEn: 'QUEEN ON PIANO | Cancún, Casa de la Cultura',
-        image: generatePastEventArtwork('queen-2024', 'QUEEN', 'EN PIANO • CANCÚN'),
+        slug: 'cun-qnjul24', programKey: 'queen', cityKey: 'cancun', cityName: 'Cancún', date: '2024-07-27',
+        dayNum: '27', monthEs: 'JUL', monthEn: 'JUL', weekdayEs: 'SÁB', weekdayEn: 'SAT',
+        dateEs: '27 Jul 2024', dateEn: 'Jul 27, 2024', time: '18:30 hrs',
+        datesEs: 'Sábado 27 de Julio, 2024', datesEn: 'Saturday, July 27, 2024',
+        titleEs: 'QUEEN PIANO Y VIOLÍN | Casa de la Cultura, Cancún', titleEn: 'QUEEN PIANO & VIOLIN | Casa de la Cultura, Cancún',
+        image: generatePastEventArtwork('queen-2024', 'QUEEN', 'PIANO Y VIOLÍN • CANCÚN'),
         artist: 'RE:SONAR LIVE', venueName: 'Casa de la Cultura de Cancún', venue: 'Casa de la Cultura de Cancún',
         mapsUrl: 'https://maps.app.goo.gl/sZXSZ7AJ5bESz3Xm8', isPast: true, mapLayout: 'cancun'
       },
       {
-        slug: 'pdc-qnago24', programKey: 'queen', cityKey: 'playadelcarmen', cityName: 'Playa del Carmen', date: '2024-08-02',
-        dayNum: '02', monthEs: 'AGO', monthEn: 'AUG', weekdayEs: 'VIE', weekdayEn: 'FRI',
-        dateEs: '2 Ago 2024', dateEn: 'Aug 2, 2024', time: '18:00 hrs',
-        datesEs: 'Viernes 2 de Agosto, 2024', datesEn: 'Friday, August 2, 2024',
-        titleEs: 'QUEEN EN PIANO | Playa del Carmen, Teatro de la Ciudad', titleEn: 'QUEEN ON PIANO | Playa del Carmen, Teatro de la Ciudad',
-        image: generatePastEventArtwork('queen-2024', 'QUEEN', 'EN PIANO • PLAYA DEL CARMEN'),
-        artist: 'RE:SONAR LIVE', venueName: 'Teatro de la Ciudad Playa del Carmen', venue: 'Teatro de la Ciudad, Playa del Carmen',
-        mapsUrl: 'https://maps.google.com/?q=Teatro+de+la+Ciudad+Playa+del+Carmen', isPast: true, mapLayout: 'pdc'
+        slug: 'pdc-qnjul24', programKey: 'queen', cityKey: 'playadelcarmen', cityName: 'Playa del Carmen', date: '2024-07-13',
+        dayNum: '13', monthEs: 'JUL', monthEn: 'JUL', weekdayEs: 'SÁB', weekdayEn: 'SAT',
+        dateEs: '13 Jul 2024', dateEn: 'Jul 13, 2024', time: '19:30 hrs',
+        datesEs: 'Sábado 13 de Julio, 2024', datesEn: 'Saturday, July 13, 2024',
+        titleEs: 'QUEEN PIANO Y VIOLÍN | Playa del Carmen IMCAS', titleEn: 'QUEEN PIANO & VIOLIN | Playa del Carmen IMCAS',
+        image: generatePastEventArtwork('queen-2024', 'QUEEN', 'PIANO Y VIOLÍN • PDC'),
+        artist: 'RE:SONAR LIVE', venueName: 'Centro Cultural Playa Del Carmen IMCAS', venue: 'Centro Cultural Playa Del Carmen IMCAS',
+        mapsUrl: 'https://maps.google.com/?q=Centro+Cultural+Playa+del+Carmen+IMCAS', isPast: true, mapLayout: 'pdc'
       },
       {
-        slug: 'mid-qnjul24', programKey: 'queen', cityKey: 'merida', cityName: 'Mérida', date: '2024-07-27',
-        dayNum: '27', monthEs: 'JUL', monthEn: 'JUL', weekdayEs: 'SÁB', weekdayEn: 'SAT',
-        dateEs: '27 Jul 2024', dateEn: 'Jul 27, 2024', time: '18:00 hrs',
-        datesEs: 'Sábado 27 de Julio, 2024', datesEn: 'Saturday, July 27, 2024',
-        titleEs: 'QUEEN EN PIANO | Mérida, Yuc. Centro Cultural Olimpo', titleEn: 'QUEEN ON PIANO | Mérida, Yuc. Centro Cultural Olimpo',
+        slug: 'mid-qnjun24', programKey: 'queen', cityKey: 'merida', cityName: 'Mérida', date: '2024-06-01',
+        dayNum: '01', monthEs: 'JUN', monthEn: 'JUN', weekdayEs: 'SÁB', weekdayEn: 'SAT',
+        dateEs: '1 Jun 2024', dateEn: 'Jun 1, 2024', time: '20:00 hrs',
+        datesEs: 'Sábado 1 de Junio, 2024', datesEn: 'Saturday, June 1, 2024',
+        titleEs: 'QUEEN EN PIANO | C.C. Olimpo, Mérida', titleEn: 'QUEEN ON PIANO | C.C. Olimpo, Mérida',
         image: generatePastEventArtwork('queen-2024', 'QUEEN', 'EN PIANO • MÉRIDA'),
-        artist: 'RE:SONAR LIVE', venueName: 'Centro Cultural Olimpo', venue: 'Centro Cultural Olimpo, Mérida, Yucatán',
+        artist: 'RE:SONAR LIVE', venueName: 'Centro Cultural Olimpo', venue: 'Centro Cultural Olimpo, Mérida',
         mapsUrl: 'https://maps.google.com/?q=Centro+Cultural+Olimpo+Merida', isPast: true, mapLayout: 'monterrey'
+      },
+      {
+        slug: 'mid-metmay24', programKey: 'metallica', cityKey: 'merida', cityName: 'Mérida', date: '2024-05-31',
+        dayNum: '31', monthEs: 'MAY', monthEn: 'MAY', weekdayEs: 'VIE', weekdayEn: 'FRI',
+        dateEs: '31 May 2024', dateEn: 'May 31, 2024', time: '20:00 hrs',
+        datesEs: 'Viernes 31 de Mayo, 2024', datesEn: 'Friday, May 31, 2024',
+        titleEs: 'METALLICA EN PIANO | C.C. Olimpo, Mérida', titleEn: 'METALLICA ON PIANO | C.C. Olimpo, Mérida',
+        image: generatePastEventArtwork('metallica-2024', 'METALLICA', 'EN PIANO • MÉRIDA'),
+        artist: 'RE:SONAR LIVE', venueName: 'Centro Cultural Olimpo', venue: 'Centro Cultural Olimpo, Mérida',
+        mapsUrl: 'https://maps.google.com/?q=Centro+Cultural+Olimpo+Merida', isPast: true, mapLayout: 'monterrey'
+      },
+      {
+        slug: 'cun-animemay24', programKey: 'anime', cityKey: 'cancun', cityName: 'Cancún', date: '2024-05-17',
+        dayNum: '17', monthEs: 'MAY', monthEn: 'MAY', weekdayEs: 'VIE', weekdayEn: 'FRI',
+        dateEs: '17 May 2024', dateEn: 'May 17, 2024', time: '19:30 hrs',
+        datesEs: 'Viernes 17 de Mayo, 2024', datesEn: 'Friday, May 17, 2024',
+        titleEs: 'ANIME EN PIANO | Planetario Ka’Yok’ Cancún & SAYAB PDC', titleEn: 'ANIME ON PIANO | Planetario Ka’Yok’ Cancún & SAYAB PDC',
+        image: generatePastEventArtwork('anime', 'ANIME EN PIANO', 'CANCÚN & PDC • MAY 2024'),
+        artist: 'RE:SONAR LIVE', venueName: "Planetario Ka'Yok' / SAYAB", venue: "Planetario Ka'Yok'-Cancún | Planetario SAYAB-PDC",
+        mapsUrl: 'https://maps.google.com/?q=Planetario+Ka+Yok+Cancun', isPast: true, mapLayout: 'cancun'
+      },
+      {
+        slug: 'cun-metabr24-1', programKey: 'metallica', cityKey: 'cancun', cityName: 'Cancún', date: '2024-04-19',
+        dayNum: '19', monthEs: 'ABR', monthEn: 'APR', weekdayEs: 'VIE', weekdayEn: 'FRI',
+        dateEs: '19 Abr 2024', dateEn: 'Apr 19, 2024', time: '19:00 hrs',
+        datesEs: 'Viernes 19 de Abril, 2024', datesEn: 'Friday, April 19, 2024',
+        titleEs: "Tributo a METALLICA en Piano | Ka'Yok' Cancún (7:00 pm)", titleEn: "METALLICA Piano Tribute | Ka'Yok' Cancún (7:00 pm)",
+        image: generatePastEventArtwork('metallica-2024', 'METALLICA', "KA'YOK' • CANCÚN"),
+        artist: 'RE:SONAR LIVE', venueName: "Ka'Yok' Planetario de Cancún", venue: "Ka'Yok' Planetario de Cancún",
+        mapsUrl: 'https://maps.google.com/?q=Planetario+Ka+Yok+Cancun', isPast: true, mapLayout: 'cancun'
+      },
+      {
+        slug: 'cun-metabr24-2', programKey: 'metallica', cityKey: 'cancun', cityName: 'Cancún', date: '2024-04-19',
+        dayNum: '19', monthEs: 'ABR', monthEn: 'APR', weekdayEs: 'VIE', weekdayEn: 'FRI',
+        dateEs: '19 Abr 2024', dateEn: 'Apr 19, 2024', time: '19:00 / 20:45 hrs',
+        datesEs: 'Viernes 19 de Abril, 2024', datesEn: 'Friday, April 19, 2024',
+        titleEs: "METALLICA EN PIANO | Ka'Yok' Cancún (Funciones 19:00 / 20:45)", titleEn: "METALLICA ON PIANO | Ka'Yok' Cancún (19:00 / 20:45)",
+        image: generatePastEventArtwork('metallica-2024', 'METALLICA', "DOBLE FUNCIÓN • KA'YOK'"),
+        artist: 'RE:SONAR LIVE', venueName: "Ka'Yok' Planetario de Cancún", venue: "Ka'Yok' Planetario de Cancún",
+        mapsUrl: 'https://maps.google.com/?q=Planetario+Ka+Yok+Cancun', isPast: true, mapLayout: 'cancun'
+      },
+      {
+        slug: 'pdc-metmar24', programKey: 'metallica', cityKey: 'playadelcarmen', cityName: 'Playa del Carmen', date: '2024-03-16',
+        dayNum: '16', monthEs: 'MAR', monthEn: 'MAR', weekdayEs: 'SÁB', weekdayEn: 'SAT',
+        dateEs: '16 Mar 2024', dateEn: 'Mar 16, 2024', time: '19:30 hrs',
+        datesEs: 'Sábado 16 de Marzo, 2024', datesEn: 'Saturday, March 16, 2024',
+        titleEs: 'Tributo a METALLICA en Piano | SAYAB, PDC', titleEn: 'METALLICA Piano Tribute | SAYAB, PDC',
+        image: generatePastEventArtwork('metallica-2024', 'METALLICA', 'SAYAB • PLAYA DEL CARMEN'),
+        artist: 'RE:SONAR LIVE', venueName: 'SAYAB Planetario de Playa del Carmen', venue: 'SAYAB Planetario de Playa del Carmen',
+        mapsUrl: 'https://maps.app.goo.gl/NRNtND4upiXbLjQr7', isPast: true, mapLayout: 'pdc'
       }
     ];
 
-    const cityFilterAliases = {
-      all: 'all',
-      aguascalientes: 'aguascalientes', ags: 'aguascalientes',
-      cancun: 'cancun', 'cancún': 'cancun', cun: 'cancun',
-      cdmx: 'cdmx', mexicocity: 'cdmx', df: 'cdmx',
-      merida: 'merida', 'mérida': 'merida', mid: 'merida',
-      monterrey: 'monterrey', mty: 'monterrey',
-      playadelcarmen: 'playadelcarmen', pdc: 'playadelcarmen', playa: 'playadelcarmen',
-      puebla: 'puebla', pue: 'puebla',
-      queretaro: 'queretaro', 'querétaro': 'queretaro', qro: 'queretaro',
-      toluca: 'toluca', tlc: 'toluca'
-    };
-
-    const eventHashAliases = {
-      'mty-mj': 'mty-mjdic26',
-      'mty-cp': 'mty-cpdic26',
-      'mty-mjdic26': 'mty-mjdic26',
-      'mty-cpdic26': 'mty-cpdic26',
-      'cancun-mj': 'cancun-mjdic26',
-      'cancun-cp': 'cancun-cpdic26',
-      'cancun-mjdic26': 'cancun-mjdic26',
-      'cancun-cpdic26': 'cancun-cpdic26',
-      'pdc-mj': 'pdc-mjdic26',
-      'pdc-cp': 'pdc-cpdic26',
-      'pdc-mjdic26': 'pdc-mjdic26',
-      'pdc-cpdic26': 'pdc-cpdic26',
-      'cdmx-mj': 'cdmx-mjdic26',
-      'cdmx-cp': 'cdmx-cpdic26',
-      'cdmx-mjdic26': 'cdmx-mjdic26',
-      'cdmx-cpdic26': 'cdmx-cpdic26'
-    };
-
-    const paymentHashMap = {
-      'pagomty-mj': '2003120357913',
-      'pagomty-cp': '2003120820296',
-      'pagocancun-mj': '2002285821793',
-      'pagocancun-cp': '2002786313778',
-      'pagopdc-mj': '2003618964258',
-      'pagopdc-cp': '2003619846898',
-      'pagocdmx-mj': '2002243538322',
-      'pagocdmx-cp': '2002786319796'
-    };
-
-    let currentLang = 'es';
     let currentCityFilter = 'all';
-    let currentViewMode = 'list';
+    let lastNonModalCity = 'all';
     let showAllPastEvents = false;
-    let activeStandaloneSlug = null;
-    let currentModalSlides = [];
+    let currentViewMode = 'list';
+    let currentLang = 'es';
+    let currentStandaloneSlug = null;
     let currentModalSlideIndex = 0;
-    let currentInfoCardIndex = 0;
-    let modalSlideInterval = null;
-    let isMobileEmbedExpanded = false;
-    let isDesktopEmbedExpanded = false;
-    let isStickyBarAutoHidden = false;
-    let isStickyBarManuallyClosed = false;
-    let lastWindowScrollY = 0;
-    let isProgrammaticScrolling = false;
-    let programmaticScrollTimer = null;
-    let lastPreloadedSlug = null;
+    let currentModalSlides = [];
+    let currentInfoSlideIndex = 0;
+    let activeMapItem = null;
+    let activeHoveredZone = null;
+    let currentWaContext = { mode: 'home', eventItem: null, zoneKey: null, sectionKey: null };
 
-    let closeModalArmTimer = null;
-    let isCloseModalArmed = false;
+    let stickyBarHiddenForWidget = false;
+    let lastMobileScrollY = 0;
+    let programScrollCooldown = false;
+    let programScrollFallbackTimer = null;
+    let closeBtnReadyToExit = false;
 
-    const ebMountedSet = new Set();
-    const ebMountingSet = new Set();
+    // PRECALENTAMIENTO DE WIDGETS DE EVENTBRITE (CACHÉ DE ACTIVOS + INSTANCIA LISTA)
+    const ebPrewarmedIds = new Set();
+    let ebWidgetsReadyPromise = null;
 
-    function isMobileViewport() {
-      return window.innerWidth <= 768;
-    }
+    function waitForEBWidgets() {
+      if (window.EBWidgets) return Promise.resolve(window.EBWidgets);
+      if (ebWidgetsReadyPromise) return ebWidgetsReadyPromise;
 
-    /* GESTIÓN DEL MENSAJE FLOTANTE DE WHATSAPP (6 SEGUNDOS AL INGRESAR) */
-    let waTooltipTimer = null;
-
-    function positionWhatsAppTooltip() {
-      const btn = document.getElementById('whatsappFloatingBtn');
-      const tooltip = document.getElementById('whatsappFloatingTooltip');
-      if (!btn || !tooltip) return;
-
-      const btnRect = btn.getBoundingClientRect();
-      const ttRect = tooltip.getBoundingClientRect();
-      const margin = 10;
-
-      let left = btnRect.left - ttRect.width - 12;
-      if (left < margin) {
-        left = margin;
-      }
-
-      let top = btnRect.top + (btnRect.height / 2) - (ttRect.height / 2);
-      const minTop = 44;
-      const maxTop = window.innerHeight - ttRect.height - margin;
-      top = Math.max(minTop, Math.min(maxTop, top));
-
-      tooltip.style.left = `${Math.round(left)}px`;
-      tooltip.style.top = `${Math.round(top)}px`;
-    }
-
-    function hideWhatsAppTooltip(e) {
-      if (e) {
-        e.preventDefault();
-        e.stopPropagation();
-      }
-      const tooltip = document.getElementById('whatsappFloatingTooltip');
-      if (tooltip) {
-        tooltip.classList.remove('is-visible');
-      }
-      if (waTooltipTimer) {
-        clearTimeout(waTooltipTimer);
-        waTooltipTimer = null;
-      }
-    }
-
-    function showWhatsAppTooltipFor6Seconds() {
-      const tooltip = document.getElementById('whatsappFloatingTooltip');
-      if (!tooltip) return;
-
-      positionWhatsAppTooltip();
-      tooltip.classList.add('is-visible');
-
-      if (waTooltipTimer) clearTimeout(waTooltipTimer);
-      waTooltipTimer = setTimeout(() => {
-        hideWhatsAppTooltip();
-      }, 6000);
-    }
-
-    function initWhatsAppTooltip() {
-      const tooltip = document.getElementById('whatsappFloatingTooltip');
-      const btn = document.getElementById('whatsappFloatingBtn');
-      if (!tooltip || !btn) return;
-
-      tooltip.addEventListener('click', (e) => {
-        if (e.target && e.target.closest('.wa-tooltip-close')) return;
-        const href = btn.getAttribute('href');
-        if (href) {
-          window.open(href, '_blank', 'noopener');
+      ebWidgetsReadyPromise = new Promise((resolve) => {
+        const scriptEl = document.getElementById('ebWidgetsScript');
+        if (scriptEl) {
+          scriptEl.addEventListener('load', () => {
+            if (window.EBWidgets) resolve(window.EBWidgets);
+          }, { once: true });
         }
-      });
-
-      window.addEventListener('resize', () => {
-        if (tooltip.classList.contains('is-visible')) {
-          positionWhatsAppTooltip();
-        }
-      });
-
-      setTimeout(() => {
-        showWhatsAppTooltipFor6Seconds();
-      }, 450);
-    }
-
-    function initHeroBgVideo() {
-      const video = document.getElementById('heroBgVideo');
-      if (!video) return;
-      video.muted = true;
-      video.defaultMuted = true;
-      video.playsInline = true;
-      video.setAttribute('muted', '');
-      video.setAttribute('playsinline', '');
-      video.setAttribute('webkit-playsinline', '');
-      video.controls = false;
-      video.removeAttribute('controls');
-
-      const tryPlay = () => {
-        const playPromise = video.play();
-        if (playPromise !== undefined) {
-          playPromise.catch(() => {});
-        }
-      };
-
-      tryPlay();
-      video.addEventListener('loadeddata', tryPlay, { once: true });
-      document.addEventListener('visibilitychange', () => {
-        if (!document.hidden && video.paused) {
-          tryPlay();
-        }
-      });
-    }
-
-    function handleStandaloneCloseClick(btnEl) {
-      if (!isMobileViewport()) {
-        closeStandaloneView();
-        return;
-      }
-
-      if (isCloseModalArmed) {
-        if (closeModalArmTimer) clearTimeout(closeModalArmTimer);
-        isCloseModalArmed = false;
-        if (btnEl) btnEl.classList.remove('is-armed-exit');
-        closeStandaloneView();
-        return;
-      }
-
-      isCloseModalArmed = true;
-      if (btnEl) btnEl.classList.add('is-armed-exit');
-      if (closeModalArmTimer) clearTimeout(closeModalArmTimer);
-      closeModalArmTimer = setTimeout(() => {
-        isCloseModalArmed = false;
-        if (btnEl) btnEl.classList.remove('is-armed-exit');
-      }, 2800);
-
-      const standaloneCard = document.querySelector('#standaloneEventView .standalone-card');
-      if (standaloneCard && standaloneCard.scrollHeight > standaloneCard.clientHeight) {
-        standaloneCard.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-
-      if (isMobileEmbedExpanded) {
-        isMobileEmbedExpanded = false;
-        isStickyBarManuallyClosed = false;
-        isStickyBarAutoHidden = false;
-        updateStickyBarLabels();
-        updateStickyBarVisibility();
-      }
-    }
-
-    function resetCloseButtonArm() {
-      isCloseModalArmed = false;
-      if (closeModalArmTimer) clearTimeout(closeModalArmTimer);
-      const btn = document.getElementById('stCloseModalBtn');
-      if (btn) btn.classList.remove('is-armed-exit');
-    }
-
-    function startProgrammaticScroll(durationMs = 850) {
-      isProgrammaticScrolling = true;
-      if (programmaticScrollTimer) clearTimeout(programmaticScrollTimer);
-      programmaticScrollTimer = setTimeout(() => {
-        isProgrammaticScrolling = false;
-      }, durationMs);
-    }
-
-    function updateMobileFitWidgetState() {
-      const isCityViewOpen = Boolean(activeStandaloneSlug);
-      const isPaymentOpen = document.getElementById('paymentModalView').style.display === 'block';
-      if (isMobileViewport() && (isCityViewOpen || isPaymentOpen)) {
-        document.body.classList.add('mobile-fit-widget-city');
-        const waBar = document.querySelector('.whatsapp-top-bar');
-        const stickyBar = document.getElementById('ebStickyTicketBar');
-        const waHeight = waBar ? waBar.offsetHeight : 36;
-        const stickyHeight = (isCityViewOpen && stickyBar && !stickyBar.classList.contains('bar-hidden') && stickyBar.offsetHeight > 0)
-          ? stickyBar.offsetHeight
-          : 0;
-        const availableH = Math.max(window.innerHeight - waHeight - stickyHeight - 16, 480);
-        document.documentElement.style.setProperty('--fit-widget-h', `${availableH}px`);
-      } else {
-        document.body.classList.remove('mobile-fit-widget-city');
-        document.documentElement.style.removeProperty('--fit-widget-h');
-      }
-    }
-
-    function getEbPoolNodeId(ebEventId) {
-      return `eb-node-${ebEventId}`;
-    }
-
-    function ensureEbWidgetLoaded(ebEventId, targetContainerEl, onReadyCallback) {
-      if (!ebEventId) return;
-      const pool = document.getElementById('ebPreloadPool');
-      const nodeId = getEbPoolNodeId(ebEventId);
-      let widgetNode = document.getElementById(nodeId);
-
-      if (!widgetNode) {
-        widgetNode = document.createElement('div');
-        widgetNode.id = nodeId;
-        widgetNode.style.width = '100%';
-        pool.appendChild(widgetNode);
-      }
-
-      if (targetContainerEl && widgetNode.parentElement !== targetContainerEl) {
-        targetContainerEl.innerHTML = '';
-        targetContainerEl.appendChild(widgetNode);
-      }
-
-      if (ebMountedSet.has(ebEventId)) {
-        if (typeof onReadyCallback === 'function') onReadyCallback();
-        return;
-      }
-
-      if (ebMountingSet.has(ebEventId)) {
-        return;
-      }
-
-      const mountNow = () => {
-        if (ebMountedSet.has(ebEventId) || ebMountingSet.has(ebEventId)) return;
-        ebMountingSet.add(ebEventId);
-        try {
-          window.EBWidgets.createWidget({
-            widgetType: 'checkout',
-            eventId: ebEventId,
-            iframeContainerId: nodeId,
-            iframeContainerHeight: 740,
-            onOrderComplete: function() {
-              openThanksModal();
-            }
-          });
-          ebMountedSet.add(ebEventId);
-          ebMountingSet.delete(ebEventId);
-          if (typeof onReadyCallback === 'function') onReadyCallback();
-        } catch (e) {
-          ebMountingSet.delete(ebEventId);
-        }
-      };
-
-      if (window.EBWidgets && typeof window.EBWidgets.createWidget === 'function') {
-        mountNow();
-      } else {
-        const script = document.getElementById('ebWidgetsScript');
-        if (script) {
-          script.addEventListener('load', mountNow, { once: true });
-        }
-        const pollInterval = setInterval(() => {
-          if (window.EBWidgets && typeof window.EBWidgets.createWidget === 'function') {
-            clearInterval(pollInterval);
-            mountNow();
+        const check = () => {
+          if (window.EBWidgets) {
+            resolve(window.EBWidgets);
+          } else {
+            setTimeout(check, 40);
           }
-        }, 120);
-        setTimeout(() => clearInterval(pollInterval), 10000);
-      }
+        };
+        check();
+      });
+      return ebWidgetsReadyPromise;
     }
 
-    function preloadEbEventsInBackground() {
+    function prewarmEventbriteEvent(eventId) {
+      if (!eventId || ebPrewarmedIds.has(eventId)) return;
+      ebPrewarmedIds.add(eventId);
+
       const pool = document.getElementById('ebPreloadPool');
-      const activeEvents = eventosData.filter(ev => !ev.isPast && ev.ebEventId);
-      activeEvents.forEach((ev, idx) => {
+      if (!pool) return;
+
+      const iframe = document.createElement('iframe');
+      iframe.tabIndex = -1;
+      iframe.setAttribute('aria-hidden', 'true');
+      iframe.loading = 'eager';
+      iframe.width = '1';
+      iframe.height = '1';
+      iframe.src = `https://www.eventbrite.com/checkout-external?eid=${encodeURIComponent(eventId)}`;
+      pool.appendChild(iframe);
+    }
+
+    function scheduleUpcomingPrewarm() {
+      const upcoming = eventosData.filter(e => !isPastEvent(e) && e.ebEventId);
+      const prioritized = currentCityFilter === 'all'
+        ? upcoming
+        : [...upcoming.filter(e => e.cityKey === currentCityFilter), ...upcoming.filter(e => e.cityKey !== currentCityFilter)];
+
+      const toWarm = prioritized.slice(0, 4);
+      toWarm.forEach((ev, idx) => {
         setTimeout(() => {
-          if (!ebMountedSet.has(ev.ebEventId) && !ebMountingSet.has(ev.ebEventId)) {
-            const existing = document.getElementById(getEbPoolNodeId(ev.ebEventId));
-            const target = existing && existing.parentElement ? existing.parentElement : pool;
-            ensureEbWidgetLoaded(ev.ebEventId, target);
+          if (!document.body.classList.contains('standalone-active')) {
+            prewarmEventbriteEvent(ev.ebEventId);
           }
-        }, idx * 250);
+        }, 500 + idx * 450);
       });
     }
 
-    function preloadEventAssets(ev) {
-      if (!ev || ev.slug === lastPreloadedSlug) return;
-      lastPreloadedSlug = ev.slug;
-      const gallery = ev.isPast ? pastEventsSharedGallery : (ev.gallery || []);
-      const imgs = [ev.image, ...gallery, PIANIST_PHOTO_URL];
-      imgs.forEach(src => {
-        if (!src || src.startsWith('data:')) return;
-        const img = new Image();
-        img.src = src;
-      });
-      if (!ev.isPast && ev.ebEventId && !ebMountedSet.has(ev.ebEventId)) {
-        const pool = document.getElementById('ebPreloadPool');
-        ensureEbWidgetLoaded(ev.ebEventId, pool);
+    function getDesktopFitWidgetHeight(targetContainerId) {
+      const vh = window.innerHeight || document.documentElement.clientHeight || 800;
+      if (targetContainerId === 'paymentEbWidgetWrapper') {
+        return Math.max(420, Math.floor(vh - 175));
       }
+      const titleEl = document.querySelector('.standalone-right-col .eb-section-title');
+      const titleRectH = titleEl ? titleEl.getBoundingClientRect().height : 0;
+      const titleH = titleRectH > 0 ? (titleRectH + 14) : 88;
+      return Math.max(420, Math.floor(vh - 112 - titleH - 20));
     }
 
-    function isCdmxDiscountEvent(ev) {
-      return Boolean(ev && ev.cityKey === 'cdmx' && !ev.isPast);
+    function normalizeText(str) {
+      return String(str || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
     }
 
-    function getEffectiveZonePrice(ev, zoneKey, rawPrice) {
-      if (isCdmxDiscountEvent(ev) && (zoneKey === 'vip' || zoneKey === 'preferente')) {
-        return Math.max(0, rawPrice - CDMX_DISCOUNT_MXN);
-      }
-      return rawPrice;
+    function openSocialModal() {
+      window.location.hash = '#redes';
     }
 
-    function hasCdmxDiscountOnZone(ev, zoneKey) {
-      return isCdmxDiscountEvent(ev) && (zoneKey === 'vip' || zoneKey === 'preferente');
-    }
-
-    function getDiscountBadgeText(lang = currentLang) {
-      return lang === 'es' ? '$50 MXN de descuento' : '$50 MXN OFF';
-    }
-
-    function get2x1BadgeText(lang = currentLang) {
-      return lang === 'es' ? '2x1 General' : '2-for-1 General';
-    }
-
-    function getWhatsappHrefForEvent(ev) {
-      const basePhone = 'https://wa.me/525610969852';
-      if (!ev) {
-        const msg = currentLang === 'es'
-          ? 'Hola, me interesa comprar boletos para los eventos de RE:SONAR.'
-          : 'Hello, I am interested in buying tickets for RE:SONAR events.';
-        return `${basePhone}?text=${encodeURIComponent(msg)}`;
-      }
-      const eventLabel = ev.whatsappKey || (currentLang === 'es' ? ev.titleEs : ev.titleEn);
-      const msg = currentLang === 'es'
-        ? `Hola, me interesa comprar boletos para ${eventLabel}`
-        : `Hello, I am interested in buying tickets for ${eventLabel}`;
-      return `${basePhone}?text=${encodeURIComponent(msg)}`;
-    }
-
-    function updateWhatsAppLinks(ev = null) {
-      const href = getWhatsappHrefForEvent(ev);
-      const topBar = document.getElementById('whatsappTopBar');
-      const floatBtn = document.getElementById('whatsappFloatingBtn');
-      if (topBar) topBar.setAttribute('href', href);
-      if (floatBtn) floatBtn.setAttribute('href', href);
-    }
-
-    function initDraggableWhatsApp() {
-      const btn = document.getElementById('whatsappFloatingBtn');
-      if (!btn) return;
-
-      let isPointerDown = false;
-      let hasDragged = false;
-      let startX = 0;
-      let startY = 0;
-      let initialLeft = 0;
-      let initialTop = 0;
-
-      const onPointerDown = (e) => {
-        if (e.button !== undefined && e.button !== 0) return;
-        isPointerDown = true;
-        hasDragged = false;
-        startX = e.clientX;
-        startY = e.clientY;
-
-        const rect = btn.getBoundingClientRect();
-        initialLeft = rect.left;
-        initialTop = rect.top;
-
-        btn.style.left = `${initialLeft}px`;
-        btn.style.top = `${initialTop}px`;
-        btn.style.right = 'auto';
-        btn.style.bottom = 'auto';
-        btn.style.transform = 'none';
-
-        try { btn.setPointerCapture(e.pointerId); } catch (_) {}
-      };
-
-      const onPointerMove = (e) => {
-        if (!isPointerDown) return;
-        const dx = e.clientX - startX;
-        const dy = e.clientY - startY;
-
-        if (!hasDragged && (Math.abs(dx) > 5 || Math.abs(dy) > 5)) {
-          hasDragged = true;
-          btn.classList.add('is-dragging');
-        }
-
-        if (hasDragged) {
-          const btnW = btn.offsetWidth || 58;
-          const btnH = btn.offsetHeight || 58;
-          const isMobile = isMobileViewport();
-          const minLeft = isMobile ? -(btnW * 0.2) : 8;
-          const maxLeft = isMobile ? (window.innerWidth - btnW * 0.8) : (window.innerWidth - btnW - 8);
-          const minTop = 44;
-          const maxTop = window.innerHeight - btnH - 8;
-
-          const nextLeft = Math.max(minLeft, Math.min(maxLeft, initialLeft + dx));
-          const nextTop = Math.max(minTop, Math.min(maxTop, initialTop + dy));
-
-          btn.style.left = `${nextLeft}px`;
-          btn.style.top = `${nextTop}px`;
-
-          const tooltip = document.getElementById('whatsappFloatingTooltip');
-          if (tooltip && tooltip.classList.contains('is-visible')) {
-            positionWhatsAppTooltip();
-          }
-        }
-      };
-
-      const onPointerUp = (e) => {
-        if (!isPointerDown) return;
-        isPointerDown = false;
-        btn.classList.remove('is-dragging');
-        try { btn.releasePointerCapture(e.pointerId); } catch (_) {}
-
-        if (hasDragged) {
-          const suppressClick = (ev) => {
-            ev.preventDefault();
-            ev.stopPropagation();
-          };
-          btn.addEventListener('click', suppressClick, { capture: true, once: true });
-        }
-      };
-
-      btn.addEventListener('pointerdown', onPointerDown);
-      window.addEventListener('pointermove', onPointerMove);
-      window.addEventListener('pointerup', onPointerUp);
-      window.addEventListener('pointercancel', onPointerUp);
-    }
-
-    function initScrollWhatsAppContext() {
-      let ticking = false;
-      const evaluateScrollContext = () => {
-        ticking = false;
-        if (activeStandaloneSlug) return;
-
-        const viewportCenter = window.innerHeight * 0.45;
-        const cards = document.querySelectorAll('#eventsContainer .event-card');
-        let bestEv = null;
-        let minDistance = Infinity;
-
-        cards.forEach(card => {
-          const rect = card.getBoundingClientRect();
-          if (rect.bottom > 80 && rect.top < window.innerHeight - 60) {
-            const cardCenter = rect.top + rect.height / 2;
-            const dist = Math.abs(cardCenter - viewportCenter);
-            if (dist < minDistance) {
-              minDistance = dist;
-              const slug = card.getAttribute('data-event-slug');
-              bestEv = eventosData.find(e => e.slug === slug) || null;
-            }
-          }
-        });
-
-        updateWhatsAppLinks(bestEv);
-      };
-
-      window.addEventListener('scroll', () => {
-        if (!ticking) {
-          ticking = true;
-          requestAnimationFrame(evaluateScrollContext);
-        }
-      }, { passive: true });
-    }
-
-    function toggleTheme() {
-      document.body.classList.toggle('light-mode');
-      const isLight = document.body.classList.contains('light-mode');
-      const icon = document.getElementById('themeIcon');
-      icon.className = isLight ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
-      document.getElementById('logoText').setAttribute('fill', isLight ? '#141418' : '#f5f5f7');
-    }
-
-    function toggleLanguage() {
-      currentLang = currentLang === 'es' ? 'en' : 'es';
-      document.getElementById('btnLangToggle').textContent = currentLang === 'es' ? 'EN' : 'ES';
-      applyTranslations();
-      renderCityComboboxOptions(document.getElementById('citySearchInput')?.value || '');
-      updateCityComboboxLabel();
-      renderEvents();
-      if (activeStandaloneSlug) {
-        const ev = eventosData.find(e => e.slug === activeStandaloneSlug);
-        if (ev) populateStandaloneView(ev);
-      }
-      if (document.getElementById('linksModalView').style.display === 'block') {
-        renderLinksDirectory();
-      }
-      const tooltip = document.getElementById('whatsappFloatingTooltip');
-      if (tooltip && tooltip.classList.contains('is-visible')) {
-        positionWhatsAppTooltip();
-      }
-    }
-
-    function applyTranslations() {
-      document.querySelectorAll('.i18n').forEach(el => {
-        const text = el.getAttribute(`data-${currentLang}`);
-        if (text) el.textContent = text;
-      });
-      document.querySelectorAll('.i18n-html').forEach(el => {
-        const html = el.getAttribute(`data-${currentLang}`);
-        if (html) el.innerHTML = html;
-      });
+    function updateCityComboboxLabel() {
+      const labelEl = document.getElementById('cityComboboxLabel');
       const searchInput = document.getElementById('citySearchInput');
+      if (labelEl) {
+        if (currentCityFilter === 'all') {
+          labelEl.textContent = currentLang === 'es' ? 'Todas las ciudades' : 'All Cities';
+        } else {
+          labelEl.textContent = cityLabels[currentCityFilter] || currentCityFilter;
+        }
+      }
       if (searchInput) {
         searchInput.placeholder = currentLang === 'es' ? 'Buscar ciudad...' : 'Search city...';
       }
     }
 
-    /* COMBOBOX DE CIUDADES CON BÚSQUEDA Y ORDEN ALFABÉTICO */
-    function getAllCitiesLabel() {
-      return currentLang === 'es' ? 'Todas las ciudades' : 'All cities';
-    }
-
-    function updateCityComboboxLabel() {
-      const labelEl = document.getElementById('cityComboboxLabel');
-      if (!labelEl) return;
-      if (currentCityFilter === 'all') {
-        labelEl.textContent = getAllCitiesLabel();
-      } else {
-        labelEl.textContent = cityLabels[currentCityFilter] || currentCityFilter;
-      }
-    }
-
-    function renderCityComboboxOptions(searchQuery = '') {
+    function renderCityOptions(filterQuery = '') {
       const listEl = document.getElementById('cityOptionsList');
       if (!listEl) return;
-      const normQ = searchQuery.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
-      const items = [
-        { key: 'all', label: getAllCitiesLabel() },
-        ...cityOptionsOrdered
-      ].filter(item => {
-        if (!normQ) return true;
-        const normLabel = item.label.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-        return normLabel.includes(normQ);
-      });
+      const q = normalizeText(filterQuery);
+      const allLabel = currentLang === 'es' ? 'Todas las ciudades' : 'All Cities';
+      const allOption = { key: 'all', label: allLabel };
 
-      if (items.length === 0) {
-        listEl.innerHTML = `<div class="city-no-match">${currentLang === 'es' ? 'Sin coincidencias' : 'No matching cities'}</div>`;
+      const ordered = [...cityOptionsOrdered].sort((a, b) => a.label.localeCompare(b.label, 'es'));
+      const candidates = [allOption, ...ordered];
+
+      const matches = q
+        ? candidates.filter(c => normalizeText(c.label).includes(q) || normalizeText(c.key).includes(q))
+        : candidates;
+
+      if (!matches.length) {
+        listEl.innerHTML = `<div class="city-no-match">${currentLang === 'es' ? 'Sin resultados' : 'No results'}</div>`;
         return;
       }
 
-      listEl.innerHTML = items.map(item => {
-        const isActive = currentCityFilter === item.key;
-        return `
-          <button type="button" class="city-option-btn ${isActive ? 'active' : ''}" data-city-key="${item.key}">
-            <span>${item.label}</span>
-            ${isActive ? '<i class="fa-solid fa-check"></i>' : ''}
-          </button>
-        `;
-      }).join('');
+      listEl.innerHTML = matches.map(c => `
+        <button type="button" class="city-option-btn${currentCityFilter === c.key ? ' active' : ''}" data-city-key="${c.key}" role="option" aria-selected="${currentCityFilter === c.key}">
+          <span>${c.label}</span>
+          ${currentCityFilter === c.key ? '<i class="fa-solid fa-check"></i>' : ''}
+        </button>
+      `).join('');
+    }
+
+    function closeCityCombobox() {
+      const box = document.getElementById('cityCombobox');
+      const trigger = document.getElementById('cityComboboxTrigger');
+      if (box) box.classList.remove('is-open');
+      if (trigger) trigger.setAttribute('aria-expanded', 'false');
     }
 
     function initCityCombobox() {
-      const combobox = document.getElementById('cityCombobox');
+      const box = document.getElementById('cityCombobox');
       const trigger = document.getElementById('cityComboboxTrigger');
       const searchInput = document.getElementById('citySearchInput');
-      const listEl = document.getElementById('cityOptionsList');
-      if (!combobox || !trigger || !searchInput || !listEl) return;
-
-      renderCityComboboxOptions('');
-      updateCityComboboxLabel();
-
-      const openCombobox = () => {
-        combobox.classList.add('is-open');
-        trigger.setAttribute('aria-expanded', 'true');
-        searchInput.value = '';
-        renderCityComboboxOptions('');
-        setTimeout(() => searchInput.focus(), 30);
-      };
-
-      const closeCombobox = () => {
-        combobox.classList.remove('is-open');
-        trigger.setAttribute('aria-expanded', 'false');
-      };
+      const optionsList = document.getElementById('cityOptionsList');
+      if (!box || !trigger || !searchInput || !optionsList || box.dataset.bound) return;
+      box.dataset.bound = '1';
 
       trigger.addEventListener('click', (e) => {
         e.stopPropagation();
-        if (combobox.classList.contains('is-open')) {
-          closeCombobox();
-        } else {
-          openCombobox();
+        const isOpen = box.classList.toggle('is-open');
+        trigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        if (isOpen) {
+          searchInput.value = '';
+          renderCityOptions('');
+          setTimeout(() => searchInput.focus(), 20);
         }
       });
 
-      searchInput.addEventListener('input', (e) => {
-        renderCityComboboxOptions(e.target.value);
+      searchInput.addEventListener('click', (e) => e.stopPropagation());
+      searchInput.addEventListener('input', () => {
+        renderCityOptions(searchInput.value);
       });
 
-      searchInput.addEventListener('click', (e) => {
-        e.stopPropagation();
-      });
-
-      listEl.addEventListener('click', (e) => {
-        const btn = e.target.closest('.city-option-btn');
+      optionsList.addEventListener('click', (e) => {
+        const btn = e.target.closest('.city-option-btn[data-city-key]');
         if (!btn) return;
         e.stopPropagation();
-        const cityKey = btn.getAttribute('data-city-key');
-        closeCombobox();
-        filterCity(cityKey, true);
+        const selectedCity = btn.getAttribute('data-city-key');
+        closeCityCombobox();
+        filterCity(selectedCity, null, true);
+        const controls = document.getElementById('controlsSection');
+        if (controls) {
+          controls.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
       });
 
       document.addEventListener('click', (e) => {
-        if (!combobox.contains(e.target)) {
-          closeCombobox();
-        }
-      });
-
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && combobox.classList.contains('is-open')) {
-          closeCombobox();
+        if (!box.contains(e.target)) {
+          closeCityCombobox();
         }
       });
     }
 
-    function filterCity(city, updateHash = true) {
-      currentCityFilter = city;
-      showAllPastEvents = false;
-      updateCityComboboxLabel();
-      renderCityComboboxOptions('');
-
-      if (updateHash) {
-        const newHash = city === 'all' ? '#all' : `#${city}`;
-        history.replaceState(null, '', newHash);
+    function buildModalSlidesForEvent(item) {
+      const videoUrl = (videosByProgram[item.programKey] || '').trim();
+      // ORDEN FIJO: 1) Flyer del evento, 2) Video, 3) Fotos de Momentos RE:SONAR
+      const slides = [{ type: 'image', src: item.image, alt: 'Flyer del evento' }];
+      if (videoUrl) {
+        slides.push({ type: 'video', src: videoUrl, poster: item.image });
       }
-
-      renderEvents();
+      pastEventsSharedGallery.forEach((imgUrl, idx) => {
+        slides.push({ type: 'image', src: imgUrl, alt: `Momento RE:SONAR ${idx + 1}` });
+      });
+      return slides;
     }
 
-    function setViewMode(mode) {
-      currentViewMode = mode;
-      const container = document.getElementById('eventsContainer');
-      const pastContainer = document.getElementById('pastEventsContainer');
-      const btnList = document.getElementById('btnList');
-      const btnSlideshow = document.getElementById('btnSlideshow');
-      container.className = `events-wrapper mode-${mode}`;
-      if (pastContainer) {
-        pastContainer.className = `events-wrapper mode-${mode} past-events-grid`;
+    function pauseInactiveModalVideos(activeIndex) {
+      document.querySelectorAll('#modalSlideshowContainer video').forEach((vid, idx) => {
+        const slideEl = vid.closest('.modal-slide-item');
+        const slideIdx = slideEl ? Number(slideEl.getAttribute('data-slide-idx')) : idx;
+        if (slideIdx !== activeIndex) {
+          vid.pause();
+        }
+      });
+    }
+
+    function syncCloseBtnVisualState() {
+      const btn = document.getElementById('stCloseModalBtn');
+      if (!btn) return;
+      btn.classList.toggle('is-armed-exit', closeBtnReadyToExit);
+      if (closeBtnReadyToExit) {
+        btn.setAttribute('title', currentLang === 'es' ? 'Pulsa de nuevo para cerrar' : 'Click again to close');
+        btn.setAttribute('aria-label', currentLang === 'es' ? 'Pulsa de nuevo para cerrar el modal' : 'Click again to close modal');
+      } else {
+        btn.setAttribute('title', currentLang === 'es' ? 'Ir arriba o cerrar' : 'Scroll to top or close');
+        btn.setAttribute('aria-label', currentLang === 'es' ? 'Cerrar vista' : 'Close view');
       }
-      btnList.classList.toggle('active', mode === 'list');
-      btnSlideshow.classList.toggle('active', mode === 'slideshow');
-      renderEvents();
+    }
+
+    function resetCloseBtnCycle() {
+      closeBtnReadyToExit = false;
+      syncCloseBtnVisualState();
+    }
+
+    function handleStandaloneCloseClick(btnEl) {
+      const currentScrollY = window.scrollY || window.pageYOffset || 0;
+
+      if (!closeBtnReadyToExit && currentScrollY > 24) {
+        closeBtnReadyToExit = true;
+        syncCloseBtnVisualState();
+        setStickyBarHidden(false);
+        programScrollCooldown = true;
+        clearTimeout(programScrollFallbackTimer);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        programScrollFallbackTimer = setTimeout(() => {
+          lastMobileScrollY = window.scrollY || window.pageYOffset || 0;
+          programScrollCooldown = false;
+          setStickyBarHidden(false);
+        }, 1100);
+        return;
+      }
+
+      clearTimeout(programScrollFallbackTimer);
+      resetCloseBtnCycle();
+      closeStandaloneView();
+    }
+
+    function hasCdmxPromo(ev) {
+      return false;
+    }
+
+    function isFitWidgetCity(ev) {
+      return Boolean(ev && (ev.cityKey === 'monterrey' || ev.cityKey === 'cdmx'));
+    }
+
+    function getMobileFitWidgetHeight() {
+      const vh = window.innerHeight || document.documentElement.clientHeight || 740;
+      return Math.round(vh * 1.05);
+    }
+
+    function syncMobileFitWidgetClass(ev) {
+      const shouldFit = window.innerWidth <= 768 && isFitWidgetCity(ev);
+      document.body.classList.toggle('mobile-fit-widget-city', shouldFit);
+      if (shouldFit) {
+        const targetH = getMobileFitWidgetHeight();
+        document.documentElement.style.setProperty('--fit-widget-h', `${targetH}px`);
+      } else {
+        document.documentElement.style.removeProperty('--fit-widget-h');
+      }
+    }
+
+    function getEffectivePrice(ev, rawPrice, zoneObj = null) {
+      const num = Number(rawPrice) || 0;
+      if (!hasCdmxPromo(ev) || (zoneObj && zoneObj.noPromo)) return num;
+      return Math.max(0, num - CDMX_DISCOUNT_MXN);
+    }
+
+    function syncStickyBarDisplayState() {
+      const bar = document.getElementById('ebStickyTicketBar');
+      if (!bar) return;
+      const isMobile = window.innerWidth <= 768;
+      const isEventOpen = document.body.classList.contains('standalone-active') && document.body.classList.contains('event-modal-open');
+
+      bar.classList.toggle('bar-hidden', stickyBarHiddenForWidget);
+      document.body.classList.toggle('sticky-bar-hidden', stickyBarHiddenForWidget);
+
+      if (isMobile && isEventOpen) {
+        bar.style.display = 'block';
+      } else {
+        bar.style.display = 'none';
+      }
+    }
+
+    function setStickyBarHidden(hidden) {
+      stickyBarHiddenForWidget = Boolean(hidden);
+      syncStickyBarDisplayState();
+    }
+
+    function initMobileStickyBarScrollBehavior() {
+      if (window.__stickyBarScrollBound) return;
+      window.__stickyBarScrollBound = true;
+
+      lastMobileScrollY = window.scrollY || window.pageYOffset || 0;
+
+      window.addEventListener('scroll', () => {
+        const currentY = window.scrollY || window.pageYOffset || 0;
+
+        if (!programScrollCooldown && closeBtnReadyToExit) {
+          resetCloseBtnCycle();
+        }
+
+        if (window.innerWidth > 768) {
+          lastMobileScrollY = currentY;
+          syncStickyBarDisplayState();
+          return;
+        }
+        if (!document.body.classList.contains('standalone-active') || !document.body.classList.contains('event-modal-open')) {
+          lastMobileScrollY = currentY;
+          syncStickyBarDisplayState();
+          return;
+        }
+
+        const deltaY = currentY - lastMobileScrollY;
+        const docHeight = Math.max(
+          document.body.scrollHeight,
+          document.documentElement.scrollHeight
+        );
+        const distanceToBottom = docHeight - (currentY + window.innerHeight);
+        const reappearThreshold = docHeight * 0.15;
+
+        if (programScrollCooldown) {
+          setStickyBarHidden(true);
+          lastMobileScrollY = currentY;
+          return;
+        }
+
+        if (distanceToBottom <= reappearThreshold) {
+          setStickyBarHidden(true);
+        } else if (currentY <= 12 || (deltaY < -6 && distanceToBottom > reappearThreshold)) {
+          setStickyBarHidden(false);
+        } else {
+          syncStickyBarDisplayState();
+        }
+
+        lastMobileScrollY = currentY;
+      }, { passive: true });
+    }
+
+    function renderArtistAvatar(containerEl, artistName) {
+      if (!containerEl) return;
+      const trimmedUrl = (PIANIST_PHOTO_URL || '').trim();
+      if (trimmedUrl) {
+        containerEl.innerHTML = `<img class="artist-avatar-img" src="${trimmedUrl}" alt="${artistName}" loading="lazy">`;
+      } else {
+        containerEl.innerHTML = `<i class="fa-solid fa-user-tie"></i>`;
+      }
+    }
+
+    function getMinAvailablePrice(ev) {
+      if (!ev || !ev.zones) return 320;
+      const prices = Object.values(ev.zones)
+        .filter(z => !z.soldOut && !z.isDoublePass && typeof z.price === 'number')
+        .map(z => getEffectivePrice(ev, z.price, z));
+      if (prices.length > 0) return Math.min(...prices);
+      const allPrices = Object.values(ev.zones).filter(z => !z.isDoublePass).map(z => getEffectivePrice(ev, z.price, z) || 320);
+      return allPrices.length > 0 ? Math.min(...allPrices) : 320;
+    }
+
+    function getMinOriginalPrice(ev) {
+      if (!ev || !ev.zones) return 320;
+      const eligible = Object.values(ev.zones)
+        .filter(z => !z.soldOut && !z.isDoublePass && typeof z.price === 'number');
+      if (eligible.length > 0) {
+        eligible.sort((a, b) => getEffectivePrice(ev, a.price, a) - getEffectivePrice(ev, b.price, b));
+        return Number(eligible[0].price);
+      }
+      const allEligible = Object.values(ev.zones).filter(z => !z.isDoublePass);
+      if (allEligible.length > 0) {
+        allEligible.sort((a, b) => getEffectivePrice(ev, a.price, a) - getEffectivePrice(ev, b.price, b));
+        return Number(allEligible[0].price) || 320;
+      }
+      return 320;
+    }
+
+    function triggerShare(shareData) {
+      if (navigator.share) {
+        navigator.share(shareData).catch((err) => console.log('Error al compartir:', err));
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(shareData.url).catch(() => {});
+      }
+    }
+
+    function shareGeneralPage() {
+      triggerShare({
+        title: 'RE:SONAR LIVE',
+        text: currentLang === 'es' ? 'Descubre los próximos conciertos y tributos instrumentales en piano.' : 'Discover upcoming concerts and instrumental piano tributes.',
+        url: window.location.origin + window.location.pathname
+      });
+    }
+
+    function shareCurrentStandaloneEvent() {
+      const foundItem = eventosData.find(e => e.slug === currentStandaloneSlug);
+      if (!foundItem) return;
+      const title = currentLang === 'es' ? foundItem.titleEs : foundItem.titleEn;
+      triggerShare({
+        title: `${title} — RE:SONAR LIVE`,
+        text: currentLang === 'es' ? `Boletos e información para ${title} en ${foundItem.cityName}.` : `Tickets and info for ${title} in ${foundItem.cityName}.`,
+        url: window.location.origin + window.location.pathname + '#' + foundItem.slug
+      });
+    }
+
+    function updateInfoCardsIndicators(activeIdx) {
+      currentInfoSlideIndex = activeIdx;
+      document.querySelectorAll('#infoTabsBar .info-tab-pill').forEach((btn, idx) => {
+        btn.classList.toggle('active', idx === activeIdx);
+      });
+      document.querySelectorAll('#infoDotsRow .info-slide-dot').forEach((dot, idx) => {
+        dot.classList.toggle('active', idx === activeIdx);
+      });
+    }
+
+    function goToInfoCardSlide(index) {
+      const track = document.getElementById('infoCardsTrack');
+      if (!track) return;
+      const cards = track.querySelectorAll('.info-slide-card');
+      const clamped = Math.max(0, Math.min(index, cards.length - 1));
+      const targetCard = cards[clamped];
+      if (targetCard) {
+        track.scrollTo({
+          left: targetCard.offsetLeft - track.offsetLeft,
+          behavior: 'smooth'
+        });
+      }
+      updateInfoCardsIndicators(clamped);
+    }
+
+    function stepInfoCardSlide(direction) {
+      const total = 4;
+      const next = (currentInfoSlideIndex + direction + total) % total;
+      goToInfoCardSlide(next);
+    }
+
+    function initInfoCardsScrollSync() {
+      const track = document.getElementById('infoCardsTrack');
+      if (!track || track.dataset.scrollBound) return;
+      track.dataset.scrollBound = '1';
+
+      track.addEventListener('scroll', () => {
+        const cards = track.querySelectorAll('.info-slide-card');
+        if (!cards.length) return;
+        let closestIdx = 0;
+        let minDistance = Infinity;
+        const trackCenter = track.scrollLeft + track.clientWidth * 0.45;
+        cards.forEach((card, idx) => {
+          const cardCenter = (card.offsetLeft - track.offsetLeft) + card.offsetWidth * 0.5;
+          const dist = Math.abs(trackCenter - cardCenter);
+          if (dist < minDistance) {
+            minDistance = dist;
+            closestIdx = idx;
+          }
+        });
+        if (closestIdx !== currentInfoSlideIndex) {
+          updateInfoCardsIndicators(closestIdx);
+        }
+      }, { passive: true });
+    }
+
+    function construirMensajeWhatsApp(ctx = currentWaContext) {
+      const ev = ctx.eventItem;
+      const evTitle = ev ? (currentLang === 'es' ? ev.titleEs : ev.titleEn) : '';
+      const evDates = ev ? (currentLang === 'es' ? ev.datesEs : ev.datesEn) : '';
+      const zoneInfo = (ev && ctx.zoneKey) ? getZoneDisplayData(ev, ctx.zoneKey) : null;
+
+      if (ctx.mode === 'payment' && ev) {
+        return currentLang === 'es'
+          ? `Hola, estaba en el checkout de ${evTitle} (${ev.cityName}, ${evDates} • ${ev.time}) y quiero comprar mis boletos sin cargos por servicio por WhatsApp.`
+          : `Hi, I was on the checkout for ${evTitle} (${ev.cityName}, ${evDates} • ${ev.time}) and want to buy tickets with zero service fees via WhatsApp.`;
+      }
+
+      if (ctx.mode === 'event' && ev) {
+        if (zoneInfo) {
+          return currentLang === 'es'
+            ? `Hola, me interesa comprar boletos en zona ${zoneInfo.label} (${zoneInfo.priceText}) para ${evTitle} en ${ev.cityName} (${evDates} • ${ev.time}).`
+            : `Hi, I'm interested in ${zoneInfo.label} (${zoneInfo.priceText}) tickets for ${evTitle} in ${ev.cityName} (${evDates} • ${ev.time}).`;
+        }
+        return currentLang === 'es'
+          ? `Hola, me interesa comprar boletos para el concierto de ${ev.whatsappKey || evTitle} (${evDates} • ${ev.time}).`
+          : `Hi, I'm interested in buying tickets for ${evTitle} in ${ev.cityName} (${evDates} • ${ev.time}).`;
+      }
+
+      if (ctx.mode === 'redes') {
+        return currentLang === 'es'
+          ? 'Hola, vi sus redes sociales de RE:SONAR LIVE y quiero información sobre próximos conciertos y boletos.'
+          : 'Hi, I saw RE:SONAR LIVE social media and would like info on upcoming concerts and tickets.';
+      }
+
+      if (ctx.mode === 'gracias') {
+        return currentLang === 'es'
+          ? 'Hola, acabo de realizar una compra de boletos en RE:SONAR LIVE y quería confirmar detalles de mi acceso.'
+          : 'Hi, I just completed a ticket purchase on RE:SONAR LIVE and wanted to confirm my admission details.';
+      }
+
+      if (ctx.mode === 'gallery') {
+        return currentLang === 'es'
+          ? 'Hola, vi la galería de Momentos RE:SONAR y me gustaría asistir a la próxima función.'
+          : 'Hi, I checked out the RE:SONAR Moments gallery and would love to attend the next show.';
+      }
+
+      if (ctx.mode === 'reviews') {
+        return currentLang === 'es'
+          ? 'Hola, leí las reseñas de RE:SONAR LIVE y me interesa comprar boletos para los próximos conciertos.'
+          : 'Hi, I read the RE:SONAR LIVE reviews and want to get tickets for upcoming shows.';
+      }
+
+      if (currentCityFilter && currentCityFilter !== 'all' && cityLabels[currentCityFilter]) {
+        return currentLang === 'es'
+          ? `Hola, me interesa comprar boletos para los eventos de RE:SONAR. Estaba viendo los eventos de ${cityLabels[currentCityFilter]}.`
+          : `Hi, I'm interested in buying tickets for RE:SONAR events. I was checking out the shows in ${cityLabels[currentCityFilter]}.`;
+      }
+
+      return currentLang === 'es'
+        ? 'Hola, me interesa comprar boletos para los eventos de RE:SONAR.'
+        : 'Hi, I am interested in buying tickets for RE:SONAR events.';
+    }
+
+    function actualizarBotonWhatsApp(modalKey, extraContext = null) {
+      const numeroTelefono = "525610969852";
+
+      if (extraContext && typeof extraContext === 'object') {
+        currentWaContext = { ...currentWaContext, ...extraContext };
+      } else if (modalKey === 'Payment') {
+        const foundPayment = eventosData.find(e => e.whatsappKey === currentWaContext.eventItem?.whatsappKey) || currentWaContext.eventItem || null;
+        currentWaContext = { mode: 'payment', eventItem: foundPayment, zoneKey: null, sectionKey: null };
+      } else if (modalKey === 'Redes') {
+        currentWaContext = { mode: 'redes', eventItem: null, zoneKey: null, sectionKey: 'redes' };
+      } else if (modalKey === 'Gracias') {
+        currentWaContext = { mode: 'gracias', eventItem: null, zoneKey: null, sectionKey: 'gracias' };
+      } else if (modalKey && modalKey !== 'Home') {
+        const foundByKey = eventosData.find(e => e.whatsappKey === modalKey || e.slug === modalKey);
+        currentWaContext = { mode: 'event', eventItem: foundByKey || null, zoneKey: null, sectionKey: null };
+      } else {
+        currentWaContext = { mode: 'home', eventItem: null, zoneKey: null, sectionKey: null };
+      }
+
+      const mensaje = construirMensajeWhatsApp(currentWaContext);
+      const waUrl = `https://wa.me/${numeroTelefono}?text=${encodeURIComponent(mensaje)}`;
+
+      const barraWp = document.getElementById("whatsappTopBar");
+      if (barraWp) barraWp.href = waUrl;
+
+      const floatingBtn = document.getElementById("whatsappFloatingBtn");
+      if (floatingBtn) floatingBtn.href = waUrl;
+    }
+
+    function setupSectionWhatsAppListeners() {
+      document.querySelectorAll('[data-wa-section]').forEach(sec => {
+        if (sec.dataset.waBound) return;
+        sec.dataset.waBound = '1';
+        const sectionKey = sec.getAttribute('data-wa-section');
+        sec.addEventListener('pointerdown', () => {
+          if (!document.body.classList.contains('standalone-active')) {
+            actualizarBotonWhatsApp('Home', { mode: sectionKey, sectionKey });
+          }
+        }, { passive: true });
+      });
+    }
+
+    // BURBUJA DE WHATSAPP (6 SEGUNDOS AL ENTRAR)
+    function setupWhatsAppWelcomeBubble() {
+      const bubble = document.getElementById('waFloatBubble');
+      const btn = document.getElementById('whatsappFloatingBtn');
+      if (!bubble || !btn || bubble.dataset.bound) return;
+      bubble.dataset.bound = '1';
+
+      let hideTimer = null;
+
+      const positionBubble = () => {
+        const r = btn.getBoundingClientRect();
+        const bw = bubble.offsetWidth || 200;
+        const bh = bubble.offsetHeight || 40;
+        const vw = window.innerWidth;
+        let left = r.right - bw;
+        left = Math.max(8, Math.min(left, vw - bw - 8));
+        let top = r.top - bh - 12;
+        bubble.classList.remove('arrow-top', 'arrow-left');
+        if (top < 44) {
+          top = r.bottom + 12;
+          bubble.classList.add('arrow-top');
+        }
+        bubble.style.left = `${left}px`;
+        bubble.style.top = `${top}px`;
+        const arrowRight = Math.max(10, Math.min(bw - 24, (left + bw) - (r.left + r.width / 2) - 5));
+        bubble.style.setProperty('--arrow-right', `${arrowRight}px`);
+      };
+
+      const hide = () => {
+        clearTimeout(hideTimer);
+        bubble.classList.remove('is-visible');
+        window.removeEventListener('resize', positionBubble);
+      };
+
+      const show = () => {
+        positionBubble();
+        bubble.classList.add('is-visible');
+        window.addEventListener('resize', positionBubble);
+        hideTimer = setTimeout(hide, 6000);
+      };
+
+      bubble.addEventListener('click', () => {
+        hide();
+        btn.click();
+      });
+      btn.addEventListener('pointerdown', hide, { passive: true });
+
+      setTimeout(show, 700);
+    }
+
+    function setupDraggableFloatingButton() {
+      const btn = document.getElementById('whatsappFloatingBtn');
+      if (!btn || btn.dataset.draggableBound) return;
+      btn.dataset.draggableBound = '1';
+
+      let isPointerDown = false;
+      let hasMoved = false;
+      let startX = 0;
+      let startY = 0;
+      let originLeft = 0;
+      let originTop = 0;
+      const dragThreshold = 6;
+
+      const clampPosition = (left, top) => {
+        const rect = btn.getBoundingClientRect();
+        const width = rect.width || 58;
+        const height = rect.height || 58;
+        const minLeft = 8;
+        const minTop = 44;
+        const maxLeft = Math.max(minLeft, window.innerWidth - width - 8);
+        const maxTop = Math.max(minTop, window.innerHeight - height - 8);
+        return {
+          left: Math.min(Math.max(left, minLeft), maxLeft),
+          top: Math.min(Math.max(top, minTop), maxTop)
+        };
+      };
+
+      btn.addEventListener('pointerdown', (e) => {
+        if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
+        const rect = btn.getBoundingClientRect();
+        isPointerDown = true;
+        hasMoved = false;
+        startX = e.clientX;
+        startY = e.clientY;
+        originLeft = rect.left;
+        originTop = rect.top;
+        btn.setPointerCapture(e.pointerId);
+      });
+
+      btn.addEventListener('pointermove', (e) => {
+        if (!isPointerDown) return;
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+
+        if (!hasMoved && Math.hypot(dx, dy) > dragThreshold) {
+          hasMoved = true;
+          btn.classList.add('is-dragging');
+          btn.style.right = 'auto';
+          btn.style.bottom = 'auto';
+          btn.style.transform = 'none';
+          btn.style.left = `${originLeft}px`;
+          btn.style.top = `${originTop}px`;
+        }
+
+        if (hasMoved) {
+          const clamped = clampPosition(originLeft + dx, originTop + dy);
+          btn.style.left = `${clamped.left}px`;
+          btn.style.top = `${clamped.top}px`;
+        }
+      });
+
+      const finishPointer = (e) => {
+        if (!isPointerDown) return;
+        isPointerDown = false;
+        if (btn.hasPointerCapture && btn.hasPointerCapture(e.pointerId)) {
+          btn.releasePointerCapture(e.pointerId);
+        }
+        if (hasMoved) {
+          btn.classList.remove('is-dragging');
+          setTimeout(() => {
+            hasMoved = false;
+          }, 0);
+        }
+      };
+
+      btn.addEventListener('pointerup', finishPointer);
+      btn.addEventListener('pointercancel', finishPointer);
+
+      btn.addEventListener('click', (e) => {
+        if (hasMoved) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      });
+
+      window.addEventListener('resize', () => {
+        if (btn.style.left && btn.style.top) {
+          const currentLeft = parseFloat(btn.style.left);
+          const currentTop = parseFloat(btn.style.top);
+          if (!Number.isNaN(currentLeft) && !Number.isNaN(currentTop)) {
+            const clamped = clampPosition(currentLeft, currentTop);
+            btn.style.left = `${clamped.left}px`;
+            btn.style.top = `${clamped.top}px`;
+          }
+        }
+      });
+    }
+
+    function toggleFaqItem(triggerBtn) {
+      const item = triggerBtn.closest('.faq-item');
+      if (!item) return;
+      const isOpen = item.classList.toggle('open');
+      triggerBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    }
+
+    function renderModalFaqs() {
+      const container = document.getElementById('stFaqAccordion');
+      if (!container) return;
+
+      const topBarHref = document.getElementById('whatsappTopBar')?.href || 'https://wa.me/525610969852';
+
+      const faqs = currentLang === 'es' ? [
+        {
+          q: '¿Elijo mi butaca?',
+          a: 'Los asistentes pueden elegir cualquier lugar dentro de la zona marcada en tu boleto, respetando el orden de llegada. Te recomendamos llegar con anticipación para elegir el mejor lugar disponible dentro de tu sección.'
+        },
+        {
+          q: '¿Cómo recibo mis boletos?',
+          a: 'Una vez confirmado tu pago, recibirás tus boletos oficiales de Eventbrite con código QR en tu correo electrónico. Solo muéstralos desde tu celular en la entrada; no necesitas imprimir nada.'
+        },
+        {
+          q: '¿Qué incluye el cargo por servicio?',
+          a: `Es un porcentaje aplicado en boletera que cubre la plataforma de venta, el procesamiento del pago y la emisión digital de tus boletos. Puedes evitar este cargo comprando directamente por nuestro WhatsApp <a href="${topBarHref}" target="_blank" rel="noopener" class="faq-wa-inline-link">56 1096 9852</a>.`
+        },
+        {
+          q: '¿A qué hora abren las puertas?',
+          a: 'Las puertas abren 20 minutos antes de que inicie la función.'
+        }
+      ] : [
+        {
+          q: 'Do I choose my exact seat?',
+          a: 'Seating is first-come, first-served within the zone you selected when purchasing your ticket. We recommend arriving early to get the best spot available in your section.'
+        },
+        {
+          q: 'How do I receive my tickets?',
+          a: 'Once your payment is confirmed, your official Eventbrite tickets with a QR code will be sent to your email. Simply show them on your phone at the entrance—no printing required.'
+        },
+        {
+          q: 'What does the service fee cover?',
+          a: `It is a ticketing platform percentage that covers the sales platform, payment processing, and digital ticket delivery. You can save this fee by buying directly on our WhatsApp <a href="${topBarHref}" target="_blank" rel="noopener" class="faq-wa-inline-link">56 1096 9852</a>.`
+        },
+        {
+          q: 'What time do doors open?',
+          a: 'Doors open 20 minutes before the show begins.'
+        }
+      ];
+
+      container.innerHTML = faqs.map((faq, idx) => `
+        <div class="faq-item${idx === 0 ? ' open' : ''}">
+          <button type="button" class="faq-trigger" aria-expanded="${idx === 0 ? 'true' : 'false'}" onclick="toggleFaqItem(this)">
+            <span class="faq-question-text">${faq.q}</span>
+            <span class="faq-toggle-btn" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer-panel">${faq.a}</div>
+        </div>
+      `).join('');
+    }
+
+    function getZoneDisplayData(item, zoneKey) {
+      const fallbackDesc = defaultZoneDescriptions[zoneKey] || { descEs: '', descEn: '' };
+      const z = item.zones?.[zoneKey] || { labelEs: zoneKey, labelEn: zoneKey, price: 0, soldOut: false };
+      const label = currentLang === 'es' ? z.labelEs : z.labelEn;
+      const desc = currentLang === 'es' ? (z.descEs || fallbackDesc.descEs) : (z.descEn || fallbackDesc.descEn);
+      const soldOutText = currentLang === 'es' ? 'Agotado' : 'Sold Out';
+      const origNum = Number(z.price) || 0;
+      const isPromo = hasCdmxPromo(item) && !z.soldOut && !z.noPromo;
+      const finalNum = isPromo ? getEffectivePrice(item, origNum, z) : origNum;
+
+      const priceText = z.soldOut
+        ? `$${finalNum.toLocaleString('es-MX')} MXN (${soldOutText})`
+        : (isPromo
+            ? `$${finalNum.toLocaleString('es-MX')} MXN (antes $${origNum.toLocaleString('es-MX')} • -$${CDMX_DISCOUNT_MXN} promo)`
+            : `$${finalNum.toLocaleString('es-MX')} MXN`);
+
+      return { ...z, label, desc, soldOutText, priceText, origNum, finalNum, isPromo };
+    }
+
+    function updateZoneInspector(item, zoneKey) {
+      if (!item || activeHoveredZone === zoneKey) return;
+      activeHoveredZone = zoneKey;
+
+      const nameEl = document.getElementById('stZoneInspectorName');
+      const priceEl = document.getElementById('stZoneInspectorPrice');
+      const descEl = document.getElementById('stZoneInspectorDesc');
+      const mapBox = document.getElementById('stInteractiveMapBox');
+      const pricesBox = document.getElementById('stPricesContent');
+
+      if (pricesBox) {
+        pricesBox.querySelectorAll('.price-zone-pill.active-zone').forEach(p => p.classList.remove('active-zone'));
+      }
+      if (mapBox) {
+        mapBox.querySelectorAll('.map-zone.highlighted, .map-zone.dimmed').forEach(z => z.classList.remove('highlighted', 'dimmed'));
+      }
+
+      if (!zoneKey) {
+        nameEl.textContent = currentLang === 'es' ? 'Selecciona o pasa el cursor sobre una zona o precio' : 'Select or hover over a zone or price';
+        priceEl.innerHTML = '';
+        priceEl.classList.remove('soldout');
+        if (descEl) descEl.textContent = '';
+        actualizarBotonWhatsApp(item.whatsappKey, { mode: 'event', eventItem: item, zoneKey: null });
+        return;
+      }
+
+      const data = getZoneDisplayData(item, zoneKey);
+      nameEl.textContent = data.label;
+      priceEl.classList.toggle('soldout', Boolean(data.soldOut));
+
+      if (data.soldOut) {
+        priceEl.textContent = `$${data.finalNum.toLocaleString('es-MX')} MXN • ${data.soldOutText}`;
+      } else if (data.isPromo) {
+        priceEl.innerHTML = `
+          <span class="cdmx-old-price-strike">$${data.origNum.toLocaleString('es-MX')}</span>
+          <span>$${data.finalNum.toLocaleString('es-MX')} MXN</span>
+          <span class="cdmx-promo-pill">-$${CDMX_DISCOUNT_MXN} promo</span>
+        `;
+      } else {
+        priceEl.textContent = `$${data.finalNum.toLocaleString('es-MX')} MXN`;
+      }
+
+      if (descEl) descEl.textContent = data.desc || '';
+
+      if (pricesBox) {
+        const activePill = pricesBox.querySelector(`.price-zone-pill[data-zone="${zoneKey}"]`);
+        if (activePill) activePill.classList.add('active-zone');
+      }
+
+      const mapTargetZone = (zoneKey === 'generalDoble' || zoneKey === 'preventaGeneral') ? 'general' : zoneKey;
+      if (mapBox) {
+        mapBox.querySelectorAll('.map-zone').forEach(z => {
+          if (z.getAttribute('data-zone') === mapTargetZone) {
+            z.classList.add('highlighted');
+          } else {
+            z.classList.add('dimmed');
+          }
+        });
+      }
+
+      actualizarBotonWhatsApp(item.whatsappKey, { mode: 'event', eventItem: item, zoneKey });
+    }
+
+    function renderInteractiveMapForEvent(item) {
+      activeMapItem = item;
+      activeHoveredZone = null;
+      const mapBox = document.getElementById('stInteractiveMapBox');
+      if (!mapBox) return;
+
+      const soldOutLabel = currentLang === 'es' ? 'AGOTADO' : 'SOLD OUT';
+      const stageLabel = item.mapLayout === 'monterrey' ? 'PIANO' : (currentLang === 'es' ? 'ESCENARIO' : 'STAGE');
+      const seatsLabel = currentLang === 'es' ? 'Butacas' : 'Seats';
+
+      const vip = getZoneDisplayData(item, 'vip');
+      const pref = getZoneDisplayData(item, 'preferente');
+      const gen = getZoneDisplayData(item, 'general');
+
+      const vipSoldClass = vip.soldOut ? ' sold-out' : '';
+      const prefSoldClass = pref.soldOut ? ' sold-out' : '';
+      const genSoldClass = gen.soldOut ? ' sold-out' : '';
+
+      if (item.mapLayout === 'cdmx') {
+        mapBox.innerHTML = `
+          <div class="map-stage-bar">${stageLabel}</div>
+          <div class="cdmx-body-grid">
+            <div class="map-zone cdmx-side-gen${genSoldClass}" data-zone="general" data-soldout-label="${soldOutLabel}">${gen.label}</div>
+            <div class="cdmx-center-col">
+              <div class="map-zone cdmx-rect-vip${vipSoldClass}" data-zone="vip" data-soldout-label="${soldOutLabel}">${vip.label}</div>
+              <div class="map-zone cdmx-rect-pref${prefSoldClass}" data-zone="preferente" data-soldout-label="${soldOutLabel}">${pref.label} (Filas 2 - 3)</div>
+              <div class="map-zone cdmx-rect-gen${genSoldClass}" data-zone="general" data-soldout-label="${soldOutLabel}">${gen.label}</div>
+            </div>
+            <div class="map-zone cdmx-side-gen${genSoldClass}" data-zone="general" data-soldout-label="${soldOutLabel}">${gen.label}</div>
+          </div>
+        `;
+      } else if (item.mapLayout === 'pdc') {
+        mapBox.innerHTML = `
+          <div class="map-stage-bar">${stageLabel}</div>
+          <div class="pdc-body-grid">
+            <div class="map-zone pdc-side-gen${genSoldClass}" data-zone="general" data-soldout-label="${soldOutLabel}">${gen.label}</div>
+            <div class="pdc-center-col">
+              <div class="map-zone map-block-vip${vipSoldClass}" data-zone="vip" data-soldout-label="${soldOutLabel}">${vip.label}</div>
+              <div class="map-zone map-block-pref${prefSoldClass}" data-zone="preferente" data-soldout-label="${soldOutLabel}">${pref.label}</div>
+              <div class="map-zone map-block-gen${genSoldClass}" data-zone="general" data-soldout-label="${soldOutLabel}">${gen.label}</div>
+            </div>
+            <div class="map-zone pdc-side-gen${genSoldClass}" data-zone="general" data-soldout-label="${soldOutLabel}">${gen.label}</div>
+          </div>
+        `;
+      } else {
+        mapBox.innerHTML = `
+          <div class="map-stage-bar">${stageLabel}</div>
+          <div class="map-side-wrap">
+            <div class="map-side-butacas">${seatsLabel}</div>
+            <div class="map-center-stack">
+              <div class="map-zone map-block-vip${vipSoldClass}" data-zone="vip" data-soldout-label="${soldOutLabel}">${vip.label}</div>
+              <div class="map-zone map-block-pref${prefSoldClass}" data-zone="preferente" data-soldout-label="${soldOutLabel}">${pref.label}</div>
+              <div class="map-zone map-block-gen${genSoldClass}" data-zone="general" data-soldout-label="${soldOutLabel}">${gen.label}</div>
+            </div>
+            <div class="map-side-butacas">${seatsLabel}</div>
+          </div>
+        `;
+      }
+    }
+
+    function setupZoneDelegation() {
+      const pricesContainer = document.getElementById('stPricesContent');
+      const mapBox = document.getElementById('stInteractiveMapBox');
+
+      if (pricesContainer && !pricesContainer.dataset.delegated) {
+        pricesContainer.dataset.delegated = '1';
+        pricesContainer.addEventListener('pointerover', (e) => {
+          const pill = e.target.closest('.price-zone-pill[data-zone]');
+          if (pill && activeMapItem) updateZoneInspector(activeMapItem, pill.getAttribute('data-zone'));
+        });
+        pricesContainer.addEventListener('pointerleave', () => {
+          if (activeMapItem) updateZoneInspector(activeMapItem, null);
+        });
+        pricesContainer.addEventListener('click', (e) => {
+          const pill = e.target.closest('.price-zone-pill[data-zone]');
+          if (pill && activeMapItem) updateZoneInspector(activeMapItem, pill.getAttribute('data-zone'));
+        });
+      }
+
+      if (mapBox && !mapBox.dataset.delegated) {
+        mapBox.dataset.delegated = '1';
+        mapBox.addEventListener('pointerover', (e) => {
+          const target = e.target.closest('[data-zone]');
+          if (target && activeMapItem) updateZoneInspector(activeMapItem, target.getAttribute('data-zone'));
+        });
+        mapBox.addEventListener('pointerleave', () => {
+          if (activeMapItem) updateZoneInspector(activeMapItem, null);
+        });
+        mapBox.addEventListener('click', (e) => {
+          const target = e.target.closest('[data-zone]');
+          if (target && activeMapItem) updateZoneInspector(activeMapItem, target.getAttribute('data-zone'));
+        });
+      }
     }
 
     function scrollToEvents() {
       document.getElementById('controlsSection').scrollIntoView({ behavior: 'smooth' });
     }
 
-    function getMinZonePriceInfo(ev) {
-      if (!ev.zones) return { price: 0, originalPrice: 0, hasDiscount: false };
-      let minEff = Infinity;
-      let origForMin = Infinity;
-      let discounted = false;
-      Object.entries(ev.zones).forEach(([zKey, z]) => {
-        if (z && !z.soldOut && typeof z.price === 'number') {
-          const eff = getEffectiveZonePrice(ev, zKey, z.price);
-          if (eff < minEff) {
-            minEff = eff;
-            origForMin = z.price;
-            discounted = eff < z.price;
-          }
-        }
-      });
-      if (!isFinite(minEff)) return { price: 0, originalPrice: 0, hasDiscount: false };
-      return { price: minEff, originalPrice: origForMin, hasDiscount: discounted };
+    function toggleTheme() {
+      document.body.classList.toggle('light-mode');
+      const icon = document.getElementById('themeIcon');
+      icon.className = document.body.classList.contains('light-mode') ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
     }
 
-    function buildEventCardHtml(ev, isPast = false) {
-      const title = currentLang === 'es' ? ev.titleEs : ev.titleEn;
-      const monthLabel = currentLang === 'es' ? ev.monthEs : ev.monthEn;
-      const weekdayLabel = currentLang === 'es' ? ev.weekdayEs : ev.weekdayEn;
-      const venueShort = ev.venueName || ev.venue.split('(')[0].trim();
+    function toggleLanguage() {
+      currentLang = currentLang === 'es' ? 'en' : 'es';
+      document.getElementById('btnLangToggle').innerText = currentLang === 'es' ? 'EN' : 'ES';
+      document.querySelectorAll('.i18n').forEach(el => el.innerText = el.getAttribute('data-' + currentLang));
+      document.querySelectorAll('.i18n-html').forEach(el => el.innerHTML = el.getAttribute('data-' + currentLang));
+      syncCloseBtnVisualState();
+      updateCityComboboxLabel();
+      renderCityOptions(document.getElementById('citySearchInput')?.value || '');
+      renderEvents();
 
-      if (isPast) {
-        const pastBadgeText = currentLang === 'es' ? 'Evento finalizado' : 'Past event';
-        if (currentViewMode === 'slideshow') {
-          return `
-            <div class="event-card is-past-event" data-event-slug="${ev.slug}" onclick="openStandaloneEvent('${ev.slug}')">
-              <div class="cl-card-top-media">
-                <div class="card-banner" style="background-image: url('${ev.image}');"></div>
-                <span class="card-city-badge">${ev.cityName}</span>
-                <div class="cl-date-col">
-                  <span class="cl-day-num ${ev.isRange ? 'is-range' : ''}">${ev.dayNum}</span>
-                  <span class="cl-month-label">${monthLabel}</span>
-                </div>
-                <div class="cl-flyer-bottom-strip">
-                  <span class="cl-flyer-time-chip"><i class="fa-regular fa-clock"></i> ${ev.time}</span>
-                </div>
-              </div>
-              <div class="card-body">
-                <div class="info-col">
-                  <h3 class="card-title" title="${title}">${title}</h3>
-                  <div class="cl-venue-line" title="${venueShort}"><i class="fa-solid fa-location-dot"></i> <span>${venueShort}</span></div>
-                </div>
-                <div class="cl-price-cta-col">
-                  <span class="past-status-badge"><i class="fa-solid fa-check-circle"></i> ${pastBadgeText}</span>
-                </div>
-              </div>
-            </div>
-          `;
+      const rawHash = window.location.hash.replace('#', '');
+      const cleanHash = decodeURIComponent(rawHash).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+      const foundItem = eventosData.find(e => e.slug === cleanHash);
+      if (foundItem) {
+        updateStandaloneContent(foundItem);
+      } else {
+        actualizarBotonWhatsApp('Home', currentWaContext);
+      }
+    }
+
+    function setViewMode(mode) {
+      currentViewMode = mode;
+      document.getElementById('btnList').classList.toggle('active', mode === 'list');
+      document.getElementById('btnSlideshow').classList.toggle('active', mode === 'slideshow');
+      document.getElementById('eventsContainer').className = `events-wrapper mode-${mode}`;
+      renderEvents();
+    }
+
+    function filterCity(city, btn, updateHistory = true) {
+      currentCityFilter = city;
+      lastNonModalCity = city;
+      showAllPastEvents = false;
+      updateCityComboboxLabel();
+      renderCityOptions(document.getElementById('citySearchInput')?.value || '');
+      actualizarBotonWhatsApp('Home');
+
+      if (updateHistory) {
+        if (city === 'all') {
+          history.pushState('', document.title, window.location.pathname + window.location.search);
+        } else {
+          history.pushState('', document.title, '#' + city);
         }
-
-        return `
-          <div class="event-card is-past-event" data-event-slug="${ev.slug}" onclick="openStandaloneEvent('${ev.slug}')">
-            <div class="cl-date-col">
-              <span class="cl-day-num ${ev.isRange ? 'is-range' : ''}">${ev.dayNum}</span>
-              <span class="cl-month-label">${monthLabel}</span>
-              <span class="cl-weekday-label">${weekdayLabel}</span>
-            </div>
-            <div class="card-banner" style="background-image: url('${ev.image}');">
-              <span class="card-city-badge">${ev.cityName}</span>
-            </div>
-            <div class="card-body">
-              <div class="info-col">
-                <h3 class="card-title" title="${title}">${title}</h3>
-                <div class="cl-venue-line"><i class="fa-solid fa-location-dot"></i> <span>${venueShort}</span></div>
-                <div class="cl-meta-pills">
-                  <span class="cl-time-ticket"><i class="fa-regular fa-clock"></i> ${ev.time}</span>
-                  <span class="past-status-badge"><i class="fa-solid fa-check-circle"></i> ${pastBadgeText}</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        `;
       }
+      renderEvents();
+    }
 
-      const btnLabel = currentLang === 'es' ? 'Conseguir boletos' : 'Get tickets';
-      const fromLabel = currentLang === 'es' ? 'Desde' : 'From';
-      const feeNote = currentLang === 'es' ? '+ cargos por servicio' : '+ service fees';
-      const priceInfo = getMinZonePriceInfo(ev);
-      const isCdmx = isCdmxDiscountEvent(ev);
-      const has2x1 = Boolean(ev.hasGeneral2x1);
-
-      const priceDisplayHtml = priceInfo.price > 0
-        ? (priceInfo.hasDiscount
-            ? `<span class="cdmx-old-price-strike" style="font-size: 11px; margin-right: 4px;">$${priceInfo.originalPrice}</span>$${priceInfo.price} MXN`
-            : `$${priceInfo.price} MXN`)
-        : '';
-
-      if (currentViewMode === 'slideshow') {
-        const cardPromoChip = has2x1
-          ? `<span class="cl-list-promo-pill"><i class="fa-solid fa-tags"></i> 2x1</span>`
-          : (isCdmx ? `<span class="cl-list-promo-pill"><i class="fa-solid fa-tag"></i> -$50</span>` : '');
-
-        return `
-          <div class="event-card" data-event-slug="${ev.slug}" onmouseenter="preloadEventAssets(eventosData.find(e => e.slug === '${ev.slug}'))" onclick="openStandaloneEvent('${ev.slug}')">
-            <div class="cl-card-top-media">
-              <div class="card-banner" style="background-image: url('${ev.image}');"></div>
-              <span class="card-city-badge">${ev.cityName}</span>
-              <div class="cl-date-col">
-                <span class="cl-day-num ${ev.isRange ? 'is-range' : ''}">${ev.dayNum}</span>
-                <span class="cl-month-label">${monthLabel}</span>
-                <span class="cl-weekday-label">${weekdayLabel}</span>
-              </div>
-              <div class="cl-flyer-bottom-strip">
-                <span class="cl-flyer-time-chip"><i class="fa-regular fa-clock"></i> ${ev.time}</span>
-                ${cardPromoChip}
-              </div>
-            </div>
-            <div class="card-body">
-              <div class="info-col">
-                <h3 class="card-title" title="${title}">${title}</h3>
-                <div class="cl-venue-line" title="${venueShort}"><i class="fa-solid fa-location-dot"></i> <span>${venueShort}</span></div>
-              </div>
-              <div class="cl-price-cta-col">
-                <div class="cl-price-box">
-                  <span class="cl-price-from">${fromLabel}</span>
-                  <span class="cl-price-amount">${priceDisplayHtml}</span>
-                </div>
-                <button type="button" class="btn-buy" onclick="event.stopPropagation(); openStandaloneEvent('${ev.slug}')">
-                  <i class="fa-solid fa-ticket"></i>
-                  <span>${btnLabel}</span>
-                </button>
-              </div>
-            </div>
-          </div>
-        `;
-      }
-
-      const promoPillHtml = has2x1
-        ? `<span class="cl-list-promo-pill"><i class="fa-solid fa-tags"></i> ${get2x1BadgeText()}</span>`
-        : (isCdmx ? `<span class="cl-list-promo-pill"><i class="fa-solid fa-tag"></i> ${getDiscountBadgeText()}</span>` : '');
-
-      const btnPromoHtml = has2x1
-        ? `<span class="btn-buy-promo-tag">2x1</span>`
-        : (isCdmx ? `<span class="btn-buy-promo-tag">-$50</span>` : '');
-
-      return `
-        <div class="event-card" data-event-slug="${ev.slug}" onmouseenter="preloadEventAssets(eventosData.find(e => e.slug === '${ev.slug}'))" onclick="openStandaloneEvent('${ev.slug}')">
-          <div class="cl-date-col">
-            <span class="cl-day-num ${ev.isRange ? 'is-range' : ''}">${ev.dayNum}</span>
-            <span class="cl-month-label">${monthLabel}</span>
-            <span class="cl-weekday-label">${weekdayLabel}</span>
-          </div>
-          <div class="card-banner" style="background-image: url('${ev.image}');">
-            <span class="card-city-badge">${ev.cityName}</span>
-          </div>
-          <div class="card-body">
-            <div class="info-col">
-              <h3 class="card-title" title="${title}">${title}</h3>
-              <div class="cl-venue-line"><i class="fa-solid fa-location-dot"></i> <span>${venueShort}</span></div>
-              <div class="cl-meta-pills">
-                <span class="cl-time-ticket"><i class="fa-regular fa-clock"></i> ${ev.time}</span>
-                ${promoPillHtml}
-              </div>
-            </div>
-            <div class="cl-price-cta-col">
-              <div class="cl-price-box">
-                <span class="cl-price-from">${fromLabel}</span>
-                <span class="cl-price-amount">${priceDisplayHtml}</span>
-                <span class="cl-price-fee-note">${feeNote}</span>
-              </div>
-              <button type="button" class="btn-buy" onclick="event.stopPropagation(); openStandaloneEvent('${ev.slug}')">
-                <i class="fa-solid fa-ticket"></i>
-                <span>${btnLabel}</span>
-                ${btnPromoHtml}
-              </button>
-            </div>
-          </div>
-        </div>
-      `;
+    function isPastEvent(ev) {
+      if (ev.isPast) return true;
+      const refDateStr = ev.endDate || ev.date;
+      if (!refDateStr) return false;
+      const parts = refDateStr.split('-').map(Number);
+      if (parts.length !== 3) return false;
+      const eventEndOfDay = new Date(parts[0], parts[1] - 1, parts[2], 23, 59, 59, 999);
+      return Date.now() > eventEndOfDay.getTime();
     }
 
     function togglePastEventsShowAll() {
       showAllPastEvents = !showAllPastEvents;
       renderEvents();
+    }
+
+    function buildEventCardHtml(ev, isPast) {
+      const title = currentLang === 'es' ? ev.titleEs : ev.titleEn;
+      const monthLbl = currentLang === 'es' ? ev.monthEs : ev.monthEn;
+      const weekdayLbl = currentLang === 'es' ? ev.weekdayEs : ev.weekdayEn;
+      const fromLabel = currentLang === 'es' ? 'Desde' : 'From';
+      const feeSmall = currentLang === 'es' ? '+ cargo por servicio' : '+ service fee';
+      const ctaText = currentLang === 'es' ? 'Conseguir boletos' : 'Get tickets';
+      const pastBadgeText = currentLang === 'es' ? 'Realizado' : 'Completed';
+      const pastBtnText = currentLang === 'es' ? 'Ver ficha' : 'View details';
+      const isMobile = window.innerWidth <= 768;
+
+      const minPrice = getMinAvailablePrice(ev);
+      const minOrigPrice = getMinOriginalPrice(ev);
+      const isPromoCard = !isPast && hasCdmxPromo(ev);
+      const promo2x1Badge = (!isPast && ev.hasGeneral2x1)
+        ? `<span class="btn-buy-promo-tag">${currentLang === 'es' ? '2x1 GENERAL' : '2x1 GENERAL'}</span>`
+        : '';
+
+      const dateBlockHtml = `
+        <div class="cl-date-col">
+          <span class="cl-day-num${ev.isRange ? ' is-range' : ''}">${ev.dayNum}</span>
+          <span class="cl-month-label">${monthLbl}</span>
+          <span class="cl-weekday-label">${weekdayLbl}</span>
+        </div>
+      `;
+
+      const bannerHtml = `
+        <div class="card-banner" style="background-image: url('${ev.image}');">
+          <div class="card-city-badge">${ev.cityName}</div>
+        </div>
+      `;
+
+      const useTopMedia = currentViewMode === 'slideshow';
+      const flyerPromoBadge = (!isPast && ev.hasGeneral2x1)
+        ? `<span class="cl-list-promo-pill"><i class="fa-solid fa-tag"></i> 2x1 General</span>`
+        : ((!isPast && isPromoCard) ? `<span class="cdmx-promo-pill">-$${CDMX_DISCOUNT_MXN}</span>` : '');
+      const flyerBottomStrip = useTopMedia
+        ? `<div class="cl-flyer-bottom-strip">
+             <span class="cl-flyer-time-chip"><i class="fa-regular fa-clock"></i> ${ev.time}</span>
+             ${flyerPromoBadge}
+           </div>`
+        : '';
+      const topMediaHtml = useTopMedia
+        ? `<div class="cl-card-top-media">${bannerHtml}${dateBlockHtml}${flyerBottomStrip}</div>`
+        : `${dateBlockHtml}${bannerHtml}`;
+
+      const rightActionHtml = isPast
+        ? `
+          <div class="cl-price-cta-col">
+            <span class="past-status-badge"><i class="fa-solid fa-check"></i> ${pastBadgeText}</span>
+            <button type="button" class="btn-buy" onclick="event.stopPropagation(); resetCloseBtnCycle(); goToStandalonePage('${ev.slug}')">
+              ${pastBtnText}
+            </button>
+          </div>
+        `
+        : `
+          <div class="cl-price-cta-col">
+            <div class="cl-price-box">
+              <span class="cl-price-from">${fromLabel}</span>
+              <span class="cl-price-amount">${(isPromoCard && minOrigPrice > minPrice) ? `<span class="cdmx-old-price-strike" style="font-size:11px;margin-right:3px;">$${Number(minOrigPrice).toLocaleString('es-MX')}</span>` : ''}$${Number(minPrice).toLocaleString('es-MX')}${isMobile ? '' : ' MXN'}${isPromoCard ? ` <span class="cdmx-promo-pill" style="vertical-align:middle;">-$${CDMX_DISCOUNT_MXN}</span>` : ''}</span>
+              <span class="cl-price-fee-note">${feeSmall}</span>
+            </div>
+            <button type="button" class="btn-buy" onclick="event.stopPropagation(); resetCloseBtnCycle(); goToStandalonePage('${ev.slug}')">
+              <i class="fa-solid fa-ticket"></i> ${ctaText} ${promo2x1Badge}
+            </button>
+          </div>
+        `;
+
+      const prewarmAttr = (!isPast && ev.ebEventId)
+        ? ` onpointerenter="prewarmEventbriteEvent('${ev.ebEventId}')" ontouchstart="prewarmEventbriteEvent('${ev.ebEventId}')"`
+        : '';
+
+      return `
+        <div class="event-card${isPast ? ' is-past-event' : ''}"${prewarmAttr} onclick="resetCloseBtnCycle(); goToStandalonePage('${ev.slug}')">
+          ${topMediaHtml}
+          <div class="card-body">
+            <div class="info-col">
+              <h3 class="card-title">${title}</h3>
+              <div class="cl-venue-line">
+                <i class="fa-solid fa-landmark"></i>
+                <span>${ev.venueName} • ${ev.cityName}</span>
+              </div>
+              <div class="cl-meta-pills">
+                <span class="cl-time-ticket"><i class="fa-regular fa-clock"></i> ${ev.time}</span>
+                ${(!isPast && ev.hasGeneral2x1) ? `<span class="cl-list-promo-pill"><i class="fa-solid fa-tag"></i> ${currentLang === 'es' ? '2x1 General' : '2x1 General'}</span>` : ''}
+                ${isPromoCard ? `<span class="cdmx-promo-pill">-$${CDMX_DISCOUNT_MXN} MXN</span>` : ''}
+              </div>
+            </div>
+            ${rightActionHtml}
+          </div>
+        </div>
+      `;
     }
 
     function renderEvents() {
@@ -6182,1108 +6409,832 @@
       const pastContainer = document.getElementById('pastEventsContainer');
       const pastToggleWrap = document.getElementById('pastEventsToggleWrap');
 
-      const filteredAll = currentCityFilter === 'all'
+      const filteredByCity = (currentCityFilter === 'all'
         ? eventosData
-        : eventosData.filter(ev => ev.cityKey === currentCityFilter);
+        : eventosData.filter(e => e.cityKey === currentCityFilter)
+      ).filter(e => !e.slug.includes('combo'));
 
-      const upcoming = filteredAll
-        .filter(ev => !ev.isPast)
-        .sort((a, b) => a.date.localeCompare(b.date));
+      const upcomingEvents = filteredByCity.filter(e => !isPastEvent(e));
+      const pastEvents = filteredByCity.filter(e => isPastEvent(e));
 
-      const past = filteredAll
-        .filter(ev => ev.isPast)
-        .sort((a, b) => b.date.localeCompare(a.date));
-
-      if (upcoming.length === 0) {
+      if (upcomingEvents.length === 0) {
         container.innerHTML = `
           <div class="no-events-msg">
-            <i class="fa-regular fa-calendar-xmark"></i>
-            ${currentLang === 'es'
-              ? 'No hay próximos conciertos programados en esta ciudad por el momento. Revisa las funciones realizadas abajo o elige otra ciudad.'
-              : 'No upcoming concerts scheduled in this city at the moment. Check past concerts below or select another city.'}
+            <i class="fa-solid fa-calendar-xmark"></i>
+            <p>${currentLang === 'es' ? 'Próximamente tendremos fechas y eventos disponibles en esta ciudad.' : 'Upcoming dates and events will be available in this city soon.'}</p>
           </div>
         `;
       } else {
-        container.innerHTML = upcoming.map(ev => buildEventCardHtml(ev, false)).join('');
+        container.innerHTML = upcomingEvents.map(ev => buildEventCardHtml(ev, false)).join('');
       }
 
-      if (past.length === 0) {
-        pastSection.style.display = 'none';
-      } else {
-        pastSection.style.display = 'block';
-        const visiblePast = showAllPastEvents ? past : past.slice(0, 2);
-        pastContainer.innerHTML = visiblePast.map(ev => buildEventCardHtml(ev, true)).join('');
+      if (pastSection && pastContainer && pastToggleWrap) {
+        if (pastEvents.length > 0) {
+          pastSection.style.display = 'block';
+          pastContainer.className = `events-wrapper mode-${currentViewMode} past-events-grid`;
+          const visiblePast = showAllPastEvents ? pastEvents : pastEvents.slice(0, 3);
+          pastContainer.innerHTML = visiblePast.map(ev => buildEventCardHtml(ev, true)).join('');
 
-        if (past.length > 2) {
-          pastToggleWrap.style.display = 'flex';
-          const remainingCount = past.length - 2;
-          const btnText = showAllPastEvents
-            ? (currentLang === 'es' ? 'Mostrar menos' : 'Show less')
-            : (currentLang === 'es' ? `Ver más eventos pasados (${remainingCount})` : `See more past events (${remainingCount})`);
-          const iconClass = showAllPastEvents ? 'fa-chevron-up' : 'fa-chevron-down';
-          pastToggleWrap.innerHTML = `
-            <button type="button" class="btn-past-toggle" onclick="togglePastEventsShowAll()">
-              <span>${btnText}</span>
-              <i class="fa-solid ${iconClass}"></i>
-            </button>
-          `;
+          if (pastEvents.length > 3) {
+            const remaining = pastEvents.length - 3;
+            const btnLabel = showAllPastEvents
+              ? (currentLang === 'es' ? 'Ver menos' : 'Show less')
+              : (currentLang === 'es' ? `Ver más (${remaining} más)` : `Show more (${remaining} more)`);
+            const btnIcon = showAllPastEvents ? 'fa-chevron-up' : 'fa-chevron-down';
+            pastToggleWrap.style.display = 'flex';
+            pastToggleWrap.innerHTML = `
+              <button type="button" class="btn-past-toggle" onclick="togglePastEventsShowAll()">
+                <span>${btnLabel}</span>
+                <i class="fa-solid ${btnIcon}"></i>
+              </button>
+            `;
+          } else {
+            pastToggleWrap.style.display = 'none';
+            pastToggleWrap.innerHTML = '';
+          }
         } else {
+          pastSection.style.display = 'none';
+          pastContainer.innerHTML = '';
           pastToggleWrap.style.display = 'none';
+          pastToggleWrap.innerHTML = '';
         }
       }
     }
 
-    function hideAllViews() {
-      document.querySelector('.main-home-section').style.display = 'none';
-      document.getElementById('standaloneEventView').style.display = 'none';
-      document.getElementById('socialMediaView').style.display = 'none';
-      document.getElementById('thanksModalView').style.display = 'none';
-      document.getElementById('paymentModalView').style.display = 'none';
-      document.getElementById('linksModalView').style.display = 'none';
+    let resizeRenderTimer = null;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeRenderTimer);
+      resizeRenderTimer = setTimeout(() => {
+        renderEvents();
+        const activeEv = eventosData.find(e => e.slug === currentStandaloneSlug) || null;
+        syncMobileFitWidgetClass(activeEv);
+        if (activeEv && window.innerWidth <= 768 && isFitWidgetCity(activeEv)) {
+          const targetH = getMobileFitWidgetHeight();
+          ['stEbWidgetWrapper', 'paymentEbWidgetWrapper'].forEach(wId => {
+            const wEl = document.getElementById(wId);
+            if (wEl) {
+              wEl.style.minHeight = `${targetH}px`;
+              wEl.style.height = `${targetH}px`;
+              const nodeDiv = wEl.querySelector('div[id^="eb-node-"]');
+              if (nodeDiv) {
+                nodeDiv.style.minHeight = `${targetH}px`;
+                nodeDiv.style.height = `${targetH}px`;
+              }
+              const ifr = wEl.querySelector('iframe');
+              if (ifr) {
+                ifr.style.setProperty('height', `${targetH}px`, 'important');
+                ifr.style.setProperty('min-height', `${targetH}px`, 'important');
+              }
+            }
+          });
+        } else if (window.innerWidth > 768 && document.body.classList.contains('standalone-active')) {
+          ['stEbWidgetWrapper', 'paymentEbWidgetWrapper'].forEach(wId => {
+            const wEl = document.getElementById(wId);
+            if (!wEl || !wEl.querySelector('iframe')) return;
+            const targetH = getDesktopFitWidgetHeight(wId);
+            wEl.style.minHeight = `${targetH}px`;
+            wEl.style.height = `${targetH}px`;
+            const nodeDiv = wEl.querySelector('div[id^="eb-node-"]');
+            if (nodeDiv) {
+              nodeDiv.style.minHeight = `${targetH}px`;
+              nodeDiv.style.height = `${targetH}px`;
+            }
+            const ifr = wEl.querySelector('iframe');
+            if (ifr) {
+              ifr.style.setProperty('height', `${targetH}px`, 'important');
+              ifr.style.setProperty('min-height', `${targetH}px`, 'important');
+            }
+          });
+        }
+        if (window.innerWidth > 768) {
+          setStickyBarHidden(false);
+        } else {
+          syncStickyBarDisplayState();
+        }
+      }, 120);
+    });
+
+    function goToStandalonePage(slug) {
+      resetCloseBtnCycle();
+      window.location.hash = '#' + slug;
+    }
+
+    function injectEventbriteWidget(targetContainerId, eventId, height, ev = null) {
+      const container = document.getElementById(targetContainerId);
+      if (!container || !eventId) return;
+
+      const isMobileView = window.innerWidth <= 768;
+      const fitToScreen = isMobileView && isFitWidgetCity(ev);
+
+      syncMobileFitWidgetClass(ev);
+
+      const finalHeight = fitToScreen
+        ? getMobileFitWidgetHeight()
+        : (isMobileView
+            ? Math.round((Number(height) || 740) * 1.3)
+            : getDesktopFitWidgetHeight(targetContainerId));
+
+      container.style.width = '100%';
+      container.style.maxWidth = '100%';
+      container.style.overflow = 'visible';
+      container.style.minHeight = `${finalHeight}px`;
+      if (fitToScreen || !isMobileView) {
+        container.style.height = `${finalHeight}px`;
+      } else {
+        container.style.height = '';
+      }
+
+      const nodeId = `eb-node-${eventId}-${Date.now()}`;
+      container.innerHTML = `
+        <div class="eb-loader"><i class="fa-solid fa-spinner fa-spin"></i> ${currentLang === 'es' ? 'Cargando módulo de compra...' : 'Loading checkout module...'}</div>
+        <div id="${nodeId}" style="width:100%;max-width:${(fitToScreen || !isMobileView) ? '100%' : 'none'};overflow:visible;min-height:${finalHeight}px;${(fitToScreen || !isMobileView) ? `height:${finalHeight}px;` : ''}"></div>
+      `;
+
+      const applyIframeDimensions = () => {
+        const iframe = container.querySelector('iframe');
+        if (!iframe) return;
+        if (isMobileView) {
+          const currentTargetH = fitToScreen ? getMobileFitWidgetHeight() : finalHeight;
+          iframe.style.setProperty('width', '100%', 'important');
+          iframe.style.setProperty('max-width', fitToScreen ? '100%' : 'none', 'important');
+          iframe.style.setProperty('height', `${currentTargetH}px`, 'important');
+          iframe.style.setProperty('min-height', `${currentTargetH}px`, 'important');
+        } else {
+          const desktopH = getDesktopFitWidgetHeight(targetContainerId);
+          container.style.minHeight = `${desktopH}px`;
+          container.style.height = `${desktopH}px`;
+          const nodeEl = document.getElementById(nodeId);
+          if (nodeEl) {
+            nodeEl.style.minHeight = `${desktopH}px`;
+            nodeEl.style.height = `${desktopH}px`;
+          }
+          iframe.style.setProperty('width', '100%', 'important');
+          iframe.style.setProperty('max-width', '100%', 'important');
+          iframe.style.setProperty('min-height', `${desktopH}px`, 'important');
+          iframe.style.setProperty('height', `${desktopH}px`, 'important');
+        }
+      };
+
+      const hideLoader = () => {
+        const loader = container.querySelector('.eb-loader');
+        if (loader) loader.style.display = 'none';
+      };
+
+      waitForEBWidgets().then((EBWidgets) => {
+        const targetNode = document.getElementById(nodeId);
+        if (!targetNode) return;
+
+        const observer = new MutationObserver(() => {
+          const iframe = targetNode.querySelector('iframe');
+          if (iframe) {
+            applyIframeDimensions();
+            iframe.addEventListener('load', () => {
+              hideLoader();
+              applyIframeDimensions();
+            }, { once: true });
+            observer.disconnect();
+          }
+        });
+        observer.observe(targetNode, { childList: true, subtree: true });
+
+        EBWidgets.createWidget({
+          widgetType: 'checkout',
+          eventId: eventId,
+          iframeContainerId: nodeId,
+          iframeContainerHeight: finalHeight,
+          onOrderComplete: function() {
+            window.location.hash = '#gracias';
+          }
+        });
+
+        setTimeout(() => {
+          hideLoader();
+          applyIframeDimensions();
+        }, 450);
+        setTimeout(applyIframeDimensions, 1100);
+      });
+    }
+
+    function closeStandaloneView() {
+      pauseInactiveModalVideos(-1);
+      clearTimeout(programScrollFallbackTimer);
+      programScrollCooldown = false;
+      resetCloseBtnCycle();
+
+      const targetCity = lastNonModalCity || 'all';
+
+      document.body.classList.remove('standalone-active');
       document.body.classList.remove('event-modal-open');
-      document.body.classList.remove('sticky-bar-hidden');
+      document.body.classList.remove('embed-expanded-mobile');
       document.body.classList.remove('mobile-fit-widget-city');
-      document.documentElement.style.removeProperty('--fit-widget-h');
-      const stickyBar = document.getElementById('ebStickyTicketBar');
-      if (stickyBar) {
-        stickyBar.style.display = 'none';
-        stickyBar.classList.remove('bar-hidden');
+      setStickyBarHidden(false);
+
+      if (history.pushState) {
+        if (targetCity === 'all') {
+          history.pushState('', document.title, window.location.pathname + window.location.search);
+        } else {
+          history.pushState('', document.title, window.location.pathname + window.location.search + '#' + targetCity);
+        }
+      } else {
+        window.location.hash = targetCity === 'all' ? '' : '#' + targetCity;
+      }
+      checkHashRouting();
+    }
+
+    function updateModalSlideshow(slides) {
+      const container = document.getElementById('modalSlideshowContainer');
+      const dotsContainer = document.getElementById('modalSlideDots');
+      currentModalSlides = Array.isArray(slides) ? slides : [];
+      currentModalSlideIndex = 0;
+
+      container.innerHTML = currentModalSlides.map((slide, index) => {
+        if (slide.type === 'video') {
+          return `
+            <div class="modal-slide-item ${index === 0 ? 'active' : ''}" data-slide-idx="${index}">
+              <video class="standalone-video-slide" src="${slide.src}" poster="${slide.poster || ''}" controls autoplay muted loop playsinline preload="metadata"></video>
+            </div>
+          `;
+        }
+        return `
+          <div class="modal-slide-item ${index === 0 ? 'active' : ''}" data-slide-idx="${index}">
+            <img class="standalone-flyer" src="${slide.src}" alt="${slide.alt || 'Flyer o Momento RE:SONAR'}" loading="lazy" decoding="async"/>
+          </div>
+        `;
+      }).join('');
+
+      dotsContainer.innerHTML = currentModalSlides.map((_, index) => `
+        <span class="modal-dot ${index === 0 ? 'active' : ''}" onclick="setModalSlide(${index})"></span>
+      `).join('');
+    }
+
+    function changeModalSlide(direction) {
+      if (!currentModalSlides.length) return;
+      currentModalSlideIndex = (currentModalSlideIndex + direction + currentModalSlides.length) % currentModalSlides.length;
+      updateModalSlideUI();
+    }
+
+    function setModalSlide(index) {
+      if (!currentModalSlides.length) return;
+      currentModalSlideIndex = Math.max(0, Math.min(index, currentModalSlides.length - 1));
+      updateModalSlideUI();
+    }
+
+    function isElementInViewport(el) {
+      if (!el) return false;
+      const rect = el.getBoundingClientRect();
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      const vw = window.innerWidth || document.documentElement.clientWidth;
+      return rect.bottom > 0 && rect.top < vh && rect.right > 0 && rect.left < vw;
+    }
+
+    function syncActiveVideoPlayback() {
+      document.querySelectorAll('#modalSlideshowContainer video').forEach((vid) => {
+        const slideEl = vid.closest('.modal-slide-item');
+        const slideIdx = slideEl ? Number(slideEl.getAttribute('data-slide-idx')) : -1;
+        const isActiveSlide = slideIdx === currentModalSlideIndex;
+        if (isActiveSlide && isElementInViewport(vid)) {
+          vid.muted = true;
+          const playPromise = vid.play();
+          if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch(() => {});
+          }
+        } else {
+          vid.pause();
+        }
+      });
+    }
+
+    function updateModalSlideUI() {
+      document.querySelectorAll('.modal-slide-item').forEach((slide, idx) => {
+        slide.classList.toggle('active', idx === currentModalSlideIndex);
+      });
+      document.querySelectorAll('.modal-dot').forEach((dot, idx) => {
+        dot.classList.toggle('active', idx === currentModalSlideIndex);
+      });
+      pauseInactiveModalVideos(currentModalSlideIndex);
+      syncActiveVideoPlayback();
+    }
+
+    function updateStandaloneContent(item) {
+      currentStandaloneSlug = item.slug;
+      clearTimeout(programScrollFallbackTimer);
+      programScrollCooldown = false;
+      resetCloseBtnCycle();
+      document.body.classList.add('standalone-active');
+      document.body.classList.add('event-modal-open');
+      setStickyBarHidden(false);
+
+      const pastFlag = isPastEvent(item);
+
+      // INYECTAR EVENTBRITE INMEDIATAMENTE PARA INICIAR CARGA EN PARALELO
+      if (!pastFlag && item.ebEventId) {
+        injectEventbriteWidget('stEbWidgetWrapper', item.ebEventId, item.ebHeight, item);
+      }
+
+      const urgencyBadge = document.getElementById('stUrgencyBadge');
+      if (urgencyBadge) urgencyBadge.style.display = pastFlag ? 'none' : 'inline-flex';
+
+      const pricesSectionBox = document.getElementById('stPricesSectionBox');
+      if (pricesSectionBox) pricesSectionBox.style.display = (pastFlag || !item.zones) ? 'none' : 'block';
+
+      const modalSlides = buildModalSlidesForEvent(item);
+      updateModalSlideshow(modalSlides);
+
+      const isPromo = hasCdmxPromo(item);
+      const is2x1General = Boolean(item.hasGeneral2x1);
+      const couponTag = document.getElementById('stCouponFloatingTag');
+      const couponText = document.getElementById('stCouponFloatingText');
+      const pricesPromoBadge = document.getElementById('stPricesPromoBadge');
+      const desktopSectionPromo = document.getElementById('stDesktopSectionPromo');
+      const desktopSectionTitleText = document.getElementById('stDesktopSectionTitleText');
+      const stickyCtaText = document.getElementById('stStickyCtaText');
+
+      if (desktopSectionTitleText) {
+        desktopSectionTitleText.innerText = is2x1General
+          ? (currentLang === 'es' ? 'SELECCIONA TUS ENTRADAS • 2x1 GENERAL' : 'SELECT YOUR TICKETS • 2x1 GENERAL')
+          : (currentLang === 'es' ? 'SELECCIONA TUS ENTRADAS' : 'SELECT YOUR TICKETS');
+      }
+
+      if (stickyCtaText) {
+        stickyCtaText.innerText = is2x1General
+          ? (currentLang === 'es' ? 'Conseguir boletos • 2x1 General' : 'Get tickets • 2x1 General')
+          : (currentLang === 'es' ? 'Conseguir boletos' : 'Get tickets');
+      }
+
+      if (is2x1General && !pastFlag) {
+        if (couponTag && couponText) {
+          couponText.innerHTML = currentLang === 'es'
+            ? `Promo CDMX: <strong>2x1 en General</strong>`
+            : `CDMX Promo: <strong>2x1 General</strong>`;
+          couponTag.style.display = 'inline-flex';
+        }
+        if (pricesPromoBadge) {
+          pricesPromoBadge.innerHTML = `<i class="fa-solid fa-tag"></i> ${currentLang === 'es' ? 'Promo 2x1 en General activa' : '2x1 General promo active'}`;
+          pricesPromoBadge.style.display = 'inline-flex';
+        }
+        if (desktopSectionPromo) {
+          desktopSectionPromo.innerHTML = `<i class="fa-solid fa-tag"></i> ${currentLang === 'es' ? 'PROMOCIÓN: BOLETOS GENERAL AL 2x1' : 'PROMOTION: 2x1 GENERAL TICKETS'}`;
+          desktopSectionPromo.style.display = 'inline-flex';
+        }
+      } else if (isPromo && !pastFlag) {
+        if (couponTag && couponText) {
+          couponText.innerHTML = currentLang === 'es'
+            ? `Cupón CDMX: <strong>-$${CDMX_DISCOUNT_MXN} MXN</strong>`
+            : `CDMX Coupon: <strong>-$${CDMX_DISCOUNT_MXN} MXN</strong>`;
+          couponTag.style.display = 'inline-flex';
+        }
+        if (pricesPromoBadge) {
+          pricesPromoBadge.innerHTML = `<i class="fa-solid fa-tag"></i> ${currentLang === 'es' ? `Promo -$${CDMX_DISCOUNT_MXN} MXN activa` : `-$${CDMX_DISCOUNT_MXN} MXN promo active`}`;
+          pricesPromoBadge.style.display = 'inline-flex';
+        }
+        if (desktopSectionPromo) {
+          desktopSectionPromo.innerHTML = `<i class="fa-solid fa-tag"></i> ${currentLang === 'es' ? `PROMO CDMX: -$${CDMX_DISCOUNT_MXN} MXN DE DESCUENTO` : `CDMX PROMO: -$${CDMX_DISCOUNT_MXN} MXN OFF`}`;
+          desktopSectionPromo.style.display = 'inline-flex';
+        }
+      } else {
+        if (couponTag) couponTag.style.display = 'none';
+        if (pricesPromoBadge) pricesPromoBadge.style.display = 'none';
+        if (desktopSectionPromo) desktopSectionPromo.style.display = 'none';
+      }
+
+      const introInfo = programIntros[item.programKey] || programIntros.mj;
+      document.getElementById('stBadgeCity').innerText = item.cityName;
+      document.getElementById('stTitle').innerText = currentLang === 'es' ? item.titleEs : item.titleEn;
+      document.getElementById('stReview').innerText = currentLang === 'es' ? introInfo.reviewEs : introInfo.reviewEn;
+
+      const setlistButtonsContainer = document.getElementById('stSetlistButtons');
+      if (setlistButtonsContainer) {
+        const songs = setlistsByProgram[item.programKey] || [];
+        setlistButtonsContainer.innerHTML = songs.map((song, idx) => `
+          <li>
+            <button type="button" class="setlist-song-box" onclick="this.classList.toggle('is-selected')">
+              <span class="setlist-song-num">${idx + 1}</span>
+              <span class="setlist-song-title">${song}</span>
+              <i class="fa-solid fa-music setlist-song-note-icon" aria-hidden="true"></i>
+            </button>
+          </li>
+        `).join('');
+      }
+
+      document.getElementById('stDates').innerText = currentLang === 'es' ? item.datesEs : item.datesEn;
+      document.getElementById('stTime').innerText = item.time;
+      document.getElementById('stVenue').innerHTML = `<a href="${item.mapsUrl}" target="_blank" rel="noopener">${item.venue} <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:11px;"></i></a>`;
+
+      const artistDisplayName = item.artist || artistBioData.name;
+      document.getElementById('stArtist').innerText = artistDisplayName;
+      renderArtistAvatar(document.getElementById('stArtistAvatarCircle'), artistDisplayName);
+
+      const artistBioList = document.getElementById('stArtistBioList');
+      if (artistBioList) {
+        const bullets = currentLang === 'es' ? artistBioData.bulletsEs : artistBioData.bulletsEn;
+        artistBioList.innerHTML = bullets.map(b => `
+          <div class="artist-bio-item">
+            <i class="fa-solid fa-award"></i>
+            <span>${b}</span>
+          </div>
+        `).join('');
+      }
+
+      renderModalFaqs();
+
+      initInfoCardsScrollSync();
+      const infoTrack = document.getElementById('infoCardsTrack');
+      if (infoTrack) infoTrack.scrollLeft = 0;
+      updateInfoCardsIndicators(0);
+
+      const minPrice = getMinAvailablePrice(item);
+      const minOrigPrice = getMinOriginalPrice(item);
+      const stickyPriceEl = document.getElementById('stStickyPriceLabel');
+      const stickyDateTimeEl = document.getElementById('stStickyDateTime');
+
+      if (stickyPriceEl) {
+        if (isPromo) {
+          const strikeHtml = minOrigPrice > minPrice ? `<span class="eb-sticky-old-price">$${Number(minOrigPrice).toLocaleString('es-MX')}</span>` : '';
+          stickyPriceEl.innerHTML = currentLang === 'es'
+            ? `<span class="eb-sticky-price-promo-wrap">${strikeHtml}<span>${minOrigPrice === minPrice ? 'A partir de ' : ''}$${Number(minPrice).toLocaleString('es-MX')} MXN</span><span class="cdmx-promo-pill">-$${CDMX_DISCOUNT_MXN} cupón</span></span>`
+            : `<span class="eb-sticky-price-promo-wrap">${strikeHtml}<span>${minOrigPrice === minPrice ? 'From ' : ''}$${Number(minPrice).toLocaleString('es-MX')} MXN</span><span class="cdmx-promo-pill">-$${CDMX_DISCOUNT_MXN} off</span></span>`;
+        } else {
+          stickyPriceEl.innerHTML = currentLang === 'es'
+            ? `A partir de <span>$${Number(minPrice).toLocaleString('es-MX')} MXN</span>`
+            : `From <span>$${Number(minPrice).toLocaleString('es-MX')} MXN</span>`;
+        }
+      }
+
+      if (stickyDateTimeEl) {
+        const shortDate = currentLang === 'es' ? item.dateEs : item.dateEn;
+        stickyDateTimeEl.textContent = `${shortDate} • ${item.time} • ${item.cityName}`;
+      }
+
+      actualizarBotonWhatsApp(item.whatsappKey || item.slug, { mode: 'event', eventItem: item, zoneKey: null });
+
+      const venueInfo = venuesConfig[item.cityKey] || { estacionamiento: 'Estacionamiento cercano', accesibilidad: 'Sí, acceso disponible', todoPublico: 'Sí' };
+      const lblDuracion = currentLang === 'es' ? 'Duración' : 'Duration';
+      const valDuracion = currentLang === 'es' ? '1 hora (60 min)' : '1 hour (60 min)';
+      const lblEstacionamiento = currentLang === 'es' ? 'Estacionamiento' : 'Parking';
+      const lblAccesibilidad = currentLang === 'es' ? 'Accesibilidad' : 'Accessibility';
+      const lblAptoEdades = currentLang === 'es' ? 'Público' : 'Ages';
+      const valAptoEdades = currentLang === 'es' ? 'Todas las edades' : 'All ages';
+      const lblAvisoEpilepsia = currentLang === 'es'
+        ? '<strong>Aviso:</strong> Este espectáculo contiene efectos visuales y de luces que pueden afectar a personas con epilepsia fotosensible o sensibilidad a la luz.'
+        : '<strong>Notice:</strong> This show contains visual and lighting effects that may affect people with photosensitive epilepsy or light sensitivity.';
+
+      document.getElementById('stVenueExtraInfo').innerHTML = `
+        <div class="eb-highlights-grid">
+          <div class="venue-extra-row"><i class="fa-regular fa-clock"></i> ${lblDuracion}: <span>${valDuracion}</span></div>
+          <div class="venue-extra-row"><i class="fa-solid fa-users"></i> ${lblAptoEdades}: <span>${valAptoEdades}</span></div>
+          <div class="venue-extra-row"><i class="fa-solid fa-car"></i> ${lblEstacionamiento}: <span>${venueInfo.estacionamiento}</span></div>
+          <div class="venue-extra-row"><i class="fa-solid fa-wheelchair"></i> ${lblAccesibilidad}: <span>${venueInfo.accesibilidad}</span></div>
+        </div>
+        <div class="venue-epilepsy-warning"><i class="fa-solid fa-triangle-exclamation"></i> ${lblAvisoEpilepsia}</div>
+      `;
+
+      if (!pastFlag && item.zones) {
+        const zoneKeys = ['preventaGeneral', 'general', 'generalDoble', 'preferente', 'vip'].filter(k => Boolean(item.zones && item.zones[k]));
+        document.getElementById('stPricesContent').innerHTML = zoneKeys.map(zKey => {
+          const zData = getZoneDisplayData(item, zKey);
+          const soldBadge = zData.soldOut ? `<span class="soldout-tag">${zData.soldOutText}</span>` : '';
+          const priceMarkup = zData.isPromo
+            ? `<span class="cdmx-old-price-strike">$${zData.origNum.toLocaleString('es-MX')}</span> <strong>$${zData.finalNum.toLocaleString('es-MX')}</strong> <span class="cdmx-promo-pill">-$${CDMX_DISCOUNT_MXN}</span>`
+            : `<strong>$${zData.finalNum.toLocaleString('es-MX')}</strong>`;
+
+          return `
+            <span class="price-zone-pill${zData.soldOut ? ' is-soldout' : ''}" data-zone="${zKey}">
+              ${zData.label}: ${priceMarkup} ${soldBadge}
+            </span>
+          `;
+        }).join('');
+
+        renderInteractiveMapForEvent(item);
+        setupZoneDelegation();
+        updateZoneInspector(item, null);
+      }
+
+      const mapNoteEl = document.getElementById('stMapNote');
+      if (mapNoteEl) mapNoteEl.innerHTML = item.mapNoteEs ? (currentLang === 'es' ? item.mapNoteEs : item.mapNoteEn) : '';
+
+      if (pastFlag) {
+        const ebWrapper = document.getElementById('stEbWidgetWrapper');
+        if (ebWrapper) {
+          ebWrapper.style.minHeight = 'auto';
+          ebWrapper.style.height = 'auto';
+          ebWrapper.innerHTML = `
+            <div class="past-event-closed-box">
+              <i class="fa-solid fa-calendar-check"></i>
+              <h4>${currentLang === 'es' ? 'Función realizada' : 'Event completed'}</h4>
+              <p>${currentLang === 'es' ? 'Este concierto ya se llevó a cabo. Explora nuestras próximas fechas disponibles en cartelera.' : 'This concert has already taken place. Explore our upcoming scheduled dates.'}</p>
+              <button type="button" class="btn-return-home" onclick="closeStandaloneView()">
+                ${currentLang === 'es' ? 'Ver próximos eventos' : 'View upcoming events'}
+              </button>
+            </div>
+          `;
+        }
+        setStickyBarHidden(true);
+      }
+
+      if (typeof fbq === 'function' && item.ebEventId) {
+        fbq('track', 'InitiateCheckout', {
+          content_ids: [item.ebEventId],
+          content_name: currentLang === 'es' ? item.titleEs : item.titleEn,
+          content_category: item.cityName
+        });
       }
     }
 
-    function openStandaloneEvent(slug) {
-      const ev = eventosData.find(e => e.slug === slug);
-      if (!ev) return;
+    function handleStickyTicketBarClick() {
+      resetCloseBtnCycle();
+      const foundItem = eventosData.find(ev => ev.slug === currentStandaloneSlug);
+      if (foundItem && typeof fbq === 'function') {
+        fbq('track', 'Lead', {
+          content_ids: [foundItem.ebEventId],
+          content_name: currentLang === 'es' ? foundItem.titleEs : foundItem.titleEn,
+          content_category: foundItem.cityName,
+          action: 'Sticky Get Tickets Click'
+        });
+      }
 
-      resetCloseButtonArm();
-      activeStandaloneSlug = slug;
-      history.replaceState(null, '', `#${slug}`);
-      hideAllViews();
+      setStickyBarHidden(true);
 
-      document.body.classList.add('standalone-active');
-      document.body.classList.add('event-modal-open');
-      document.getElementById('standaloneEventView').style.display = 'block';
-      window.scrollTo({ top: 0, behavior: 'instant' });
+      const wrapper = document.getElementById('stEbWidgetWrapper') || document.getElementById('standaloneEbContainer');
+      if (!wrapper) return;
 
-      isMobileEmbedExpanded = false;
-      isDesktopEmbedExpanded = true;
-      isStickyBarAutoHidden = false;
-      isStickyBarManuallyClosed = false;
-      lastWindowScrollY = window.scrollY;
+      const iframe = wrapper.querySelector('iframe');
+      const targetEl = iframe || wrapper;
+      const rect = targetEl.getBoundingClientRect();
+      const viewportH = window.innerHeight || document.documentElement.clientHeight;
+      const docHeight = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
+      const maxScrollY = Math.max(0, docHeight - viewportH);
+      const bottomAlignedY = Math.ceil(rect.bottom + window.scrollY - viewportH + 16);
+      const targetY = Math.max(0, Math.min(bottomAlignedY, maxScrollY));
 
-      updateWhatsAppLinks(ev);
-      populateStandaloneView(ev);
+      programScrollCooldown = true;
+      clearTimeout(programScrollFallbackTimer);
+
+      const finishProgramScroll = () => {
+        clearTimeout(programScrollFallbackTimer);
+        lastMobileScrollY = window.scrollY || window.pageYOffset || 0;
+        programScrollCooldown = false;
+        const docHeight = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
+        const distanceToBottom = docHeight - ((window.scrollY || window.pageYOffset || 0) + window.innerHeight);
+        if (distanceToBottom <= docHeight * 0.15) {
+          setStickyBarHidden(true);
+        }
+      };
+
+      if ('onscrollend' in window) {
+        window.addEventListener('scrollend', finishProgramScroll, { once: true });
+      }
+
+      window.scrollTo({
+        top: targetY,
+        behavior: 'smooth'
+      });
+
+      programScrollFallbackTimer = setTimeout(finishProgramScroll, 1100);
     }
 
-    function openSocialModal() {
-      resetCloseButtonArm();
-      activeStandaloneSlug = null;
-      history.replaceState(null, '', '#redes');
-      hideAllViews();
-      document.body.classList.add('standalone-active');
-      document.getElementById('socialMediaView').style.display = 'block';
-      window.scrollTo({ top: 0, behavior: 'instant' });
+    function handleSelectTicketsClick() {
+      resetCloseBtnCycle();
+      const wrapper = document.getElementById('stEbWidgetWrapper') || document.getElementById('standaloneEbContainer');
+      if (wrapper) {
+        const y = wrapper.getBoundingClientRect().top + window.scrollY - 125;
+        window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+      }
     }
 
-    function openThanksModal() {
-      resetCloseButtonArm();
-      activeStandaloneSlug = null;
-      history.replaceState(null, '', '#gracias');
-      hideAllViews();
-      document.body.classList.add('standalone-active');
-      document.getElementById('thanksModalView').style.display = 'block';
-      window.scrollTo({ top: 0, behavior: 'instant' });
+    function initHeroBackgroundVideo() {
+      const heroVideo = document.getElementById('heroBgVideo');
+      if (!heroVideo) return;
+
+      heroVideo.muted = true;
+      heroVideo.defaultMuted = true;
+      heroVideo.loop = true;
+      heroVideo.controls = false;
+      heroVideo.removeAttribute('controls');
+
+      const tryPlay = () => {
+        if (heroVideo.paused) {
+          heroVideo.muted = true;
+          const p = heroVideo.play();
+          if (p && typeof p.catch === 'function') {
+            p.catch(() => {});
+          }
+        }
+      };
+
+      tryPlay();
+      heroVideo.addEventListener('loadeddata', tryPlay);
+      heroVideo.addEventListener('pause', () => {
+        if (!document.hidden && !document.body.classList.contains('standalone-active')) {
+          tryPlay();
+        }
+      });
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && !document.body.classList.contains('standalone-active')) {
+          tryPlay();
+        }
+      });
     }
+
+    const paymentRoutes = {
+      'cunpagocp': 'cancun-cpdic26',
+      'cunpagomj': 'cancun-mjdic26',
+      'cdmxpagocp': 'cdmx-cpdic26',
+      'cdmcpagomj': 'cdmx-mjdic26',
+      'mtypagocp': 'mty-cpdic26',
+      'mtypagomj': 'mty-mjdic26'
+    };
+
+    const cityAliases = {
+      'aguascalientes': 'aguascalientes',
+      'ags': 'aguascalientes',
+      'cancun': 'cancun',
+      'cdmx': 'cdmx',
+      'merida': 'merida',
+      'mid': 'merida',
+      'monterrey': 'monterrey',
+      'mty': 'monterrey',
+      'playadelcarmen': 'playadelcarmen',
+      'playa del carmen': 'playadelcarmen',
+      'pdc': 'playadelcarmen',
+      'puebla': 'puebla',
+      'pue': 'puebla',
+      'queretaro': 'queretaro',
+      'qro': 'queretaro',
+      'toluca': 'toluca',
+      'tlc': 'toluca',
+      'all': 'all'
+    };
 
     function renderLinksDirectory() {
       const container = document.getElementById('linksDirectoryContent');
       if (!container) return;
 
-      const upcomingEvents = eventosData.filter(e => !e.isPast);
+      const upcoming = eventosData.filter(e => !isPastEvent(e));
+      const past = eventosData.filter(e => isPastEvent(e));
 
-      const categories = [
-        {
-          titleEs: 'Vistas Generales y Utilidades',
-          titleEn: 'General Views & Utilities',
-          icon: 'fa-compass',
-          items: [
-            { hash: '#all', labelEs: 'Cartelera principal (Todas las ciudades)', labelEn: 'Main lineup (All cities)' },
-            { hash: '#redes', labelEs: 'Modal de Redes Sociales', labelEn: 'Social Media Modal' },
-            { hash: '#gracias', labelEs: 'Página de Confirmación / Gracias', labelEn: 'Confirmation / Thank You Page' },
-            { hash: '#links', labelEs: 'Este directorio de enlaces y hashes', labelEn: 'This links & hashes directory' }
-          ]
-        },
-        {
-          titleEs: 'Filtros por Ciudad (Cartelera)',
-          titleEn: 'City Filters (Lineup)',
-          icon: 'fa-location-dot',
-          items: cityOptionsOrdered.map(c => ({
-            hash: `#${c.key}`,
-            labelEs: `Filtrar cartelera en ${c.label}`,
-            labelEn: `Filter lineup in ${c.label}`
-          }))
-        },
-        {
-          titleEs: 'Fichas de Próximos Eventos (Slugs Completos y Cortos)',
-          titleEn: 'Upcoming Event Cards (Full & Short Slugs)',
-          icon: 'fa-calendar-star',
-          items: [
-            ...upcomingEvents.map(ev => ({
-              hash: `#${ev.slug}`,
-              labelEs: `${ev.cityName} — ${ev.titleEs} (${ev.dateEs})`,
-              labelEn: `${ev.cityName} — ${ev.titleEn} (${ev.dateEn})`
-            })),
-            { hash: '#mty-mj', labelEs: 'Alias corto: Monterrey Michael Jackson', labelEn: 'Short alias: Monterrey Michael Jackson' },
-            { hash: '#mty-cp', labelEs: 'Alias corto: Monterrey Coldplay', labelEn: 'Short alias: Monterrey Coldplay' },
-            { hash: '#cancun-mj', labelEs: 'Alias corto: Cancún Michael Jackson', labelEn: 'Short alias: Cancún Michael Jackson' },
-            { hash: '#cancun-cp', labelEs: 'Alias corto: Cancún Coldplay', labelEn: 'Short alias: Cancún Coldplay' },
-            { hash: '#pdc-mj', labelEs: 'Alias corto: Playa del Carmen Michael Jackson', labelEn: 'Short alias: Playa del Carmen Michael Jackson' },
-            { hash: '#pdc-cp', labelEs: 'Alias corto: Playa del Carmen Coldplay', labelEn: 'Short alias: Playa del Carmen Coldplay' },
-            { hash: '#cdmx-mj', labelEs: 'Alias corto: CDMX Michael Jackson', labelEn: 'Short alias: CDMX Michael Jackson' },
-            { hash: '#cdmx-cp', labelEs: 'Alias corto: CDMX Coldplay', labelEn: 'Short alias: CDMX Coldplay' }
-          ]
-        },
-        {
-          titleEs: 'Checkout Directo de Pago (#pago...)',
-          titleEn: 'Direct Payment Checkout (#pago...)',
-          icon: 'fa-credit-card',
-          items: Object.keys(paymentHashMap).map(pHash => ({
-            hash: `#${pHash}`,
-            labelEs: `Checkout directo Eventbrite (${pHash})`,
-            labelEn: `Direct Eventbrite checkout (${pHash})`
-          }))
-        }
+      const cityHashItems = [
+        { hash: '#all', label: 'Todas las ciudades' },
+        ...cityOptionsOrdered.map(c => ({ hash: `#${c.key}`, label: c.label }))
       ];
 
-      container.innerHTML = categories.map(cat => `
+      const paymentHashItems = Object.entries(paymentRoutes).map(([h, slug]) => {
+        const ev = eventosData.find(e => e.slug === slug);
+        return {
+          hash: `#${h}`,
+          label: ev ? `${ev.cityName} — ${ev.titleEs}` : slug
+        };
+      });
+
+      const specialHashItems = [
+        { hash: '#redes', label: 'Redes Sociales Oficiales' },
+        { hash: '#gracias', label: 'Página de Agradecimiento' },
+        { hash: '#links', label: 'Este directorio de hashes' }
+      ];
+
+      const renderGroup = (icon, title, items) => `
         <div class="links-category-card">
-          <h3 class="links-category-title">
-            <i class="fa-solid ${cat.icon}"></i>
-            <span>${currentLang === 'es' ? cat.titleEs : cat.titleEn}</span>
-          </h3>
+          <h3 class="links-category-title"><i class="${icon}"></i> ${title}</h3>
           <div class="links-items-grid">
-            ${cat.items.map(it => `
+            ${items.map(it => `
               <a href="${it.hash}" class="links-hash-item">
                 <span class="links-hash-code">${it.hash}</span>
-                <span class="links-hash-label">${currentLang === 'es' ? it.labelEs : it.labelEn}</span>
+                <span class="links-hash-label">${it.label}</span>
               </a>
             `).join('')}
           </div>
         </div>
-      `).join('');
-    }
-
-    function openLinksModal() {
-      resetCloseButtonArm();
-      activeStandaloneSlug = null;
-      history.replaceState(null, '', '#links');
-      hideAllViews();
-      document.body.classList.add('standalone-active');
-      renderLinksDirectory();
-      document.getElementById('linksModalView').style.display = 'block';
-      window.scrollTo({ top: 0, behavior: 'instant' });
-    }
-
-    function openPaymentModal(hashKey, ebEventId) {
-      resetCloseButtonArm();
-      activeStandaloneSlug = null;
-      history.replaceState(null, '', `#${hashKey}`);
-      hideAllViews();
-      document.body.classList.add('standalone-active');
-      document.getElementById('paymentModalView').style.display = 'block';
-      window.scrollTo({ top: 0, behavior: 'instant' });
-      updateMobileFitWidgetState();
-
-      const wrapper = document.getElementById('paymentEbWidgetWrapper');
-      ensureEbWidgetLoaded(ebEventId, wrapper, () => {
-        setTimeout(updateMobileFitWidgetState, 250);
-      });
-    }
-
-    function closeStandaloneView() {
-      resetCloseButtonArm();
-      activeStandaloneSlug = null;
-      if (modalSlideInterval) clearInterval(modalSlideInterval);
-      hideAllViews();
-
-      document.body.classList.remove('standalone-active');
-      document.querySelector('.main-home-section').style.display = 'block';
-      updateWhatsAppLinks(null);
-
-      const newHash = currentCityFilter === 'all' ? '#all' : `#${currentCityFilter}`;
-      history.replaceState(null, '', newHash);
-      window.scrollTo({ top: 0, behavior: 'instant' });
-    }
-
-    /* GESTIÓN DE LAS 4 FICHAS DESLIZABLES */
-    function updateInfoCardsActiveUI(activeIdx) {
-      currentInfoCardIndex = activeIdx;
-      document.querySelectorAll('#infoTabsBar .info-tab-pill').forEach((pill, i) => {
-        pill.classList.toggle('active', i === activeIdx);
-      });
-      document.querySelectorAll('#infoDotsRow .info-slide-dot').forEach((dot, i) => {
-        dot.classList.toggle('active', i === activeIdx);
-      });
-    }
-
-    function goToInfoCardSlide(idx) {
-      const track = document.getElementById('infoCardsTrack');
-      if (!track) return;
-      const cards = track.querySelectorAll('.info-slide-card');
-      const clamped = Math.max(0, Math.min(cards.length - 1, idx));
-      const targetCard = cards[clamped];
-      if (targetCard) {
-        track.scrollTo({
-          left: targetCard.offsetLeft - track.offsetLeft,
-          behavior: 'smooth'
-        });
-        updateInfoCardsActiveUI(clamped);
-      }
-    }
-
-    function stepInfoCardSlide(delta) {
-      goToInfoCardSlide(currentInfoCardIndex + delta);
-    }
-
-    function initInfoCardsTrackObserver() {
-      const track = document.getElementById('infoCardsTrack');
-      if (!track) return;
-      let scrollDebounce = null;
-      track.addEventListener('scroll', () => {
-        if (scrollDebounce) clearTimeout(scrollDebounce);
-        scrollDebounce = setTimeout(() => {
-          const cards = track.querySelectorAll('.info-slide-card');
-          let closestIdx = 0;
-          let minDiff = Infinity;
-          cards.forEach((card, idx) => {
-            const diff = Math.abs(card.offsetLeft - track.offsetLeft - track.scrollLeft);
-            if (diff < minDiff) {
-              minDiff = diff;
-              closestIdx = idx;
-            }
-          });
-          updateInfoCardsActiveUI(closestIdx);
-        }, 70);
-      }, { passive: true });
-    }
-
-    function updateStickyBarLabels() {
-      const ctaTextEl = document.getElementById('stStickyCtaText');
-      if (!ctaTextEl) return;
-      ctaTextEl.textContent = currentLang === 'es' ? 'Conseguir boletos' : 'Get tickets';
-      updateMobileFitWidgetState();
-    }
-
-    function updateStickyBarVisibility() {
-      const stickyBar = document.getElementById('ebStickyTicketBar');
-      if (!stickyBar) return;
-
-      if (!activeStandaloneSlug || !isMobileViewport()) {
-        stickyBar.classList.remove('bar-hidden');
-        document.body.classList.remove('sticky-bar-hidden');
-        updateMobileFitWidgetState();
-        return;
-      }
-
-      const ev = eventosData.find(e => e.slug === activeStandaloneSlug);
-      if (ev && ev.isPast) {
-        stickyBar.classList.add('bar-hidden');
-        document.body.classList.add('sticky-bar-hidden');
-        updateMobileFitWidgetState();
-        return;
-      }
-
-      const shouldHide = isStickyBarManuallyClosed || isStickyBarAutoHidden;
-      stickyBar.classList.toggle('bar-hidden', shouldHide);
-      document.body.classList.toggle('sticky-bar-hidden', shouldHide);
-      updateMobileFitWidgetState();
-    }
-
-    function handleSelectTicketsClick(event) {
-      if (event) event.stopPropagation();
-
-      if (!isMobileViewport()) {
-        const ebContainer = document.getElementById('standaloneEbContainer');
-        const chevron = document.getElementById('stEmbedChevron');
-        isDesktopEmbedExpanded = !isDesktopEmbedExpanded;
-        ebContainer.style.display = isDesktopEmbedExpanded ? 'block' : 'none';
-        if (chevron) chevron.style.transform = isDesktopEmbedExpanded ? 'rotate(180deg)' : 'rotate(0deg)';
-        return;
-      }
-
-      isMobileEmbedExpanded = !isMobileEmbedExpanded;
-      if (isMobileEmbedExpanded) {
-        isStickyBarManuallyClosed = true;
-        updateStickyBarLabels();
-        updateStickyBarVisibility();
-        startProgrammaticScroll(950);
-        setTimeout(() => {
-          const checkoutCol = document.getElementById('stCheckoutColumn');
-          if (checkoutCol) {
-            checkoutCol.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }
-        }, 70);
-      } else {
-        isStickyBarManuallyClosed = false;
-        isStickyBarAutoHidden = false;
-        updateStickyBarLabels();
-        updateStickyBarVisibility();
-      }
-    }
-
-    function handleStickyTicketBarClick() {
-      if (!isMobileViewport()) return;
-
-      isMobileEmbedExpanded = true;
-      isStickyBarManuallyClosed = true;
-      updateStickyBarLabels();
-      updateStickyBarVisibility();
-      startProgrammaticScroll(950);
-
-      setTimeout(() => {
-        const checkoutCol = document.getElementById('stCheckoutColumn');
-        if (checkoutCol) {
-          checkoutCol.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      }, 70);
-    }
-
-    function initStickyBarScrollBehavior() {
-      let ticking = false;
-      const onScroll = () => {
-        if (ticking) return;
-        ticking = true;
-        requestAnimationFrame(() => {
-          ticking = false;
-          if (!activeStandaloneSlug || !isMobileViewport()) return;
-
-          const currentY = Math.max(window.scrollY || window.pageYOffset || 0, 0);
-
-          if (isProgrammaticScrolling) {
-            lastWindowScrollY = currentY;
-            return;
-          }
-
-          const deltaY = currentY - lastWindowScrollY;
-          const docHeight = document.documentElement.scrollHeight;
-          const winHeight = window.innerHeight;
-          const distanceFromBottom = docHeight - (currentY + winHeight);
-
-          const checkoutCol = document.getElementById('stCheckoutColumn');
-          let isInWidgetZone = false;
-          if (checkoutCol) {
-            const rect = checkoutCol.getBoundingClientRect();
-            isInWidgetZone = rect.top <= winHeight * 0.65 && rect.bottom >= 90;
-          }
-
-          if (isInWidgetZone || distanceFromBottom <= 140) {
-            isStickyBarAutoHidden = true;
-            updateStickyBarVisibility();
-            lastWindowScrollY = currentY;
-            return;
-          }
-
-          if (currentY < 70) {
-            isStickyBarManuallyClosed = false;
-            isStickyBarAutoHidden = false;
-            updateStickyBarVisibility();
-            lastWindowScrollY = currentY;
-            return;
-          }
-
-          if (deltaY > 14 && currentY > 150) {
-            isStickyBarAutoHidden = true;
-            updateStickyBarVisibility();
-          } else if (deltaY < -14) {
-            isStickyBarManuallyClosed = false;
-            isStickyBarAutoHidden = false;
-            updateStickyBarVisibility();
-          }
-
-          lastWindowScrollY = currentY;
-        });
-      };
-
-      window.addEventListener('scroll', onScroll, { passive: true });
-      window.addEventListener('resize', () => {
-        updateStickyBarLabels();
-        updateStickyBarVisibility();
-        updateMobileFitWidgetState();
-      }, { passive: true });
-    }
-
-    function renderModalSlideshow(ev) {
-      const container = document.getElementById('modalSlideshowContainer');
-      const dotsContainer = document.getElementById('modalSlideDots');
-      if (!container || !dotsContainer) return;
-
-      const programVideo = !ev.isPast && ev.programKey ? videosByProgram[ev.programKey] : null;
-      const gallery = ev.isPast ? pastEventsSharedGallery : (ev.gallery || []);
-      const title = currentLang === 'es' ? ev.titleEs : ev.titleEn;
-
-      const slides = [];
-      if (programVideo) {
-        slides.push({ type: 'video', src: programVideo });
-      }
-      slides.push({ type: 'image', src: ev.image });
-      gallery.forEach(imgUrl => slides.push({ type: 'image', src: imgUrl }));
-
-      currentModalSlides = slides;
-      currentModalSlideIndex = 0;
-
-      container.innerHTML = currentModalSlides.map((slide, i) => {
-        if (slide.type === 'video') {
-          return `
-            <div class="modal-slide-item ${i === 0 ? 'active' : ''}">
-              <video
-                class="standalone-video-slide"
-                src="${slide.src}"
-                poster="${ev.image}"
-                autoplay
-                muted
-                loop
-                playsinline
-                preload="auto"
-                disablepictureinpicture
-                disableremoteplayback
-                oncontextmenu="return false;"
-              ></video>
-            </div>
-          `;
-        }
-        return `
-          <div class="modal-slide-item ${i === 0 ? 'active' : ''}">
-            <img class="standalone-flyer" src="${slide.src}" alt="${title} ${i + 1}" />
-          </div>
-        `;
-      }).join('');
-
-      dotsContainer.innerHTML = currentModalSlides.map((_, i) => `
-        <span class="modal-dot ${i === 0 ? 'active' : ''}" onclick="goToModalSlide(${i})"></span>
-      `).join('');
-
-      syncModalSlideVideoPlayback();
-      startModalSlideshowAutoplay();
-    }
-
-    function syncModalSlideVideoPlayback() {
-      const container = document.getElementById('modalSlideshowContainer');
-      if (!container) return;
-      const items = container.querySelectorAll('.modal-slide-item');
-      items.forEach((item, idx) => {
-        const video = item.querySelector('video');
-        if (!video) return;
-        if (idx === currentModalSlideIndex) {
-          video.muted = true;
-          video.defaultMuted = true;
-          video.playsInline = true;
-          const p = video.play();
-          if (p !== undefined) p.catch(() => {});
-        } else {
-          video.pause();
-        }
-      });
-    }
-
-    function updateModalSlideDOM() {
-      const container = document.getElementById('modalSlideshowContainer');
-      const dotsContainer = document.getElementById('modalSlideDots');
-      if (!container || !dotsContainer) return;
-
-      const items = container.querySelectorAll('.modal-slide-item');
-      const dots = dotsContainer.querySelectorAll('.modal-dot');
-      items.forEach((el, idx) => el.classList.toggle('active', idx === currentModalSlideIndex));
-      dots.forEach((el, idx) => el.classList.toggle('active', idx === currentModalSlideIndex));
-      syncModalSlideVideoPlayback();
-    }
-
-    function changeModalSlide(dir) {
-      if (currentModalSlides.length <= 1) return;
-      currentModalSlideIndex = (currentModalSlideIndex + dir + currentModalSlides.length) % currentModalSlides.length;
-      updateModalSlideDOM();
-      startModalSlideshowAutoplay();
-    }
-
-    function goToModalSlide(idx) {
-      if (idx < 0 || idx >= currentModalSlides.length) return;
-      currentModalSlideIndex = idx;
-      updateModalSlideDOM();
-      startModalSlideshowAutoplay();
-    }
-
-    function startModalSlideshowAutoplay() {
-      if (modalSlideInterval) clearInterval(modalSlideInterval);
-      if (currentModalSlides.length <= 1) return;
-      modalSlideInterval = setInterval(() => {
-        currentModalSlideIndex = (currentModalSlideIndex + 1) % currentModalSlides.length;
-        updateModalSlideDOM();
-      }, 6500);
-    }
-
-    function renderVenueExtraInfo(ev) {
-      const container = document.getElementById('stVenueExtraInfo');
-      if (!container) return;
-
-      const vInfo = venuesConfig[ev.cityKey] || { estacionamiento: 'Estacionamiento cercano', accesibilidad: 'Sí, acceso disponible', todoPublico: 'Sí' };
-      const labelEst = currentLang === 'es' ? 'Estacionamiento' : 'Parking';
-      const labelAcc = currentLang === 'es' ? 'Accesibilidad' : 'Accessibility';
-      const labelPub = currentLang === 'es' ? 'Evento para todo público' : 'All ages event';
-      const labelDur = currentLang === 'es' ? 'Duración' : 'Duration';
-      const valDur = currentLang === 'es' ? '60 min aprox.' : '60 min approx.';
-      const valAcc = currentLang === 'es' ? vInfo.accesibilidad : (vInfo.accesibilidad === 'Limitada' ? 'Limited' : 'Yes, accessible venue');
-      const valEst = currentLang === 'es'
-        ? vInfo.estacionamiento
-        : (vInfo.estacionamiento === 'Gratuito' ? 'Free' : (vInfo.estacionamiento === 'Gratuito, Limitado' ? 'Free, Limited' : (vInfo.estacionamiento === 'Estacionamiento cercano' ? 'Nearby parking' : 'Valet Parking (paid)')));
-      const valPub = currentLang === 'es' ? vInfo.todoPublico : 'Yes';
-      const warningText = currentLang === 'es'
-        ? 'Advertencia: El espectáculo incluye proyecciones visuales e iluminación dinámica que podrían no ser aptas para personas con epilepsia fotosensible.'
-        : 'Warning: The show includes visual projections and dynamic lighting that may not be suitable for individuals with photosensitive epilepsy.';
-
-      container.innerHTML = `
-        <div class="eb-highlights-grid">
-          <div class="venue-extra-row"><i class="fa-regular fa-clock"></i> <div>${labelDur}: <span>${valDur}</span></div></div>
-          <div class="venue-extra-row"><i class="fa-solid fa-square-parking"></i> <div>${labelEst}: <span>${valEst}</span></div></div>
-          <div class="venue-extra-row"><i class="fa-solid fa-wheelchair"></i> <div>${labelAcc}: <span>${valAcc}</span></div></div>
-          <div class="venue-extra-row"><i class="fa-solid fa-users"></i> <div>${labelPub}: <span>${valPub}</span></div></div>
-        </div>
-        <div class="venue-epilepsy-warning"><i class="fa-solid fa-triangle-exclamation"></i> ${warningText}</div>
       `;
+
+      container.innerHTML = [
+        renderGroup('fa-solid fa-location-dot', 'Ciudades (Filtros de Cartelera)', cityHashItems),
+        renderGroup('fa-solid fa-calendar-star', 'Próximos Eventos (Fichas)', upcoming.map(e => ({ hash: `#${e.slug}`, label: `${e.cityName} • ${e.titleEs} (${e.dateEs})` }))),
+        renderGroup('fa-solid fa-credit-card', 'Pago Directo (Checkout)', paymentHashItems),
+        renderGroup('fa-solid fa-clock-rotate-left', 'Eventos Pasados (Archivo)', past.map(e => ({ hash: `#${e.slug}`, label: `${e.cityName} • ${e.titleEs} (${e.dateEs})` }))),
+        renderGroup('fa-solid fa-star', 'Vistas Especiales', specialHashItems)
+      ].join('');
     }
 
-    function renderArtistBio(ev) {
-      const bioContainer = document.getElementById('stArtistBioList');
-      const avatarCircle = document.getElementById('stArtistAvatarCircle');
-      if (!bioContainer || !avatarCircle) return;
+    function checkHashRouting() {
+      const rawHash = window.location.hash.replace('#', '');
+      const cleanHash = decodeURIComponent(rawHash).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
 
-      avatarCircle.innerHTML = `<img src="${PIANIST_PHOTO_URL}" alt="Rodrigo Acevedo Traba" class="artist-avatar-img" loading="eager">`;
+      const standaloneContainer = document.getElementById('standaloneEventView');
+      const socialModalContainer = document.getElementById('socialMediaView');
+      const paymentModalContainer = document.getElementById('paymentModalView');
+      const thanksModalContainer = document.getElementById('thanksModalView');
+      const linksModalContainer = document.getElementById('linksModalView');
+      const mainHomeSections = document.querySelectorAll('.main-home-section');
 
-      const bullets = currentLang === 'es' ? artistBioData.bulletsEs : artistBioData.bulletsEn;
-      bioContainer.innerHTML = bullets.map(text => `
-        <div class="artist-bio-item">
-          <i class="fa-solid fa-award"></i>
-          <span>${text}</span>
-        </div>
-      `).join('');
-    }
+      standaloneContainer.style.display = 'none';
+      socialModalContainer.style.display = 'none';
+      paymentModalContainer.style.display = 'none';
+      thanksModalContainer.style.display = 'none';
+      linksModalContainer.style.display = 'none';
+      document.body.classList.remove('event-modal-open');
+      document.body.classList.remove('mobile-fit-widget-city');
 
-    function renderSetlistButtons(ev) {
-      const container = document.getElementById('stSetlistButtons');
-      if (!container) return;
+      if (cleanHash === 'links') {
+        mainHomeSections.forEach(sec => sec.style.display = 'none');
+        renderLinksDirectory();
+        linksModalContainer.style.display = 'block';
+        document.body.classList.add('standalone-active');
+        setStickyBarHidden(false);
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        return;
+      }
 
-      const songs = setlistsByProgram[ev.programKey] || [];
-      container.innerHTML = songs.map((song, idx) => `
-        <li>
-          <button type="button" class="setlist-song-box" onclick="this.classList.toggle('is-selected')">
-            <span class="setlist-song-num">${idx + 1}</span>
-            <span class="setlist-song-title">${song}</span>
-            <i class="fa-solid fa-music setlist-song-note-icon" aria-hidden="true"></i>
-          </button>
-        </li>
-      `).join('');
-    }
+      if (paymentRoutes[cleanHash]) {
+        const foundItem = eventosData.find(e => e.slug === paymentRoutes[cleanHash]);
+        if (foundItem) {
+          mainHomeSections.forEach(sec => sec.style.display = 'none');
+          paymentModalContainer.style.display = 'block';
+          document.body.classList.add('standalone-active');
+          setStickyBarHidden(false);
+          injectEventbriteWidget('paymentEbWidgetWrapper', foundItem.ebEventId, foundItem.ebHeight, foundItem);
+          actualizarBotonWhatsApp('Payment', { mode: 'payment', eventItem: foundItem, zoneKey: null, sectionKey: null });
+          window.scrollTo({ top: 0, behavior: 'instant' });
+          return;
+        }
+      }
 
-    function updateZoneInspector(ev, zoneKey) {
-      const nameEl = document.getElementById('stZoneInspectorName');
-      const priceEl = document.getElementById('stZoneInspectorPrice');
-      const descEl = document.getElementById('stZoneInspectorDesc');
-      if (!nameEl || !priceEl || !descEl || !ev || !ev.zones) return;
+      if (cleanHash === 'redes') {
+        mainHomeSections.forEach(sec => sec.style.display = 'none');
+        socialModalContainer.style.display = 'block';
+        document.body.classList.add('standalone-active');
+        setStickyBarHidden(false);
+        actualizarBotonWhatsApp('Redes');
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        return;
+      }
 
-      const z = ev.zones[zoneKey] || ev.zones.vip || Object.values(ev.zones)[0];
-      if (!z) return;
+      if (cleanHash === 'gracias') {
+        mainHomeSections.forEach(sec => sec.style.display = 'none');
+        thanksModalContainer.style.display = 'block';
+        document.body.classList.add('standalone-active');
+        setStickyBarHidden(false);
+        actualizarBotonWhatsApp('Gracias');
+        if (typeof fbq === 'function') {
+          fbq('track', 'Purchase', { currency: 'MXN' });
+        }
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        return;
+      }
 
-      const label = currentLang === 'es' ? z.labelEs : z.labelEn;
-      const desc = currentLang === 'es' ? z.descEs : z.descEn;
-      const soldOutText = currentLang === 'es' ? 'AGOTADO' : 'SOLD OUT';
+      const foundItem = eventosData.find(e => e.slug === cleanHash);
+      if (foundItem) {
+        mainHomeSections.forEach(sec => sec.style.display = 'none');
+        standaloneContainer.style.display = 'block';
+        updateStandaloneContent(foundItem);
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        lastMobileScrollY = 0;
+        setTimeout(syncActiveVideoPlayback, 80);
+        return;
+      }
 
-      nameEl.textContent = label;
-      if (z.soldOut) {
-        priceEl.innerHTML = `$${z.price} MXN — ${soldOutText}`;
-        priceEl.classList.add('soldout');
+      pauseInactiveModalVideos(-1);
+      currentStandaloneSlug = null;
+      document.body.classList.remove('standalone-active');
+      document.body.classList.remove('event-modal-open');
+      document.body.classList.remove('embed-expanded-mobile');
+      document.body.classList.remove('mobile-fit-widget-city');
+      setStickyBarHidden(false);
+      mainHomeSections.forEach(sec => sec.style.display = 'block');
+      initHeroBackgroundVideo();
+
+      if (cityAliases[cleanHash]) {
+        filterCity(cityAliases[cleanHash], null, false);
+        actualizarBotonWhatsApp('Home');
       } else {
-        const effPrice = getEffectiveZonePrice(ev, zoneKey, z.price);
-        if (hasCdmxDiscountOnZone(ev, zoneKey)) {
-          priceEl.innerHTML = `
-            <span class="cdmx-old-price-strike">$${z.price}</span>
-            <span>$${effPrice} MXN</span>
-            <span class="cdmx-promo-pill">${getDiscountBadgeText()}</span>
-          `;
-        } else if (ev.hasGeneral2x1 && zoneKey === 'general') {
-          priceEl.innerHTML = `
-            <span>$${effPrice} MXN</span>
-            <span class="cdmx-promo-pill">${get2x1BadgeText()}</span>
-          `;
-        } else {
-          priceEl.textContent = `$${effPrice} MXN`;
-        }
-        priceEl.classList.remove('soldout');
-      }
-      descEl.textContent = desc;
-
-      document.querySelectorAll('#stPricesContent .price-zone-pill').forEach(pill => {
-        pill.classList.toggle('active-zone', pill.getAttribute('data-zone-key') === zoneKey);
-      });
-
-      const mapBox = document.getElementById('stInteractiveMapBox');
-      if (mapBox) {
-        const zones = mapBox.querySelectorAll('.map-zone');
-        zones.forEach(el => {
-          const zKey = el.getAttribute('data-zone');
-          if (zKey === zoneKey) {
-            el.classList.add('highlighted');
-            el.classList.remove('dimmed');
-          } else {
-            el.classList.remove('highlighted');
-            el.classList.add('dimmed');
-          }
-        });
+        currentCityFilter = 'all';
+        lastNonModalCity = 'all';
+        updateCityComboboxLabel();
+        renderCityOptions('');
+        renderEvents();
+        actualizarBotonWhatsApp('Home');
       }
     }
 
-    function resetZoneHighlight(ev) {
-      const mapBox = document.getElementById('stInteractiveMapBox');
-      if (mapBox) {
-        mapBox.querySelectorAll('.map-zone').forEach(el => {
-          el.classList.remove('highlighted', 'dimmed');
-        });
-      }
-      document.querySelectorAll('#stPricesContent .price-zone-pill').forEach(pill => {
-        pill.classList.remove('active-zone');
-      });
-    }
-
-    function renderInteractiveVenueMap(ev) {
-      const container = document.getElementById('stInteractiveMapBox');
-      if (!container) return;
-
-      const stageTxt = currentLang === 'es' ? 'ESCENARIO' : 'STAGE';
-      const butacasTxt = currentLang === 'es' ? 'BUTACAS' : 'SEATS';
-      const soldOutAttr = `data-soldout-label="${currentLang === 'es' ? 'AGOTADO' : 'SOLD OUT'}"`;
-
-      const vipSoldOut = ev.zones && ev.zones.vip && ev.zones.vip.soldOut;
-      const prefSoldOut = ev.zones && ev.zones.preferente && ev.zones.preferente.soldOut;
-      const genSoldOut = ev.zones && ev.zones.general && ev.zones.general.soldOut;
-
-      const vipClass = `map-zone ${vipSoldOut ? 'sold-out' : ''}`;
-      const prefClass = `map-zone ${prefSoldOut ? 'sold-out' : ''}`;
-      const genClass = `map-zone ${genSoldOut ? 'sold-out' : ''}`;
-
-      let html = '';
-
-      if (ev.mapLayout === 'playadelcarmen' || ev.mapLayout === 'pdc') {
-        html = `
-          <div class="map-stage-bar">${stageTxt}</div>
-          <div class="pdc-body-grid">
-            <div class="pdc-side-gen ${genClass}" data-zone="general" ${soldOutAttr}>GENERAL</div>
-            <div class="pdc-center-col">
-              <div class="map-block-vip ${vipClass}" data-zone="vip" ${soldOutAttr}>VIP</div>
-              <div class="map-block-pref ${prefClass}" data-zone="preferente" ${soldOutAttr}>PREFERENTE<br><span style="font-weight:500; font-size:9.5px;">(BUTACAS)</span></div>
-              <div class="map-block-gen ${genClass}" data-zone="general" ${soldOutAttr}>GENERAL</div>
-            </div>
-            <div class="pdc-side-gen ${genClass}" data-zone="general" ${soldOutAttr}>GENERAL</div>
-          </div>
-        `;
-      } else if (ev.mapLayout === 'cdmx') {
-        const genMapLabel = ev.hasGeneral2x1 ? 'GENERAL (2x1)' : 'GENERAL';
-        html = `
-          <div class="map-stage-bar">${stageTxt}</div>
-          <div class="cdmx-body-grid">
-            <div class="cdmx-side-gen ${genClass}" data-zone="general" ${soldOutAttr}>${genMapLabel}</div>
-            <div class="cdmx-center-col">
-              <div class="cdmx-rect-vip ${vipClass}" data-zone="vip" ${soldOutAttr}>VIP</div>
-              <div class="cdmx-rect-pref ${prefClass}" data-zone="preferente" ${soldOutAttr}>PREFERENTE</div>
-              <div class="cdmx-rect-gen ${genClass}" data-zone="general" ${soldOutAttr}>${genMapLabel}</div>
-            </div>
-            <div class="cdmx-side-gen ${genClass}" data-zone="general" ${soldOutAttr}>${genMapLabel}</div>
-          </div>
-        `;
-      } else if (ev.mapLayout === 'cancun') {
-        html = `
-          <div class="map-stage-bar">${stageTxt}</div>
-          <div class="map-side-wrap">
-            <div class="map-side-butacas">${butacasTxt}</div>
-            <div class="map-center-stack">
-              <div class="map-block-vip ${vipClass}" data-zone="vip" ${soldOutAttr}>VIP</div>
-              <div class="map-block-pref ${prefClass}" data-zone="preferente" ${soldOutAttr}>PREFERENTE</div>
-              <div class="map-block-gen ${genClass}" data-zone="general" ${soldOutAttr}>GENERAL</div>
-            </div>
-            <div class="map-side-butacas">${butacasTxt}</div>
-          </div>
-        `;
-      } else {
-        html = `
-          <div class="map-stage-bar">${stageTxt}</div>
-          <div class="map-side-wrap">
-            <div class="map-side-butacas">${butacasTxt}</div>
-            <div class="map-center-stack">
-              <div class="map-block-vip ${vipClass}" data-zone="vip" ${soldOutAttr}>VIP</div>
-              <div class="map-block-pref ${prefClass}" data-zone="preferente" ${soldOutAttr}>PREFERENTE</div>
-              <div class="map-block-gen ${genClass}" data-zone="general" ${soldOutAttr}>GENERAL</div>
-            </div>
-            <div class="map-side-butacas">${butacasTxt}</div>
-          </div>
-        `;
-      }
-
-      container.innerHTML = html;
-
-      container.querySelectorAll('.map-zone').forEach(el => {
-        const zKey = el.getAttribute('data-zone');
-        el.addEventListener('pointerenter', () => updateZoneInspector(ev, zKey));
-        el.addEventListener('click', () => updateZoneInspector(ev, zKey));
-      });
-
-      container.addEventListener('pointerleave', () => {
-        resetZoneHighlight(ev);
-      });
-    }
-
-    function renderFaqAccordion(ev) {
-      const container = document.getElementById('stFaqAccordion');
-      const heading = document.getElementById('stFaqHeading');
-      if (!container) return;
-
-      const waHref = getWhatsappHrefForEvent(ev);
-      const isCdmx = isCdmxDiscountEvent(ev);
-      const has2x1 = Boolean(ev && ev.hasGeneral2x1);
-
-      if (heading) {
-        heading.textContent = currentLang === 'es'
-          ? `Preguntas frecuentes — ${ev.cityName}`
-          : `Frequently asked questions — ${ev.cityName}`;
-      }
-
-      const faqs = currentLang === 'es' ? [
-        ...(has2x1 ? [{
-          q: '¿Cómo funciona la promoción 2x1 en zona General de CDMX?',
-          a: 'Al comprar boletos en la sección General para CDMX disfrutas de nuestra promoción especial 2x1. Solo selecciona los boletos de la promoción en el panel de entradas y asegúrate de llegar con anticipación, ya que los lugares dentro de la zona se asignan por orden de llegada.'
-        }] : []),
-        ...(isCdmx ? [{
-          q: '¿Cómo se aplica el descuento de $50 MXN en CDMX?',
-          a: 'El descuento de $50 MXN en zonas VIP y Preferente ya está aplicado en el precio promocional de este evento. Al seleccionar tus boletos en Eventbrite o al reservar por WhatsApp obtendrás automáticamente la tarifa con descuento.'
-        }] : []),
-        {
-          q: '¿Hay descuentos especiales o paquetes de boletos?',
-          a: `¡Sí! Al comprar directamente por nuestro <a href="${waHref}" target="_blank" rel="noopener" class="faq-wa-inline-link">WhatsApp oficial (56 1096 9852)</a> obtienes <strong>100% de descuento en cargos por servicio</strong>, además de promociones especiales en paquetes grupales.`
-        },
-        {
-          q: '¿Cómo se asignan los asientos dentro de cada zona?',
-          a: 'La selección de asientos dentro de la zona que adquiriste (VIP, Preferente o General) se realiza por <strong>orden de llegada</strong> al recinto. Te recomendamos llegar 30 minutos antes del inicio.'
-        },
-        {
-          q: '¿Qué pasa si llego tarde al concierto?',
-          a: 'Una vez iniciado el concierto, el acceso a la sala se realizará únicamente durante las pausas entre piezas para no interrumpir la experiencia musical de los asistentes.'
-        },
-        {
-          q: '¿Cuál es la política de reembolsos o cambios?',
-          a: 'Los boletos adquiridos son válidos únicamente para la fecha y horario seleccionados. En caso de requerir apoyo con tu reservación, contáctanos directamente por WhatsApp.'
-        }
-      ] : [
-        ...(has2x1 ? [{
-          q: 'How does the 2-for-1 General zone promotion in CDMX work?',
-          a: 'When purchasing tickets in the General section for CDMX, you get our special 2-for-1 promotion. Simply select the promotional tickets in the checkout panel and arrive early, as seats within the zone are assigned on a first-come, first-served basis.'
-        }] : []),
-        ...(isCdmx ? [{
-          q: 'How is the $50 MXN discount in CDMX applied?',
-          a: 'The $50 MXN discount on VIP and Preferente zones is already reflected in this event’s promotional pricing. You will automatically receive the discounted rate when selecting your tickets on Eventbrite or booking via WhatsApp.'
-        }] : []),
-        {
-          q: 'Are there special discounts or group ticket packages?',
-          a: `Yes! When purchasing directly via our <a href="${waHref}" target="_blank" rel="noopener" class="faq-wa-inline-link">official WhatsApp (56 1096 9852)</a> you receive <strong>100% off service fees</strong>, plus special discounts on group packages.`
-        },
-        {
-          q: 'How are seats assigned within each zone?',
-          a: 'Seating within your purchased zone (VIP, Preferente, or General) is on a <strong>first-come, first-served</strong> basis. We recommend arriving 30 minutes prior to showtime.'
-        },
-        {
-          q: 'What happens if I arrive late to the concert?',
-          a: 'Once the performance begins, latecomers will only be seated during applause breaks between pieces so as not to disturb the audience.'
-        },
-        {
-          q: 'What is the refund or exchange policy?',
-          a: 'Tickets are valid exclusively for the selected date and showtime. If you need assistance with your booking, please reach out to us directly on WhatsApp.'
-        }
-      ];
-
-      container.innerHTML = faqs.map((item, idx) => `
-        <div class="faq-item ${idx === 0 ? 'open' : ''}">
-          <button type="button" class="faq-trigger" onclick="toggleFaqItem(this)">
-            <span class="faq-question-text">${item.q}</span>
-            <span class="faq-toggle-btn">+</span>
-          </button>
-          <div class="faq-answer-panel">${item.a}</div>
-        </div>
-      `).join('');
-    }
-
-    function toggleFaqItem(triggerBtn) {
-      const item = triggerBtn.closest('.faq-item');
-      if (!item) return;
-      item.classList.toggle('open');
-    }
-
-    function populateStandaloneView(ev) {
-      const title = currentLang === 'es' ? ev.titleEs : ev.titleEn;
-      const dates = currentLang === 'es' ? ev.datesEs : ev.datesEn;
-      const introObj = programIntros[ev.programKey] || programIntros.mj;
-      const review = currentLang === 'es' ? introObj.reviewEs : introObj.reviewEn;
-      const mapNote = currentLang === 'es' ? ev.mapNoteEs : ev.mapNoteEn;
-      const isCdmx = isCdmxDiscountEvent(ev);
-      const has2x1 = Boolean(ev.hasGeneral2x1);
-
-      document.getElementById('stBadgeCity').textContent = ev.cityName;
-
-      const couponTag = document.getElementById('stCouponFloatingTag');
-      const couponText = document.getElementById('stCouponFloatingText');
-      if (couponTag && couponText) {
-        if (has2x1) {
-          couponTag.style.display = 'inline-flex';
-          couponText.innerHTML = currentLang === 'es'
-            ? `Promo <strong>2x1 en General</strong>`
-            : `<strong>2-for-1 General</strong> Promo`;
-        } else if (isCdmx) {
-          couponTag.style.display = 'inline-flex';
-          couponText.innerHTML = currentLang === 'es'
-            ? `Promo CDMX: <strong>$50 MXN OFF</strong>`
-            : `CDMX Promo: <strong>$50 MXN OFF</strong>`;
-        } else {
-          couponTag.style.display = 'none';
-        }
-      }
-
-      const urgencyBadge = document.getElementById('stUrgencyBadge');
-      if (urgencyBadge) {
-        if (ev.isPast) {
-          urgencyBadge.style.display = 'inline-block';
-          urgencyBadge.style.background = 'rgba(255, 255, 255, 0.14)';
-          urgencyBadge.innerHTML = `<i class="fa-solid fa-check-circle" style="margin-right: 4px;"></i> ${currentLang === 'es' ? 'Evento finalizado' : 'Past event'}`;
-        } else {
-          urgencyBadge.style.display = 'inline-block';
-          urgencyBadge.style.background = 'rgba(230, 57, 70, 0.92)';
-          urgencyBadge.innerHTML = `<i class="fa-solid fa-fire" style="margin-right: 4px;"></i> ${currentLang === 'es' ? 'Pocos lugares' : 'Limited seats'}`;
-        }
-      }
-
-      renderModalSlideshow(ev);
-      document.getElementById('stTitle').textContent = title;
-      document.getElementById('stDates').textContent = dates;
-      document.getElementById('stTime').textContent = ev.time;
-
-      const venueDisplay = ev.addressText || ev.venue;
-      const venueEl = document.getElementById('stVenue');
-      if (ev.mapsUrl) {
-        venueEl.innerHTML = `<a href="${ev.mapsUrl}" target="_blank" rel="noopener">${venueDisplay} <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:10px; opacity:0.8;"></i></a>`;
-      } else {
-        venueEl.textContent = venueDisplay;
-      }
-
-      document.getElementById('stArtist').textContent = artistBioData.name;
-      document.getElementById('stReview').textContent = review;
-
-      renderVenueExtraInfo(ev);
-      renderSetlistButtons(ev);
-      renderArtistBio(ev);
-      renderFaqAccordion(ev);
-
-      goToInfoCardSlide(0);
-
-      const pricesSectionBox = document.getElementById('stPricesSectionBox');
-      const checkoutCol = document.getElementById('stCheckoutColumn');
-
-      if (ev.isPast) {
-        pricesSectionBox.style.display = 'none';
-        checkoutCol.style.display = 'flex';
-        const ebContainer = document.getElementById('standaloneEbContainer');
-        const ebWrapper = document.getElementById('stEbWidgetWrapper');
-        ebContainer.style.display = 'block';
-        ebWrapper.innerHTML = `
-          <div class="past-event-closed-box">
-            <i class="fa-solid fa-calendar-check"></i>
-            <h4>${currentLang === 'es' ? 'Este concierto ya se llevó a cabo' : 'This concert has already taken place'}</h4>
-            <p>${currentLang === 'es'
-              ? 'La venta de boletos para esta fecha ha finalizado. Explora nuestras próximas funciones disponibles en cartelera.'
-              : 'Ticket sales for this date have ended. Explore our upcoming concerts currently available in the lineup.'}</p>
-            <button type="button" class="btn-return-home" onclick="closeStandaloneView()">
-              <i class="fa-solid fa-ticket"></i>
-              <span>${currentLang === 'es' ? 'Ver próximos conciertos' : 'View upcoming concerts'}</span>
-            </button>
-          </div>
-        `;
-        updateStickyBarVisibility();
-        return;
-      }
-
-      pricesSectionBox.style.display = 'block';
-      checkoutCol.style.display = 'flex';
-
-      const pricesPromoBadge = document.getElementById('stPricesPromoBadge');
-      if (pricesPromoBadge) {
-        if (has2x1) {
-          pricesPromoBadge.style.display = 'inline-flex';
-          pricesPromoBadge.innerHTML = `<i class="fa-solid fa-tags"></i> ${get2x1BadgeText()}`;
-        } else if (isCdmx) {
-          pricesPromoBadge.style.display = 'inline-flex';
-          pricesPromoBadge.innerHTML = `<i class="fa-solid fa-tag"></i> ${getDiscountBadgeText()}`;
-        } else {
-          pricesPromoBadge.style.display = 'none';
-        }
-      }
-
-      const pricesContainer = document.getElementById('stPricesContent');
-      if (ev.zones) {
-        const zoneEntries = Object.entries(ev.zones);
-        pricesContainer.innerHTML = zoneEntries.map(([zKey, z]) => {
-          const zLabel = currentLang === 'es' ? z.labelEs : z.labelEn;
-          const soldOutBadge = z.soldOut ? `<span class="soldout-tag">${currentLang === 'es' ? 'Agotado' : 'Sold out'}</span>` : '';
-          const effPrice = getEffectiveZonePrice(ev, zKey, z.price);
-          const priceHtml = (!z.soldOut && hasCdmxDiscountOnZone(ev, zKey))
-            ? `<span class="cdmx-old-price-strike">$${z.price}</span> <strong>$${effPrice} MXN</strong>`
-            : `<strong>$${effPrice} MXN</strong>`;
-          return `<span class="price-zone-pill ${z.soldOut ? 'is-soldout' : ''}" data-zone-key="${zKey}">${zLabel}: ${priceHtml} ${soldOutBadge}</span>`;
-        }).join('');
-
-        pricesContainer.querySelectorAll('.price-zone-pill').forEach(pill => {
-          const zKey = pill.getAttribute('data-zone-key');
-          pill.addEventListener('pointerenter', () => updateZoneInspector(ev, zKey));
-          pill.addEventListener('click', () => updateZoneInspector(ev, zKey));
-        });
-
-        pricesContainer.addEventListener('pointerleave', () => {
-          resetZoneHighlight(ev);
-        });
-
-        renderInteractiveVenueMap(ev);
-        updateZoneInspector(ev, 'vip');
-        resetZoneHighlight(ev);
-      }
-
-      document.getElementById('stMapNote').innerHTML = mapNote;
-
-      const stickyPriceEl = document.getElementById('stStickyPriceLabel');
-      const stickyDateEl = document.getElementById('stStickyDateTime');
-      const minPriceInfo = getMinZonePriceInfo(ev);
-      const fromText = currentLang === 'es' ? 'A partir de' : 'Starting at';
-      if (stickyPriceEl && minPriceInfo.price > 0) {
-        if (minPriceInfo.hasDiscount) {
-          stickyPriceEl.innerHTML = `
-            <span class="eb-sticky-price-promo-wrap">
-              <span>${fromText}</span>
-              <span class="eb-sticky-old-price">$${minPriceInfo.originalPrice}</span>
-              <span>$${minPriceInfo.price} MXN</span>
-            </span>
-          `;
-        } else {
-          stickyPriceEl.innerHTML = `${fromText} <span>$${minPriceInfo.price} MXN</span>`;
-        }
-      }
-      if (stickyDateEl) {
-        const shortDate = currentLang === 'es' ? ev.dateEs : ev.dateEn;
-        stickyDateEl.textContent = `${shortDate} • ${ev.time}`;
-      }
-
-      const desktopSectionPromo = document.getElementById('stDesktopSectionPromo');
-      if (desktopSectionPromo) {
-        if (has2x1) {
-          desktopSectionPromo.style.display = 'inline-flex';
-          desktopSectionPromo.innerHTML = `<i class="fa-solid fa-tags"></i> ${currentLang === 'es' ? 'Promoción 2x1 disponible en zona General' : '2-for-1 promotion available in General zone'}`;
-        } else if (isCdmx) {
-          desktopSectionPromo.style.display = 'inline-flex';
-          desktopSectionPromo.innerHTML = `<i class="fa-solid fa-tag"></i> ${currentLang === 'es' ? '$50 MXN de descuento aplicado' : '$50 MXN discount applied'}`;
-        } else {
-          desktopSectionPromo.style.display = 'none';
-        }
-      }
-
-      const ebContainer = document.getElementById('standaloneEbContainer');
-      const ebWrapper = document.getElementById('stEbWidgetWrapper');
-      const chevron = document.getElementById('stEmbedChevron');
-
-      isMobileEmbedExpanded = false;
-      isDesktopEmbedExpanded = true;
-      ebContainer.style.display = 'block';
-      if (chevron) chevron.style.transform = isDesktopEmbedExpanded ? 'rotate(180deg)' : 'rotate(0deg)';
-      updateStickyBarLabels();
-      updateStickyBarVisibility();
-
-      ensureEbWidgetLoaded(ev.ebEventId, ebWrapper, () => {
-        setTimeout(updateMobileFitWidgetState, 250);
-      });
-    }
-
-    function shareGeneralPage() {
-      const shareData = { title: 'RE:SONAR LIVE', url: window.location.href };
-      if (navigator.share) navigator.share(shareData).catch(() => {});
-      else if (navigator.clipboard) navigator.clipboard.writeText(shareData.url);
-    }
-
-    function shareCurrentStandaloneEvent() {
-      const ev = eventosData.find(e => e.slug === activeStandaloneSlug);
-      if (!ev) return;
-      const shareData = { title: currentLang === 'es' ? ev.titleEs : ev.titleEn, url: window.location.href };
-      if (navigator.share) navigator.share(shareData).catch(() => {});
-      else if (navigator.clipboard) navigator.clipboard.writeText(shareData.url);
-    }
-
-    function handleHashRouting() {
-      const rawHash = window.location.hash.replace('#', '').trim().toLowerCase();
-      if (!rawHash) {
-        if (activeStandaloneSlug || document.body.classList.contains('standalone-active')) {
-          closeStandaloneView();
-        }
-        return;
-      }
-
-      if (rawHash === 'redes') {
-        openSocialModal();
-        return;
-      }
-
-      if (rawHash === 'gracias') {
-        openThanksModal();
-        return;
-      }
-
-      if (rawHash === 'links') {
-        openLinksModal();
-        return;
-      }
-
-      if (paymentHashMap[rawHash]) {
-        openPaymentModal(rawHash, paymentHashMap[rawHash]);
-        return;
-      }
-
-      const resolvedSlug = eventHashAliases[rawHash] || rawHash;
-      const foundEvent = eventosData.find(e => e.slug === resolvedSlug);
-      if (foundEvent) {
-        openStandaloneEvent(foundEvent.slug);
-        return;
-      }
-
-      if (cityFilterAliases[rawHash]) {
-        if (activeStandaloneSlug || document.body.classList.contains('standalone-active')) {
-          activeStandaloneSlug = null;
-          hideAllViews();
-          document.body.classList.remove('standalone-active');
-          document.querySelector('.main-home-section').style.display = 'block';
-        }
-        filterCity(cityFilterAliases[rawHash], false);
-      }
-    }
-
+    window.addEventListener('hashchange', checkHashRouting);
     window.addEventListener('DOMContentLoaded', () => {
-      initHeroBgVideo();
       initCityCombobox();
-      initDraggableWhatsApp();
-      initWhatsAppTooltip();
-      initScrollWhatsAppContext();
-      initStickyBarScrollBehavior();
-      initInfoCardsTrackObserver();
-      renderEvents();
-      handleHashRouting();
-      setTimeout(preloadEbEventsInBackground, 450);
+      initHeroBackgroundVideo();
+      initMobileStickyBarScrollBehavior();
+      setupDraggableFloatingButton();
+      setupWhatsAppWelcomeBubble();
+      setupSectionWhatsAppListeners();
+      checkHashRouting();
+      if (typeof fbq === 'function') {
+        fbq('track', 'ViewContent', { content_name: 'RE:SONAR LIVE Home' });
+      }
     });
 
-    window.addEventListener('hashchange', handleHashRouting);
+    window.addEventListener('load', () => {
+      if ('requestIdleCallback' in window) {
+        requestIdleCallback(() => scheduleUpcomingPrewarm(), { timeout: 1500 });
+      } else {
+        setTimeout(scheduleUpcomingPrewarm, 500);
+      }
+    });
   </script>
 </body>
 </html>
