@@ -277,6 +277,177 @@
       filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25));
     }
 
+
+    /* INSIGNIA COMPACTA DE VERIFICACIÓN EVENTBRITE (SUPERIOR EN HOME Y CADA CIUDAD) */
+    .eb-top-verify-strip {
+      max-width: var(--maxw);
+      margin: 18px auto 0 auto;
+      padding: 0 24px;
+    }
+
+    .eb-top-verify-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      width: 100%;
+      padding: 9px 15px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(240, 85, 55, 0.1) 0%, rgba(212, 175, 55, 0.08) 100%);
+      border: 1px solid var(--border-glass);
+      text-decoration: none;
+      color: var(--text-bright);
+      font-size: 11.5px;
+      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .eb-top-verify-pill:hover {
+      border-color: var(--eb-orange);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+    }
+
+    .eb-top-verify-left {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .eb-top-mini-logo {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #ffffff;
+      color: var(--eb-orange);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 11.5px;
+      letter-spacing: -0.3px;
+      line-height: 1;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+      flex-shrink: 0;
+    }
+
+    .eb-top-verify-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(240, 85, 55, 0.18);
+      border: 1px solid rgba(240, 85, 55, 0.48);
+      color: #ff866e;
+      font-size: 9.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      flex-shrink: 0;
+    }
+
+    body.light-mode .eb-top-verify-badge {
+      background: rgba(240, 85, 55, 0.12);
+      color: #c73b1f;
+    }
+
+    .eb-top-verify-text {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-bright);
+    }
+
+    .eb-top-verify-city-tag {
+      color: var(--accent-gold);
+      font-weight: 700;
+    }
+
+    .eb-top-verify-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--accent-gold);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+      margin-left: auto;
+    }
+
+    /* MENSAJE FLOTANTE DE 6 SEGUNDOS JUNTO AL BOTÓN DE WHATSAPP */
+    .wa-promo-tooltip {
+      position: fixed;
+      right: 92px;
+      bottom: 31px;
+      z-index: 9985;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 15px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #101f17 0%, #162e21 100%);
+      border: 1.5px solid var(--wa-green);
+      color: #ffffff;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.25px;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), 0 0 18px rgba(37, 211, 102, 0.35);
+      opacity: 0;
+      transform: translateX(14px) scale(0.96);
+      pointer-events: none;
+      transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body.light-mode .wa-promo-tooltip {
+      background: linear-gradient(135deg, #ffffff 0%, #eefbf3 100%);
+      color: #0b3d22;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16), 0 0 14px rgba(37, 211, 102, 0.25);
+    }
+
+    .wa-promo-tooltip.is-visible {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .wa-promo-tooltip::after {
+      content: '';
+      position: absolute;
+      right: -6px;
+      top: 50%;
+      width: 10px;
+      height: 10px;
+      background: #162e21;
+      border-top: 1.5px solid var(--wa-green);
+      border-right: 1.5px solid var(--wa-green);
+      transform: translateY(-50%) rotate(45deg);
+    }
+
+    body.light-mode .wa-promo-tooltip::after {
+      background: #eefbf3;
+    }
+
+    .wa-promo-tooltip i {
+      color: var(--wa-green);
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .wa-promo-tooltip strong {
+      color: #39f07d;
+      font-weight: 900;
+    }
+
+    body.light-mode .wa-promo-tooltip strong {
+      color: #0c8a41;
+    }
+
     /* HEADER */
     header {
       position: fixed;
@@ -3510,6 +3681,40 @@
       .whatsapp-floating-btn i {
         font-size: 23px;
       }
+
+      .eb-top-verify-strip {
+        padding-left: 16px;
+        padding-right: 16px;
+        margin-top: 14px;
+      }
+
+      .eb-top-verify-pill {
+        padding: 8px 12px;
+        gap: 6px;
+      }
+
+      .eb-top-verify-text {
+        font-size: 10.5px;
+      }
+
+      .eb-top-verify-link {
+        font-size: 9.5px;
+      }
+
+      .wa-promo-tooltip {
+        right: 48px;
+        top: 50%;
+        bottom: auto;
+        transform: translateY(-50%) translateX(12px) scale(0.96);
+        font-size: 10.8px;
+        padding: 8px 12px;
+        max-width: calc(100vw - 66px);
+      }
+
+      .wa-promo-tooltip.is-visible {
+        transform: translateY(-50%) translateX(0) scale(1);
+      }
+
       header { padding: 0 12px; }
       .logo-provisional { width: 132px; }
       .nav-actions { gap: 6px; }
@@ -3947,6 +4152,11 @@
     <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
   </a>
 
+  <a id="waPromoTooltip" href="https://wa.me/525610969852?text=Hola,%20me%20interesa%20comprar%20boletos%20para%20los%20eventos%20de%20RE:SONAR." class="wa-promo-tooltip" role="status" aria-live="polite" target="_blank" rel="noopener">
+    <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+    <span class="i18n-html" data-es="Aplica tu <strong>DESCUENTO</strong>, solo WhatsApp" data-en="Apply your <strong>DISCOUNT</strong>, WhatsApp only">Aplica tu <strong>DESCUENTO</strong>, solo WhatsApp</span>
+  </a>
+
   <header>
     <div class="header-wrapper">
       <div class="brand-container" onclick="closeStandaloneView()">
@@ -3969,6 +4179,23 @@
   </header>
 
   <div class="main-home-section">
+    <div class="eb-top-verify-strip" aria-label="Verificación oficial en Eventbrite">
+      <a href="https://www.eventbrite.com.mx/o/74000773583" target="_blank" rel="noopener" class="eb-top-verify-pill">
+        <div class="eb-top-verify-left">
+          <span class="eb-top-mini-logo">eventbrite</span>
+          <span class="eb-top-verify-badge"><i class="fa-solid fa-circle-check"></i> <span class="i18n" data-es="Verificado" data-en="Verified">Verificado</span></span>
+          <span class="eb-top-verify-text">
+            <span class="i18n" data-es="Organizador oficial RE:SONAR LIVE" data-en="Official organizer RE:SONAR LIVE">Organizador oficial RE:SONAR LIVE</span>
+            <span id="ebTopVerifyCityTag" class="eb-top-verify-city-tag"></span>
+          </span>
+        </div>
+        <span class="eb-top-verify-link">
+          <span class="i18n" data-es="Verificar perfil" data-en="Verify profile">Verificar perfil</span>
+          <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </span>
+      </a>
+    </div>
+
     <section id="heroBanner" class="hero-banner">
       <div class="hero-bg-video-wrapper" aria-hidden="true">
         <video
@@ -4429,7 +4656,7 @@
       cancun: { estacionamiento: 'Gratuito', accesibilidad: 'Si, este venue es inclusivo', todoPublico: 'Sí' },
       cdmx: { estacionamiento: 'Valet Parking con costo', accesibilidad: 'Limitada', todoPublico: 'Sí' },
       merida: { estacionamiento: 'Estacionamiento cercano', accesibilidad: 'Sí, acceso disponible', todoPublico: 'Sí' },
-      monterrey: { estacionamiento: 'Gratuito, Limitado', accesibilidad: 'Si, este venue es inclusivo', todoPublico: 'Sí' },
+      monterrey: { estacionamiento: 'Gratuito en calles aledañas', accesibilidad: 'Si, este venue es inclusivo', todoPublico: 'Sí' },
       playadelcarmen: { estacionamiento: 'Gratuito', accesibilidad: 'Si, este venue es inclusivo', todoPublico: 'Sí' },
       puebla: { estacionamiento: 'Estacionamiento cercano', accesibilidad: 'Sí, acceso disponible', todoPublico: 'Sí' },
       queretaro: { estacionamiento: 'Estacionamiento cercano', accesibilidad: 'Sí, acceso disponible', todoPublico: 'Sí' },
@@ -5267,6 +5494,18 @@
       if (searchInput) {
         searchInput.placeholder = currentLang === 'es' ? 'Buscar ciudad...' : 'Search city...';
       }
+      const ebCityTag = document.getElementById('ebTopVerifyCityTag');
+      if (ebCityTag) {
+        if (currentCityFilter && currentCityFilter !== 'all' && cityLabels[currentCityFilter]) {
+          ebCityTag.textContent = currentLang === 'es'
+            ? ` • Funciones en ${cityLabels[currentCityFilter]}`
+            : ` • Shows in ${cityLabels[currentCityFilter]}`;
+        } else {
+          ebCityTag.textContent = currentLang === 'es'
+            ? ' • Gira México 2026'
+            : ' • Mexico Tour 2026';
+        }
+      }
     }
 
     function renderCityOptions(filterQuery = '') {
@@ -5716,6 +5955,9 @@
 
       const floatingBtn = document.getElementById("whatsappFloatingBtn");
       if (floatingBtn) floatingBtn.href = waUrl;
+
+      const promoTooltip = document.getElementById("waPromoTooltip");
+      if (promoTooltip) promoTooltip.href = waUrl;
     }
 
     function setupSectionWhatsAppListeners() {
@@ -7050,10 +7292,24 @@
       setupDraggableFloatingButton();
       setupSectionWhatsAppListeners();
       checkHashRouting();
+      showWhatsAppEntryTooltip();
       if (typeof fbq === 'function') {
         fbq('track', 'ViewContent', { content_name: 'RE:SONAR LIVE Home' });
       }
     });
+
+    let waEntryTooltipTimer = null;
+    function showWhatsAppEntryTooltip() {
+      const tooltip = document.getElementById('waPromoTooltip');
+      if (!tooltip) return;
+      clearTimeout(waEntryTooltipTimer);
+      requestAnimationFrame(() => {
+        tooltip.classList.add('is-visible');
+      });
+      waEntryTooltipTimer = setTimeout(() => {
+        tooltip.classList.remove('is-visible');
+      }, 6000);
+    }
 
     window.addEventListener('load', () => {
       if ('requestIdleCallback' in window) {
@@ -7065,3 +7321,4 @@
   </script>
 </body>
 </html>
+Mostrando index.html.
