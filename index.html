@@ -380,119 +380,6 @@
       background: var(--accent-gold-soft);
     }
 
-    /* SELLO COMPACTO DE VERIFICACIÓN EVENTBRITE (PARTE SUPERIOR) */
-    .eb-verify-strip {
-      display: flex;
-      justify-content: center;
-      padding: 10px 16px;
-      background: var(--bg-main);
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .eb-verify-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      padding: 5px 12px 5px 6px;
-      border-radius: 999px;
-      background: linear-gradient(135deg, rgba(240, 85, 55, 0.10) 0%, rgba(212, 175, 55, 0.08) 100%);
-      border: 1px solid var(--border-glass);
-      text-decoration: none;
-      color: var(--text-bright);
-      font-size: 11px;
-      font-weight: 600;
-      line-height: 1.2;
-      max-width: 100%;
-      transition: border-color 0.2s ease, transform 0.2s ease;
-    }
-
-    .eb-verify-chip:hover {
-      border-color: var(--eb-orange);
-      transform: translateY(-1px);
-    }
-
-    .eb-verify-chip .eb-verify-logo {
-      background: #ffffff;
-      color: var(--eb-orange);
-      font-weight: 800;
-      font-size: 11px;
-      letter-spacing: -0.3px;
-      padding: 3px 9px;
-      border-radius: 999px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
-      flex-shrink: 0;
-    }
-
-    .eb-verify-chip .eb-verify-text {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .eb-verify-chip .eb-verify-text i {
-      color: var(--eb-orange);
-      font-size: 11px;
-    }
-
-    .eb-verify-chip .eb-verify-ext {
-      color: var(--text-muted);
-      font-size: 9.5px;
-      flex-shrink: 0;
-    }
-
-    @media (max-width: 768px) {
-      .eb-verify-strip { padding: 8px 12px; }
-      .eb-verify-chip { font-size: 10px; gap: 7px; padding: 4px 10px 4px 5px; }
-      .eb-verify-chip .eb-verify-logo { font-size: 10px; padding: 2px 7px; }
-    }
-
-    /* BURBUJA DE MENSAJE EN EL BOTÓN FLOTANTE DE WHATSAPP */
-    .wa-float-bubble {
-      position: fixed;
-      z-index: 9981;
-      max-width: 220px;
-      padding: 9px 13px;
-      border-radius: 14px;
-      background: #ffffff;
-      color: #0e4d2c;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 11.5px;
-      font-weight: 700;
-      line-height: 1.3;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4), 0 0 0 1.5px rgba(37, 211, 102, 0.7);
-      opacity: 0;
-      transform: translateY(6px) scale(0.96);
-      pointer-events: none;
-      transition: opacity 0.3s ease, transform 0.3s ease;
-    }
-
-    .wa-float-bubble.is-visible {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-      pointer-events: auto;
-      cursor: pointer;
-    }
-
-    .wa-float-bubble strong { color: #0b8a42; font-weight: 800; }
-
-    .wa-float-bubble::after {
-      content: '';
-      position: absolute;
-      width: 11px;
-      height: 11px;
-      background: #ffffff;
-      transform: rotate(45deg);
-      bottom: -5px;
-      right: var(--arrow-right, 22px);
-      box-shadow: 2px 2px 0 0 rgba(37, 211, 102, 0.55);
-    }
-
-    .wa-float-bubble.arrow-left::after { right: auto; left: 22px; }
-    .wa-float-bubble.arrow-top::after { bottom: auto; top: -5px; box-shadow: -2px -2px 0 0 rgba(37, 211, 102, 0.55); }
-
     /* HERO */
     .hero-banner {
       position: relative;
@@ -4059,7 +3946,6 @@
   <a id="whatsappFloatingBtn" href="https://wa.me/525610969852?text=Hola,%20me%20interesa%20comprar%20boletos%20para%20los%20eventos%20de%20RE:SONAR." class="whatsapp-floating-btn" aria-label="Comprar boletos por WhatsApp" target="_blank" rel="noopener">
     <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
   </a>
-  <div id="waFloatBubble" class="wa-float-bubble" role="status" aria-live="polite"><span class="i18n-html" data-es="Aplica tu <strong>DESCUENTO</strong>, solo WhatsApp" data-en="Apply your <strong>DISCOUNT</strong>, WhatsApp only">Aplica tu <strong>DESCUENTO</strong>, solo WhatsApp</span></div>
 
   <header>
     <div class="header-wrapper">
@@ -4083,13 +3969,6 @@
   </header>
 
   <div class="main-home-section">
-    <div class="eb-verify-strip">
-      <a class="eb-verify-chip" href="https://www.eventbrite.com.mx/o/74000773583" target="_blank" rel="noopener" aria-label="Organizador verificado en Eventbrite">
-        <span class="eb-verify-logo">eventbrite</span>
-        <span class="eb-verify-text"><i class="fa-solid fa-circle-check"></i> <span class="i18n" data-es="Organizador verificado • Compra protegida" data-en="Verified organizer • Protected checkout">Organizador verificado • Compra protegida</span></span>
-        <i class="fa-solid fa-arrow-up-right-from-square eb-verify-ext" aria-hidden="true"></i>
-      </a>
-    </div>
     <section id="heroBanner" class="hero-banner">
       <div class="hero-bg-video-wrapper" aria-hidden="true">
         <video
@@ -5471,7 +5350,6 @@
 
     function buildModalSlidesForEvent(item) {
       const videoUrl = (videosByProgram[item.programKey] || '').trim();
-      // ORDEN FIJO: 1) Flyer del evento, 2) Video, 3) Fotos de Momentos RE:SONAR
       const slides = [{ type: 'image', src: item.image, alt: 'Flyer del evento' }];
       if (videoUrl) {
         slides.push({ type: 'video', src: videoUrl, poster: item.image });
@@ -5851,56 +5729,6 @@
           }
         }, { passive: true });
       });
-    }
-
-    // BURBUJA DE WHATSAPP (6 SEGUNDOS AL ENTRAR)
-    function setupWhatsAppWelcomeBubble() {
-      const bubble = document.getElementById('waFloatBubble');
-      const btn = document.getElementById('whatsappFloatingBtn');
-      if (!bubble || !btn || bubble.dataset.bound) return;
-      bubble.dataset.bound = '1';
-
-      let hideTimer = null;
-
-      const positionBubble = () => {
-        const r = btn.getBoundingClientRect();
-        const bw = bubble.offsetWidth || 200;
-        const bh = bubble.offsetHeight || 40;
-        const vw = window.innerWidth;
-        let left = r.right - bw;
-        left = Math.max(8, Math.min(left, vw - bw - 8));
-        let top = r.top - bh - 12;
-        bubble.classList.remove('arrow-top', 'arrow-left');
-        if (top < 44) {
-          top = r.bottom + 12;
-          bubble.classList.add('arrow-top');
-        }
-        bubble.style.left = `${left}px`;
-        bubble.style.top = `${top}px`;
-        const arrowRight = Math.max(10, Math.min(bw - 24, (left + bw) - (r.left + r.width / 2) - 5));
-        bubble.style.setProperty('--arrow-right', `${arrowRight}px`);
-      };
-
-      const hide = () => {
-        clearTimeout(hideTimer);
-        bubble.classList.remove('is-visible');
-        window.removeEventListener('resize', positionBubble);
-      };
-
-      const show = () => {
-        positionBubble();
-        bubble.classList.add('is-visible');
-        window.addEventListener('resize', positionBubble);
-        hideTimer = setTimeout(hide, 6000);
-      };
-
-      bubble.addEventListener('click', () => {
-        hide();
-        btn.click();
-      });
-      btn.addEventListener('pointerdown', hide, { passive: true });
-
-      setTimeout(show, 700);
     }
 
     function setupDraggableFloatingButton() {
@@ -7220,7 +7048,6 @@
       initHeroBackgroundVideo();
       initMobileStickyBarScrollBehavior();
       setupDraggableFloatingButton();
-      setupWhatsAppWelcomeBubble();
       setupSectionWhatsAppListeners();
       checkHashRouting();
       if (typeof fbq === 'function') {
