@@ -2,16 +2,51 @@
 <html lang="es">
 <head>
   <meta name="facebook-domain-verification" content="o10tlbirgr0hln072rukph9qv5yfbf" />
-  <!-- Meta Pixel Code -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <meta name="description" content="Experiencias Musicales — RE:SONAR LIVE" />
+  <title>RE:SONAR LIVE — Experiencias Musicales</title>
+
+  <!-- Conexiones anticipadas críticas (Eventbrite, GitHub Raw, Google Fonts, FontAwesome) -->
+  <link rel="preconnect" href="https://www.eventbrite.com" crossorigin>
+  <link rel="preconnect" href="https://www.eventbrite.com.mx" crossorigin>
+  <link rel="preconnect" href="https://cdn.evbstatic.com" crossorigin>
+  <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="dns-prefetch" href="https://connect.facebook.net">
+  <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="https://raw.githubusercontent.com/KatzDixon/RE-SONAR-LIVE/main/images/Favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://raw.githubusercontent.com/KatzDixon/RE-SONAR-LIVE/main/images/Favicon.png">
+
+  <!-- Precarga prioritaria del SDK de Eventbrite y poster LCP -->
+  <link rel="preload" as="script" href="https://www.eventbrite.com/static/widgets/eb_widgets.js" crossorigin>
+  <link rel="preload" as="image" href="https://raw.githubusercontent.com/KatzDixon/RE-SONAR-LIVE/main/images/Gallery/G1.jpg" fetchpriority="high">
+  <script id="ebWidgetsScript" src="https://www.eventbrite.com/static/widgets/eb_widgets.js" async></script>
+
+  <!-- Fuentes y estilos externos sin bloqueo de renderizado -->
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+
+  <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"></noscript>
+
+  <!-- Meta Pixel Code (carga diferida tras primer pintado para máxima velocidad inicial) -->
   <script>
     !function(f,b,e,v,n,t,s)
     {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
     n.callMethod.apply(n,arguments):n.queue.push(arguments)};
     if(!f._f)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-    n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];
-    s.parentNode.insertBefore(t,s)}(window, document,'script',
-    'https://connect.facebook.net/en_US/fbevents.js');
+    n.queue=[];
+    var loadPixel=function(){
+      if(f.__fbPixelLoaded)return;f.__fbPixelLoaded=!0;
+      t=b.createElement(e);t.async=!0;t.src=v;
+      s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s);
+    };
+    if(b.readyState==='complete'){setTimeout(loadPixel,150);}
+    else{f.addEventListener('load',function(){setTimeout(loadPixel,150);},{once:true});}
+    }(window, document,'script','https://connect.facebook.net/en_US/fbevents.js');
     fbq('init', '1651365015353464');
     fbq('track', 'PageView');
   </script>
@@ -19,33 +54,6 @@
     src="https://www.facebook.com/tr?id=1651365015353464&ev=PageView&noscript=1"
   /></noscript>
   <!-- End Meta Pixel Code -->
-
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
-  <meta name="description" content="Experiencias Musicales — RE:SONAR LIVE" />
-  <title>RE:SONAR LIVE — Experiencias Musicales</title>
-
-  <link rel="icon" type="image/png" sizes="32x32" href="https://raw.githubusercontent.com/KatzDixon/RE-SONAR-LIVE/main/images/Favicon.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="https://raw.githubusercontent.com/KatzDixon/RE-SONAR-LIVE/main/images/Favicon.png">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://connect.facebook.net">
-  <link rel="preconnect" href="https://www.eventbrite.com" crossorigin>
-  <link rel="preconnect" href="https://www.eventbrite.com.mx" crossorigin>
-  <link rel="preconnect" href="https://cdn.evbstatic.com" crossorigin>
-  <link rel="dns-prefetch" href="https://www.eventbrite.com">
-  <link rel="dns-prefetch" href="https://www.eventbrite.com.mx">
-  <link rel="dns-prefetch" href="https://cdn.evbstatic.com">
-
-  <link rel="preload" as="image" href="https://raw.githubusercontent.com/KatzDixon/RE-SONAR-LIVE/main/images/Gallery/G1.jpg">
-  <link rel="preload" as="script" href="https://www.eventbrite.com/static/widgets/eb_widgets.js">
-
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"></noscript>
-
-  <script id="ebWidgetsScript" src="https://www.eventbrite.com/static/widgets/eb_widgets.js" async></script>
 
   <style>
     :root {
@@ -106,17 +114,18 @@
       padding-top: calc(var(--wa-bar-height) + 66px);
     }
 
-    /* CONTENEDOR OCULTO DE PRECARGA DE EVENTBRITE */
+    /* CONTENEDOR DE PRE-RENDERIZADO EN SEGUNDO PLANO DE EVENTBRITE */
     #ebPreloadPool {
       position: fixed;
-      left: -9999px;
-      top: -9999px;
-      width: 1px;
-      height: 1px;
+      left: -12000px;
+      top: 0;
+      width: 420px;
+      height: 760px;
       overflow: hidden;
-      opacity: 0;
+      opacity: 0.01;
       pointer-events: none;
-      visibility: hidden;
+      z-index: -1;
+      contain: strict;
     }
 
     /* BARRA SUPERIOR WHATSAPP CON MARQUESINA DE DERECHA A IZQUIERDA */
@@ -278,103 +287,98 @@
     }
 
 
-    /* INSIGNIA COMPACTA DE VERIFICACIÓN EVENTBRITE (SUPERIOR EN HOME Y CADA CIUDAD) */
+    /* SELLO SUTIL Y DISCRETO DE VERIFICACIÓN EVENTBRITE (SUPERIOR) */
     .eb-top-verify-strip {
       max-width: var(--maxw);
-      margin: 18px auto 0 auto;
+      margin: 8px auto 6px auto;
       padding: 0 24px;
+      display: flex;
+      justify-content: flex-end;
     }
 
     .eb-top-verify-pill {
       display: inline-flex;
       align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      width: 100%;
-      padding: 9px 15px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, rgba(240, 85, 55, 0.1) 0%, rgba(212, 175, 55, 0.08) 100%);
-      border: 1px solid var(--border-glass);
+      gap: 7px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border-subtle);
       text-decoration: none;
-      color: var(--text-bright);
-      font-size: 11.5px;
-      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+      color: var(--text-muted);
+      font-size: 10.5px;
+      opacity: 0.78;
+      transition: opacity 0.2s ease, border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+    }
+
+    body.light-mode .eb-top-verify-pill {
+      background: rgba(15, 15, 20, 0.03);
     }
 
     .eb-top-verify-pill:hover {
-      border-color: var(--eb-orange);
-      transform: translateY(-1px);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+      opacity: 1;
+      border-color: rgba(240, 85, 55, 0.45);
+      color: var(--text-bright);
+      background: rgba(240, 85, 55, 0.06);
     }
 
     .eb-top-verify-left {
       display: inline-flex;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 9px;
+      gap: 6px;
       min-width: 0;
     }
 
     .eb-top-mini-logo {
-      display: inline-flex;
-      align-items: center;
-      padding: 3px 8px;
-      border-radius: 6px;
-      background: #ffffff;
-      color: var(--eb-orange);
       font-family: 'Montserrat', sans-serif;
       font-weight: 800;
-      font-size: 11.5px;
+      font-size: 10.5px;
       letter-spacing: -0.3px;
-      line-height: 1;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+      color: var(--eb-orange);
+      opacity: 0.9;
       flex-shrink: 0;
     }
 
     .eb-top-verify-badge {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: rgba(240, 85, 55, 0.18);
-      border: 1px solid rgba(240, 85, 55, 0.48);
-      color: #ff866e;
+      gap: 3px;
+      color: var(--accent-gold);
       font-size: 9.5px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
       flex-shrink: 0;
     }
 
-    body.light-mode .eb-top-verify-badge {
-      background: rgba(240, 85, 55, 0.12);
-      color: #c73b1f;
-    }
-
     .eb-top-verify-text {
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--text-bright);
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .eb-top-verify-city-tag {
-      color: var(--accent-gold);
-      font-weight: 700;
+      color: var(--text-muted);
+      font-weight: 500;
     }
 
     .eb-top-verify-link {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      font-size: 10.5px;
-      font-weight: 700;
-      color: var(--accent-gold);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
+      gap: 4px;
+      font-size: 9.5px;
+      font-weight: 600;
+      color: var(--text-muted);
       white-space: nowrap;
-      margin-left: auto;
+      padding-left: 6px;
+      border-left: 1px solid var(--border-subtle);
+      transition: color 0.2s ease;
+    }
+
+    .eb-top-verify-pill:hover .eb-top-verify-link {
+      color: var(--eb-orange);
     }
 
     /* MENSAJE FLOTANTE DE 6 SEGUNDOS JUNTO AL BOTÓN DE WHATSAPP */
@@ -1742,7 +1746,15 @@
       color: var(--eb-orange);
     }
 
-    /* SECCIONES DE GALERÍA Y RESEÑAS */
+    /* SECCIONES DE GALERÍA Y RESEÑAS (RENDERIZADO DIFERIDO FUERA DE PANTALLA) */
+    .past-events-section,
+    .eb-trust-banner-section,
+    .past-gallery-section,
+    .social-proof-section {
+      content-visibility: auto;
+      contain-intrinsic-size: 1px 320px;
+    }
+
     .past-gallery-section, .social-proof-section {
       max-width: var(--maxw);
       margin: 44px auto;
@@ -3685,20 +3697,28 @@
       .eb-top-verify-strip {
         padding-left: 16px;
         padding-right: 16px;
-        margin-top: 14px;
+        margin-top: 6px;
+        margin-bottom: 4px;
+        justify-content: center;
       }
 
       .eb-top-verify-pill {
-        padding: 8px 12px;
-        gap: 6px;
+        padding: 3px 9px;
+        gap: 5px;
+        max-width: 100%;
       }
 
       .eb-top-verify-text {
-        font-size: 10.5px;
+        font-size: 9.5px;
+      }
+
+      .eb-top-verify-city-tag {
+        display: none;
       }
 
       .eb-top-verify-link {
-        font-size: 9.5px;
+        font-size: 9px;
+        padding-left: 5px;
       }
 
       .wa-promo-tooltip {
@@ -4201,18 +4221,17 @@
         <video
           id="heroBgVideo"
           class="hero-bg-video"
-          autoplay
           muted
           loop
           playsinline
-          preload="auto"
+          preload="none"
           disablepictureinpicture
           disableremoteplayback
           poster="https://raw.githubusercontent.com/KatzDixon/RE-SONAR-LIVE/main/images/Gallery/G1.jpg"
           oncontextmenu="return false;"
         >
-          <source src="https://raw.githubusercontent.com/KatzDixon/RE-SONAR-LIVE/main/videos/headvideo.mov" type="video/quicktime">
-          <source src="https://raw.githubusercontent.com/KatzDixon/RE-SONAR-LIVE/main/videos/headvideo.mp4" type="video/mp4">
+          <source data-src="https://raw.githubusercontent.com/KatzDixon/RE-SONAR-LIVE/main/videos/headvideo.mp4" type="video/mp4">
+          <source data-src="https://raw.githubusercontent.com/KatzDixon/RE-SONAR-LIVE/main/videos/headvideo.mov" type="video/quicktime">
         </video>
       </div>
 
@@ -4290,12 +4309,12 @@
         <h3 class="gallery-section-title i18n" data-es="Momentos RE:SONAR" data-en="RE:SONAR Moments">Momentos RE:SONAR</h3>
       </div>
       <div class="past-gallery-carousel">
-        <div class="past-photo-card"><div class="past-photo-img-wrapper"><span class="past-photo-badge">Galería</span><img class="past-photo-img" src="https://raw.githubusercontent.com/KatzDixon/RE-SONAR-LIVE/main/images/Gallery/G1.jpg" alt="Momento RE:SONAR 1" loading="lazy"></div></div>
-        <div class="past-photo-card"><div class="past-photo-img-wrapper"><span class="past-photo-badge">Galería</span><img class="past-photo-img" src="https://raw.githubusercontent.com/KatzDixon/RE-SONAR-LIVE/main/images/Gallery/G2.jpg" alt="Momento RE:SONAR 2" loading="lazy"></div></div>
-        <div class="past-photo-card"><div class="past-photo-img-wrapper"><span class="past-photo-badge">Galería</span><img class="past-photo-img" src="https://raw.githubusercontent.com/KatzDixon/RE-SONAR-LIVE/main/images/Gallery/G3.jpg" alt="Momento RE:SONAR 3" loading="lazy"></div></div>
-        <div class="past-photo-card"><div class="past-photo-img-wrapper"><span class="past-photo-badge">Galería</span><img class="past-photo-img" src="https://raw.githubusercontent.com/KatzDixon/RE-SONAR-LIVE/main/images/Gallery/G4.jpg" alt="Momento RE:SONAR 4" loading="lazy"></div></div>
-        <div class="past-photo-card"><div class="past-photo-img-wrapper"><span class="past-photo-badge">Galería</span><img class="past-photo-img" src="https://raw.githubusercontent.com/KatzDixon/RE-SONAR-LIVE/main/images/Gallery/G5.jpg" alt="Momento RE:SONAR 5" loading="lazy"></div></div>
-        <div class="past-photo-card"><div class="past-photo-img-wrapper"><span class="past-photo-badge">Galería</span><img class="past-photo-img" src="https://raw.githubusercontent.com/KatzDixon/RE-SONAR-LIVE/main/images/Gallery/G6.jpg" alt="Momento RE:SONAR 6" loading="lazy"></div></div>
+        <div class="past-photo-card"><div class="past-photo-img-wrapper"><span class="past-photo-badge">Galería</span><img class="past-photo-img" src="https://raw.githubusercontent.com/KatzDixon/RE-SONAR-LIVE/main/images/Gallery/G1.jpg" alt="Momento RE:SONAR 1" loading="lazy" decoding="async"></div></div>
+        <div class="past-photo-card"><div class="past-photo-img-wrapper"><span class="past-photo-badge">Galería</span><img class="past-photo-img" src="https://raw.githubusercontent.com/KatzDixon/RE-SONAR-LIVE/main/images/Gallery/G2.jpg" alt="Momento RE:SONAR 2" loading="lazy" decoding="async"></div></div>
+        <div class="past-photo-card"><div class="past-photo-img-wrapper"><span class="past-photo-badge">Galería</span><img class="past-photo-img" src="https://raw.githubusercontent.com/KatzDixon/RE-SONAR-LIVE/main/images/Gallery/G3.jpg" alt="Momento RE:SONAR 3" loading="lazy" decoding="async"></div></div>
+        <div class="past-photo-card"><div class="past-photo-img-wrapper"><span class="past-photo-badge">Galería</span><img class="past-photo-img" src="https://raw.githubusercontent.com/KatzDixon/RE-SONAR-LIVE/main/images/Gallery/G4.jpg" alt="Momento RE:SONAR 4" loading="lazy" decoding="async"></div></div>
+        <div class="past-photo-card"><div class="past-photo-img-wrapper"><span class="past-photo-badge">Galería</span><img class="past-photo-img" src="https://raw.githubusercontent.com/KatzDixon/RE-SONAR-LIVE/main/images/Gallery/G5.jpg" alt="Momento RE:SONAR 5" loading="lazy" decoding="async"></div></div>
+        <div class="past-photo-card"><div class="past-photo-img-wrapper"><span class="past-photo-badge">Galería</span><img class="past-photo-img" src="https://raw.githubusercontent.com/KatzDixon/RE-SONAR-LIVE/main/images/Gallery/G6.jpg" alt="Momento RE:SONAR 6" loading="lazy" decoding="async"></div></div>
       </div>
     </section>
 
@@ -5402,8 +5421,8 @@
     let programScrollFallbackTimer = null;
     let closeBtnReadyToExit = false;
 
-    // PRECALENTAMIENTO DE WIDGETS DE EVENTBRITE (CACHÉ DE ACTIVOS + INSTANCIA LISTA)
-    const ebPrewarmedIds = new Set();
+    // PRE-RENDERIZADO INSTANTÁNEO DE WIDGETS DE EVENTBRITE (INSTANCIAS VIVAS LISTAS PARA ADOPTAR)
+    const ebPrewarmedWidgets = new Map(); // eventId -> { nodeEl, ready }
     let ebWidgetsReadyPromise = null;
 
     function waitForEBWidgets() {
@@ -5421,7 +5440,7 @@
           if (window.EBWidgets) {
             resolve(window.EBWidgets);
           } else {
-            setTimeout(check, 40);
+            setTimeout(check, 25);
           }
         };
         check();
@@ -5430,20 +5449,42 @@
     }
 
     function prewarmEventbriteEvent(eventId) {
-      if (!eventId || ebPrewarmedIds.has(eventId)) return;
-      ebPrewarmedIds.add(eventId);
+      if (!eventId || ebPrewarmedWidgets.has(eventId)) return;
 
       const pool = document.getElementById('ebPreloadPool');
       if (!pool) return;
 
-      const iframe = document.createElement('iframe');
-      iframe.tabIndex = -1;
-      iframe.setAttribute('aria-hidden', 'true');
-      iframe.loading = 'eager';
-      iframe.width = '1';
-      iframe.height = '1';
-      iframe.src = `https://www.eventbrite.com/checkout-external?eid=${encodeURIComponent(eventId)}`;
-      pool.appendChild(iframe);
+      const nodeId = `eb-prewarm-${eventId}`;
+      const nodeEl = document.createElement('div');
+      nodeEl.id = nodeId;
+      nodeEl.style.width = '100%';
+      nodeEl.style.height = '760px';
+      pool.appendChild(nodeEl);
+
+      const entry = { nodeEl, ready: false };
+      ebPrewarmedWidgets.set(eventId, entry);
+
+      waitForEBWidgets().then((EBWidgets) => {
+        if (!document.getElementById(nodeId)) return;
+        const obs = new MutationObserver(() => {
+          const ifr = nodeEl.querySelector('iframe');
+          if (ifr) {
+            ifr.addEventListener('load', () => { entry.ready = true; }, { once: true });
+            obs.disconnect();
+          }
+        });
+        obs.observe(nodeEl, { childList: true, subtree: true });
+
+        EBWidgets.createWidget({
+          widgetType: 'checkout',
+          eventId: eventId,
+          iframeContainerId: nodeId,
+          iframeContainerHeight: 760,
+          onOrderComplete: function() {
+            window.location.hash = '#gracias';
+          }
+        });
+      });
     }
 
     function scheduleUpcomingPrewarm() {
@@ -5452,13 +5493,11 @@
         ? upcoming
         : [...upcoming.filter(e => e.cityKey === currentCityFilter), ...upcoming.filter(e => e.cityKey !== currentCityFilter)];
 
-      const toWarm = prioritized.slice(0, 4);
-      toWarm.forEach((ev, idx) => {
+      // Pre-renderizamos todos los próximos eventos activos en segundo plano de forma escalonada
+      prioritized.forEach((ev, idx) => {
         setTimeout(() => {
-          if (!document.body.classList.contains('standalone-active')) {
-            prewarmEventbriteEvent(ev.ebEventId);
-          }
-        }, 500 + idx * 450);
+          prewarmEventbriteEvent(ev.ebEventId);
+        }, 120 + idx * 280);
       });
     }
 
@@ -6589,9 +6628,24 @@
       window.location.hash = '#' + slug;
     }
 
+    function returnAdoptedWidgetToPool(container) {
+      if (!container) return;
+      const pool = document.getElementById('ebPreloadPool');
+      if (!pool) return;
+      const prewarmNode = container.querySelector('div[id^="eb-prewarm-"]');
+      if (prewarmNode) {
+        prewarmNode.style.width = '100%';
+        prewarmNode.style.height = '760px';
+        pool.appendChild(prewarmNode);
+      }
+    }
+
     function injectEventbriteWidget(targetContainerId, eventId, height, ev = null) {
       const container = document.getElementById(targetContainerId);
       if (!container || !eventId) return;
+
+      // Devolver cualquier widget pre-renderizado anterior al pool para conservarlo caliente
+      returnAdoptedWidgetToPool(container);
 
       const isMobileView = window.innerWidth <= 768;
       const fitToScreen = isMobileView && isFitWidgetCity(ev);
@@ -6614,17 +6668,15 @@
         container.style.height = '';
       }
 
-      const nodeId = `eb-node-${eventId}-${Date.now()}`;
-      container.innerHTML = `
-        <div class="eb-loader"><i class="fa-solid fa-spinner fa-spin"></i> ${currentLang === 'es' ? 'Cargando módulo de compra...' : 'Loading checkout module...'}</div>
-        <div id="${nodeId}" style="width:100%;max-width:${(fitToScreen || !isMobileView) ? '100%' : 'none'};overflow:visible;min-height:${finalHeight}px;${(fitToScreen || !isMobileView) ? `height:${finalHeight}px;` : ''}"></div>
-      `;
-
-      const applyIframeDimensions = () => {
+      const applyIframeDimensions = (nodeEl) => {
         const iframe = container.querySelector('iframe');
         if (!iframe) return;
         if (isMobileView) {
           const currentTargetH = fitToScreen ? getMobileFitWidgetHeight() : finalHeight;
+          if (nodeEl) {
+            nodeEl.style.minHeight = `${currentTargetH}px`;
+            nodeEl.style.height = fitToScreen ? `${currentTargetH}px` : '';
+          }
           iframe.style.setProperty('width', '100%', 'important');
           iframe.style.setProperty('max-width', fitToScreen ? '100%' : 'none', 'important');
           iframe.style.setProperty('height', `${currentTargetH}px`, 'important');
@@ -6633,7 +6685,6 @@
           const desktopH = getDesktopFitWidgetHeight(targetContainerId);
           container.style.minHeight = `${desktopH}px`;
           container.style.height = `${desktopH}px`;
-          const nodeEl = document.getElementById(nodeId);
           if (nodeEl) {
             nodeEl.style.minHeight = `${desktopH}px`;
             nodeEl.style.height = `${desktopH}px`;
@@ -6650,17 +6701,66 @@
         if (loader) loader.style.display = 'none';
       };
 
+      // Si el widget ya fue pre-renderizado en segundo plano, adoptarlo al instante (0ms de espera)
+      const prewarmed = ebPrewarmedWidgets.get(eventId);
+      if (prewarmed && prewarmed.nodeEl) {
+        container.innerHTML = '';
+        if (!prewarmed.ready) {
+          const loader = document.createElement('div');
+          loader.className = 'eb-loader';
+          loader.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> ${currentLang === 'es' ? 'Cargando módulo de compra...' : 'Loading checkout module...'}`;
+          container.appendChild(loader);
+        }
+        const adoptedNode = prewarmed.nodeEl;
+        adoptedNode.style.width = '100%';
+        adoptedNode.style.maxWidth = (fitToScreen || !isMobileView) ? '100%' : 'none';
+        adoptedNode.style.overflow = 'visible';
+        adoptedNode.style.minHeight = `${finalHeight}px`;
+        adoptedNode.style.height = (fitToScreen || !isMobileView) ? `${finalHeight}px` : '';
+        container.appendChild(adoptedNode);
+
+        applyIframeDimensions(adoptedNode);
+        const existingIframe = adoptedNode.querySelector('iframe');
+        if (existingIframe) {
+          if (prewarmed.ready) {
+            hideLoader();
+          } else {
+            existingIframe.addEventListener('load', () => {
+              prewarmed.ready = true;
+              hideLoader();
+              applyIframeDimensions(adoptedNode);
+            }, { once: true });
+          }
+        }
+        setTimeout(() => {
+          hideLoader();
+          applyIframeDimensions(adoptedNode);
+        }, 250);
+        return;
+      }
+
+      // Fallback si se abrió antes de pre-renderizar (ej. enlace directo con #hash)
+      const nodeId = `eb-prewarm-${eventId}`;
+      container.innerHTML = `
+        <div class="eb-loader"><i class="fa-solid fa-spinner fa-spin"></i> ${currentLang === 'es' ? 'Cargando módulo de compra...' : 'Loading checkout module...'}</div>
+        <div id="${nodeId}" style="width:100%;max-width:${(fitToScreen || !isMobileView) ? '100%' : 'none'};overflow:visible;min-height:${finalHeight}px;${(fitToScreen || !isMobileView) ? `height:${finalHeight}px;` : ''}"></div>
+      `;
+
+      const targetNode = document.getElementById(nodeId);
+      const entry = { nodeEl: targetNode, ready: false };
+      ebPrewarmedWidgets.set(eventId, entry);
+
       waitForEBWidgets().then((EBWidgets) => {
-        const targetNode = document.getElementById(nodeId);
         if (!targetNode) return;
 
         const observer = new MutationObserver(() => {
           const iframe = targetNode.querySelector('iframe');
           if (iframe) {
-            applyIframeDimensions();
+            applyIframeDimensions(targetNode);
             iframe.addEventListener('load', () => {
+              entry.ready = true;
               hideLoader();
-              applyIframeDimensions();
+              applyIframeDimensions(targetNode);
             }, { once: true });
             observer.disconnect();
           }
@@ -6679,13 +6779,15 @@
 
         setTimeout(() => {
           hideLoader();
-          applyIframeDimensions();
-        }, 450);
-        setTimeout(applyIframeDimensions, 1100);
+          applyIframeDimensions(targetNode);
+        }, 350);
+        setTimeout(() => applyIframeDimensions(targetNode), 900);
       });
     }
 
     function closeStandaloneView() {
+      returnAdoptedWidgetToPool(document.getElementById('stEbWidgetWrapper'));
+      returnAdoptedWidgetToPool(document.getElementById('paymentEbWidgetWrapper'));
       pauseInactiveModalVideos(-1);
       clearTimeout(programScrollFallbackTimer);
       programScrollCooldown = false;
@@ -7081,7 +7183,15 @@
       heroVideo.controls = false;
       heroVideo.removeAttribute('controls');
 
-      const tryPlay = () => {
+      const hydrateAndPlay = () => {
+        if (!heroVideo.dataset.hydrated) {
+          heroVideo.dataset.hydrated = '1';
+          heroVideo.querySelectorAll('source[data-src]').forEach(srcEl => {
+            srcEl.src = srcEl.getAttribute('data-src');
+            srcEl.removeAttribute('data-src');
+          });
+          heroVideo.load();
+        }
         if (heroVideo.paused) {
           heroVideo.muted = true;
           const p = heroVideo.play();
@@ -7091,7 +7201,8 @@
         }
       };
 
-      tryPlay();
+      const tryPlay = hydrateAndPlay;
+      setTimeout(hydrateAndPlay, 180);
       heroVideo.addEventListener('loadeddata', tryPlay);
       heroVideo.addEventListener('pause', () => {
         if (!document.hidden && !document.body.classList.contains('standalone-active')) {
@@ -7311,14 +7422,11 @@
       }, 6000);
     }
 
-    window.addEventListener('load', () => {
-      if ('requestIdleCallback' in window) {
-        requestIdleCallback(() => scheduleUpcomingPrewarm(), { timeout: 1500 });
-      } else {
-        setTimeout(scheduleUpcomingPrewarm, 500);
-      }
-    });
+    if ('requestIdleCallback' in window) {
+      requestIdleCallback(() => scheduleUpcomingPrewarm(), { timeout: 400 });
+    } else {
+      setTimeout(scheduleUpcomingPrewarm, 150);
+    }
   </script>
 </body>
 </html>
-Mostrando index.html.
