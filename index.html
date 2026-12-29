@@ -51,7 +51,6 @@
   <!-- End Meta Pixel Code -->
 
   <style>
-    /* Estilo editorial glassmorphism de index 1 */
     :root {
       --bg-main: #06070c;
       --bg-surface: rgba(13, 15, 24, 0.72);
@@ -401,7 +400,7 @@
     .events-wrapper.mode-slideshow .cl-meta-pills { display: none; }
     .events-wrapper.mode-slideshow .cl-price-cta-col { flex-direction: row; align-items: center; width: 100%; padding-top: 12px; border-top: 1px solid var(--border-subtle); }
 
-    /* Eventos pasados con ilustración SVG por tipo de programa */
+    /* Eventos pasados con arte SVG temático por tributo */
     .past-events-section { margin-top: 40px; padding-top: 26px; border-top: 1px solid var(--border-subtle); }
     .past-events-header { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
     .past-events-title { font-family: 'Cinzel', serif; font-size: 20px; font-weight: 600; margin: 2px 0 0 0; }
@@ -411,12 +410,13 @@
     .events-wrapper.mode-list .event-card.is-past-event:hover { transform: none; border-color: var(--border-glass-soft); background: var(--bg-card); }
     .events-wrapper.mode-list .event-card.is-past-event .cl-date-col { min-width: 74px; padding: 10px; }
     .events-wrapper.mode-list .event-card.is-past-event .cl-day-num { font-size: 21px; }
-    .events-wrapper.mode-list .event-card.is-past-event .card-banner { width: 136px; min-width: 124px; background-size: cover; background-position: center; }
-    .events-wrapper.mode-list .event-card.is-past-event .card-city-badge { display: none; }
+    .events-wrapper.mode-list .event-card.is-past-event .card-banner { width: 148px; min-width: 132px; overflow: hidden; }
     .events-wrapper.mode-list .event-card.is-past-event .card-body { padding: 12px 18px; }
     .events-wrapper.mode-list .event-card.is-past-event .card-title { font-size: 15.5px; margin-bottom: 3px; }
     .events-wrapper.mode-slideshow.past-events-grid { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
-    .events-wrapper.mode-slideshow .event-card.is-past-event .card-banner { background-size: cover; background-position: center; }
+    .past-flyer-art { position: relative; width: 100%; height: 100%; display: block; overflow: hidden; }
+    .past-flyer-art svg { width: 100%; height: 100%; display: block; object-fit: cover; }
+    .past-flyer-tag { position: absolute; bottom: 8px; left: 8px; z-index: 3; background: rgba(6, 7, 12, 0.84); border: 1px solid rgba(255, 255, 255, 0.22); color: #f7f6f2; font-size: 8.5px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; padding: 3px 7px; border-radius: 5px; }
     .past-toggle-wrap { display: flex; justify-content: center; margin-top: 18px; }
     .btn-past-toggle { display: inline-flex; align-items: center; gap: 8px; background: var(--bg-surface); border: 1px solid var(--border-glass); color: var(--accent-gold); padding: 9px 22px; border-radius: 999px; font-family: inherit; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; cursor: pointer; transition: all 0.2s var(--ease-out); }
     .btn-past-toggle:hover { background: var(--accent-gold-gradient); color: #090806; }
@@ -440,7 +440,6 @@
     .eb-trust-card { background: linear-gradient(135deg, var(--bg-elevated) 0%, var(--bg-surface) 100%); backdrop-filter: blur(22px); border: 1px solid var(--border-glass); border-radius: var(--radius-lg); padding: 34px 30px; display: flex; align-items: center; justify-content: space-between; gap: 28px; flex-wrap: wrap; box-shadow: var(--shadow-card); }
     .eb-trust-btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 13px 24px; border-radius: 9px; background: var(--eb-orange); color: #fff; text-decoration: none; font-size: 12px; font-weight: 700; }
 
-    /* Modales / vistas copiadas de Index 2 con estética glassmorphism de index 1 */
     .modal-view { max-width: 1040px; margin: 98px auto 76px; padding: 0 20px; position: relative; z-index: 2; }
     .modal-card { background: var(--bg-surface); backdrop-filter: blur(22px); border: 1px solid var(--border-glass); border-radius: var(--radius-lg); padding: 30px 26px; position: relative; box-shadow: var(--shadow-card); }
     .modal-close { position: absolute; top: 18px; right: 18px; background: var(--bg-elevated); border: 1px solid var(--border-glass); color: var(--text-bright); width: 36px; height: 36px; border-radius: 9px; font-size: 19px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
@@ -500,7 +499,7 @@
       .controls-wrapper { flex-wrap: wrap; padding: 0 16px; }
       .events-wrapper.mode-list .event-card { flex-direction: column; }
       .events-wrapper.mode-list .card-banner { width: 100%; height: 170px; }
-      .events-wrapper.mode-list .event-card.is-past-event .card-banner { width: 100%; height: 120px; }
+      .events-wrapper.mode-list .event-card.is-past-event .card-banner { width: 100%; height: 124px; }
       .events-wrapper.mode-slideshow { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
       .btn-header-wa span { display: none; }
     }
@@ -560,14 +559,13 @@
 
     <section id="statsRibbon" class="stats-ribbon reveal-on-scroll">
       <div class="stats-grid">
-        <div class="stat-item"><div class="stat-value">+25</div><div class="stat-label i18n" data-es="Funciones Realizadas" data-en="Live Shows">Funciones Realizadas</div></div>
+        <div class="stat-item"><div class="stat-value">+40</div><div class="stat-label i18n" data-es="Funciones Realizadas" data-en="Live Shows">Funciones Realizadas</div></div>
         <a href="https://www.eventbrite.com.mx/o/resonar-74000773583" target="_blank" rel="noopener" class="stat-item"><div class="stat-value"><i class="fa-solid fa-circle-check" style="color: var(--verified-blue); font-size: 17px; margin-right: 4px;"></i> Eventbrite</div><div class="stat-label i18n" data-es="Organizador Verificado" data-en="Verified Organizer">Organizador Verificado</div></a>
         <div class="stat-item"><div class="stat-value">5.0 ★</div><div class="stat-label i18n" data-es="Calificación del Público" data-en="Audience Rating">Calificación del Público</div></div>
         <div class="stat-item"><div class="stat-value">100%</div><div class="stat-label i18n" data-es="En Vivo" data-en="Live">En Vivo</div></div>
       </div>
     </section>
 
-    <!-- Formulario debajo de hero / stats (contenido de Index 2) -->
     <section id="eventRegistrationSlot" class="event-registration-slot reveal-on-scroll" aria-label="Registro de eventos y próximas fechas"></section>
 
     <div class="controls-wrapper reveal-on-scroll" id="controlsSection">
@@ -668,15 +666,15 @@
     <section id="eventbriteTrustFooter" class="eb-trust-section reveal-on-scroll">
       <div class="eb-trust-card">
         <div>
-          <h3 class="past-events-title i18n" style="margin:0 0 6px;" data-es="Compra con total confianza en Eventbrite" data-en="Buy with confidence on Eventbrite">Compra con total confianza en Eventbrite</h3>
-          <p class="i18n" style="margin:0;color:var(--text-secondary);font-size:13.5px;" data-es="Entrega digital inmediata o 100% de descuento en cargos por servicio escribiendo al WhatsApp 56 1096 9852." data-en="Instant digital delivery or 100% service fee discount via WhatsApp 56 1096 9852.">Entrega digital inmediata o 100% de descuento en cargos por servicio escribiendo al WhatsApp 56 1096 9852.</p>
+          <h3 class="past-events-title i18n" style="margin:0 0 6px;" data-es="Trayectoria verificada en Eventbrite" data-en="Verified track record on Eventbrite">Trayectoria verificada en Eventbrite</h3>
+          <p class="i18n" style="margin:0;color:var(--text-secondary);font-size:13.5px;" data-es="RE:SONAR LIVE cuenta con historial comprobable, recintos culturales consolidados y respaldo oficial como organizador verificado." data-en="RE:SONAR LIVE has a verifiable track record, established cultural venues, and official backing as a verified organizer.">RE:SONAR LIVE cuenta con historial comprobable, recintos culturales consolidados y respaldo oficial como organizador verificado.</p>
         </div>
         <a href="https://www.eventbrite.com.mx/o/resonar-74000773583" target="_blank" rel="noopener" class="eb-trust-btn"><i class="fa-solid fa-arrow-up-right-from-square"></i> <span class="i18n" data-es="Verificar perfil" data-en="Verify profile">Verificar perfil</span></a>
       </div>
     </section>
   </div>
 
-  <!-- MODAL / VISTA DETALLE DE EVENTO (tal cual Index 2) -->
+  <!-- MODAL / VISTA DETALLE DE EVENTO -->
   <div id="eventDetailModal" class="modal-view modal-view-animate" style="display:none;">
     <div class="modal-card">
       <button type="button" class="modal-close" onclick="closeModalView()" aria-label="Cerrar">&times;</button>
@@ -847,37 +845,28 @@
       anime: { reviewEs: 'Las bandas sonoras y temas más icónicos del anime cobran vida en piano instrumental.', reviewEn: 'Iconic anime soundtracks and themes come alive on instrumental piano.' }
     };
 
-    const PAST_EVENT_ART_SVG = {
-      metallica: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#07080d"/><stop offset="100%" stop-color="#1d2029"/></linearGradient></defs><rect width="400" height="260" fill="url(#bg)"/><path d="M0 175 L85 175 L112 72 L145 215 L182 48 L218 205 L254 118 L286 175 L400 175" fill="none" stroke="#e5e7eb" stroke-width="4" stroke-linejoin="round"/><path d="M0 198 L400 198" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" stroke-dasharray="6 6"/><text x="200" y="236" text-anchor="middle" fill="#f7f6f2" font-family="Cinzel, Georgia, serif" font-size="18" font-weight="700" letter-spacing="5">METALLICA</text></svg>`,
-      queen: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0b0c14"/><stop offset="100%" stop-color="#251f10"/></linearGradient><linearGradient id="gold" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#f5df98"/><stop offset="100%" stop-color="#c69b2d"/></linearGradient></defs><rect width="400" height="260" fill="url(#bg)"/><circle cx="200" cy="118" r="78" fill="none" stroke="rgba(216,184,91,0.22)" stroke-width="1.5"/><path d="M112 152 L134 72 L176 124 L200 58 L224 124 L266 72 L288 152 Z" fill="none" stroke="url(#gold)" stroke-width="4" stroke-linejoin="round"/><line x1="112" y1="168" x2="288" y2="168" stroke="url(#gold)" stroke-width="3"/><text x="200" y="232" text-anchor="middle" fill="#f5df98" font-family="Cinzel, Georgia, serif" font-size="20" font-weight="700" letter-spacing="7">QUEEN</text></svg>`,
-      anime: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#070b18"/><stop offset="100%" stop-color="#14233b"/></linearGradient></defs><rect width="400" height="260" fill="url(#bg)"/><path d="M236 52 A68 68 0 1 0 282 162 A54 54 0 1 1 236 52 Z" fill="#f5df98" opacity="0.9"/><path d="M108 82 L114 98 L130 104 L114 110 L108 126 L102 110 L86 104 L102 98 Z" fill="#38bdf8"/><path d="M312 126 L316 136 L326 140 L316 144 L312 154 L308 144 L298 140 L308 136 Z" fill="#f5df98"/><text x="200" y="230" text-anchor="middle" fill="#f7f6f2" font-family="Cinzel, Georgia, serif" font-size="17" font-weight="700" letter-spacing="4">ANIME MUSIC</text></svg>`
-    };
-
-    function getPastEventArtDataUri(programKey) {
-      const svg = PAST_EVENT_ART_SVG[programKey] || PAST_EVENT_ART_SVG.queen;
-      return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
-    }
-
     const eventosData = [
-      // Temporada 2026
-      { slug: 'cancun-mjdic26', programKey: 'mj', cityKey: 'cancun', cityName: 'Cancún', date: '2026-12-04', dayNum: '04', monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'VIE', weekdayEn: 'FRI', time: '19:00 hrs', datesEs: 'Viernes 4 de Diciembre, 2026', datesEn: 'Friday, December 4, 2026', titleEs: 'Tributo a Michael Jackson', titleEn: 'Michael Jackson Tribute', image: 'https://raw.githubusercontent.com/KatzDixon/RE-SONAR-LIVE/main/images/MJ11.jpg', venueName: 'Casa de la Cultura de Cancún', addressText: 'Casa de la Cultura de Cancún • Av. Yaxchilán 21-21', mapsUrl: 'https://maps.app.goo.gl/sZXSZ7AJ5bESz3Xm8', minPrice: 300 },
-      { slug: 'cancun-cpdic26', programKey: 'coldplay', cityKey: 'cancun', cityName: 'Cancún', date: '2026-12-04', dayNum: '04', monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'VIE', weekdayEn: 'FRI', time: '21:00 hrs', datesEs: 'Viernes 4 de Diciembre, 2026', datesEn: 'Friday, December 4, 2026', titleEs: 'Tributo a Coldplay', titleEn: 'Coldplay Tribute', image: 'https://raw.githubusercontent.com/KatzDixon/RE-SONAR-LIVE/main/images/CP11.jpg', venueName: 'Casa de la Cultura de Cancún', addressText: 'Casa de la Cultura de Cancún • Av. Yaxchilán 21-21', mapsUrl: 'https://maps.app.goo.gl/sZXSZ7AJ5bESz3Xm8', minPrice: 300 },
-      { slug: 'pdc-mjdic26', programKey: 'mj', cityKey: 'playadelcarmen', cityName: 'Playa del Carmen', date: '2026-12-05', dayNum: '05', monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'SÁB', weekdayEn: 'SAT', time: '19:00 hrs', datesEs: 'Sábado 5 de Diciembre, 2026', datesEn: 'Saturday, December 5, 2026', titleEs: 'Tributo a Michael Jackson', titleEn: 'Michael Jackson Tribute', image: 'https://raw.githubusercontent.com/KatzDixon/RE-SONAR-LIVE/main/images/MJ11.jpg', venueName: 'Planetario SAYAB', addressText: 'Planetario SAYAB, Playa del Carmen, Q.R.', mapsUrl: 'https://maps.app.goo.gl/NRNtND4upiXbLjQr7', minPrice: 300 },
-      { slug: 'pdc-cpdic26', programKey: 'coldplay', cityKey: 'playadelcarmen', cityName: 'Playa del Carmen', date: '2026-12-05', dayNum: '05', monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'SÁB', weekdayEn: 'SAT', time: '21:00 hrs', datesEs: 'Sábado 5 de Diciembre, 2026', datesEn: 'Saturday, December 5, 2026', titleEs: 'Tributo a Coldplay', titleEn: 'Coldplay Tribute', image: 'https://raw.githubusercontent.com/KatzDixon/RE-SONAR-LIVE/main/images/CP11.jpg', venueName: 'Planetario SAYAB', addressText: 'Planetario SAYAB, Playa del Carmen, Q.R.', mapsUrl: 'https://maps.app.goo.gl/NRNtND4upiXbLjQr7', minPrice: 300 },
-      { slug: 'cdmx-mjdic26', programKey: 'mj', cityKey: 'cdmx', cityName: 'CDMX', date: '2026-12-09', dayNum: '09', monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'MIÉ', weekdayEn: 'WED', time: '19:30 hrs', datesEs: 'Miércoles 9 de Diciembre, 2026', datesEn: 'Wednesday, December 9, 2026', titleEs: 'Tributo a Michael Jackson', titleEn: 'Michael Jackson Tribute', image: 'https://raw.githubusercontent.com/KatzDixon/RE-SONAR-LIVE/main/images/MJ11.jpg', venueName: 'Foro Lanzilotti, San Ángel', addressText: 'Foro Lanzilotti • Av. Insurgentes Sur 2135, CDMX', mapsUrl: 'https://maps.app.goo.gl/R1AK9Ueon3AXteFm8', minPrice: 480 },
-      { slug: 'cdmx-cpdic26', programKey: 'coldplay', cityKey: 'cdmx', cityName: 'CDMX', date: '2026-12-09', dayNum: '09', monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'MIÉ', weekdayEn: 'WED', time: '21:30 hrs', datesEs: 'Miércoles 9 de Diciembre, 2026', datesEn: 'Wednesday, December 9, 2026', titleEs: 'Tributo a Coldplay', titleEn: 'Coldplay Tribute', image: 'https://raw.githubusercontent.com/KatzDixon/RE-SONAR-LIVE/main/images/CP11.jpg', venueName: 'Foro Lanzilotti, San Ángel', addressText: 'Foro Lanzilotti • Av. Insurgentes Sur 2135, CDMX', mapsUrl: 'https://maps.app.goo.gl/R1AK9Ueon3AXteFm8', minPrice: 480 },
-      { slug: 'mty-mjdic26', programKey: 'mj', cityKey: 'monterrey', cityName: 'Monterrey', date: '2026-12-19', dayNum: '19', monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'SÁB', weekdayEn: 'SAT', time: '19:00 hrs', datesEs: 'Sábado 19 de Diciembre, 2026', datesEn: 'Saturday, December 19, 2026', titleEs: 'Michael Jackson en Piano', titleEn: 'Michael Jackson on Piano', image: 'https://raw.githubusercontent.com/KatzDixon/RE-SONAR-LIVE/main/images/MJ11.jpg', venueName: 'Casa de la Cultura de N.L.', addressText: 'Av. Colón 400 Ote, Centro, Mty. N.L.', mapsUrl: 'https://maps.app.goo.gl/vd7R4jhWFDtiq2Ny5', minPrice: 350 },
-      { slug: 'mty-cpdic26', programKey: 'coldplay', cityKey: 'monterrey', cityName: 'Monterrey', date: '2026-12-18', endDate: '2026-12-19', dayNum: '18–19', isRange: true, monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'VIE-SÁB', weekdayEn: 'FRI-SAT', time: '21:00 hrs', datesEs: '18 y 19 de Diciembre, 2026', datesEn: 'December 18 & 19, 2026', titleEs: 'Coldplay en Piano', titleEn: 'Coldplay on Piano', image: 'https://raw.githubusercontent.com/KatzDixon/RE-SONAR-LIVE/main/images/CP11.jpg', venueName: 'Casa de la Cultura de N.L.', addressText: 'Av. Colón 400 Ote, Centro, Mty. N.L.', mapsUrl: 'https://maps.app.goo.gl/vd7R4jhWFDtiq2Ny5', minPrice: 350 },
+      // Temporada 2026 (fechas ya transcurridas al 28 de diciembre de 2026)
+      { slug: 'mty-cpdic26', programKey: 'coldplay', cityKey: 'monterrey', cityName: 'Monterrey', date: '2026-12-18', dayNum: '18', monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'VIE', weekdayEn: 'FRI', time: '21:00 hrs', datesEs: 'Viernes 18 de Diciembre, 2026', datesEn: 'Friday, December 18, 2026', titleEs: 'RE:SONAR COLDPLAY en PIANO [MTY]', titleEn: 'RE:SONAR COLDPLAY on PIANO [MTY]', venueName: 'Casa de la Cultura de Nuevo León', isPast: true },
+      { slug: 'mty-mjdic26', programKey: 'mj', cityKey: 'monterrey', cityName: 'Monterrey', date: '2026-12-18', dayNum: '18', monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'VIE', weekdayEn: 'FRI', time: '19:00 hrs', datesEs: 'Viernes 18 de Diciembre, 2026', datesEn: 'Friday, December 18, 2026', titleEs: 'RE:SONAR MICHAEL JACKSON en PIANO [MTY]', titleEn: 'RE:SONAR MICHAEL JACKSON on PIANO [MTY]', venueName: 'Casa de la Cultura de Nuevo León', isPast: true },
+      { slug: 'cdmx-cpdic26', programKey: 'coldplay', cityKey: 'cdmx', cityName: 'CDMX', date: '2026-12-08', dayNum: '08', monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'MAR', weekdayEn: 'TUE', time: '21:30 hrs', datesEs: 'Martes 8 de Diciembre, 2026', datesEn: 'Tuesday, December 8, 2026', titleEs: 'RE:SONAR COLDPLAY en PIANO [CDMX]', titleEn: 'RE:SONAR COLDPLAY on PIANO [CDMX]', venueName: 'Foro Lanzilotti, San Ángel', isPast: true },
+      { slug: 'cdmx-mjdic26', programKey: 'mj', cityKey: 'cdmx', cityName: 'CDMX', date: '2026-12-08', dayNum: '08', monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'MAR', weekdayEn: 'TUE', time: '19:30 hrs', datesEs: 'Martes 8 de Diciembre, 2026', datesEn: 'Tuesday, December 8, 2026', titleEs: 'RE:SONAR MICHAEL JACKSON en PIANO [CDMX]', titleEn: 'RE:SONAR MICHAEL JACKSON on PIANO [CDMX]', venueName: 'Foro Lanzilotti, San Ángel', isPast: true },
+      { slug: 'pdc-cpdic26', programKey: 'coldplay', cityKey: 'playadelcarmen', cityName: 'Playa del Carmen', date: '2026-12-05', dayNum: '05', monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'SÁB', weekdayEn: 'SAT', time: '21:00 hrs', datesEs: 'Sábado 5 de Diciembre, 2026', datesEn: 'Saturday, December 5, 2026', titleEs: 'RE:SONAR COLDPLAY en PIANO [PLAYA DEL CARMEN]', titleEn: 'RE:SONAR COLDPLAY on PIANO [PLAYA DEL CARMEN]', venueName: 'Planetario SAYAB', isPast: true },
+      { slug: 'pdc-mjdic26', programKey: 'mj', cityKey: 'playadelcarmen', cityName: 'Playa del Carmen', date: '2026-12-05', dayNum: '05', monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'SÁB', weekdayEn: 'SAT', time: '19:00 hrs', datesEs: 'Sábado 5 de Diciembre, 2026', datesEn: 'Saturday, December 5, 2026', titleEs: 'RE:SONAR MICHAEL JACKSON en PIANO [PLAYA DEL CARMEN]', titleEn: 'RE:SONAR MICHAEL JACKSON on PIANO [PLAYA DEL CARMEN]', venueName: 'Planetario SAYAB', isPast: true },
+      { slug: 'cancun-cpdic26', programKey: 'coldplay', cityKey: 'cancun', cityName: 'Cancún', date: '2026-12-04', dayNum: '04', monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'VIE', weekdayEn: 'FRI', time: '21:00 hrs', datesEs: 'Viernes 4 de Diciembre, 2026', datesEn: 'Friday, December 4, 2026', titleEs: 'RE:SONAR COLDPLAY en PIANO [CANCÚN]', titleEn: 'RE:SONAR COLDPLAY on PIANO [CANCÚN]', venueName: 'Casa de la Cultura de Cancún', isPast: true },
+      { slug: 'cancun-mjdic26', programKey: 'mj', cityKey: 'cancun', cityName: 'Cancún', date: '2026-12-04', dayNum: '04', monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'VIE', weekdayEn: 'FRI', time: '19:00 hrs', datesEs: 'Viernes 4 de Diciembre, 2026', datesEn: 'Friday, December 4, 2026', titleEs: 'RE:SONAR MICHAEL JACKSON en PIANO [CANCÚN]', titleEn: 'RE:SONAR MICHAEL JACKSON on PIANO [CANCÚN]', venueName: 'Casa de la Cultura de Cancún', isPast: true },
 
-      // Archivo pasado (2024–2025)
+      // Archivo pasado (2025)
       { slug: 'pue-metdic25', programKey: 'metallica', cityKey: 'puebla', cityName: 'Puebla', date: '2025-12-14', dayNum: '14', monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'DOM', weekdayEn: 'SUN', time: '19:45 hrs', datesEs: 'Domingo 14 de Diciembre, 2025', datesEn: 'Sunday, December 14, 2025', titleEs: 'PUE: METALLICA en "Blanco y Negro"', titleEn: 'PUE: METALLICA in "Black & White"', venueName: 'Teatro Melpómene', isPast: true },
       { slug: 'pue-qndic25', programKey: 'queen', cityKey: 'puebla', cityName: 'Puebla', date: '2025-12-14', dayNum: '14', monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'DOM', weekdayEn: 'SUN', time: '18:00 hrs', datesEs: 'Domingo 14 de Diciembre, 2025', datesEn: 'Sunday, December 14, 2025', titleEs: 'PUE: QUEEN en "Blanco y Negro"', titleEn: 'PUE: QUEEN in "Black & White"', venueName: 'Teatro Melpómene', isPast: true },
       { slug: 'cdmx-metdic25', programKey: 'metallica', cityKey: 'cdmx', cityName: 'CDMX', date: '2025-12-13', dayNum: '13', monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'SÁB', weekdayEn: 'SAT', time: '19:45 hrs', datesEs: 'Sábado 13 de Diciembre, 2025', datesEn: 'Saturday, December 13, 2025', titleEs: 'CDMX: METALLICA en "Blanco y Negro"', titleEn: 'CDMX: METALLICA in "Black & White"', venueName: 'Foro Lanzilotti', isPast: true },
       { slug: 'cdmx-qndic25', programKey: 'queen', cityKey: 'cdmx', cityName: 'CDMX', date: '2025-12-13', dayNum: '13', monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'SÁB', weekdayEn: 'SAT', time: '18:00 hrs', datesEs: 'Sábado 13 de Diciembre, 2025', datesEn: 'Saturday, December 13, 2025', titleEs: 'CDMX: QUEEN en "Blanco y Negro"', titleEn: 'CDMX: QUEEN in "Black & White"', venueName: 'Foro Lanzilotti', isPast: true },
       { slug: 'tlc-metdic25', programKey: 'metallica', cityKey: 'toluca', cityName: 'Toluca', date: '2025-12-11', dayNum: '11', monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'JUE', weekdayEn: 'THU', time: '21:00 hrs', datesEs: 'Jueves 11 de Diciembre, 2025', datesEn: 'Thursday, December 11, 2025', titleEs: 'TLC: METALLICA en "Blanco y Negro"', titleEn: 'TLC: METALLICA in "Black & White"', venueName: 'Toro Music', isPast: true },
       { slug: 'tlc-qndic25', programKey: 'queen', cityKey: 'toluca', cityName: 'Toluca', date: '2025-12-11', dayNum: '11', monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'JUE', weekdayEn: 'THU', time: '19:15 hrs', datesEs: 'Jueves 11 de Diciembre, 2025', datesEn: 'Thursday, December 11, 2025', titleEs: 'TLC: QUEEN en "Blanco y Negro"', titleEn: 'TLC: QUEEN in "Black & White"', venueName: 'Toro Music', isPast: true },
-      { slug: 'mty-metdic25', programKey: 'metallica', cityKey: 'monterrey', cityName: 'Monterrey', date: '2025-12-07', dayNum: '07', monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'DOM', weekdayEn: 'SUN', time: '19:45 hrs', datesEs: 'Domingo 7 de Diciembre, 2025', datesEn: 'Sunday, December 7, 2025', titleEs: 'MTY: METALLICA en "Blanco y Negro"', titleEn: 'MTY: METALLICA in "Black & White"', venueName: 'Casa de la Cultura de N.L.', isPast: true },
-      { slug: 'mty-qndic25', programKey: 'queen', cityKey: 'monterrey', cityName: 'Monterrey', date: '2025-12-07', dayNum: '07', monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'DOM', weekdayEn: 'SUN', time: '18:00 hrs', datesEs: 'Domingo 7 de Diciembre, 2025', datesEn: 'Sunday, December 7, 2025', titleEs: 'MTY: QUEEN en "Blanco y Negro"', titleEn: 'MTY: QUEEN in "Black & White"', venueName: 'Casa de la Cultura de N.L.', isPast: true },
+      { slug: 'mty-metdic25-07', programKey: 'metallica', cityKey: 'monterrey', cityName: 'Monterrey', date: '2025-12-07', dayNum: '07', monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'DOM', weekdayEn: 'SUN', time: '19:45 hrs', datesEs: 'Domingo 7 de Diciembre, 2025', datesEn: 'Sunday, December 7, 2025', titleEs: 'MTY: METALLICA en "Blanco y Negro"', titleEn: 'MTY: METALLICA in "Black & White"', venueName: 'Casa de la Cultura de Nuevo León', isPast: true },
+      { slug: 'mty-qndic25-07', programKey: 'queen', cityKey: 'monterrey', cityName: 'Monterrey', date: '2025-12-07', dayNum: '07', monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'DOM', weekdayEn: 'SUN', time: '18:00 hrs', datesEs: 'Domingo 7 de Diciembre, 2025', datesEn: 'Sunday, December 7, 2025', titleEs: 'MTY: QUEEN en "Blanco y Negro"', titleEn: 'MTY: QUEEN in "Black & White"', venueName: 'Casa de la Cultura de Nuevo León', isPast: true },
+      { slug: 'mty-metdic25-06', programKey: 'metallica', cityKey: 'monterrey', cityName: 'Monterrey', date: '2025-12-06', dayNum: '06', monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'SÁB', weekdayEn: 'SAT', time: '19:45 hrs', datesEs: 'Sábado 6 de Diciembre, 2025', datesEn: 'Saturday, December 6, 2025', titleEs: 'MTY: Metallica en "Blanco y Negro"', titleEn: 'MTY: Metallica in "Black & White"', venueName: 'Casa de la Cultura de Nuevo León', isPast: true },
+      { slug: 'mty-qndic25-06', programKey: 'queen', cityKey: 'monterrey', cityName: 'Monterrey', date: '2025-12-06', dayNum: '06', monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'SÁB', weekdayEn: 'SAT', time: '18:00 hrs', datesEs: 'Sábado 6 de Diciembre, 2025', datesEn: 'Saturday, December 6, 2025', titleEs: 'MTY: Queen en "Blanco y Negro"', titleEn: 'MTY: Queen in "Black & White"', venueName: 'Casa de la Cultura de Nuevo León', isPast: true },
       { slug: 'qro-metdic25', programKey: 'metallica', cityKey: 'queretaro', cityName: 'Querétaro', date: '2025-12-05', dayNum: '05', monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'VIE', weekdayEn: 'FRI', time: '21:00 hrs', datesEs: 'Viernes 5 de Diciembre, 2025', datesEn: 'Friday, December 5, 2025', titleEs: 'QRO: METALLICA en "Blanco y Negro"', titleEn: 'QRO: METALLICA in "Black & White"', venueName: 'Centro Cultural El Árbol', isPast: true },
       { slug: 'qro-qndic25', programKey: 'queen', cityKey: 'queretaro', cityName: 'Querétaro', date: '2025-12-05', dayNum: '05', monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'VIE', weekdayEn: 'FRI', time: '19:15 hrs', datesEs: 'Viernes 5 de Diciembre, 2025', datesEn: 'Friday, December 5, 2025', titleEs: 'QRO: QUEEN en "Blanco y Negro"', titleEn: 'QRO: QUEEN in "Black & White"', venueName: 'Centro Cultural El Árbol', isPast: true },
       { slug: 'cun-metnov25', programKey: 'metallica', cityKey: 'cancun', cityName: 'Cancún', date: '2025-11-29', dayNum: '29', monthEs: 'NOV', monthEn: 'NOV', weekdayEs: 'SÁB', weekdayEn: 'SAT', time: '19:45 hrs', datesEs: 'Sábado 29 de Noviembre, 2025', datesEn: 'Saturday, November 29, 2025', titleEs: 'CUN: METALLICA en "Blanco y Negro"', titleEn: 'CUN: METALLICA in "Black & White"', venueName: 'Casa de la Cultura de Cancún', isPast: true },
@@ -888,8 +877,31 @@
       { slug: 'mid-qnnov25', programKey: 'queen', cityKey: 'merida', cityName: 'Mérida', date: '2025-11-27', dayNum: '27', monthEs: 'NOV', monthEn: 'NOV', weekdayEs: 'JUE', weekdayEn: 'THU', time: '19:30 hrs', datesEs: 'Jueves 27 de Noviembre, 2025', datesEn: 'Thursday, November 27, 2025', titleEs: 'MID: QUEEN en "Blanco y Negro"', titleEn: 'MID: QUEEN in "Black & White"', venueName: 'Auditorio Silvio Zavala', isPast: true },
       { slug: 'ags-metnov25', programKey: 'metallica', cityKey: 'aguascalientes', cityName: 'Aguascalientes', date: '2025-11-16', dayNum: '16', monthEs: 'NOV', monthEn: 'NOV', weekdayEs: 'DOM', weekdayEn: 'SUN', time: '20:45 hrs', datesEs: 'Domingo 16 de Noviembre, 2025', datesEn: 'Sunday, November 16, 2025', titleEs: 'AGS: METALLICA en "Blanco y Negro"', titleEn: 'AGS: METALLICA in "Black & White"', venueName: 'Museo Espacio', isPast: true },
       { slug: 'ags-qnnov25', programKey: 'queen', cityKey: 'aguascalientes', cityName: 'Aguascalientes', date: '2025-11-16', dayNum: '16', monthEs: 'NOV', monthEn: 'NOV', weekdayEs: 'DOM', weekdayEn: 'SUN', time: '19:00 hrs', datesEs: 'Domingo 16 de Noviembre, 2025', datesEn: 'Sunday, November 16, 2025', titleEs: 'AGS: QUEEN en "Blanco y Negro"', titleEn: 'AGS: QUEEN in "Black & White"', venueName: 'Museo Espacio', isPast: true },
-      { slug: 'cun-animefeb25', programKey: 'anime', cityKey: 'cancun', cityName: 'Cancún', date: '2025-02-22', dayNum: '22', monthEs: 'FEB', monthEn: 'FEB', weekdayEs: 'SÁB', weekdayEn: 'SAT', time: '19:30 hrs', datesEs: 'Sábado 22 de Febrero, 2025', datesEn: 'Saturday, February 22, 2025', titleEs: 'Anime Music en Piano', titleEn: 'Anime Music on Piano', venueName: 'Casa de la Cultura de Cancún', isPast: true },
-      { slug: 'pdc-animefeb25', programKey: 'anime', cityKey: 'playadelcarmen', cityName: 'Playa del Carmen', date: '2025-02-21', dayNum: '21', monthEs: 'FEB', monthEn: 'FEB', weekdayEs: 'VIE', weekdayEn: 'FRI', time: '20:00 hrs', datesEs: 'Viernes 21 de Febrero, 2025', datesEn: 'Friday, February 21, 2025', titleEs: 'Anime Music en Piano', titleEn: 'Anime Music on Piano', venueName: 'Planetario SAYAB', isPast: true }
+
+      // Archivo pasado (2024)
+      { slug: 'cun-qndic24', programKey: 'queen', cityKey: 'cancun', cityName: 'Cancún', date: '2024-12-19', dayNum: '19', monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'JUE', weekdayEn: 'THU', time: '18:00 hrs', datesEs: 'Jueves 19 de Diciembre, 2024', datesEn: 'Thursday, December 19, 2024', titleEs: 'CUN: QUEEN en "Blanco y Negro"', titleEn: 'CUN: QUEEN in "Black & White"', venueName: 'Casa de la Cultura de Cancún', isPast: true },
+      { slug: 'cun-anidic24', programKey: 'anime', cityKey: 'cancun', cityName: 'Cancún', date: '2024-12-06', dayNum: '06', monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'VIE', weekdayEn: 'FRI', time: '19:45 hrs', datesEs: 'Viernes 6 de Diciembre, 2024', datesEn: 'Friday, December 6, 2024', titleEs: 'ANIME EN PIANO', titleEn: 'ANIME ON PIANO', venueName: 'Casa de la Cultura de Cancún', isPast: true },
+      { slug: 'pdc-anisep24', programKey: 'anime', cityKey: 'playadelcarmen', cityName: 'Playa del Carmen', date: '2024-09-27', dayNum: '27', monthEs: 'SEP', monthEn: 'SEP', weekdayEs: 'VIE', weekdayEn: 'FRI', time: '18:00 hrs', datesEs: 'Viernes 27 de Septiembre, 2024', datesEn: 'Friday, September 27, 2024', titleEs: 'ANIME EN PIANO', titleEn: 'ANIME ON PIANO', venueName: 'Centro Cultural Playa del Carmen', isPast: true },
+      { slug: 'ags-metsep24', programKey: 'metallica', cityKey: 'aguascalientes', cityName: 'Aguascalientes', date: '2024-09-21', dayNum: '21', monthEs: 'SEP', monthEn: 'SEP', weekdayEs: 'SÁB', weekdayEn: 'SAT', time: '18:00 hrs', datesEs: 'Sábado 21 de Septiembre, 2024', datesEn: 'Saturday, September 21, 2024', titleEs: 'METALLICA EN PIANO', titleEn: 'METALLICA ON PIANO', venueName: 'Teatro Antonio Leal y Romero', isPast: true },
+      { slug: 'ags-qnsep24', programKey: 'queen', cityKey: 'aguascalientes', cityName: 'Aguascalientes', date: '2024-09-20', dayNum: '20', monthEs: 'SEP', monthEn: 'SEP', weekdayEs: 'VIE', weekdayEn: 'FRI', time: '17:00 hrs', datesEs: 'Viernes 20 de Septiembre, 2024', datesEn: 'Friday, September 20, 2024', titleEs: 'QUEEN EN PIANO', titleEn: 'QUEEN ON PIANO', venueName: 'Teatro Antonio Leal y Romero', isPast: true },
+      { slug: 'ags-anisep24', programKey: 'anime', cityKey: 'aguascalientes', cityName: 'Aguascalientes', date: '2024-09-19', dayNum: '19', monthEs: 'SEP', monthEn: 'SEP', weekdayEs: 'JUE', weekdayEn: 'THU', time: '19:00 hrs', datesEs: 'Jueves 19 de Septiembre, 2024', datesEn: 'Thursday, September 19, 2024', titleEs: 'ANIME EN PIANO', titleEn: 'ANIME ON PIANO', venueName: 'Teatro Antonio Leal y Romero', isPast: true },
+      { slug: 'cun-metsep24', programKey: 'metallica', cityKey: 'cancun', cityName: 'Cancún', date: '2024-09-17', dayNum: '17', monthEs: 'SEP', monthEn: 'SEP', weekdayEs: 'MAR', weekdayEn: 'TUE', time: '18:00 hrs', datesEs: 'Martes 17 de Septiembre, 2024', datesEn: 'Tuesday, September 17, 2024', titleEs: 'METALLICA EN PIANO', titleEn: 'METALLICA ON PIANO', venueName: 'Casa de la Cultura de Cancún', isPast: true },
+      { slug: 'pdc-metsep24', programKey: 'metallica', cityKey: 'playadelcarmen', cityName: 'Playa del Carmen', date: '2024-09-06', dayNum: '06', monthEs: 'SEP', monthEn: 'SEP', weekdayEs: 'VIE', weekdayEn: 'FRI', time: '18:00 hrs', datesEs: 'Viernes 6 de Septiembre, 2024', datesEn: 'Friday, September 6, 2024', titleEs: 'METALLICA EN PIANO', titleEn: 'METALLICA ON PIANO', venueName: 'Centro Cultural Playa del Carmen', isPast: true },
+      { slug: 'cun-qnjul24', programKey: 'queen', cityKey: 'cancun', cityName: 'Cancún', date: '2024-07-27', dayNum: '27', monthEs: 'JUL', monthEn: 'JUL', weekdayEs: 'SÁB', weekdayEn: 'SAT', time: '18:30 hrs', datesEs: 'Sábado 27 de Julio, 2024', datesEn: 'Saturday, July 27, 2024', titleEs: 'QUEEN PIANO Y VIOLÍN', titleEn: 'QUEEN PIANO & VIOLIN', venueName: 'Casa de la Cultura de Cancún', isPast: true },
+      { slug: 'pdc-qnjul24', programKey: 'queen', cityKey: 'playadelcarmen', cityName: 'Playa del Carmen', date: '2024-07-13', dayNum: '13', monthEs: 'JUL', monthEn: 'JUL', weekdayEs: 'SÁB', weekdayEn: 'SAT', time: '19:30 hrs', datesEs: 'Sábado 13 de Julio, 2024', datesEn: 'Saturday, July 13, 2024', titleEs: 'QUEEN PIANO Y VIOLÍN', titleEn: 'QUEEN PIANO & VIOLIN', venueName: 'Centro Cultural Playa del Carmen', isPast: true },
+      { slug: 'mid-qnjun24', programKey: 'queen', cityKey: 'merida', cityName: 'Mérida', date: '2024-06-01', dayNum: '01', monthEs: 'JUN', monthEn: 'JUN', weekdayEs: 'SÁB', weekdayEn: 'SAT', time: '20:00 hrs', datesEs: 'Sábado 1 de Junio, 2024', datesEn: 'Saturday, June 1, 2024', titleEs: 'QUEEN EN PIANO', titleEn: 'QUEEN ON PIANO', venueName: 'Centro Cultural Olimpo', isPast: true },
+      { slug: 'mid-metmay24', programKey: 'metallica', cityKey: 'merida', cityName: 'Mérida', date: '2024-05-31', dayNum: '31', monthEs: 'MAY', monthEn: 'MAY', weekdayEs: 'VIE', weekdayEn: 'FRI', time: '20:00 hrs', datesEs: 'Viernes 31 de Mayo, 2024', datesEn: 'Friday, May 31, 2024', titleEs: 'METALLICA EN PIANO', titleEn: 'METALLICA ON PIANO', venueName: 'Centro Cultural Olimpo', isPast: true },
+      { slug: 'cun-pdc-animay24', programKey: 'anime', cityKey: 'cancun', cityName: 'Cancún', date: '2024-05-17', endDate: '2024-05-18', dayNum: '17–18', isRange: true, monthEs: 'MAY', monthEn: 'MAY', weekdayEs: 'VIE-SÁB', weekdayEn: 'FRI-SAT', time: '19:30 hrs', datesEs: '17 y 18 de Mayo, 2024', datesEn: 'May 17 & 18, 2024', titleEs: 'ANIME EN PIANO (CUN / PDC)', titleEn: 'ANIME ON PIANO (CUN / PDC)', venueName: 'Planetario Ka\'Yok\' / SAYAB', isPast: true },
+      { slug: 'cun-metabr24-1', programKey: 'metallica', cityKey: 'cancun', cityName: 'Cancún', date: '2024-04-19', dayNum: '19', monthEs: 'ABR', monthEn: 'APR', weekdayEs: 'VIE', weekdayEn: 'FRI', time: '19:00 hrs', datesEs: 'Viernes 19 de Abril, 2024', datesEn: 'Friday, April 19, 2024', titleEs: 'Tributo a METALLICA en Piano', titleEn: 'METALLICA Tribute on Piano', venueName: 'Planetario Ka\'Yok\'', isPast: true },
+      { slug: 'cun-metabr24-2', programKey: 'metallica', cityKey: 'cancun', cityName: 'Cancún', date: '2024-04-18', dayNum: '18', monthEs: 'ABR', monthEn: 'APR', weekdayEs: 'JUE', weekdayEn: 'THU', time: '19:00 hrs', datesEs: 'Jueves 18 de Abril, 2024', datesEn: 'Thursday, April 18, 2024', titleEs: 'METALLICA EN PIANO (19:00 / 20:45)', titleEn: 'METALLICA ON PIANO (19:00 / 20:45)', venueName: 'Planetario Ka\'Yok\'', isPast: true },
+      { slug: 'pdc-metmar24', programKey: 'metallica', cityKey: 'playadelcarmen', cityName: 'Playa del Carmen', date: '2024-03-16', dayNum: '16', monthEs: 'MAR', monthEn: 'MAR', weekdayEs: 'SÁB', weekdayEn: 'SAT', time: '19:30 hrs', datesEs: 'Sábado 16 de Marzo, 2024', datesEn: 'Saturday, March 16, 2024', titleEs: 'Tributo a METALLICA en Piano', titleEn: 'METALLICA Tribute on Piano', venueName: 'Planetario SAYAB', isPast: true },
+      { slug: 'cun-qnmar24-2030', programKey: 'queen', cityKey: 'cancun', cityName: 'Cancún', date: '2024-03-08', dayNum: '08', monthEs: 'MAR', monthEn: 'MAR', weekdayEs: 'VIE', weekdayEn: 'FRI', time: '20:30 hrs', datesEs: 'Viernes 8 de Marzo, 2024', datesEn: 'Friday, March 8, 2024', titleEs: 'QUEEN: Piano en vivo + Domo Digital', titleEn: 'QUEEN: Live Piano + Digital Dome', venueName: 'Planetario Ka\'Yok\'', isPast: true },
+      { slug: 'cun-qnmar24-1900', programKey: 'queen', cityKey: 'cancun', cityName: 'Cancún', date: '2024-03-08', dayNum: '08', monthEs: 'MAR', monthEn: 'MAR', weekdayEs: 'VIE', weekdayEn: 'FRI', time: '19:00 hrs', datesEs: 'Viernes 8 de Marzo, 2024', datesEn: 'Friday, March 8, 2024', titleEs: 'QUEEN: Piano en vivo + Domo Digital', titleEn: 'QUEEN: Live Piano + Digital Dome', venueName: 'Planetario Ka\'Yok\'', isPast: true },
+      { slug: 'pdc-qnmar24-2030', programKey: 'queen', cityKey: 'playadelcarmen', cityName: 'Playa del Carmen', date: '2024-03-02', dayNum: '02', monthEs: 'MAR', monthEn: 'MAR', weekdayEs: 'SÁB', weekdayEn: 'SAT', time: '20:30 hrs', datesEs: 'Sábado 2 de Marzo, 2024', datesEn: 'Saturday, March 2, 2024', titleEs: 'QUEEN: Piano en Vivo + Domo Digital', titleEn: 'QUEEN: Live Piano + Digital Dome', venueName: 'Planetario SAYAB', isPast: true },
+      { slug: 'pdc-qnmar24-1900', programKey: 'queen', cityKey: 'playadelcarmen', cityName: 'Playa del Carmen', date: '2024-03-02', dayNum: '02', monthEs: 'MAR', monthEn: 'MAR', weekdayEs: 'SÁB', weekdayEn: 'SAT', time: '19:00 hrs', datesEs: 'Sábado 2 de Marzo, 2024', datesEn: 'Saturday, March 2, 2024', titleEs: 'QUEEN: Piano en vivo + Domo Digital', titleEn: 'QUEEN: Live Piano + Digital Dome', venueName: 'Planetario SAYAB', isPast: true },
+
+      // Archivo pasado (2023)
+      { slug: 'pdc-qndic23', programKey: 'queen', cityKey: 'playadelcarmen', cityName: 'Playa del Carmen', date: '2023-12-02', dayNum: '02', monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'SÁB', weekdayEn: 'SAT', time: '21:00 hrs', datesEs: 'Sábado 2 de Diciembre, 2023', datesEn: 'Saturday, December 2, 2023', titleEs: 'Tributo a QUEEN en Vivo + Domo Digital', titleEn: 'QUEEN Tribute Live + Digital Dome', venueName: 'Planetario SAYAB', isPast: true }
     ];
 
     let currentCity = 'all';
@@ -898,6 +910,114 @@
     let currentModalSlug = null;
     let isPastEventsExpanded = false;
     const PAST_PREVIEW_COUNT = 4;
+
+    function getPastTributeArtwork(programKey, labelText) {
+      const key = (programKey || 'queen').toLowerCase();
+      if (key === 'coldplay') {
+        return {
+          tag: 'COLDPLAY',
+          svg: `<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${labelText}">
+            <defs>
+              <linearGradient id="cpBg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#09162e"/>
+                <stop offset="55%" stop-color="#153c6e"/>
+                <stop offset="100%" stop-color="#38bdf8"/>
+              </linearGradient>
+              <radialGradient id="cpGlow" cx="50%" cy="46%" r="55%">
+                <stop offset="0%" stop-color="#fef08a" stop-opacity="0.95"/>
+                <stop offset="45%" stop-color="#38bdf8" stop-opacity="0.28"/>
+                <stop offset="100%" stop-color="#09162e" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="320" height="200" fill="url(#cpBg)"/>
+            <circle cx="160" cy="96" r="95" fill="url(#cpGlow)"/>
+            <circle cx="160" cy="96" r="32" fill="none" stroke="#fef08a" stroke-width="2" opacity="0.8"/>
+            <circle cx="62" cy="48" r="2.2" fill="#fff"/>
+            <circle cx="258" cy="54" r="2.5" fill="#fef08a"/>
+            <circle cx="235" cy="144" r="1.8" fill="#bae6fd"/>
+            <circle cx="84" cy="146" r="2" fill="#fff"/>
+            <path d="M24 166 Q92 132 160 156 T296 146" fill="none" stroke="#e0f2fe" stroke-width="1.6" opacity="0.55"/>
+            <text x="160" y="103" text-anchor="middle" fill="#ffffff" font-family="Cinzel, serif" font-size="22" font-weight="700" letter-spacing="4">COLDPLAY</text>
+          </svg>`
+        };
+      }
+      if (key === 'mj' || key === 'michael') {
+        return {
+          tag: 'MICHAEL JACKSON',
+          svg: `<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${labelText}">
+            <defs>
+              <linearGradient id="mjBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#17131f"/>
+                <stop offset="100%" stop-color="#060609"/>
+              </linearGradient>
+              <radialGradient id="mjSpot" cx="50%" cy="22%" r="65%">
+                <stop offset="0%" stop-color="#f5df98" stop-opacity="0.45"/>
+                <stop offset="100%" stop-color="#060609" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="320" height="200" fill="url(#mjBg)"/>
+            <polygon points="160,0 56,200 264,200" fill="url(#mjSpot)"/>
+            <path d="M114 96 H206 M124 96 L132 62 H188 L196 96" fill="none" stroke="#f5df98" stroke-width="3.2" stroke-linejoin="round"/>
+            <rect x="128" y="88" width="64" height="8" rx="3" fill="#d8b85b"/>
+            <text x="160" y="138" text-anchor="middle" fill="#f7f6f2" font-family="Cinzel, serif" font-size="16" font-weight="700" letter-spacing="3.5">KING OF POP</text>
+          </svg>`
+        };
+      }
+      if (key === 'metallica') {
+        return {
+          tag: 'METALLICA',
+          svg: `<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${labelText}">
+            <defs>
+              <linearGradient id="metBg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#050608"/>
+                <stop offset="60%" stop-color="#181a20"/>
+                <stop offset="100%" stop-color="#2e323c"/>
+              </linearGradient>
+            </defs>
+            <rect width="320" height="200" fill="url(#metBg)"/>
+            <path d="M0 32 L320 32 M0 168 L320 168" stroke="#94a3b8" stroke-width="1" opacity="0.35"/>
+            <polygon points="172,26 124,104 158,104 140,168 202,88 164,88" fill="none" stroke="#e2e8f0" stroke-width="2.4" stroke-linejoin="round" opacity="0.65"/>
+            <text x="160" y="112" text-anchor="middle" fill="#ffffff" font-family="Cinzel, serif" font-size="25" font-weight="700" letter-spacing="5">METALLICA</text>
+          </svg>`
+        };
+      }
+      if (key === 'anime') {
+        return {
+          tag: 'ANIME PIANO',
+          svg: `<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${labelText}">
+            <defs>
+              <linearGradient id="aniBg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#220b2d"/>
+                <stop offset="55%" stop-color="#581c87"/>
+                <stop offset="100%" stop-color="#ec4899"/>
+              </linearGradient>
+            </defs>
+            <rect width="320" height="200" fill="url(#aniBg)"/>
+            <circle cx="242" cy="54" r="34" fill="#fbcfe8" opacity="0.22"/>
+            <path d="M160 44 L167 66 L190 66 L171 80 L178 102 L160 88 L142 102 L149 80 L130 66 L153 66 Z" fill="#fdf2f8" opacity="0.88"/>
+            <text x="160" y="142" text-anchor="middle" fill="#ffffff" font-family="Cinzel, serif" font-size="20" font-weight="700" letter-spacing="4">ANIME</text>
+          </svg>`
+        };
+      }
+      return {
+        tag: 'QUEEN',
+        svg: `<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${labelText}">
+          <defs>
+            <linearGradient id="qnBg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#230812"/>
+              <stop offset="55%" stop-color="#581329"/>
+              <stop offset="100%" stop-color="#170b14"/>
+            </linearGradient>
+          </defs>
+          <rect width="320" height="200" fill="url(#qnBg)"/>
+          <path d="M84 134 L102 68 L138 106 L160 56 L182 106 L218 68 L236 134 Z" fill="none" stroke="#f5df98" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="160" cy="48" r="5" fill="#f5df98"/>
+          <circle cx="102" cy="60" r="4" fill="#f5df98"/>
+          <circle cx="218" cy="60" r="4" fill="#f5df98"/>
+          <text x="160" y="164" text-anchor="middle" fill="#fff0bd" font-family="Cinzel, serif" font-size="21" font-weight="700" letter-spacing="6">QUEEN</text>
+        </svg>`
+      };
+    }
 
     function isEventPast(ev) {
       if (ev.isPast) return true;
@@ -1036,12 +1156,13 @@
       const weekday = isEn ? ev.weekdayEn : ev.weekdayEs;
 
       if (isPast) {
-        const pastArtStyle = `background-image: url("${getPastEventArtDataUri(ev.programKey)}");`;
+        const art = getPastTributeArtwork(ev.programKey, title);
+        const flyerHTML = `<div class="past-flyer-art">${art.svg}<span class="past-flyer-tag">${art.tag}</span></div>`;
         if (currentView === 'slideshow') {
           return `
             <article class="event-card is-past-event">
               <div class="cl-card-top-media">
-                <div class="card-banner" style="${pastArtStyle}"></div>
+                <div class="card-banner">${flyerHTML}</div>
                 <span class="card-city-badge">${ev.cityName}</span>
                 <div class="cl-date-col"><span class="cl-day-num ${ev.isRange ? 'is-range' : ''}">${ev.dayNum}</span><span class="cl-month-label">${month}</span></div>
               </div>
@@ -1054,7 +1175,7 @@
         return `
           <article class="event-card is-past-event">
             <div class="cl-date-col"><span class="cl-day-num ${ev.isRange ? 'is-range' : ''}">${ev.dayNum}</span><span class="cl-month-label">${month}</span><span class="cl-weekday-label">${weekday}</span></div>
-            <div class="card-banner" style="${pastArtStyle}"></div>
+            <div class="card-banner">${flyerHTML}<span class="card-city-badge">${ev.cityName}</span></div>
             <div class="card-body">
               <div>
                 <h3 class="card-title">${title}</h3>
