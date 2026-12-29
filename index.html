@@ -51,65 +51,69 @@
   <!-- End Meta Pixel Code -->
 
   <style>
+    /* Estilo editorial glassmorphism de index 1 */
     :root {
-      --bg-main: #060608;
-      --bg-surface: #0e0e12;
-      --bg-elevated: #14141b;
-      --bg-header: rgba(6, 6, 8, 0.72);
-      --bg-header-scrolled: rgba(6, 6, 8, 0.92);
-      --bg-card: rgba(16, 16, 22, 0.88);
-      --bg-card-hover: rgba(22, 22, 30, 0.96);
+      --bg-main: #06070c;
+      --bg-surface: rgba(13, 15, 24, 0.72);
+      --bg-elevated: rgba(19, 22, 34, 0.88);
+      --bg-header: rgba(10, 12, 18, 0.34);
+      --bg-header-scrolled: rgba(10, 12, 18, 0.56);
+      --bg-card: rgba(16, 18, 28, 0.72);
+      --bg-card-hover: rgba(24, 27, 42, 0.9);
 
       --accent-gold: #d8b85b;
-      --accent-gold-bright: #f0d788;
-      --accent-gold-soft: rgba(216, 184, 91, 0.12);
-      --accent-gold-gradient: linear-gradient(135deg, #f0d788 0%, #c9a134 100%);
+      --accent-gold-bright: #f5df98;
+      --accent-gold-soft: rgba(216, 184, 91, 0.13);
+      --accent-gold-gradient: linear-gradient(135deg, #f3d67d 0%, #dfb84e 100%);
       --eb-orange: #f05537;
       --wa-green: #25d366;
       --verified-blue: #38bdf8;
-      --wa-bar-height: 36px;
+      --header-top-offset: 14px;
+      --header-height: 58px;
 
-      --text-bright: #f5f4f0;
-      --text-secondary: #c2c1cc;
-      --text-muted: #848394;
+      --text-bright: #f7f6f2;
+      --text-secondary: #c5c4d2;
+      --text-muted: #8a899c;
 
-      --border-glass: rgba(216, 184, 91, 0.34);
-      --border-subtle: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(255, 255, 255, 0.14);
+      --border-glass: rgba(216, 184, 91, 0.45);
+      --border-glass-soft: rgba(255, 255, 255, 0.14);
+      --border-subtle: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.18);
 
-      --radius-sm: 10px;
-      --radius-md: 16px;
-      --radius-lg: 22px;
-      --shadow-card: 0 20px 50px rgba(0, 0, 0, 0.45);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-card: 0 24px 60px rgba(0, 0, 0, 0.6);
+      --shadow-gold-glow: 0 0 28px rgba(216, 184, 91, 0.42), 0 12px 32px rgba(216, 184, 91, 0.28);
       --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
       --maxw: 1180px;
     }
 
-    body.mode-waitlist { --wa-bar-height: 0px; }
-
     body.light-mode {
-      --bg-main: #f6f4ef;
-      --bg-surface: #ffffff;
-      --bg-elevated: #faf8f4;
-      --bg-header: rgba(246, 244, 239, 0.82);
-      --bg-header-scrolled: rgba(246, 244, 239, 0.96);
-      --bg-card: rgba(255, 255, 255, 0.94);
+      --bg-main: #f5f2ea;
+      --bg-surface: rgba(255, 255, 255, 0.88);
+      --bg-elevated: rgba(250, 248, 242, 0.96);
+      --bg-header: rgba(255, 255, 255, 0.46);
+      --bg-header-scrolled: rgba(250, 248, 242, 0.72);
+      --bg-card: rgba(255, 255, 255, 0.92);
       --bg-card-hover: #ffffff;
 
       --accent-gold: #9a7412;
       --accent-gold-bright: #b88b19;
-      --accent-gold-soft: rgba(154, 116, 18, 0.1);
-      --accent-gold-gradient: linear-gradient(135deg, #c99d24 0%, #8c670b 100%);
+      --accent-gold-soft: rgba(154, 116, 18, 0.12);
+      --accent-gold-gradient: linear-gradient(135deg, #d6ab2d 0%, #9a7412 100%);
       --verified-blue: #0284c7;
 
       --text-bright: #141318;
       --text-secondary: #3f3d47;
       --text-muted: #6c6a75;
 
-      --border-glass: rgba(154, 116, 18, 0.34);
-      --border-subtle: rgba(20, 19, 24, 0.09);
-      --border-strong: rgba(20, 19, 24, 0.16);
-      --shadow-card: 0 18px 40px rgba(20, 19, 24, 0.08);
+      --border-glass: rgba(154, 116, 18, 0.38);
+      --border-glass-soft: rgba(20, 19, 24, 0.12);
+      --border-subtle: rgba(20, 19, 24, 0.1);
+      --border-strong: rgba(20, 19, 24, 0.18);
+      --shadow-card: 0 20px 44px rgba(20, 19, 24, 0.09);
+      --shadow-gold-glow: 0 10px 26px rgba(154, 116, 18, 0.24);
     }
 
     * { box-sizing: border-box; }
@@ -133,439 +137,254 @@
       inset: 0;
       pointer-events: none;
       z-index: 0;
-      background-image: radial-gradient(rgba(216, 184, 91, 0.05) 1px, transparent 1px);
-      background-size: 42px 42px;
-      opacity: 0.45;
+      background:
+        radial-gradient(ellipse 60% 42% at 15% 22%, rgba(216, 184, 91, 0.08) 0%, transparent 65%),
+        radial-gradient(ellipse 55% 40% at 88% 35%, rgba(56, 189, 248, 0.065) 0%, transparent 65%),
+        radial-gradient(ellipse 50% 45% at 50% 85%, rgba(240, 85, 55, 0.045) 0%, transparent 70%);
+      opacity: 0.95;
     }
-
-    body.light-mode::before { opacity: 0.28; }
-    body { padding-top: calc(var(--wa-bar-height) + 72px); }
 
     .main-home-section { position: relative; z-index: 1; display: flex; flex-direction: column; }
 
-    body.mode-tour #heroBanner           { order: 1; }
-    body.mode-tour #statsRibbon          { order: 2; }
-    body.mode-tour #controlsSection      { order: 3; }
-    body.mode-tour #mainContentContainer { order: 4; }
-    body.mode-tour #gallerySection       { order: 5; }
-    body.mode-tour #reviewsSection       { order: 6; }
-    body.mode-tour #eventbriteTrustFooter{ order: 7; }
+    body.mode-tour #heroBanner            { order: 1; }
+    body.mode-tour #statsRibbon           { order: 2; }
+    body.mode-tour #eventRegistrationSlot { order: 3; }
+    body.mode-tour #controlsSection       { order: 4; }
+    body.mode-tour #mainContentContainer  { order: 5; }
+    body.mode-tour #gallerySection        { order: 6; }
+    body.mode-tour #reviewsSection        { order: 7; }
+    body.mode-tour #eventbriteTrustFooter { order: 8; }
 
-    body.mode-waitlist #heroBanner           { order: 1; }
-    body.mode-waitlist #statsRibbon          { order: 2; }
-    body.mode-waitlist #reviewsSection       { order: 3; }
-    body.mode-waitlist #gallerySection       { order: 4; }
-    body.mode-waitlist #controlsSection      { order: 5; }
-    body.mode-waitlist #mainContentContainer { order: 6; }
-    body.mode-waitlist #eventbriteTrustFooter{ order: 7; }
+    body.mode-waitlist #heroBanner            { order: 1; }
+    body.mode-waitlist #statsRibbon           { order: 2; }
+    body.mode-waitlist #eventRegistrationSlot { order: 3; }
+    body.mode-waitlist #reviewsSection        { order: 4; }
+    body.mode-waitlist #gallerySection        { order: 5; }
+    body.mode-waitlist #controlsSection       { order: 6; }
+    body.mode-waitlist #mainContentContainer  { order: 7; }
+    body.mode-waitlist #eventbriteTrustFooter { order: 8; }
+    body.mode-waitlist #controlsSection .city-filter-group { display: none !important; }
 
-    body.mode-waitlist .whatsapp-top-bar,
-    body.mode-waitlist .whatsapp-floating-btn,
-    body.mode-waitlist .wa-promo-tooltip,
-    body.mode-waitlist #controlsSection .city-filter-group {
-      display: none !important;
-    }
-
-    /* ANIMACIONES EDITORIALES */
     @keyframes viewReveal {
       from { opacity: 0; transform: translateY(14px); }
       to   { opacity: 1; transform: translateY(0); }
     }
-
-    .modal-view-animate {
-      animation: viewReveal 0.42s var(--ease-out) both;
-    }
+    .modal-view-animate { animation: viewReveal 0.38s var(--ease-out) both; }
 
     .reveal-on-scroll {
       opacity: 0;
       transform: translateY(18px);
       transition: opacity 0.65s var(--ease-out), transform 0.65s var(--ease-out);
     }
+    .reveal-on-scroll.is-visible { opacity: 1; transform: translateY(0); }
 
-    .reveal-on-scroll.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* TOAST MINIMALISTA */
     .ui-toast {
       position: fixed;
       bottom: 28px;
       left: 50%;
       transform: translateX(-50%) translateY(20px);
-      background: rgba(14, 14, 18, 0.94);
-      backdrop-filter: blur(14px);
+      background: rgba(14, 16, 26, 0.94);
+      backdrop-filter: blur(18px);
       border: 1px solid var(--border-glass);
       color: var(--accent-gold-bright);
-      padding: 11px 22px;
-      border-radius: 999px;
+      padding: 10px 20px;
+      border-radius: var(--radius-sm);
       font-size: 12px;
       font-weight: 700;
-      letter-spacing: 0.4px;
       display: inline-flex;
       align-items: center;
       gap: 9px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
       opacity: 0;
       pointer-events: none;
       z-index: 10100;
-      transition: opacity 0.28s var(--ease-out), transform 0.28s var(--ease-out);
+      transition: opacity 0.25s var(--ease-out), transform 0.25s var(--ease-out);
     }
+    .ui-toast.is-open { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    body.light-mode .ui-toast {
-      background: rgba(255, 255, 255, 0.96);
-      color: var(--accent-gold);
-    }
-
-    .ui-toast.is-open {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    /* BARRA SUPERIOR WHATSAPP */
-    .whatsapp-top-bar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: var(--wa-bar-height);
-      z-index: 10000;
-      background: #0c1611;
-      border-bottom: 1px solid rgba(37, 211, 102, 0.28);
-      color: #e6fff0;
-      text-decoration: none;
-      display: flex;
-      align-items: center;
-      overflow: hidden;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.3px;
-      white-space: nowrap;
-    }
-
-    body.light-mode .whatsapp-top-bar { background: #ebf9f1; color: #0e4a2b; }
-
-    .whatsapp-marquee-track { display: flex; align-items: center; width: max-content; animation: waMarqueeRightToLeft 24s linear infinite; }
-    .whatsapp-top-bar:hover .whatsapp-marquee-track { animation-play-state: paused; }
-    .whatsapp-marquee-group { display: inline-flex; align-items: center; gap: 10px; padding-right: 72px; }
-    .whatsapp-top-bar i { color: var(--wa-green); font-size: 14px; }
-    .wa-click-here { font-style: normal; color: var(--wa-green); text-decoration: underline; text-underline-offset: 3px; font-weight: 700; }
-
-    @keyframes waMarqueeRightToLeft {
-      0% { transform: translateX(0%); }
-      100% { transform: translateX(-50%); }
-    }
-
-    /* BOTÓN FLOTANTE WHATSAPP */
-    @keyframes waAliveGlow {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5), 0 12px 28px rgba(0, 0, 0, 0.45); }
-      50% { box-shadow: 0 0 0 12px rgba(37, 211, 102, 0), 0 14px 32px rgba(0, 0, 0, 0.55); }
-    }
-
-    .whatsapp-floating-btn {
-      position: fixed;
-      bottom: 24px;
-      right: 22px;
-      z-index: 9980;
-      width: 58px;
-      height: 58px;
-      border-radius: 50%;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: linear-gradient(135deg, #2ee673 0%, #159946 100%);
-      color: #fff;
-      text-decoration: none;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      animation: waAliveGlow 2.6s ease-in-out infinite;
-      transition: transform 0.25s var(--ease-out);
-    }
-
-    .whatsapp-floating-btn:hover { transform: scale(1.06); }
-    .whatsapp-floating-btn i { font-size: 27px; }
-
-    /* HEADER */
     header {
       position: fixed;
-      top: var(--wa-bar-height);
-      left: 0;
-      width: 100%;
-      height: 72px;
+      top: var(--header-top-offset);
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 36px);
+      max-width: var(--maxw);
+      height: var(--header-height);
       z-index: 9990;
-      background: var(--bg-header);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border-bottom: 1px solid var(--border-subtle);
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.09) 0%, rgba(216, 184, 91, 0.05) 50%, rgba(255, 255, 255, 0.03) 100%),
+        var(--bg-header);
+      backdrop-filter: blur(22px) saturate(155%);
+      -webkit-backdrop-filter: blur(22px) saturate(155%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 14px;
       display: flex;
       align-items: center;
-      padding: 0 28px;
-      transition: top 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+      padding: 0 20px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      transition: background-color 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     }
-
     header.scrolled {
-      background: var(--bg-header-scrolled);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(216, 184, 91, 0.07) 55%, rgba(255, 255, 255, 0.04) 100%),
+        var(--bg-header-scrolled);
+      border-color: rgba(216, 184, 91, 0.34);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.2);
     }
-
-    .header-wrapper { max-width: var(--maxw); width: 100%; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .header-wrapper { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 14px; }
     .brand-container { display: flex; align-items: center; cursor: pointer; flex-shrink: 0; }
-    .logo-provisional { width: 205px; height: auto; display: block; }
-    .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
+    .logo-provisional { width: 184px; height: auto; display: block; }
+    .nav-center-links { display: flex; align-items: center; gap: 22px; margin: 0 auto; }
+    .nav-link-item { background: transparent; border: none; color: var(--text-secondary); font-family: inherit; font-size: 13px; font-weight: 500; letter-spacing: 0.2px; cursor: pointer; padding: 6px 2px; white-space: nowrap; transition: color 0.2s ease; }
+    .nav-link-item:hover, .nav-link-item.is-active { color: var(--text-bright); }
+    .nav-actions { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+    .btn-header-icon { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.16); color: var(--text-secondary); height: 34px; min-width: 34px; padding: 0 9px; border-radius: 8px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; font-family: inherit; font-size: 11.5px; font-weight: 700; letter-spacing: 0.3px; transition: all 0.2s var(--ease-out); flex-shrink: 0; }
+    .btn-header-icon:hover { color: var(--text-bright); border-color: rgba(255, 255, 255, 0.3); background: rgba(255, 255, 255, 0.12); }
+    .btn-header-wa { background: rgba(25, 62, 43, 0.46); border: 1px solid rgba(37, 211, 102, 0.48); color: #e9fff2; text-decoration: none; height: 34px; padding: 0 12px; border-radius: 8px; display: inline-flex; align-items: center; gap: 6px; font-family: inherit; font-size: 12px; font-weight: 700; letter-spacing: 0.3px; white-space: nowrap; backdrop-filter: blur(10px); transition: all 0.2s var(--ease-out); }
+    .btn-header-wa i { color: var(--wa-green); font-size: 13.5px; }
+    .btn-header-wa:hover { background: rgba(37, 211, 102, 0.22); border-color: var(--wa-green); color: #ffffff; }
+    .btn-header-cta { background: var(--accent-gold-gradient); border: 1px solid rgba(255, 244, 198, 0.45); color: #11100b; height: 34px; padding: 0 14px; border-radius: 8px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; font-family: inherit; font-size: 12px; font-weight: 700; white-space: nowrap; box-shadow: 0 4px 16px rgba(216, 184, 91, 0.24); transition: transform 0.2s var(--ease-out), filter 0.2s ease; }
+    .btn-header-cta:hover { transform: translateY(-1px); filter: brightness(1.06); }
 
-    .btn-circle {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-bright);
-      width: 36px;
-      height: 36px;
-      border-radius: 999px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 11px;
-      font-weight: 700;
-      transition: all 0.25s var(--ease-out);
-      flex-shrink: 0;
-    }
-
-    .btn-circle:hover { border-color: var(--border-glass); color: var(--accent-gold); background: var(--accent-gold-soft); transform: translateY(-1px); }
-
-    .btn-social-pill {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-bright);
-      height: 36px;
-      padding: 0 14px;
-      border-radius: 999px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-family: inherit;
-      font-size: 11.5px;
-      font-weight: 600;
-      white-space: nowrap;
-      transition: all 0.25s var(--ease-out);
-    }
-
-    .btn-social-pill i { color: var(--accent-gold); font-size: 12px; }
-    .btn-social-pill:hover { border-color: var(--border-glass); color: var(--accent-gold); background: var(--accent-gold-soft); transform: translateY(-1px); }
-    .btn-audiciones-pill { border-color: var(--border-glass); background: var(--accent-gold-soft); }
-
-    /* HERO */
     .hero-banner {
       position: relative;
       width: 100%;
-      min-height: 76vh;
-      max-height: 760px;
+      min-height: 58vh;
+      max-height: 560px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      justify-content: flex-end;
-      padding: 64px 28px 72px 28px;
-      border-bottom: 1px solid var(--border-subtle);
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 104px 28px 66px 28px;
+      border-bottom: 1px solid rgba(216, 184, 91, 0.45);
+      box-shadow: 0 2px 26px rgba(216, 184, 91, 0.18);
     }
-
-    .hero-bg-video-wrapper { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: #060608; }
-    .hero-bg-video { width: 100%; height: 100%; object-fit: cover; object-position: center; transform: scale(1.03); filter: contrast(1.05) brightness(0.86); }
-
+    .hero-bg-video-wrapper { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: #06070c; }
+    .hero-bg-video { width: 100%; height: 100%; object-fit: cover; object-position: center; transform: scale(1.03); filter: contrast(1.08) brightness(0.68) saturate(1.08); }
     .hero-banner::after {
       content: '';
       position: absolute;
       inset: 0;
       z-index: 2;
       background:
-        radial-gradient(circle at 20% 80%, rgba(216, 184, 91, 0.18), transparent 46%),
-        linear-gradient(to top, rgba(6, 6, 8, 0.98) 0%, rgba(6, 6, 8, 0.56) 48%, rgba(6, 6, 8, 0.28) 100%);
+        radial-gradient(ellipse 65% 55% at 50% 42%, rgba(216, 184, 91, 0.15) 0%, transparent 65%),
+        radial-gradient(circle at 18% 20%, rgba(56, 189, 248, 0.11) 0%, transparent 45%),
+        radial-gradient(circle at 82% 28%, rgba(240, 85, 55, 0.09) 0%, transparent 45%),
+        linear-gradient(to top, rgba(6, 7, 12, 0.96) 0%, rgba(6, 7, 12, 0.36) 52%, rgba(6, 7, 12, 0.72) 100%);
       pointer-events: none;
     }
-
-    .hero-content { max-width: var(--maxw); width: 100%; margin: 0 auto; position: relative; z-index: 3; }
-
-    .hero-meta-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 18px;
+    .hero-banner::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      transform: translateX(-50%);
+      width: min(92%, 1180px);
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, var(--accent-gold-bright) 20%, var(--accent-gold) 50%, var(--accent-gold-bright) 80%, transparent);
+      box-shadow: 0 0 18px rgba(216, 184, 91, 0.65);
+      z-index: 4;
+      pointer-events: none;
     }
-
-    .hero-kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 3px;
-      color: var(--accent-gold-bright);
-    }
-
-    .hero-kicker::before { content: ''; width: 28px; height: 1px; background: var(--accent-gold); }
+    .hero-content { max-width: 880px; width: 100%; margin: 0 auto; position: relative; z-index: 3; display: flex; flex-direction: column; align-items: center; }
+    .hero-meta-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin-bottom: 14px; }
 
     .eb-verified-badge-top {
+      position: relative;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: rgba(12, 12, 16, 0.62);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      backdrop-filter: blur(8px);
-      color: #f5f4f0;
-      font-size: 11px;
+      gap: 8px;
+      padding: 6px 15px;
+      border-radius: 9px;
+      background:
+        radial-gradient(ellipse 90% 90% at 6% 8%, rgba(240, 85, 55, 0.34) 0%, transparent 62%),
+        radial-gradient(ellipse 95% 95% at 94% 92%, rgba(56, 189, 248, 0.36) 0%, transparent 65%),
+        rgba(12, 15, 25, 0.64);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: -6px -4px 20px rgba(240, 85, 55, 0.24), 6px 5px 22px rgba(56, 189, 248, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: #f7f6f2;
+      font-size: 11.5px;
       font-weight: 600;
       text-decoration: none;
-      transition: all 0.25s var(--ease-out);
+      transition: transform 0.22s var(--ease-out), box-shadow 0.22s ease;
     }
+    .eb-verified-badge-top i { color: #38bdf8; font-size: 13px; }
+    .eb-verified-badge-top span strong { color: #ff947d; font-weight: 700; }
 
-    .eb-verified-badge-top i { color: #38bdf8; font-size: 12px; }
-    .eb-verified-badge-top span strong { color: #ff8e77; font-weight: 700; }
-    .eb-verified-badge-top:hover { border-color: rgba(240, 85, 55, 0.6); background: rgba(240, 85, 55, 0.14); transform: translateY(-1px); }
+    .hero-title { font-family: 'Cinzel', serif; font-size: clamp(30px, 4.8vw, 56px); font-weight: 600; line-height: 1.08; letter-spacing: 0.6px; color: #ffffff; margin: 0 0 14px 0; text-shadow: 0 8px 32px rgba(0, 0, 0, 0.65); }
+    .hero-brand-gold { background: linear-gradient(135deg, #fff0bd 0%, #e5c158 52%, #b9891f 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 18px rgba(216, 184, 91, 0.42)); font-weight: 700; }
+    .hero-subtitle { font-size: clamp(14px, 1.55vw, 17px); font-weight: 400; color: rgba(245, 244, 240, 0.9); margin: 0 0 22px 0; max-width: 620px; line-height: 1.55; text-shadow: 0 4px 18px rgba(0, 0, 0, 0.55); }
+    .hero-cta { position: relative; background: var(--accent-gold-gradient); color: #090806; border: 1px solid rgba(255, 245, 204, 0.65); padding: 13px 30px; border-radius: 9px; font-family: inherit; font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.6px; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; box-shadow: var(--shadow-gold-glow), inset 0 1px 0 rgba(255, 255, 255, 0.55); transition: transform 0.25s var(--ease-out), filter 0.25s ease, box-shadow 0.25s ease; }
+    .ticket-svg-icon { width: 17px; height: 17px; flex-shrink: 0; }
 
-    .hero-title { font-family: 'Cinzel', serif; font-size: clamp(32px, 5.4vw, 62px); font-weight: 600; line-height: 1.08; letter-spacing: 0.5px; color: #ffffff; margin: 0 0 18px 0; max-width: 820px; }
-    .hero-subtitle { font-size: clamp(15px, 1.8vw, 19px); font-weight: 400; color: rgba(245, 244, 240, 0.84); margin: 0 0 32px 0; max-width: 600px; line-height: 1.6; }
-
-    .hero-cta {
-      background: var(--accent-gold-gradient);
-      color: #090806;
-      border: none;
-      padding: 15px 34px;
-      border-radius: 999px;
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 1.6px;
-      cursor: pointer;
-      box-shadow: 0 10px 30px rgba(216, 184, 91, 0.28);
-      transition: transform 0.25s var(--ease-out), filter 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .hero-cta:hover { transform: translateY(-2px); filter: brightness(1.06); box-shadow: 0 14px 36px rgba(216, 184, 91, 0.4); }
-
-    /* FRANJA DE CREDIBILIDAD */
-    .stats-ribbon { max-width: var(--maxw); width: 100%; margin: -34px auto 12px auto; padding: 0 24px; position: relative; z-index: 10; }
-    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-card); }
-    .stat-item { padding: 20px 18px; text-align: center; border-right: 1px solid var(--border-subtle); display: flex; flex-direction: column; justify-content: center; text-decoration: none; }
+    .stats-ribbon { max-width: 980px; width: 100%; margin: -28px auto 8px auto; padding: 0 24px; position: relative; z-index: 10; }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(216, 184, 91, 0.05) 50%, rgba(56, 189, 248, 0.04) 100%), rgba(10, 12, 20, 0.14); backdrop-filter: blur(28px) saturate(175%); border: 1px solid rgba(216, 184, 91, 0.38); border-radius: var(--radius-md); overflow: hidden; box-shadow: 0 18px 46px rgba(0, 0, 0, 0.26), 0 0 24px rgba(216, 184, 91, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.26); }
+    .stat-item { padding: 15px 14px; text-align: center; border-right: 1px solid rgba(255, 255, 255, 0.12); display: flex; flex-direction: column; justify-content: center; text-decoration: none; color: inherit; background: transparent; transition: background-color 0.25s ease; }
     .stat-item:last-child { border-right: none; }
-    .stat-item:hover .stat-value { color: var(--accent-gold-bright); }
-    .stat-value { font-family: 'Cinzel', serif; font-size: clamp(19px, 2.2vw, 25px); font-weight: 700; color: var(--accent-gold); line-height: 1.15; transition: color 0.2s ease; }
-    .stat-label { font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.2px; color: var(--text-muted); margin-top: 6px; }
+    .stat-value { font-family: 'Cinzel', serif; font-size: clamp(18px, 2vw, 23px); font-weight: 700; color: var(--accent-gold); line-height: 1.15; }
+    .stat-label { font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.35px; color: var(--text-bright); opacity: 0.9; margin-top: 5px; }
 
-    /* CONTROLES Y FILTRO AUTOMÁTICO */
-    .controls-wrapper { max-width: var(--maxw); width: 100%; margin: 44px auto 24px auto; padding: 0 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; scroll-margin-top: 100px; position: relative; z-index: 60; }
+    .event-registration-slot { max-width: var(--maxw); width: 100%; margin: 22px auto 6px; padding: 0 24px; position: relative; z-index: 20; }
+    .waitlist-card { background: linear-gradient(150deg, var(--bg-elevated) 0%, var(--bg-surface) 100%); backdrop-filter: blur(22px); border: 1px solid var(--border-glass); border-radius: var(--radius-lg); padding: 30px 26px; text-align: center; box-shadow: var(--shadow-card); }
+    .waitlist-kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 2.5px; color: var(--accent-gold); margin-bottom: 8px; }
+    .waitlist-title { font-family: 'Cinzel', serif; font-size: clamp(22px, 3vw, 30px); margin: 0 0 8px 0; }
+    .waitlist-desc { font-size: 14px; color: var(--text-secondary); max-width: 620px; margin: 0 auto 20px auto; }
+    .waitlist-form { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; max-width: 900px; margin: 0 auto; }
+    .waitlist-form select, .waitlist-form input { background: var(--bg-main); border: 1px solid var(--border-strong); color: var(--text-bright); padding: 13px 16px; border-radius: 9px; font-family: inherit; font-size: 13px; min-width: 195px; flex: 1 1 195px; outline: none; }
+    .waitlist-form select:focus, .waitlist-form input:focus { border-color: var(--accent-gold); }
+    .waitlist-submit-btn { background: var(--accent-gold-gradient); color: #090806; border: 1px solid rgba(255,245,204,0.55); padding: 13px 28px; border-radius: 9px; font-family: inherit; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.2px; cursor: pointer; box-shadow: var(--shadow-gold-glow); }
+    .waitlist-feedback { margin-top: 14px; font-size: 13px; font-weight: 600; color: var(--accent-gold); }
+
+    .controls-wrapper { max-width: var(--maxw); width: 100%; margin: 28px auto 18px auto; padding: 0 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; scroll-margin-top: 96px; position: relative; z-index: 60; }
     .city-filter-group { display: flex; align-items: center; gap: 12px; position: relative; }
     .city-filter-icon { color: var(--accent-gold); font-size: 15px; }
     .city-combobox { position: relative; min-width: 260px; }
-
-    .city-combobox-trigger {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-bright);
-      padding: 12px 18px;
-      border-radius: 999px;
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      cursor: pointer;
-      transition: all 0.25s var(--ease-out);
-    }
-
-    .city-combobox.is-open .city-combobox-trigger, .city-combobox-trigger:hover { border-color: var(--border-glass); box-shadow: 0 8px 24px rgba(216, 184, 91, 0.12); }
-    .city-combobox-trigger i { color: var(--accent-gold); font-size: 11px; transition: transform 0.25s ease; }
-    .city-combobox.is-open .city-combobox-trigger i { transform: rotate(180deg); }
-
-    .city-combobox-panel {
-      position: absolute;
-      top: calc(100% + 10px);
-      left: 0;
-      width: 100%;
-      min-width: 270px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-glass);
-      border-radius: var(--radius-md);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
-      padding: 10px;
-      display: none;
-      z-index: 200;
-      backdrop-filter: blur(16px);
-    }
-
+    .city-combobox-trigger { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--bg-surface); backdrop-filter: blur(18px); border: 1px solid var(--border-glass-soft); color: var(--text-bright); padding: 11px 18px; border-radius: 999px; font-family: inherit; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; cursor: pointer; }
+    .city-combobox-panel { position: absolute; top: calc(100% + 10px); left: 0; width: 100%; min-width: 270px; background: var(--bg-elevated); border: 1px solid var(--border-glass); border-radius: var(--radius-md); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65); padding: 10px; display: none; z-index: 200; backdrop-filter: blur(22px); }
     .city-combobox.is-open .city-combobox-panel { display: block; }
     .city-search-wrap { position: relative; margin-bottom: 8px; }
     .city-search-wrap i { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 12px; }
-    .city-search-input { width: 100%; background: var(--bg-main); border: 1px solid var(--border-subtle); color: var(--text-bright); border-radius: 10px; padding: 10px 12px 10px 34px; font-family: inherit; font-size: 12.5px; outline: none; }
-    .city-search-input:focus { border-color: var(--accent-gold); }
+    .city-search-input { width: 100%; background: var(--bg-main); border: 1px solid var(--border-subtle); color: var(--text-bright); border-radius: 8px; padding: 9px 12px 9px 34px; font-family: inherit; font-size: 12.5px; outline: none; }
     .city-options-list { max-height: 250px; overflow-y: auto; display: flex; flex-direction: column; gap: 3px; }
-    .city-option-btn { width: 100%; display: flex; align-items: center; justify-content: space-between; text-align: left; background: transparent; border: none; color: var(--text-bright); padding: 10px 12px; border-radius: 9px; font-family: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+    .city-option-btn { width: 100%; display: flex; align-items: center; justify-content: space-between; text-align: left; background: transparent; border: none; color: var(--text-bright); padding: 10px 12px; border-radius: 8px; font-family: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; }
     .city-option-count { font-size: 11px; font-weight: 700; color: var(--text-muted); background: rgba(255, 255, 255, 0.06); padding: 2px 8px; border-radius: 999px; }
-    .city-option-btn:hover { background: var(--accent-gold-soft); color: var(--accent-gold); }
     .city-option-btn.active { background: var(--accent-gold-gradient); color: #090806; font-weight: 800; }
     .city-option-btn.active .city-option-count { background: rgba(9, 8, 6, 0.16); color: #090806; }
 
-    .view-btn-group { display: inline-flex; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 999px; padding: 4px; gap: 3px; }
-    .view-btn { background: transparent; border: none; color: var(--text-muted); padding: 8px 14px; border-radius: 999px; font-size: 12px; cursor: pointer; }
-    .view-btn.active { background: var(--accent-gold-soft); color: var(--accent-gold); }
+    .view-btn-group { display: inline-flex; background: var(--bg-surface); backdrop-filter: blur(16px); border: 1px solid var(--border-glass-soft); border-radius: 9px; padding: 3px; gap: 3px; }
+    .view-btn { background: transparent; border: none; color: var(--text-muted); padding: 8px 12px; border-radius: 6px; font-size: 12px; cursor: pointer; }
+    .view-btn.active { background: var(--accent-gold-soft); color: var(--accent-gold-bright); box-shadow: inset 0 0 0 1px var(--border-glass); }
 
-    /* TARJETAS DE EVENTO */
     .content-container { max-width: var(--maxw); width: 100%; margin: 0 auto; padding: 0 24px 36px 24px; }
-    .event-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); overflow: hidden; display: flex; transition: transform 0.32s var(--ease-out), border-color 0.32s var(--ease-out), box-shadow 0.32s var(--ease-out); cursor: pointer; }
-    .event-card:hover { border-color: var(--border-glass); background: var(--bg-card-hover); transform: translateY(-4px); box-shadow: 0 22px 48px rgba(0, 0, 0, 0.42); }
-    .cl-date-col { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px 16px; min-width: 92px; background: linear-gradient(180deg, rgba(216, 184, 91, 0.09) 0%, rgba(216, 184, 91, 0.02) 100%); border-right: 1px solid var(--border-subtle); text-align: center; flex-shrink: 0; }
-    .cl-day-num { font-family: 'Cinzel', serif; font-size: 28px; font-weight: 700; line-height: 1; color: var(--text-bright); }
+    .event-card { background: var(--bg-card); backdrop-filter: blur(20px); border: 1px solid var(--border-glass-soft); border-radius: var(--radius-md); overflow: hidden; display: flex; transition: transform 0.3s var(--ease-out), border-color 0.3s var(--ease-out); cursor: pointer; }
+    .event-card:hover { border-color: var(--border-glass); background: var(--bg-card-hover); transform: translateY(-4px); }
+    .cl-date-col { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px 16px; min-width: 96px; background: linear-gradient(180deg, rgba(216, 184, 91, 0.12) 0%, rgba(216, 184, 91, 0.02) 100%); border-right: 1px solid var(--border-glass-soft); text-align: center; flex-shrink: 0; }
+    .cl-day-num { font-family: 'Cinzel', serif; font-size: 29px; font-weight: 700; line-height: 1; color: var(--text-bright); }
     .cl-day-num.is-range { font-size: 20px; }
     .cl-month-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.8px; color: var(--accent-gold); margin-top: 6px; }
     .cl-weekday-label { font-size: 9.5px; font-weight: 600; text-transform: uppercase; color: var(--text-muted); margin-top: 3px; }
     .card-banner { background-color: #09090d; background-size: cover; background-position: center 22%; position: relative; flex-shrink: 0; }
-    .card-city-badge { position: absolute; top: 12px; left: 12px; z-index: 4; background: rgba(6, 6, 8, 0.84); border: 1px solid var(--border-glass); color: #f5f4f0; padding: 4px 11px; border-radius: 999px; font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; backdrop-filter: blur(8px); }
+    .card-city-badge { position: absolute; top: 12px; left: 12px; z-index: 4; background: rgba(6, 7, 12, 0.84); border: 1px solid var(--border-glass); color: #f5f4f0; padding: 4px 10px; border-radius: 7px; font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
     .card-title { font-family: 'Cinzel', serif; color: var(--text-bright); margin: 0 0 8px 0; font-weight: 600; line-height: 1.25; }
     .cl-venue-line { display: flex; align-items: center; gap: 7px; font-size: 12.5px; color: var(--text-secondary); margin-bottom: 12px; }
     .cl-venue-line i { color: var(--accent-gold); font-size: 12px; }
     .cl-meta-pills { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-    .cl-time-ticket { display: inline-flex; align-items: center; gap: 6px; background: var(--accent-gold-soft); border: 1px solid var(--border-glass); color: var(--accent-gold-bright); font-size: 11.5px; font-weight: 700; padding: 5px 12px; border-radius: 999px; }
-    body.light-mode .cl-time-ticket { color: var(--accent-gold); }
+    .cl-time-ticket { display: inline-flex; align-items: center; gap: 6px; background: var(--accent-gold-soft); border: 1px solid var(--border-glass); color: var(--accent-gold-bright); font-size: 11.5px; font-weight: 700; padding: 5px 11px; border-radius: 8px; }
     .cl-price-cta-col { display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between; gap: 12px; flex-shrink: 0; }
     .cl-price-box { text-align: right; line-height: 1.2; }
     .cl-price-from { display: block; font-size: 10px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
     .cl-price-amount { display: block; font-size: 19px; font-weight: 800; color: var(--text-bright); margin-top: 2px; }
     .cl-price-fee-note { display: block; font-size: 9.5px; color: var(--text-muted); }
-
-    .btn-buy {
-      background: rgba(216, 184, 91, 0.14);
-      color: var(--accent-gold-bright);
-      border: 1px solid var(--border-glass);
-      border-radius: 999px;
-      font-family: inherit;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      cursor: pointer;
-      white-space: nowrap;
-      padding: 11px 22px;
-      font-size: 11px;
-      min-height: 40px;
-      transition: all 0.25s var(--ease-out);
-    }
-
-    body.light-mode .btn-buy { color: var(--accent-gold); }
-    .event-card:hover .btn-buy, .btn-buy:hover { background: var(--accent-gold-gradient); color: #090806; border-color: transparent; box-shadow: 0 8px 22px rgba(216, 184, 91, 0.28); }
+    .btn-buy { background: rgba(216, 184, 91, 0.14); color: var(--accent-gold-bright); border: 1px solid var(--border-glass); border-radius: 8px; font-family: inherit; font-weight: 700; text-transform: uppercase; letter-spacing: 0.9px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; cursor: pointer; white-space: nowrap; padding: 10px 18px; font-size: 11px; min-height: 38px; }
+    .event-card:hover .btn-buy, .btn-buy:hover { background: var(--accent-gold-gradient); color: #090806; }
 
     .events-wrapper.mode-list { display: flex; flex-direction: column; gap: 16px; }
-    .events-wrapper.mode-list .event-card { flex-direction: row; align-items: stretch; min-height: 146px; }
-    .events-wrapper.mode-list .card-banner { width: 176px; min-width: 156px; }
+    .events-wrapper.mode-list .event-card { flex-direction: row; align-items: stretch; min-height: 148px; }
+    .events-wrapper.mode-list .card-banner { width: 178px; min-width: 158px; }
     .events-wrapper.mode-list .card-body { padding: 20px 24px; flex-grow: 1; display: flex; justify-content: space-between; align-items: center; gap: 22px; min-width: 0; }
     .events-wrapper.mode-list .info-col { flex-grow: 1; min-width: 0; }
     .events-wrapper.mode-list .card-title { font-size: 19px; }
@@ -573,731 +392,142 @@
     .events-wrapper.mode-slideshow { display: grid; grid-template-columns: repeat(auto-fill, minmax(264px, 1fr)); gap: 18px; }
     .events-wrapper.mode-slideshow .event-card { flex-direction: column; border-radius: var(--radius-md); }
     .events-wrapper.mode-slideshow .cl-card-top-media { position: relative; width: 100%; aspect-ratio: 4 / 4.2; overflow: hidden; border-bottom: 1px solid var(--border-subtle); }
-    .events-wrapper.mode-slideshow .card-banner { position: absolute; inset: 0; width: 100%; height: 100%; background-position: center top; transition: transform 0.5s var(--ease-out); }
-    .events-wrapper.mode-slideshow .event-card:hover .card-banner { transform: scale(1.05); }
-    .events-wrapper.mode-slideshow .cl-date-col { position: absolute; top: 12px; right: 12px; z-index: 3; min-width: 54px; padding: 7px 9px; border-radius: 12px; background: rgba(6, 6, 8, 0.86); border: 1px solid var(--border-glass); backdrop-filter: blur(8px); }
+    .events-wrapper.mode-slideshow .card-banner { position: absolute; inset: 0; width: 100%; height: 100%; background-position: center top; }
+    .events-wrapper.mode-slideshow .cl-date-col { position: absolute; top: 12px; right: 12px; z-index: 3; min-width: 54px; padding: 7px 9px; border-radius: 9px; background: rgba(6, 7, 12, 0.88); border: 1px solid var(--border-glass); }
     .events-wrapper.mode-slideshow .cl-day-num { font-size: 17px; color: #fff; }
     .events-wrapper.mode-slideshow .cl-weekday-label { display: none; }
-    .events-wrapper.mode-slideshow .cl-flyer-bottom-strip { position: absolute; left: 12px; bottom: 10px; z-index: 3; }
-    .events-wrapper.mode-slideshow .cl-flyer-time-chip { background: rgba(6, 6, 8, 0.84); border: 1px solid var(--border-glass); color: #f5f4f0; font-size: 10px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
-    .events-wrapper.mode-slideshow .card-body { padding: 16px 16px 18px 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; flex-grow: 1; }
+    .events-wrapper.mode-slideshow .card-body { padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; flex-grow: 1; }
     .events-wrapper.mode-slideshow .card-title { font-size: 15.5px; }
     .events-wrapper.mode-slideshow .cl-meta-pills { display: none; }
     .events-wrapper.mode-slideshow .cl-price-cta-col { flex-direction: row; align-items: center; width: 100%; padding-top: 12px; border-top: 1px solid var(--border-subtle); }
 
-    /* SECCIÓN DETALLADA DE VERIFICACIÓN EVENTBRITE */
-    .eb-trust-section {
-      max-width: var(--maxw);
-      width: 100%;
-      margin: 24px auto 48px auto;
-      padding: 0 24px;
-    }
-
-    .eb-trust-card {
-      background: linear-gradient(135deg, var(--bg-elevated) 0%, var(--bg-surface) 100%);
-      border: 1px solid var(--border-glass);
-      border-radius: var(--radius-lg);
-      padding: 32px 28px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 28px;
-      flex-wrap: wrap;
-      box-shadow: var(--shadow-card);
-    }
-
-    .eb-trust-left { display: flex; align-items: flex-start; gap: 18px; max-width: 720px; flex: 1 1 320px; }
-    .eb-trust-icon {
-      width: 56px;
-      height: 56px;
-      border-radius: 16px;
-      background: rgba(240, 85, 55, 0.14);
-      border: 1px solid rgba(240, 85, 55, 0.4);
-      color: var(--eb-orange);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 24px;
-      flex-shrink: 0;
-    }
-
-    .eb-trust-kicker { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.8px; color: var(--verified-blue); margin-bottom: 6px; }
-    .eb-trust-title { font-family: 'Cinzel', serif; font-size: clamp(19px, 2.4vw, 24px); margin: 0 0 8px 0; color: var(--text-bright); }
-    .eb-trust-desc { font-size: 13.5px; color: var(--text-secondary); margin: 0; line-height: 1.6; }
-
-    .eb-trust-features { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 14px; }
-    .eb-trust-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 600; color: var(--text-bright); }
-    .eb-trust-pill i { color: var(--accent-gold); }
-
-    .eb-trust-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      padding: 13px 26px;
-      border-radius: 999px;
-      background: var(--eb-orange);
-      color: #fff;
-      text-decoration: none;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.6px;
-      white-space: nowrap;
-      box-shadow: 0 10px 26px rgba(240, 85, 55, 0.28);
-      transition: transform 0.25s var(--ease-out), filter 0.25s ease;
-    }
-
-    .eb-trust-btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
-
-    /* BLOQUE DE VERIFICACIÓN DENTRO DE MODALES DE EVENTO */
-    .modal-eb-verify-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      padding: 13px 16px;
-      border-radius: 12px;
-      background: rgba(56, 189, 248, 0.08);
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      margin-bottom: 18px;
-      font-size: 12px;
-    }
-
-    .modal-eb-verify-left { display: flex; align-items: center; gap: 10px; color: var(--text-bright); font-weight: 600; }
-    .modal-eb-verify-left i { color: var(--verified-blue); font-size: 16px; }
-    .modal-eb-verify-link { color: var(--eb-orange); font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 5px; }
-    .modal-eb-verify-link:hover { text-decoration: underline; }
-
-    .modal-cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 20px; }
-    .btn-wa-modal { background: linear-gradient(135deg, #2ee673 0%, #159946 100%); color: #fff; border: none; padding: 14px 28px; border-radius: 999px; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
-
-    /* LISTA DE ESPERA */
-    .waitlist-card { background: linear-gradient(150deg, var(--bg-elevated) 0%, var(--bg-surface) 100%); border: 1px solid var(--border-glass); border-radius: var(--radius-lg); padding: 48px 28px; text-align: center; box-shadow: var(--shadow-card); }
-    .waitlist-kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 2.5px; color: var(--accent-gold); margin-bottom: 12px; }
-    .waitlist-title { font-family: 'Cinzel', serif; font-size: clamp(24px, 3.4vw, 34px); margin: 0 0 12px 0; }
-    .waitlist-desc { font-size: 14px; color: var(--text-secondary); max-width: 560px; margin: 0 auto 28px auto; }
-    .waitlist-form { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; max-width: 720px; margin: 0 auto; }
-    .waitlist-form select, .waitlist-form input { background: var(--bg-main); border: 1px solid var(--border-strong); color: var(--text-bright); padding: 13px 16px; border-radius: 12px; font-family: inherit; font-size: 13px; min-width: 210px; flex: 1 1 210px; outline: none; }
-    .waitlist-submit-btn { background: var(--accent-gold-gradient); color: #090806; border: none; padding: 13px 28px; border-radius: 12px; font-family: inherit; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.2px; cursor: pointer; }
-    .waitlist-feedback { margin-top: 16px; font-size: 13px; font-weight: 600; color: var(--accent-gold); }
-
-    /* EVENTOS PASADOS */
-    .past-events-section { margin-top: 52px; padding-top: 34px; border-top: 1px solid var(--border-subtle); }
-    .past-events-header { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
-    .past-events-title { font-family: 'Cinzel', serif; font-size: 22px; font-weight: 600; margin: 4px 0 0 0; }
-    .past-count-pill { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--accent-gold); background: var(--accent-gold-soft); border: 1px solid var(--border-glass); padding: 5px 13px; border-radius: 999px; }
-    .event-card.is-past-event { opacity: 0.92; }
-    .event-card.is-past-event:hover { opacity: 1; }
-    .past-status-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border-radius: 999px; font-size: 10px; font-weight: 700; text-transform: uppercase; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border-subtle); color: var(--text-muted); }
-    .past-toggle-wrap { display: flex; justify-content: center; margin-top: 22px; }
-    .btn-past-toggle { display: inline-flex; align-items: center; gap: 8px; background: var(--bg-surface); border: 1px solid var(--border-glass); color: var(--accent-gold); padding: 11px 26px; border-radius: 999px; font-family: inherit; font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; cursor: pointer; }
+    /* Eventos pasados con ilustración SVG por tipo de programa */
+    .past-events-section { margin-top: 40px; padding-top: 26px; border-top: 1px solid var(--border-subtle); }
+    .past-events-header { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    .past-events-title { font-family: 'Cinzel', serif; font-size: 20px; font-weight: 600; margin: 2px 0 0 0; }
+    .past-count-pill { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--accent-gold); background: var(--accent-gold-soft); border: 1px solid var(--border-glass); padding: 4px 10px; border-radius: 8px; }
+    .events-wrapper.mode-list.past-events-grid { gap: 10px; }
+    .events-wrapper.mode-list .event-card.is-past-event { min-height: 92px; opacity: 0.94; cursor: default; }
+    .events-wrapper.mode-list .event-card.is-past-event:hover { transform: none; border-color: var(--border-glass-soft); background: var(--bg-card); }
+    .events-wrapper.mode-list .event-card.is-past-event .cl-date-col { min-width: 74px; padding: 10px; }
+    .events-wrapper.mode-list .event-card.is-past-event .cl-day-num { font-size: 21px; }
+    .events-wrapper.mode-list .event-card.is-past-event .card-banner { width: 136px; min-width: 124px; background-size: cover; background-position: center; }
+    .events-wrapper.mode-list .event-card.is-past-event .card-city-badge { display: none; }
+    .events-wrapper.mode-list .event-card.is-past-event .card-body { padding: 12px 18px; }
+    .events-wrapper.mode-list .event-card.is-past-event .card-title { font-size: 15.5px; margin-bottom: 3px; }
+    .events-wrapper.mode-slideshow.past-events-grid { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+    .events-wrapper.mode-slideshow .event-card.is-past-event .card-banner { background-size: cover; background-position: center; }
+    .past-toggle-wrap { display: flex; justify-content: center; margin-top: 18px; }
+    .btn-past-toggle { display: inline-flex; align-items: center; gap: 8px; background: var(--bg-surface); border: 1px solid var(--border-glass); color: var(--accent-gold); padding: 9px 22px; border-radius: 999px; font-family: inherit; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; cursor: pointer; transition: all 0.2s var(--ease-out); }
     .btn-past-toggle:hover { background: var(--accent-gold-gradient); color: #090806; }
 
-    /* =====================================================================
-       FLYER EDITORIAL DE GALA EN CÓDIGO (EVENTOS PASADOS)
-       ===================================================================== */
-    .past-coded-flyer {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 18px 14px;
-      text-align: center;
-      overflow: hidden;
-      background: var(--flyer-bg, linear-gradient(155deg, #09090d 0%, #171721 100%));
-      color: var(--flyer-text, #f5f4f0);
-      user-select: none;
-    }
-
-    /* Haces de luz diagonal + textura tipo escenario */
-    .past-coded-flyer::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(ellipse 80% 55% at 50% 0%, var(--flyer-glow, rgba(216, 184, 91, 0.34)) 0%, transparent 65%),
-        radial-gradient(circle at 85% 95%, var(--flyer-glow-2, rgba(216, 184, 91, 0.14)) 0%, transparent 50%),
-        linear-gradient(125deg, rgba(255, 255, 255, 0.06) 0%, transparent 32%, transparent 68%, rgba(255, 255, 255, 0.03) 100%),
-        repeating-linear-gradient(
-          0deg,
-          transparent 0px,
-          transparent 15px,
-          rgba(255, 255, 255, 0.022) 16px
-        );
-      pointer-events: none;
-    }
-
-    /* Marco doble de gala */
-    .past-coded-flyer::after {
-      content: '';
-      position: absolute;
-      inset: 7px;
-      border: 1px solid var(--flyer-border, rgba(216, 184, 91, 0.45));
-      border-radius: 6px;
-      box-shadow: inset 0 0 0 3px rgba(0, 0, 0, 0.18), inset 0 0 0 4px var(--flyer-border-soft, rgba(216, 184, 91, 0.16));
-      pointer-events: none;
-    }
-
-    /* Esquinas ornamentales art déco */
-    .pcf-corner {
-      position: absolute;
-      width: 10px;
-      height: 10px;
-      border-color: var(--flyer-accent, #d8b85b);
-      border-style: solid;
-      z-index: 2;
-      pointer-events: none;
-      opacity: 0.85;
-    }
-    .pcf-corner.tl { top: 4px; left: 4px; border-width: 2px 0 0 2px; }
-    .pcf-corner.tr { top: 4px; right: 4px; border-width: 2px 2px 0 0; }
-    .pcf-corner.bl { bottom: 4px; left: 4px; border-width: 0 0 2px 2px; }
-    .pcf-corner.br { bottom: 4px; right: 4px; border-width: 0 2px 2px 0; }
-
-    .pcf-inner {
-      position: relative;
-      z-index: 3;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      width: 100%;
-    }
-
-    .pcf-emblem {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      border: 1px solid var(--flyer-border, rgba(216, 184, 91, 0.5));
-      background: rgba(0, 0, 0, 0.3);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 9px;
-      color: var(--flyer-accent, #f0d788);
-      margin-bottom: 1px;
-    }
-
-    .pcf-kicker {
-      font-size: 7px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 2.4px;
-      color: var(--flyer-accent, #d8b85b);
-      opacity: 0.95;
-    }
-
-    .pcf-title {
-      font-family: 'Cinzel', serif;
-      font-size: 15px;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      line-height: 1.1;
-      margin: 0;
-      color: var(--flyer-text, #ffffff);
-      text-transform: uppercase;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
-    }
-
-    .pcf-divider {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      width: 66%;
-      max-width: 130px;
-      margin: 2px 0;
-    }
-
-    .pcf-divider::before,
-    .pcf-divider::after {
-      content: '';
-      flex: 1;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--flyer-accent, #d8b85b), transparent);
-      opacity: 0.75;
-    }
-
-    .pcf-diamond {
-      width: 4px;
-      height: 4px;
-      background: var(--flyer-accent, #d8b85b);
-      transform: rotate(45deg);
-      flex-shrink: 0;
-      box-shadow: 0 0 6px var(--flyer-accent, #d8b85b);
-    }
-
-    .pcf-subtitle {
-      font-size: 8px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1.6px;
-      color: var(--flyer-sub, #c2c1cc);
-    }
-
-    .pcf-venue {
-      font-size: 7px;
-      font-weight: 500;
-      letter-spacing: 0.5px;
-      color: var(--flyer-sub, #c2c1cc);
-      opacity: 0.78;
-      max-width: 90%;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .pcf-year-seal {
-      margin-top: 2px;
-      padding: 2px 8px;
-      border-radius: 999px;
-      border: 1px solid var(--flyer-border, rgba(216, 184, 91, 0.42));
-      background: rgba(0, 0, 0, 0.28);
-      font-size: 7.5px;
-      font-weight: 700;
-      letter-spacing: 1.8px;
-      color: var(--flyer-accent, #f0d788);
-    }
-
-    /* Ajustes cuando se muestra en vista cuadrícula */
-    .events-wrapper.mode-slideshow .past-coded-flyer { padding: 26px 18px; }
-    .events-wrapper.mode-slideshow .pcf-emblem { width: 32px; height: 32px; font-size: 12px; margin-bottom: 4px; }
-    .events-wrapper.mode-slideshow .pcf-title { font-size: 21px; }
-    .events-wrapper.mode-slideshow .pcf-kicker { font-size: 8.5px; letter-spacing: 3px; }
-    .events-wrapper.mode-slideshow .pcf-subtitle { font-size: 9.5px; }
-    .events-wrapper.mode-slideshow .pcf-venue { font-size: 9px; }
-    .events-wrapper.mode-slideshow .pcf-year-seal { font-size: 9px; padding: 3px 11px; margin-top: 5px; }
-
-    /* Ajustes dentro del modal de evento */
-    .modal-slideshow-container .past-coded-flyer { padding: 40px 28px; }
-    .modal-slideshow-container .past-coded-flyer::after { inset: 16px; border-radius: 10px; }
-    .modal-slideshow-container .pcf-corner { width: 20px; height: 20px; }
-    .modal-slideshow-container .pcf-corner.tl { top: 10px; left: 10px; }
-    .modal-slideshow-container .pcf-corner.tr { top: 10px; right: 10px; }
-    .modal-slideshow-container .pcf-corner.bl { bottom: 10px; left: 10px; }
-    .modal-slideshow-container .pcf-corner.br { bottom: 10px; right: 10px; }
-    .modal-slideshow-container .pcf-emblem { width: 44px; height: 44px; font-size: 17px; margin-bottom: 8px; }
-    .modal-slideshow-container .pcf-title { font-size: clamp(28px, 5vw, 48px); letter-spacing: 3.5px; }
-    .modal-slideshow-container .pcf-kicker { font-size: 11px; letter-spacing: 4.5px; }
-    .modal-slideshow-container .pcf-subtitle { font-size: 13px; letter-spacing: 3px; }
-    .modal-slideshow-container .pcf-venue { font-size: 12px; }
-    .modal-slideshow-container .pcf-divider { max-width: 240px; margin: 8px 0; }
-    .modal-slideshow-container .pcf-year-seal { font-size: 11px; padding: 4px 16px; margin-top: 8px; letter-spacing: 3px; }
-
-    /* Paletas editoriales por tributo */
-    .pcf-theme-mj {
-      --flyer-bg: linear-gradient(155deg, #0b0810 0%, #20162b 58%, #0e0a14 100%);
-      --flyer-glow: rgba(240, 215, 136, 0.32);
-      --flyer-glow-2: rgba(168, 85, 247, 0.16);
-      --flyer-accent: #f0d788;
-      --flyer-border: rgba(240, 215, 136, 0.48);
-      --flyer-border-soft: rgba(240, 215, 136, 0.16);
-      --flyer-text: #ffffff;
-      --flyer-sub: #dfd2eb;
-    }
-
-    .pcf-theme-coldplay {
-      --flyer-bg: linear-gradient(155deg, #050f1d 0%, #0e2847 58%, #061221 100%);
-      --flyer-glow: rgba(56, 189, 248, 0.34);
-      --flyer-glow-2: rgba(129, 140, 248, 0.18);
-      --flyer-accent: #7dd3fc;
-      --flyer-border: rgba(125, 211, 252, 0.45);
-      --flyer-border-soft: rgba(125, 211, 252, 0.16);
-      --flyer-text: #f0f9ff;
-      --flyer-sub: #bae6fd;
-    }
-
-    .pcf-theme-metallica {
-      --flyer-bg: linear-gradient(155deg, #060608 0%, #1b1b24 58%, #09090d 100%);
-      --flyer-glow: rgba(216, 184, 91, 0.24);
-      --flyer-glow-2: rgba(148, 163, 184, 0.15);
-      --flyer-accent: #d8b85b;
-      --flyer-border: rgba(216, 184, 91, 0.44);
-      --flyer-border-soft: rgba(216, 184, 91, 0.14);
-      --flyer-text: #f9fafb;
-      --flyer-sub: #c4c4d0;
-    }
-
-    .pcf-theme-queen {
-      --flyer-bg: linear-gradient(155deg, #1a0509 0%, #440d19 58%, #160408 100%);
-      --flyer-glow: rgba(240, 215, 136, 0.30);
-      --flyer-glow-2: rgba(244, 63, 94, 0.16);
-      --flyer-accent: #f0d788;
-      --flyer-border: rgba(240, 215, 136, 0.48);
-      --flyer-border-soft: rgba(240, 215, 136, 0.16);
-      --flyer-text: #fff7f7;
-      --flyer-sub: #f5cbd1;
-    }
-
-    .pcf-theme-anime {
-      --flyer-bg: linear-gradient(155deg, #04131d 0%, #0b3446 58%, #04111a 100%);
-      --flyer-glow: rgba(56, 189, 248, 0.30);
-      --flyer-glow-2: rgba(45, 212, 191, 0.18);
-      --flyer-accent: #5eead4;
-      --flyer-border: rgba(94, 234, 212, 0.44);
-      --flyer-border-soft: rgba(94, 234, 212, 0.16);
-      --flyer-text: #f0fdfa;
-      --flyer-sub: #a7f3d0;
-    }
-
-    /* GALERÍA Y RESEÑAS */
-    .past-gallery-section, .social-proof-section { max-width: var(--maxw); width: 100%; margin: 60px auto; padding: 0 24px; }
-    .section-header-minimal { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 28px; }
+    .past-gallery-section, .social-proof-section { max-width: var(--maxw); width: 100%; margin: 52px auto; padding: 0 24px; }
+    .section-header-minimal { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 24px; }
     .section-kicker { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 2.6px; color: var(--accent-gold); margin-bottom: 6px; }
     .gallery-section-title, .proof-title { font-family: 'Cinzel', serif; font-size: clamp(22px, 2.8vw, 30px); font-weight: 600; margin: 0; }
     .past-gallery-carousel, .reviews-carousel { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 16px; }
-    .past-photo-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); overflow: hidden; min-width: 280px; max-width: 310px; scroll-snap-align: start; flex-shrink: 0; }
+    .past-photo-card { background: var(--bg-card); border: 1px solid var(--border-glass-soft); border-radius: var(--radius-md); overflow: hidden; min-width: 280px; max-width: 310px; scroll-snap-align: start; flex-shrink: 0; position: relative; }
     .past-photo-img-wrapper { width: 100%; height: 244px; overflow: hidden; position: relative; }
-    .past-photo-img { width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform 0.6s var(--ease-out); }
-    .past-photo-card:hover .past-photo-img { transform: scale(1.06); }
-    .past-photo-badge { position: absolute; top: 12px; left: 12px; background: rgba(6, 6, 8, 0.78); backdrop-filter: blur(8px); color: #f5f4f0; padding: 4px 10px; border-radius: 999px; font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
-
-    .review-card { background: var(--bg-card); border: 1px solid var(--border-subtle); padding: 26px; border-radius: var(--radius-md); min-width: 300px; max-width: 340px; scroll-snap-align: start; flex-shrink: 0; display: flex; flex-direction: column; justify-content: space-between; }
+    .past-photo-img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+    .past-photo-badge { position: absolute; top: 12px; left: 12px; background: rgba(6, 7, 12, 0.8); color: #f5f4f0; padding: 4px 10px; border-radius: 7px; font-size: 9px; font-weight: 700; text-transform: uppercase; }
+    .review-card { background: var(--bg-card); border: 1px solid var(--border-glass-soft); padding: 26px; border-radius: var(--radius-md); min-width: 300px; max-width: 340px; scroll-snap-align: start; flex-shrink: 0; display: flex; flex-direction: column; justify-content: space-between; }
     .review-card .stars { color: var(--accent-gold); font-size: 11px; margin-bottom: 12px; display: flex; gap: 4px; }
     .review-tag { font-size: 9.5px; font-weight: 700; color: var(--accent-gold); text-transform: uppercase; letter-spacing: 1.8px; margin-bottom: 8px; display: block; }
     .review-text { font-size: 13.5px; color: var(--text-bright); margin: 0 0 18px 0; line-height: 1.65; }
-    .review-author { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
+    .review-author { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
 
-    /* =====================================================================
-       VISTA EDITORIAL: ARTISTAS Y TRIBUTOS (#artistas)
-       ===================================================================== */
-    .artists-modal-container {
-      max-width: var(--maxw);
-      margin: 24px auto 84px auto;
-      padding: 0 24px;
-      position: relative;
-      z-index: 2;
-    }
+    .eb-trust-section { max-width: var(--maxw); width: 100%; margin: 24px auto 48px auto; padding: 0 24px; }
+    .eb-trust-card { background: linear-gradient(135deg, var(--bg-elevated) 0%, var(--bg-surface) 100%); backdrop-filter: blur(22px); border: 1px solid var(--border-glass); border-radius: var(--radius-lg); padding: 34px 30px; display: flex; align-items: center; justify-content: space-between; gap: 28px; flex-wrap: wrap; box-shadow: var(--shadow-card); }
+    .eb-trust-btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 13px 24px; border-radius: 9px; background: var(--eb-orange); color: #fff; text-decoration: none; font-size: 12px; font-weight: 700; }
 
-    .artists-view-shell {
-      background: linear-gradient(160deg, var(--bg-surface) 0%, var(--bg-main) 100%);
-      border: 1px solid var(--border-glass);
-      border-radius: var(--radius-lg);
-      padding: 36px 30px 44px 30px;
-      box-shadow: var(--shadow-card);
-      position: relative;
-    }
+    /* Modales / vistas copiadas de Index 2 con estética glassmorphism de index 1 */
+    .modal-view { max-width: 1040px; margin: 98px auto 76px; padding: 0 20px; position: relative; z-index: 2; }
+    .modal-card { background: var(--bg-surface); backdrop-filter: blur(22px); border: 1px solid var(--border-glass); border-radius: var(--radius-lg); padding: 30px 26px; position: relative; box-shadow: var(--shadow-card); }
+    .modal-close { position: absolute; top: 18px; right: 18px; background: var(--bg-elevated); border: 1px solid var(--border-glass); color: var(--text-bright); width: 36px; height: 36px; border-radius: 9px; font-size: 19px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+    .modal-top-actions { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; padding-right: 46px; }
+    .btn-ghost-pill { background: var(--bg-elevated); border: 1px solid var(--border-subtle); color: var(--text-bright); padding: 8px 14px; border-radius: 9px; font-family: inherit; font-size: 11px; font-weight: 700; text-transform: uppercase; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; text-decoration: none; }
+    .btn-ghost-pill:hover { border-color: var(--border-glass); color: var(--accent-gold); }
+    .modal-flyer-box { width: 100%; height: 280px; border-radius: var(--radius-md); overflow: hidden; margin-bottom: 18px; border: 1px solid var(--border-glass-soft); position: relative; background: #07070b; }
+    .modal-flyer-box img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; display: block; }
+    .modal-badge-city { position: absolute; top: 12px; left: 12px; z-index: 5; background: rgba(6, 7, 12, 0.86); border: 1px solid var(--border-glass); color: #f5f4f0; padding: 4px 11px; border-radius: 7px; font-size: 10px; font-weight: 700; text-transform: uppercase; }
+    .modal-logistics-list { display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: var(--radius-md); background: var(--bg-elevated); border: 1px solid var(--border-subtle); margin-bottom: 16px; }
+    .modal-logistics-item { display: flex; align-items: center; gap: 12px; }
+    .modal-logistics-icon { width: 34px; height: 34px; border-radius: 8px; background: var(--accent-gold-soft); color: var(--accent-gold); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .modal-review { font-size: 13.5px; color: var(--text-secondary); font-style: italic; background: var(--bg-elevated); border: 1px solid var(--border-subtle); padding: 16px; border-radius: var(--radius-md); margin: 0 0 18px; }
+    .modal-verify-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 12px 15px; border-radius: 10px; background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.28); margin-bottom: 18px; font-size: 12px; }
+    .modal-cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .btn-wa-modal { background: linear-gradient(135deg, #2ee673 0%, #159946 100%); color: #fff; border: none; padding: 12px 24px; border-radius: 9px; font-size: 12px; font-weight: 800; text-transform: uppercase; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+    .btn-gold-modal { background: var(--accent-gold-gradient); color: #090806; border: none; padding: 12px 24px; border-radius: 9px; font-size: 12px; font-weight: 800; text-transform: uppercase; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; box-shadow: var(--shadow-gold-glow); }
 
-    .artists-hero-header {
-      text-align: center;
-      max-width: 700px;
-      margin: 8px auto 38px auto;
-    }
+    .artists-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+    .artist-card { background: var(--bg-card); border: 1px solid var(--border-glass-soft); border-radius: var(--radius-md); overflow: hidden; display: flex; flex-direction: column; }
+    .artist-photo-wrap { position: relative; width: 100%; aspect-ratio: 4 / 4.2; overflow: hidden; background: #0a0a0f; }
+    .artist-photo { width: 100%; height: 100%; object-fit: cover; object-position: center 18%; display: block; }
+    .artist-photo-wrap::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(6, 7, 12, 0.9) 0%, transparent 55%); }
+    .artist-role-badge { position: absolute; top: 12px; left: 12px; z-index: 2; background: rgba(6, 7, 12, 0.84); border: 1px solid var(--border-glass); color: var(--accent-gold-bright); font-size: 9.5px; font-weight: 700; text-transform: uppercase; padding: 4px 10px; border-radius: 7px; }
+    .artist-photo-caption { position: absolute; left: 16px; right: 16px; bottom: 14px; z-index: 2; }
+    .artist-name { font-family: 'Cinzel', serif; font-size: 21px; color: #fff; margin: 0; }
+    .artist-body { padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; flex-grow: 1; }
+    .artist-tributes-list { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .tribute-chip { background: var(--accent-gold-soft); border: 1px solid var(--border-glass); color: var(--accent-gold-bright); font-size: 10.5px; font-weight: 700; padding: 4px 10px; border-radius: 7px; }
+    .artist-bio { font-size: 13px; color: var(--text-secondary); margin: 0; }
+    .artist-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 12px; border-top: 1px solid var(--border-subtle); }
+    .artist-socials { display: flex; gap: 7px; }
+    .artist-social-link { width: 32px; height: 32px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; background: var(--bg-elevated); border: 1px solid var(--border-subtle); color: var(--text-bright); text-decoration: none; font-size: 13px; }
+    .artist-social-link:hover { border-color: var(--border-glass); color: var(--accent-gold); }
 
-    .artists-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-      gap: 24px;
-    }
-
-    .artist-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.35s var(--ease-out), border-color 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out);
-      position: relative;
-    }
-
-    .artist-card:hover {
-      transform: translateY(-6px);
-      border-color: var(--border-glass);
-      background: var(--bg-card-hover);
-      box-shadow: 0 26px 56px rgba(0, 0, 0, 0.48);
-    }
-
-    .artist-photo-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 4 / 4.6;
-      overflow: hidden;
-      background: #0a0a0f;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .artist-photo {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 18%;
-      display: block;
-      transition: transform 0.65s var(--ease-out), filter 0.4s ease;
-    }
-
-    .artist-card:hover .artist-photo { transform: scale(1.05); }
-
-    .artist-photo-wrap::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(6, 6, 8, 0.9) 0%, rgba(6, 6, 8, 0.15) 45%, transparent 100%);
-      pointer-events: none;
-    }
-
-    .artist-role-badge {
-      position: absolute;
-      top: 14px;
-      left: 14px;
-      z-index: 2;
-      background: rgba(6, 6, 8, 0.8);
-      backdrop-filter: blur(10px);
-      border: 1px solid var(--border-glass);
-      color: var(--accent-gold-bright);
-      font-size: 9.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      padding: 5px 12px;
-      border-radius: 999px;
-    }
-
-    .artist-photo-caption {
-      position: absolute;
-      left: 18px;
-      right: 18px;
-      bottom: 16px;
-      z-index: 2;
-    }
-
-    .artist-name {
-      font-family: 'Cinzel', serif;
-      font-size: 22px;
-      font-weight: 600;
-      color: #ffffff;
-      margin: 0;
-      line-height: 1.2;
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
-    }
-
-    .artist-body {
-      padding: 20px 20px 22px 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      flex-grow: 1;
-      gap: 16px;
-    }
-
-    .artist-tributes-label {
-      font-size: 9.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1.8px;
-      color: var(--text-muted);
-      margin-bottom: 8px;
-      display: block;
-    }
-
-    .artist-tributes-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-bottom: 14px;
-    }
-
-    .tribute-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--accent-gold-soft);
-      border: 1px solid var(--border-glass);
-      color: var(--accent-gold-bright);
-      font-size: 10.5px;
-      font-weight: 700;
-      padding: 5px 11px;
-      border-radius: 999px;
-      letter-spacing: 0.3px;
-    }
-
-    body.light-mode .tribute-chip { color: var(--accent-gold); }
-
-    .artist-bio { font-size: 13.5px; line-height: 1.65; color: var(--text-secondary); margin: 0; }
-
-    .artist-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-top: 14px;
-      border-top: 1px solid var(--border-subtle);
-      gap: 10px;
-    }
-
-    .artist-socials { display: flex; align-items: center; gap: 8px; }
-
-    .artist-social-link {
-      width: 34px;
-      height: 34px;
-      border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-bright);
-      text-decoration: none;
-      font-size: 13px;
-      transition: all 0.25s var(--ease-out);
-    }
-
-    .artist-social-link:hover {
-      border-color: var(--border-glass);
-      color: var(--accent-gold);
-      background: var(--accent-gold-soft);
-      transform: translateY(-2px);
-    }
-
-    .artist-cta-inline {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: var(--accent-gold);
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: none;
-      border: none;
-      cursor: pointer;
-      font-family: inherit;
-      padding: 0;
-    }
-
-    .artist-cta-inline:hover { color: var(--accent-gold-bright); text-decoration: underline; text-underline-offset: 4px; }
-
-    .artists-join-banner {
-      margin-top: 38px;
-      padding: 28px 24px;
-      border-radius: var(--radius-md);
-      background: linear-gradient(135deg, var(--bg-elevated) 0%, var(--bg-surface) 100%);
-      border: 1px dashed var(--border-glass);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 18px;
-    }
-
-    /* MODALES */
-    .standalone-event-container, .social-modal-container, .thanks-modal-container, .links-modal-container, .audiciones-modal-container { max-width: 1020px; margin: 24px auto 80px auto; padding: 0 20px; position: relative; z-index: 2; }
-    .standalone-card, .social-modal-card, .thanks-modal-card, .links-modal-card, .audiciones-modal-card { background: var(--bg-surface); border: 1px solid var(--border-glass); border-radius: var(--radius-lg); padding: 32px 26px; position: relative; box-shadow: var(--shadow-card); }
-    .standalone-fixed-close, .social-fixed-close, .thanks-fixed-close, .links-fixed-close, .audiciones-fixed-close, .artists-fixed-close { position: fixed; top: calc(var(--wa-bar-height) + 18px); right: 26px; background: var(--bg-elevated); border: 1px solid var(--border-glass); color: var(--text-bright); width: 38px; height: 38px; border-radius: 999px; font-size: 20px; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 10050; transition: all 0.2s ease; }
-    .artists-fixed-close:hover, .standalone-fixed-close:hover, .social-fixed-close:hover, .links-fixed-close:hover, .audiciones-fixed-close:hover, .thanks-fixed-close:hover { background: var(--accent-gold-soft); color: var(--accent-gold); }
-    .standalone-top-actions { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; gap: 10px; flex-wrap: wrap; }
-    .btn-explore-more, .btn-share-standalone { background: var(--bg-elevated); border: 1px solid var(--border-subtle); color: var(--text-bright); padding: 9px 16px; border-radius: 999px; font-family: inherit; font-size: 10.5px; font-weight: 700; text-transform: uppercase; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: all 0.2s ease; text-decoration: none; }
-    .btn-explore-more:hover, .btn-share-standalone:hover { border-color: var(--border-glass); color: var(--accent-gold); }
-    .standalone-flyer-wrapper { position: relative; border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--border-subtle); background: #070709; margin-bottom: 20px; }
-    .modal-slideshow-container { position: relative; width: 100%; aspect-ratio: 16 / 9; min-height: 220px; max-height: 410px; }
-    .modal-slide-item { position: absolute; inset: 0; }
-    .standalone-flyer { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; }
-    .st-badge-city { position: absolute; top: 12px; left: 12px; background: rgba(6, 6, 8, 0.86); border: 1px solid var(--border-glass); color: #f5f4f0; padding: 5px 12px; border-radius: 999px; font-size: 10px; font-weight: 700; text-transform: uppercase; z-index: 12; }
-    .standalone-title { font-family: 'Cinzel', serif; font-size: clamp(24px, 3vw, 34px); margin: 0 0 16px 0; }
-    .eb-logistics-list { display: flex; flex-direction: column; gap: 12px; padding: 18px; border-radius: var(--radius-md); background: var(--bg-elevated); border: 1px solid var(--border-subtle); margin-bottom: 18px; }
-    .eb-logistics-item { display: flex; align-items: flex-start; gap: 12px; }
-    .eb-logistics-icon { width: 34px; height: 34px; border-radius: 10px; background: var(--accent-gold-soft); color: var(--accent-gold); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .eb-logistics-label { font-size: 10px; font-weight: 700; text-transform: uppercase; color: var(--text-muted); }
-    .eb-logistics-value { font-size: 13px; font-weight: 600; color: var(--text-bright); }
-    .eb-logistics-value a { color: var(--text-bright); }
-    .standalone-review { font-size: 14px; color: var(--text-secondary); font-style: italic; line-height: 1.7; background: var(--bg-elevated); border: 1px solid var(--border-subtle); padding: 18px; border-radius: var(--radius-md); margin-bottom: 20px; }
-    .social-modal-header { text-align: center; margin-bottom: 26px; }
-    .social-modal-title { font-family: 'Cinzel', serif; font-size: clamp(24px, 3vw, 32px); margin: 0 0 8px 0; }
-    .social-modal-subtitle { font-size: 13.5px; color: var(--text-muted); max-width: 580px; margin: 0 auto; }
-    .social-links-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
-    .social-link-card { background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 18px; display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--text-bright); transition: all 0.25s var(--ease-out); }
-    .social-link-card:hover { border-color: var(--border-glass); transform: translateY(-2px); background: var(--bg-card-hover); }
-    .social-icon-box { width: 42px; height: 42px; border-radius: 12px; background: var(--accent-gold-soft); display: flex; align-items: center; justify-content: center; color: var(--accent-gold); font-size: 18px; }
-    .social-name { font-family: 'Cinzel', serif; font-size: 15px; font-weight: 700; }
-    .social-handle { font-size: 11.5px; color: var(--text-muted); }
-    .audiciones-icon-box, .thanks-icon-box { width: 64px; height: 64px; border-radius: 999px; background: var(--accent-gold-gradient); color: #090806; display: flex; align-items: center; justify-content: center; font-size: 26px; margin: 0 auto 18px auto; }
-    .btn-return-home, .audiciones-cta-btn { background: var(--accent-gold-gradient); color: #090806; border: none; padding: 13px 28px; border-radius: 999px; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
-    .links-directory-grid { display: flex; flex-direction: column; gap: 18px; }
-    .links-category-card { background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 18px; }
-    .links-category-title { font-family: 'Cinzel', serif; color: var(--accent-gold); margin: 0 0 12px 0; }
-    .links-items-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
-    .links-hash-item { padding: 12px 14px; border-radius: 10px; background: var(--bg-surface); border: 1px solid var(--border-subtle); text-decoration: none; color: var(--text-bright); display: flex; flex-direction: column; transition: all 0.2s ease; }
-    .links-hash-item:hover { border-color: var(--border-glass); transform: translateY(-2px); }
-    .links-hash-code { font-family: monospace; color: var(--accent-gold); font-weight: 700; }
-    .links-hash-label { font-size: 11.5px; color: var(--text-muted); }
+    .social-links-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
+    .social-link-card { background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 16px; display: flex; align-items: center; gap: 13px; text-decoration: none; color: var(--text-bright); }
+    .social-link-card:hover { border-color: var(--border-glass); }
+    .social-icon-box { width: 40px; height: 40px; border-radius: 9px; background: var(--accent-gold-soft); display: flex; align-items: center; justify-content: center; color: var(--accent-gold); font-size: 17px; }
+    .links-directory-grid { display: flex; flex-direction: column; gap: 14px; }
+    .links-category-card { background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 16px; }
+    .links-items-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 9px; margin-top: 10px; }
+    .links-hash-item { padding: 10px 12px; border-radius: 8px; background: var(--bg-surface); border: 1px solid var(--border-subtle); text-decoration: none; color: var(--text-bright); display: flex; flex-direction: column; }
+    .links-hash-code { font-family: monospace; color: var(--accent-gold); font-weight: 700; font-size: 12px; }
+    .links-hash-label { font-size: 11px; color: var(--text-muted); }
 
     footer { position: relative; z-index: 1; border-top: 1px solid var(--border-subtle); padding: 42px 20px; text-align: center; }
     .footer-logo { font-family: 'Cinzel', serif; font-size: 18px; letter-spacing: 4px; margin-bottom: 10px; color: var(--accent-gold); }
 
-    @media (max-width: 768px) {
-      header { padding: 0 12px; height: 64px; }
-      body { padding-top: calc(var(--wa-bar-height) + 64px); }
-      .logo-provisional { width: 122px; }
-      .nav-actions { gap: 5px; }
-      .btn-circle { width: 30px; height: 30px; font-size: 9.5px; }
-      .btn-social-pill { height: 30px; padding: 0 9px; font-size: 9.5px; gap: 4px; }
-      .btn-social-pill .pill-text-hide-sm { display: none; }
-      .hero-banner { min-height: 68vh; padding: 48px 18px 64px 18px; }
-      .stats-ribbon { margin-top: -28px; padding: 0 16px; }
+    @media (max-width: 820px) {
+      :root { --header-top-offset: 10px; --header-height: 54px; }
+      header { width: calc(100% - 16px); padding: 0 10px; }
+      .logo-provisional { width: 118px; }
+      .nav-center-links { display: none; }
+      .hero-banner { min-height: 50vh; max-height: 460px; padding: 88px 18px 54px 18px; }
       .stats-grid { grid-template-columns: repeat(2, 1fr); }
-      .stat-item:nth-child(2) { border-right: none; }
-      .stat-item:nth-child(1), .stat-item:nth-child(2) { border-bottom: 1px solid var(--border-subtle); }
       .controls-wrapper { flex-wrap: wrap; padding: 0 16px; }
-      .city-combobox { min-width: 210px; }
       .events-wrapper.mode-list .event-card { flex-direction: column; }
       .events-wrapper.mode-list .card-banner { width: 100%; height: 170px; }
-      .events-wrapper.mode-list .card-body { flex-direction: column; align-items: flex-start; }
-      .events-wrapper.mode-list .cl-price-cta-col { width: 100%; flex-direction: row; align-items: center; }
-      .events-wrapper.mode-list .cl-price-box { text-align: left; }
+      .events-wrapper.mode-list .event-card.is-past-event .card-banner { width: 100%; height: 120px; }
       .events-wrapper.mode-slideshow { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-      .eb-trust-card { padding: 24px 20px; }
-      .eb-trust-btn { width: 100%; }
-      .modal-cta-row a { width: 100%; justify-content: center; }
-      .artists-modal-container { padding: 0 14px; }
-      .artists-view-shell { padding: 24px 16px 32px 16px; }
-      .artists-grid { grid-template-columns: 1fr; }
+      .btn-header-wa span { display: none; }
     }
   </style>
 </head>
 <body class="mode-tour">
-
-  <a id="whatsappTopBar" href="https://wa.me/525610969852?text=Hola,%20me%20interesa%20comprar%20boletos%20para%20los%20eventos%20de%20RE:SONAR." class="whatsapp-top-bar" aria-label="Descuento en cargos por servicio por WhatsApp" target="_blank" rel="noopener">
-    <div class="whatsapp-marquee-track">
-      <span class="whatsapp-marquee-group"><i class="fa-brands fa-whatsapp"></i><span class="i18n-html" data-es="100% DESCUENTO en cargos por servicio comprando en Whatsapp 56 1096 9852 — <em class='wa-click-here'>clic aquí</em>" data-en="100% DISCOUNT on service fees buying on Whatsapp 56 1096 9852 — <em class='wa-click-here'>click here</em>">100% DESCUENTO en cargos por servicio comprando en Whatsapp 56 1096 9852 — <em class="wa-click-here">clic aquí</em></span></span>
-      <span class="whatsapp-marquee-group" aria-hidden="true"><i class="fa-brands fa-whatsapp"></i><span class="i18n-html" data-es="100% DESCUENTO en cargos por servicio comprando en Whatsapp 56 1096 9852 — <em class='wa-click-here'>clic aquí</em>" data-en="100% DISCOUNT on service fees buying on Whatsapp 56 1096 9852 — <em class='wa-click-here'>click here</em>">100% DESCUENTO en cargos por servicio comprando en Whatsapp 56 1096 9852 — <em class="wa-click-here">clic aquí</em></span></span>
-      <span class="whatsapp-marquee-group" aria-hidden="true"><i class="fa-brands fa-whatsapp"></i><span class="i18n-html" data-es="100% DESCUENTO en cargos por servicio comprando en Whatsapp 56 1096 9852 — <em class='wa-click-here'>clic aquí</em>" data-en="100% DISCOUNT on service fees buying on Whatsapp 56 1096 9852 — <em class='wa-click-here'>click here</em>">100% DESCUENTO en cargos por servicio comprando en Whatsapp 56 1096 9852 — <em class="wa-click-here">clic aquí</em></span></span>
-      <span class="whatsapp-marquee-group" aria-hidden="true"><i class="fa-brands fa-whatsapp"></i><span class="i18n-html" data-es="100% DESCUENTO en cargos por servicio comprando en Whatsapp 56 1096 9852 — <em class='wa-click-here'>clic aquí</em>" data-en="100% DISCOUNT on service fees buying on Whatsapp 56 1096 9852 — <em class='wa-click-here'>click here</em>">100% DESCUENTO en cargos por servicio comprando en Whatsapp 56 1096 9852 — <em class="wa-click-here">clic aquí</em></span></span>
-    </div>
-  </a>
-
-  <a id="whatsappFloatingBtn" href="https://wa.me/525610969852?text=Hola,%20me%20interesa%20comprar%20boletos%20para%20los%20eventos%20de%20RE:SONAR." class="whatsapp-floating-btn" aria-label="Comprar boletos por WhatsApp" target="_blank" rel="noopener">
-    <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
-  </a>
-
   <header id="mainHeader">
     <div class="header-wrapper">
-      <div class="brand-container" onclick="closeStandaloneView()">
+      <div class="brand-container" onclick="closeModalView()">
         <svg class="logo-provisional" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 60">
-          <text id="logoText" x="0" y="42" font-family="'Cinzel', serif" font-size="33" font-weight="700" fill="var(--text-bright)" letter-spacing="3">RE<tspan fill="#d8b85b">:</tspan>SONAR</text>
+          <text x="0" y="42" font-family="'Cinzel', serif" font-size="33" font-weight="700" fill="var(--text-bright)" letter-spacing="3">RE<tspan fill="#d8b85b">:</tspan>SONAR</text>
           <text x="228" y="42" font-family="'Plus Jakarta Sans', sans-serif" font-size="13" font-weight="700" fill="#d8b85b" letter-spacing="6">LIVE</text>
           <line x1="228" y1="49" x2="278" y2="49" stroke="#d8b85b" stroke-width="1.5"/>
         </svg>
       </div>
+      <nav class="nav-center-links" aria-label="Navegación principal">
+        <button type="button" class="nav-link-item is-active" onclick="closeModalView(); scrollToSection('controlsSection');"><span class="i18n" data-es="Cartelera" data-en="Events">Cartelera</span></button>
+        <button type="button" class="nav-link-item" onclick="openArtistsModal()"><span class="i18n" data-es="Artistas" data-en="Artists">Artistas</span></button>
+        <button type="button" class="nav-link-item" onclick="openAudicionesModal()"><span class="i18n" data-es="Audiciones" data-en="Auditions">Audiciones</span></button>
+        <button type="button" class="nav-link-item" onclick="openSocialModal()"><span class="i18n" data-es="Redes" data-en="Socials">Redes</span></button>
+      </nav>
       <div class="nav-actions">
-        <button class="btn-social-pill" onclick="openArtistsModal()" aria-label="Artistas">
-          <i class="fa-solid fa-masks-theater"></i>
-          <span class="i18n" data-es="Artistas" data-en="Artists">Artistas</span>
-        </button>
-        <button class="btn-social-pill btn-audiciones-pill" onclick="openAudicionesModal()" aria-label="Audiciones">
-          <i class="fa-solid fa-music"></i>
-          <span class="i18n pill-text-hide-sm" data-es="Audiciones" data-en="Auditions">Audiciones</span>
-        </button>
-        <button class="btn-social-pill" onclick="openSocialModal()" aria-label="Redes">
-          <i class="fa-solid fa-icons"></i>
-          <span class="i18n pill-text-hide-sm" data-es="Redes" data-en="Socials">Redes</span>
-        </button>
-        <button class="btn-circle" aria-label="Compartir página" onclick="shareGeneralPage()"><i class="fa-solid fa-share-nodes"></i></button>
-        <button class="btn-circle" aria-label="Cambiar Tema" onclick="toggleTheme()"><i id="themeIcon" class="fa-solid fa-sun"></i></button>
-        <button id="btnLangToggle" class="btn-circle" aria-label="Cambiar Idioma" onclick="toggleLanguage()">EN</button>
+        <button type="button" class="btn-header-icon" onclick="shareGeneralPage()" aria-label="Compartir"><i class="fa-solid fa-share-nodes"></i></button>
+        <button type="button" class="btn-header-icon" onclick="toggleTheme()" aria-label="Cambiar tema"><i id="themeIcon" class="fa-solid fa-gear"></i></button>
+        <button type="button" id="btnLangToggle" class="btn-header-icon" onclick="toggleLanguage()">EN</button>
+        <a href="https://wa.me/525610969852?text=Hola,%20me%20interesa%20comprar%20boletos%20para%20los%20eventos%20de%20RE:SONAR." class="btn-header-wa" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i><span>56 1096 9852</span></a>
+        <button type="button" class="btn-header-cta" onclick="closeModalView(); scrollToSection('controlsSection');"><span class="i18n" data-es="Ver Fechas" data-en="Dates">Ver Fechas</span></button>
       </div>
     </div>
   </header>
@@ -1307,73 +537,66 @@
       <div class="hero-bg-video-wrapper" aria-hidden="true">
         <video id="heroBgVideo" class="hero-bg-video" muted loop playsinline preload="none" poster="https://raw.githubusercontent.com/KatzDixon/RE-SONAR-LIVE/main/images/Gallery/G1.jpg">
           <source data-src="https://raw.githubusercontent.com/KatzDixon/RE-SONAR-LIVE/main/videos/headvideo.mp4" type="video/mp4">
-          <source data-src="https://raw.githubusercontent.com/KatzDixon/RE-SONAR-LIVE/main/videos/headvideo.mov" type="video/quicktime">
         </video>
       </div>
       <div class="hero-content">
         <div class="hero-meta-row">
-          <div class="hero-kicker i18n" data-es="Temporada en Vivo" data-en="Live Season">Temporada en Vivo</div>
-          <a href="https://www.eventbrite.com.mx/o/resonar-74000773583" target="_blank" rel="noopener" class="eb-verified-badge-top" aria-label="Perfil verificado en Eventbrite">
+          <a href="https://www.eventbrite.com.mx/o/resonar-74000773583" target="_blank" rel="noopener" class="eb-verified-badge-top">
             <i class="fa-solid fa-circle-check"></i>
             <span class="i18n-html" data-es="Organizador verificado en <strong>Eventbrite</strong>" data-en="Verified organizer on <strong>Eventbrite</strong>">Organizador verificado en <strong>Eventbrite</strong></span>
           </a>
         </div>
-        <h1 class="hero-title i18n" data-es="Los éxitos del pasado vuelven a RE:SONAR" data-en="Past hits resonate once again">Los éxitos del pasado vuelven a RE:SONAR</h1>
+        <h1 class="hero-title i18n-html" data-es="Los éxitos del pasado vuelven a <span class='hero-brand-gold'>RE:SONAR</span>" data-en="Past hits resonate once again on <span class='hero-brand-gold'>RE:SONAR</span>">Los éxitos del pasado vuelven a <span class="hero-brand-gold">RE:SONAR</span></h1>
         <p class="hero-subtitle i18n" data-es="Homenajes instrumentales de gala a las leyendas de la música en recintos selectos de México." data-en="Intimate instrumental tributes to music legends across select venues in Mexico.">Homenajes instrumentales de gala a las leyendas de la música en recintos selectos de México.</p>
-        <button class="hero-cta i18n" onclick="scrollToEvents()" data-es="Ver Cartelera y Boletos" data-en="View Events & Tickets">Ver Cartelera y Boletos</button>
+        <button class="hero-cta" onclick="scrollToSection('controlsSection')">
+          <svg class="ticket-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 9a2 2 0 0 0 0 6v3a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3a2 2 0 0 0 0-6V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v3z"/>
+            <path d="M13 6v2M13 11v2M13 16v2"/>
+          </svg>
+          <span class="i18n" data-es="Ver Cartelera y Boletos" data-en="View Events & Tickets">Ver Cartelera y Boletos</span>
+        </button>
       </div>
     </section>
 
-    <section id="statsRibbon" class="stats-ribbon reveal-on-scroll" aria-label="Trayectoria RE:SONAR">
+    <section id="statsRibbon" class="stats-ribbon reveal-on-scroll">
       <div class="stats-grid">
-        <div class="stat-item">
-          <div class="stat-value">+25</div>
-          <div class="stat-label i18n" data-es="Funciones Realizadas" data-en="Live Shows">Funciones Realizadas</div>
-        </div>
-        <a href="https://www.eventbrite.com.mx/o/resonar-74000773583" target="_blank" rel="noopener" class="stat-item">
-          <div class="stat-value"><i class="fa-solid fa-circle-check" style="color: var(--verified-blue); font-size: 18px; margin-right: 4px;"></i> Eventbrite</div>
-          <div class="stat-label i18n" data-es="Organizador Verificado" data-en="Verified Organizer">Organizador Verificado</div>
-        </a>
-        <div class="stat-item">
-          <div class="stat-value">5.0 ★</div>
-          <div class="stat-label i18n" data-es="Calificación del Público" data-en="Audience Rating">Calificación del Público</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-value">100%</div>
-          <div class="stat-label i18n" data-es="En Vivo" data-en="Live">En Vivo</div>
-        </div>
+        <div class="stat-item"><div class="stat-value">+25</div><div class="stat-label i18n" data-es="Funciones Realizadas" data-en="Live Shows">Funciones Realizadas</div></div>
+        <a href="https://www.eventbrite.com.mx/o/resonar-74000773583" target="_blank" rel="noopener" class="stat-item"><div class="stat-value"><i class="fa-solid fa-circle-check" style="color: var(--verified-blue); font-size: 17px; margin-right: 4px;"></i> Eventbrite</div><div class="stat-label i18n" data-es="Organizador Verificado" data-en="Verified Organizer">Organizador Verificado</div></a>
+        <div class="stat-item"><div class="stat-value">5.0 ★</div><div class="stat-label i18n" data-es="Calificación del Público" data-en="Audience Rating">Calificación del Público</div></div>
+        <div class="stat-item"><div class="stat-value">100%</div><div class="stat-label i18n" data-es="En Vivo" data-en="Live">En Vivo</div></div>
       </div>
     </section>
+
+    <!-- Formulario debajo de hero / stats (contenido de Index 2) -->
+    <section id="eventRegistrationSlot" class="event-registration-slot reveal-on-scroll" aria-label="Registro de eventos y próximas fechas"></section>
 
     <div class="controls-wrapper reveal-on-scroll" id="controlsSection">
       <div class="city-filter-group">
         <i class="fa-solid fa-location-dot city-filter-icon"></i>
         <div class="city-combobox" id="cityCombobox">
-          <button type="button" class="city-combobox-trigger" id="cityComboboxTrigger" aria-haspopup="listbox" aria-expanded="false">
+          <button type="button" class="city-combobox-trigger" id="cityComboboxTrigger">
             <span id="cityComboboxLabel">Todas las ciudades</span>
             <i class="fa-solid fa-chevron-down"></i>
           </button>
-          <div class="city-combobox-panel" id="cityComboboxPanel" role="listbox">
+          <div class="city-combobox-panel" id="cityComboboxPanel">
             <div class="city-search-wrap">
               <i class="fa-solid fa-magnifying-glass"></i>
-              <input type="text" id="citySearchInput" class="city-search-input" placeholder="Buscar ciudad activa..." autocomplete="off" />
+              <input type="text" id="citySearchInput" class="city-search-input" placeholder="Buscar ciudad..." autocomplete="off" />
             </div>
             <div class="city-options-list" id="cityOptionsList"></div>
           </div>
         </div>
       </div>
-      <div class="view-controls">
-        <div class="view-btn-group">
-          <button id="btnList" class="view-btn active" onclick="setViewMode('list')" aria-label="Vista lista"><i class="fa-solid fa-list"></i></button>
-          <button id="btnSlideshow" class="view-btn" onclick="setViewMode('slideshow')" aria-label="Vista cuadrícula"><i class="fa-solid fa-grip"></i></button>
-        </div>
+      <div class="view-btn-group">
+        <button id="btnList" class="view-btn active" onclick="setViewMode('list')" aria-label="Lista"><i class="fa-solid fa-list"></i></button>
+        <button id="btnSlideshow" class="view-btn" onclick="setViewMode('slideshow')" aria-label="Cuadrícula"><i class="fa-solid fa-grip"></i></button>
       </div>
     </div>
 
     <div class="content-container" id="mainContentContainer">
       <div id="eventsContainer" class="events-wrapper mode-list"></div>
 
-      <section id="pastEventsSection" class="past-events-section reveal-on-scroll" style="display: none;">
+      <section id="pastEventsSection" class="past-events-section reveal-on-scroll" style="display:none;">
         <div class="past-events-header">
           <div>
             <span class="section-kicker i18n" data-es="Archivo y trayectoria" data-en="Archive & track record">Archivo y trayectoria</span>
@@ -1382,7 +605,7 @@
           <span id="pastCountPill" class="past-count-pill"></span>
         </div>
         <div id="pastEventsContainer" class="events-wrapper mode-list past-events-grid"></div>
-        <div id="pastEventsToggleWrap" class="past-toggle-wrap" style="display: none;"></div>
+        <div id="pastEventsToggleWrap" class="past-toggle-wrap" style="display:none;"></div>
       </section>
     </div>
 
@@ -1392,12 +615,12 @@
         <h3 class="gallery-section-title i18n" data-es="Momentos RE:SONAR" data-en="RE:SONAR Moments">Momentos RE:SONAR</h3>
       </div>
       <div class="past-gallery-carousel">
-        <div class="past-photo-card"><div class="past-photo-img-wrapper"><span class="past-photo-badge">Galería</span><img class="past-photo-img" src="https://raw.githubusercontent.com/KatzDixon/RE-SONAR-LIVE/main/images/Gallery/G1.jpg" alt="Momento RE:SONAR 1" loading="lazy" decoding="async"></div></div>
-        <div class="past-photo-card"><div class="past-photo-img-wrapper"><span class="past-photo-badge">Galería</span><img class="past-photo-img" src="https://raw.githubusercontent.com/KatzDixon/RE-SONAR-LIVE/main/images/Gallery/G2.jpg" alt="Momento RE:SONAR 2" loading="lazy" decoding="async"></div></div>
-        <div class="past-photo-card"><div class="past-photo-img-wrapper"><span class="past-photo-badge">Galería</span><img class="past-photo-img" src="https://raw.githubusercontent.com/KatzDixon/RE-SONAR-LIVE/main/images/Gallery/G3.jpg" alt="Momento RE:SONAR 3" loading="lazy" decoding="async"></div></div>
-        <div class="past-photo-card"><div class="past-photo-img-wrapper"><span class="past-photo-badge">Galería</span><img class="past-photo-img" src="https://raw.githubusercontent.com/KatzDixon/RE-SONAR-LIVE/main/images/Gallery/G4.jpg" alt="Momento RE:SONAR 4" loading="lazy" decoding="async"></div></div>
-        <div class="past-photo-card"><div class="past-photo-img-wrapper"><span class="past-photo-badge">Galería</span><img class="past-photo-img" src="https://raw.githubusercontent.com/KatzDixon/RE-SONAR-LIVE/main/images/Gallery/G5.jpg" alt="Momento RE:SONAR 5" loading="lazy" decoding="async"></div></div>
-        <div class="past-photo-card"><div class="past-photo-img-wrapper"><span class="past-photo-badge">Galería</span><img class="past-photo-img" src="https://raw.githubusercontent.com/KatzDixon/RE-SONAR-LIVE/main/images/Gallery/G6.jpg" alt="Momento RE:SONAR 6" loading="lazy" decoding="async"></div></div>
+        <div class="past-photo-card"><div class="past-photo-img-wrapper"><span class="past-photo-badge">Galería</span><img class="past-photo-img" src="https://raw.githubusercontent.com/KatzDixon/RE-SONAR-LIVE/main/images/Gallery/G1.jpg" alt="Momento RE:SONAR 1" loading="lazy"></div></div>
+        <div class="past-photo-card"><div class="past-photo-img-wrapper"><span class="past-photo-badge">Galería</span><img class="past-photo-img" src="https://raw.githubusercontent.com/KatzDixon/RE-SONAR-LIVE/main/images/Gallery/G2.jpg" alt="Momento RE:SONAR 2" loading="lazy"></div></div>
+        <div class="past-photo-card"><div class="past-photo-img-wrapper"><span class="past-photo-badge">Galería</span><img class="past-photo-img" src="https://raw.githubusercontent.com/KatzDixon/RE-SONAR-LIVE/main/images/Gallery/G3.jpg" alt="Momento RE:SONAR 3" loading="lazy"></div></div>
+        <div class="past-photo-card"><div class="past-photo-img-wrapper"><span class="past-photo-badge">Galería</span><img class="past-photo-img" src="https://raw.githubusercontent.com/KatzDixon/RE-SONAR-LIVE/main/images/Gallery/G4.jpg" alt="Momento RE:SONAR 4" loading="lazy"></div></div>
+        <div class="past-photo-card"><div class="past-photo-img-wrapper"><span class="past-photo-badge">Galería</span><img class="past-photo-img" src="https://raw.githubusercontent.com/KatzDixon/RE-SONAR-LIVE/main/images/Gallery/G5.jpg" alt="Momento RE:SONAR 5" loading="lazy"></div></div>
+        <div class="past-photo-card"><div class="past-photo-img-wrapper"><span class="past-photo-badge">Galería</span><img class="past-photo-img" src="https://raw.githubusercontent.com/KatzDixon/RE-SONAR-LIVE/main/images/Gallery/G6.jpg" alt="Momento RE:SONAR 6" loading="lazy"></div></div>
       </div>
     </section>
 
@@ -1411,7 +634,7 @@
           <div>
             <span class="review-tag">Queen en Piano</span>
             <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
-            <p class="review-text i18n" data-es="«Fui sin conocer los detalles y el concierto superó mis expectativas. La ejecución en el piano es espectacular y los arreglos de Queen están cuidados al mínimo detalle.»" data-en="«Went in without knowing details and the concert exceeded my expectations. The piano performance is spectacular and Queen's arrangements are meticulously crafted.»">«Fui sin conocer los detalles y el concierto superó mis expectativas. La ejecución en el piano es espectacular y los arreglos de Queen están cuidados al mínimo detalle.»</p>
+            <p class="review-text i18n" data-es="«La ejecución en el piano es espectacular y los arreglos de Queen están cuidados al mínimo detalle.»" data-en="«The piano performance is spectacular and Queen's arrangements are meticulously crafted.»">«La ejecución en el piano es espectacular y los arreglos de Queen están cuidados al mínimo detalle.»</p>
           </div>
           <span class="review-author">— Mariana V.</span>
         </div>
@@ -1419,7 +642,7 @@
           <div>
             <span class="review-tag">Coldplay en Piano</span>
             <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
-            <p class="review-text i18n" data-es="«Compré los boletos por recomendación de un amigo y valió totalmente la pena. Escuchar temas como Yellow y Fix You únicamente en piano instrumental te atrapa por completo.»" data-en="«Bought tickets on a friend's recommendation and it was totally worth it. Hearing songs like Yellow and Fix You on solo instrumental piano completely captivates you.»">«Compré los boletos por recomendación de un amigo y valió totalmente la pena. Escuchar temas como Yellow y Fix You únicamente en piano instrumental te atrapa por completo.»</p>
+            <p class="review-text i18n" data-es="«Escuchar temas como Yellow y Fix You únicamente en piano instrumental te atrapa por completo.»" data-en="«Hearing songs like Yellow and Fix You on solo instrumental piano completely captivates you.»">«Escuchar temas como Yellow y Fix You únicamente en piano instrumental te atrapa por completo.»</p>
           </div>
           <span class="review-author">— Carlos R.</span>
         </div>
@@ -1427,7 +650,7 @@
           <div>
             <span class="review-tag">Metallica en Piano</span>
             <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
-            <p class="review-text i18n" data-es="«Un nivel de interpretación formidable. Nothing Else Matters, Master of Puppets y One sonaron brutal en el piano. Ojalá regresen a Monterrey porque definitivamente repetiría la experiencia.»" data-en="«A formidable performance level. Nothing Else Matters, Master of Puppets and One sounded incredible on piano. Hope they return to Monterrey soon because I would definitely go again.»">«Un nivel de interpretación formidable. Nothing Else Matters, Master of Puppets y One sonaron brutal en el piano. Ojalá regresen a Monterrey porque definitivamente repetiría la experiencia.»</p>
+            <p class="review-text i18n" data-es="«Un nivel de interpretación formidable. Definitivamente repetiría la experiencia.»" data-en="«A formidable performance level. I would definitely go again.»">«Un nivel de interpretación formidable. Definitivamente repetiría la experiencia.»</p>
           </div>
           <span class="review-author">— Roberto G.</span>
         </div>
@@ -1435,209 +658,138 @@
           <div>
             <span class="review-tag">Michael Jackson en Piano</span>
             <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
-            <p class="review-text i18n" data-es="«Me encantó cómo adaptaron las canciones de Michael Jackson al piano sin perder la fuerza de las canciones originales. Una propuesta totalmente recomendable.»" data-en="«Loved how they adapted Michael Jackson's songs to piano without losing the energy of the original songs. A highly recommended show.»">«Me encantó cómo adaptaron las canciones de Michael Jackson al piano sin perder la fuerza de las canciones originales. Una propuesta totalmente recomendable.»</p>
+            <p class="review-text i18n" data-es="«Me encantó cómo adaptaron las canciones de Michael Jackson al piano sin perder su fuerza.»" data-en="«Loved how they adapted Michael Jackson's songs to piano without losing their energy.»">«Me encantó cómo adaptaron las canciones de Michael Jackson al piano sin perder su fuerza.»</p>
           </div>
           <span class="review-author">— Sofía L.</span>
         </div>
       </div>
     </section>
 
-    <section id="eventbriteTrustFooter" class="eb-trust-section reveal-on-scroll" aria-label="Compra segura y perfil verificado en Eventbrite">
+    <section id="eventbriteTrustFooter" class="eb-trust-section reveal-on-scroll">
       <div class="eb-trust-card">
-        <div class="eb-trust-left">
-          <div class="eb-trust-icon"><i class="fa-solid fa-shield-halved"></i></div>
-          <div>
-            <div class="eb-trust-kicker"><i class="fa-solid fa-circle-check"></i> <span class="i18n" data-es="Perfil oficial verificado" data-en="Verified official profile">Perfil oficial verificado</span></div>
-            <h3 class="eb-trust-title i18n" data-es="Compra tus boletos con total confianza en Eventbrite" data-en="Buy your tickets with complete confidence on Eventbrite">Compra tus boletos con total confianza en Eventbrite</h3>
-            <p class="eb-trust-desc i18n" data-es="RE:SONAR LIVE cuenta con perfil de organizador verificado en Eventbrite México. Consulta nuestro historial de eventos realizados, seguidores y compra tus boletos con entrega digital inmediata o ahorra el cargo por servicio escribiéndonos directo por WhatsApp." data-en="RE:SONAR LIVE holds a verified organizer profile on Eventbrite Mexico. Check our past event history, followers, and get instant digital tickets — or save the service fee by messaging us directly on WhatsApp.">RE:SONAR LIVE cuenta con perfil de organizador verificado en Eventbrite México. Consulta nuestro historial de eventos realizados, seguidores y compra tus boletos con entrega digital inmediata o ahorra el cargo por servicio escribiéndonos directo por WhatsApp.</p>
-            <div class="eb-trust-features">
-              <span class="eb-trust-pill"><i class="fa-solid fa-bolt"></i> <span class="i18n" data-es="Entrega digital inmediata" data-en="Instant digital delivery">Entrega digital inmediata</span></span>
-              <span class="eb-trust-pill"><i class="fa-solid fa-lock"></i> <span class="i18n" data-es="Pago 100% protegido" data-en="100% protected payment">Pago 100% protegido</span></span>
-              <span class="eb-trust-pill"><i class="fa-brands fa-whatsapp"></i> <span class="i18n" data-es="Atención directa" data-en="Direct support">Atención directa</span></span>
-            </div>
-          </div>
+        <div>
+          <h3 class="past-events-title i18n" style="margin:0 0 6px;" data-es="Compra con total confianza en Eventbrite" data-en="Buy with confidence on Eventbrite">Compra con total confianza en Eventbrite</h3>
+          <p class="i18n" style="margin:0;color:var(--text-secondary);font-size:13.5px;" data-es="Entrega digital inmediata o 100% de descuento en cargos por servicio escribiendo al WhatsApp 56 1096 9852." data-en="Instant digital delivery or 100% service fee discount via WhatsApp 56 1096 9852.">Entrega digital inmediata o 100% de descuento en cargos por servicio escribiendo al WhatsApp 56 1096 9852.</p>
         </div>
-        <a href="https://www.eventbrite.com.mx/o/resonar-74000773583" target="_blank" rel="noopener" class="eb-trust-btn">
-          <i class="fa-solid fa-arrow-up-right-from-square"></i>
-          <span class="i18n" data-es="Verificar perfil en Eventbrite" data-en="Verify profile on Eventbrite">Verificar perfil en Eventbrite</span>
-        </a>
+        <a href="https://www.eventbrite.com.mx/o/resonar-74000773583" target="_blank" rel="noopener" class="eb-trust-btn"><i class="fa-solid fa-arrow-up-right-from-square"></i> <span class="i18n" data-es="Verificar perfil" data-en="Verify profile">Verificar perfil</span></a>
       </div>
     </section>
   </div>
 
-  <!-- VISTA ARTISTAS Y TRIBUTOS (#artistas) -->
-  <div id="artistsModalView" class="artists-modal-container modal-view-animate" style="display: none;">
-    <div class="artists-view-shell">
-      <button class="artists-fixed-close" aria-label="Cerrar artistas" onclick="closeStandaloneView()">&times;</button>
-      <div class="standalone-top-actions">
-        <button class="btn-explore-more" onclick="closeStandaloneView()"><i class="fa-solid fa-arrow-left"></i> <span class="i18n" data-es="Volver a la página principal" data-en="Return to main page">Volver a la página principal</span></button>
-        <button class="btn-share-standalone" onclick="shareGeneralPage()"><i class="fa-solid fa-share-nodes"></i> <span class="i18n" data-es="Compartir elenco" data-en="Share roster">Compartir elenco</span></button>
+  <!-- MODAL / VISTA DETALLE DE EVENTO (tal cual Index 2) -->
+  <div id="eventDetailModal" class="modal-view modal-view-animate" style="display:none;">
+    <div class="modal-card">
+      <button type="button" class="modal-close" onclick="closeModalView()" aria-label="Cerrar">&times;</button>
+      <div class="modal-top-actions">
+        <button type="button" class="btn-ghost-pill" onclick="closeModalView()"><i class="fa-solid fa-arrow-left"></i> <span class="i18n" data-es="Volver a la cartelera" data-en="Back to events">Volver a la cartelera</span></button>
+        <button type="button" class="btn-ghost-pill" onclick="shareCurrentEvent()"><i class="fa-solid fa-share-nodes"></i> <span class="i18n" data-es="Compartir" data-en="Share">Compartir</span></button>
       </div>
-
-      <div class="artists-hero-header">
-        <span class="section-kicker i18n" data-es="Elenco Curado RE:SONAR" data-en="RE:SONAR Curated Roster">Elenco Curado RE:SONAR</span>
-        <h2 class="social-modal-title i18n" data-es="Artistas y Tributos" data-en="Artists & Tributes">Artistas y Tributos</h2>
-        <p class="social-modal-subtitle i18n" data-es="Conoce a los intérpretes que dan vida a cada homenaje instrumental en vivo. Formación académica, arreglos originales y pasión sobre el escenario." data-en="Meet the performers bringing each live instrumental tribute to life. Classical training, original arrangements, and stage presence.">Conoce a los intérpretes que dan vida a cada homenaje instrumental en vivo. Formación académica, arreglos originales y pasión sobre el escenario.</p>
-      </div>
-
-      <div id="artistsGrid" class="artists-grid"></div>
-
-      <div class="artists-join-banner">
-        <div>
-          <span class="section-kicker i18n" data-es="Convocatoria abierta" data-en="Open call">Convocatoria abierta</span>
-          <h3 class="eb-trust-title" style="margin: 2px 0 4px 0;"><span class="i18n" data-es="¿Te gustaría formar parte de RE:SONAR LIVE?" data-en="Want to join RE:SONAR LIVE?">¿Te gustaría formar parte de RE:SONAR LIVE?</span></h3>
-          <p class="eb-trust-desc i18n" data-es="Siempre estamos en búsqueda de nuevo talento para nuestras próximas giras y formatos." data-en="We are always looking for new talent for our upcoming tours and formats.">Siempre estamos en búsqueda de nuevo talento para nuestras próximas giras y formatos.</p>
+      <div id="modalFlyerBox" class="modal-flyer-box"></div>
+      <h2 id="modalTitle" style="font-family:'Cinzel',serif;margin:0 0 12px;"></h2>
+      <div class="modal-logistics-list">
+        <div class="modal-logistics-item">
+          <div class="modal-logistics-icon"><i class="fa-solid fa-calendar-days"></i></div>
+          <div><strong id="modalDates">--</strong> · <span id="modalTime">--</span></div>
         </div>
-        <button type="button" class="btn-return-home" onclick="openAudicionesModal()">
-          <i class="fa-solid fa-music"></i>
-          <span class="i18n" data-es="Ir a Audiciones" data-en="Go to Auditions">Ir a Audiciones</span>
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- VISTA INDIVIDUAL DE EVENTO -->
-  <div id="standaloneEventView" class="standalone-event-container modal-view-animate" style="display: none;">
-    <div class="standalone-card">
-      <button class="standalone-fixed-close" aria-label="Cerrar vista" onclick="closeStandaloneView()">&times;</button>
-      <div class="standalone-top-actions">
-        <button class="btn-explore-more" onclick="closeStandaloneView()"><i class="fa-solid fa-arrow-left"></i> <span class="i18n" data-es="Volver a la página principal" data-en="Return to main page">Volver a la página principal</span></button>
-        <button class="btn-share-standalone" onclick="shareCurrentStandaloneEvent()"><i class="fa-solid fa-share-nodes"></i> <span class="i18n" data-es="Compartir" data-en="Share">Compartir</span></button>
-      </div>
-      <div class="standalone-flyer-wrapper">
-        <span id="stBadgeCity" class="st-badge-city">--</span>
-        <div class="modal-slideshow-container" id="modalSlideshowContainer"></div>
-      </div>
-      <h2 id="stTitle" class="standalone-title">--</h2>
-      <div class="eb-logistics-list">
-        <div class="eb-logistics-item">
-          <div class="eb-logistics-icon"><i class="fa-solid fa-calendar-days"></i></div>
-          <div>
-            <div class="eb-logistics-label i18n" data-es="Fecha y hora" data-en="Date and time">Fecha y hora</div>
-            <div class="eb-logistics-value"><span id="stDates">--</span> • <span id="stTime">--</span></div>
-          </div>
-        </div>
-        <div class="eb-logistics-item">
-          <div class="eb-logistics-icon"><i class="fa-solid fa-location-dot"></i></div>
-          <div>
-            <div class="eb-logistics-label i18n" data-es="Ubicación" data-en="Location">Ubicación</div>
-            <div class="eb-logistics-value" id="stVenue">--</div>
-          </div>
+        <div class="modal-logistics-item">
+          <div class="modal-logistics-icon"><i class="fa-solid fa-location-dot"></i></div>
+          <div id="modalVenue">--</div>
         </div>
       </div>
-      <p id="stReview" class="standalone-review"></p>
-
-      <div class="modal-eb-verify-bar">
-        <div class="modal-eb-verify-left">
-          <i class="fa-solid fa-circle-check"></i>
-          <span class="i18n" data-es="Organizador verificado en Eventbrite • Compra segura y boletos digitales garantizados" data-en="Verified organizer on Eventbrite • Secure checkout & guaranteed digital tickets">Organizador verificado en Eventbrite • Compra segura y boletos digitales garantizados</span>
-        </div>
-        <a href="https://www.eventbrite.com.mx/o/resonar-74000773583" target="_blank" rel="noopener" class="modal-eb-verify-link">
-          <span class="i18n" data-es="Ver perfil oficial" data-en="View official profile">Ver perfil oficial</span>
-          <i class="fa-solid fa-arrow-up-right-from-square"></i>
-        </a>
+      <p id="modalReview" class="modal-review"></p>
+      <div class="modal-verify-bar">
+        <span><i class="fa-solid fa-circle-check" style="color:var(--verified-blue);"></i> <span class="i18n" data-es="Organizador verificado en Eventbrite • Boletos digitales garantizados" data-en="Verified organizer on Eventbrite • Guaranteed digital tickets">Organizador verificado en Eventbrite • Boletos digitales garantizados</span></span>
+        <a href="https://www.eventbrite.com.mx/o/resonar-74000773583" target="_blank" rel="noopener" style="color:var(--eb-orange);font-weight:700;text-decoration:none;">Eventbrite ↗</a>
       </div>
-
       <div class="modal-cta-row">
-        <a id="stWaAction" href="#" target="_blank" rel="noopener" class="btn-wa-modal" style="display: none;">
-          <i class="fa-brands fa-whatsapp"></i>
-          <span class="i18n" data-es="Comprar por WhatsApp (Sin cargos)" data-en="Buy on WhatsApp (No fees)">Comprar por WhatsApp (Sin cargos)</span>
-        </a>
-        <a id="stExternalAction" href="https://www.eventbrite.com.mx/o/resonar-74000773583" target="_blank" rel="noopener" class="btn-return-home" style="display: none;">
-          <i class="fa-solid fa-ticket"></i>
-          <span class="i18n" data-es="Ver en Eventbrite" data-en="View on Eventbrite">Ver en Eventbrite</span>
-        </a>
+        <a id="modalWaAction" href="#" target="_blank" rel="noopener" class="btn-wa-modal" style="display:none;"><i class="fa-brands fa-whatsapp"></i> <span class="i18n" data-es="Comprar por WhatsApp (Sin cargos)" data-en="Buy on WhatsApp (No fees)">Comprar por WhatsApp (Sin cargos)</span></a>
+        <a id="modalEbAction" href="https://www.eventbrite.com.mx/o/resonar-74000773583" target="_blank" rel="noopener" class="btn-gold-modal" style="display:none;"><i class="fa-solid fa-ticket"></i> <span class="i18n" data-es="Ver en Eventbrite" data-en="View on Eventbrite">Ver en Eventbrite</span></a>
       </div>
     </div>
   </div>
 
-  <!-- VISTA AUDICIONES -->
-  <div id="audicionesModalView" class="audiciones-modal-container modal-view-animate" style="display: none;">
-    <div class="audiciones-modal-card" style="text-align: center;">
-      <button class="audiciones-fixed-close" aria-label="Cerrar audiciones" onclick="closeStandaloneView()">&times;</button>
-      <div class="standalone-top-actions">
-        <button class="btn-explore-more" onclick="closeStandaloneView()"><i class="fa-solid fa-arrow-left"></i> <span class="i18n" data-es="Volver a la página principal" data-en="Return to main page">Volver a la página principal</span></button>
-        <button class="btn-share-standalone" onclick="shareGeneralPage()"><i class="fa-solid fa-share-nodes"></i> <span class="i18n" data-es="Compartir" data-en="Share">Compartir</span></button>
+  <!-- MODAL / VISTA ARTISTAS (#artistas) -->
+  <div id="artistsModalView" class="modal-view modal-view-animate" style="display:none;">
+    <div class="modal-card">
+      <button type="button" class="modal-close" onclick="closeModalView()" aria-label="Cerrar">&times;</button>
+      <div class="modal-top-actions">
+        <button type="button" class="btn-ghost-pill" onclick="closeModalView()"><i class="fa-solid fa-arrow-left"></i> <span class="i18n" data-es="Volver a la cartelera" data-en="Back to events">Volver a la cartelera</span></button>
+        <button type="button" class="btn-ghost-pill" onclick="shareGeneralPage()"><i class="fa-solid fa-share-nodes"></i> <span class="i18n" data-es="Compartir elenco" data-en="Share roster">Compartir elenco</span></button>
       </div>
-      <div class="audiciones-icon-box"><i class="fa-solid fa-music"></i></div>
-      <span class="section-kicker i18n" style="display: block; margin-bottom: 6px;" data-es="Convocatoria permanente" data-en="Open year-round">Convocatoria permanente</span>
-      <h2 class="social-modal-title i18n" data-es="Audiciones RE:SONAR LIVE" data-en="RE:SONAR LIVE Auditions">Audiciones RE:SONAR LIVE</h2>
-      <p class="social-modal-subtitle i18n" data-es="Siempre estamos en búsqueda de nuevo talento. Si eres músico y te gustaría formar parte de nuestras próximas producciones y tributos en vivo, completa tu registro en el siguiente formulario oficial." data-en="We are always looking for new talent. If you are a musician interested in joining our upcoming live productions and tributes, complete your registration in the official form below.">Siempre estamos en búsqueda de nuevo talento. Si eres músico y te gustaría formar parte de nuestras próximas producciones y tributos en vivo, completa tu registro en el siguiente formulario oficial.</p>
-      <div style="margin-top: 24px; display: flex; flex-direction: column; align-items: center; gap: 12px;">
-        <a href="https://forms.gle/bC6WV2WE6jMzMTVF9" target="_blank" rel="noopener" class="audiciones-cta-btn">
-          <i class="fa-solid fa-file-signature"></i>
-          <span class="i18n" data-es="Ir al formulario de audiciones" data-en="Go to audition form">Ir al formulario de audiciones</span>
-        </a>
+      <div class="section-header-minimal">
+        <span class="section-kicker i18n" data-es="Elenco Curado RE:SONAR" data-en="RE:SONAR Curated Roster">Elenco Curado RE:SONAR</span>
+        <h2 class="gallery-section-title i18n" data-es="Artistas y Tributos" data-en="Artists & Tributes">Artistas y Tributos</h2>
       </div>
+      <div id="artistsGrid" class="artists-grid"></div>
     </div>
   </div>
 
-  <!-- VISTA REDES SOCIALES -->
-  <div id="socialMediaView" class="social-modal-container modal-view-animate" style="display: none;">
-    <div class="social-modal-card">
-      <button class="social-fixed-close" aria-label="Cerrar redes" onclick="closeStandaloneView()">&times;</button>
-      <div class="standalone-top-actions">
-        <button class="btn-explore-more" onclick="closeStandaloneView()"><i class="fa-solid fa-arrow-left"></i> <span class="i18n" data-es="Volver a la página principal" data-en="Return to main page">Volver a la página principal</span></button>
-        <button class="btn-share-standalone" onclick="shareGeneralPage()"><i class="fa-solid fa-share-nodes"></i> <span class="i18n" data-es="Compartir" data-en="Share">Compartir</span></button>
-      </div>
-      <div class="social-modal-header">
-        <h2 class="social-modal-title i18n" data-es="Nuestras Redes Sociales" data-en="Our Social Media">Nuestras Redes Sociales</h2>
-        <p class="social-modal-subtitle i18n" data-es="Conéctate con RE:SONAR LIVE y entérate primero de nuestras nuevas fechas." data-en="Connect with RE:SONAR LIVE and hear about our new dates first.">Conéctate con RE:SONAR LIVE y entérate primero de nuestras nuevas fechas.</p>
+  <!-- MODAL / VISTA AUDICIONES (#audiciones) -->
+  <div id="audicionesModalView" class="modal-view modal-view-animate" style="display:none;">
+    <div class="modal-card" style="text-align:center;">
+      <button type="button" class="modal-close" onclick="closeModalView()" aria-label="Cerrar">&times;</button>
+      <div class="modal-top-actions"><button type="button" class="btn-ghost-pill" onclick="closeModalView()"><i class="fa-solid fa-arrow-left"></i> <span class="i18n" data-es="Volver" data-en="Back">Volver</span></button></div>
+      <span class="section-kicker i18n" data-es="Convocatoria permanente" data-en="Open year-round">Convocatoria permanente</span>
+      <h2 class="gallery-section-title i18n" style="margin:6px 0 10px;" data-es="Audiciones RE:SONAR LIVE" data-en="RE:SONAR LIVE Auditions">Audiciones RE:SONAR LIVE</h2>
+      <p style="color:var(--text-secondary);max-width:620px;margin:0 auto 22px;" class="i18n" data-es="Siempre estamos en búsqueda de talento musical excepcional: pianistas, ensambles y solistas con rigor artístico que deseen sumarse a nuestras próximas temporadas y residencias." data-en="We are continually seeking exceptional musical talent—pianists, ensembles, and soloists of high artistic caliber—to join our upcoming seasons and residencies.">Siempre estamos en búsqueda de talento musical excepcional: pianistas, ensambles y solistas con rigor artístico que deseen sumarse a nuestras próximas temporadas y residencias.</p>
+      <a href="https://forms.gle/bC6WV2WE6jMzMTVF9" target="_blank" rel="noopener" class="btn-gold-modal"><i class="fa-solid fa-file-signature"></i> <span class="i18n" data-es="Ir al formulario de audiciones" data-en="Go to audition form">Ir al formulario de audiciones</span></a>
+    </div>
+  </div>
+
+  <!-- MODAL / VISTA REDES (#redes) -->
+  <div id="socialMediaView" class="modal-view modal-view-animate" style="display:none;">
+    <div class="modal-card">
+      <button type="button" class="modal-close" onclick="closeModalView()" aria-label="Cerrar">&times;</button>
+      <div class="modal-top-actions"><button type="button" class="btn-ghost-pill" onclick="closeModalView()"><i class="fa-solid fa-arrow-left"></i> <span class="i18n" data-es="Volver" data-en="Back">Volver</span></button></div>
+      <div class="section-header-minimal">
+        <h2 class="gallery-section-title i18n" data-es="Nuestras Redes Sociales" data-en="Our Social Media">Nuestras Redes Sociales</h2>
       </div>
       <div class="social-links-grid">
-        <a href="http://instagram.com/resonarlive" target="_blank" rel="noopener" class="social-link-card"><div class="social-icon-box"><i class="fa-brands fa-instagram"></i></div><div class="social-info"><div class="social-name">Instagram</div><div class="social-handle">@resonarlive</div></div></a>
-        <a href="https://facebook.com/resonarlive" target="_blank" rel="noopener" class="social-link-card"><div class="social-icon-box"><i class="fa-brands fa-facebook-f"></i></div><div class="social-info"><div class="social-name">Facebook</div><div class="social-handle">RE:SONAR LIVE</div></div></a>
-        <a href="https://tiktok.com/@lezzamamusic" target="_blank" rel="noopener" class="social-link-card"><div class="social-icon-box"><i class="fa-brands fa-tiktok"></i></div><div class="social-info"><div class="social-name">TikTok</div><div class="social-handle">@resonarlive</div></div></a>
-        <a href="https://www.youtube.com/@lezzamamusic" target="_blank" rel="noopener" class="social-link-card"><div class="social-icon-box"><i class="fa-brands fa-youtube"></i></div><div class="social-info"><div class="social-name">YouTube</div><div class="social-handle">RE:SONAR LIVE Official</div></div></a>
-        <a href="https://open.spotify.com/intl-es/artist/7K9cHYm2gX7mRCrFa3Y6aE" target="_blank" rel="noopener" class="social-link-card"><div class="social-icon-box"><i class="fa-brands fa-spotify"></i></div><div class="social-info"><div class="social-name">Spotify</div><div class="social-handle">RE:SONAR LIVE Sessions</div></div></a>
-        <a href="https://whatsapp.com/channel/0029VbDhXcGGpLHNVpHN6D2Q" target="_blank" rel="noopener" class="social-link-card"><div class="social-icon-box"><i class="fa-brands fa-whatsapp"></i></div><div class="social-info"><div class="social-name">WhatsApp</div><div class="social-handle">Canal de Novedades</div></div></a>
+        <a href="http://instagram.com/resonarlive" target="_blank" rel="noopener" class="social-link-card"><div class="social-icon-box"><i class="fa-brands fa-instagram"></i></div><div><strong>Instagram</strong><div style="font-size:11.5px;color:var(--text-muted);">@resonarlive</div></div></a>
+        <a href="https://facebook.com/resonarlive" target="_blank" rel="noopener" class="social-link-card"><div class="social-icon-box"><i class="fa-brands fa-facebook-f"></i></div><div><strong>Facebook</strong><div style="font-size:11.5px;color:var(--text-muted);">RE:SONAR LIVE</div></div></a>
+        <a href="https://tiktok.com/@lezzamamusic" target="_blank" rel="noopener" class="social-link-card"><div class="social-icon-box"><i class="fa-brands fa-tiktok"></i></div><div><strong>TikTok</strong><div style="font-size:11.5px;color:var(--text-muted);">@resonarlive</div></div></a>
+        <a href="https://www.youtube.com/@lezzamamusic" target="_blank" rel="noopener" class="social-link-card"><div class="social-icon-box"><i class="fa-brands fa-youtube"></i></div><div><strong>YouTube</strong><div style="font-size:11.5px;color:var(--text-muted);">RE:SONAR LIVE Official</div></div></a>
+        <a href="https://open.spotify.com/intl-es/artist/7K9cHYm2gX7mRCrFa3Y6aE" target="_blank" rel="noopener" class="social-link-card"><div class="social-icon-box"><i class="fa-brands fa-spotify"></i></div><div><strong>Spotify</strong><div style="font-size:11.5px;color:var(--text-muted);">RE:SONAR LIVE Sessions</div></div></a>
+        <a href="https://whatsapp.com/channel/0029VbDhXcGGpLHNVpHN6D2Q" target="_blank" rel="noopener" class="social-link-card"><div class="social-icon-box"><i class="fa-brands fa-whatsapp"></i></div><div><strong>WhatsApp</strong><div style="font-size:11.5px;color:var(--text-muted);">Canal de Novedades</div></div></a>
       </div>
     </div>
   </div>
 
-  <!-- VISTA DIRECTORIO (#links) -->
-  <div id="linksModalView" class="links-modal-container modal-view-animate" style="display: none;">
-    <div class="links-modal-card">
-      <button class="links-fixed-close" aria-label="Cerrar directorio" onclick="closeStandaloneView()">&times;</button>
-      <div class="standalone-top-actions">
-        <button class="btn-explore-more" onclick="closeStandaloneView()"><i class="fa-solid fa-arrow-left"></i> <span class="i18n" data-es="Volver a la página principal" data-en="Return to main page">Volver a la página principal</span></button>
-        <button class="btn-share-standalone" onclick="shareGeneralPage()"><i class="fa-solid fa-share-nodes"></i> <span class="i18n" data-es="Compartir" data-en="Share">Compartir</span></button>
-      </div>
-      <div class="social-modal-header">
-        <h2 class="social-modal-title i18n" data-es="Directorio de Enlaces" data-en="Links Directory">Directorio de Enlaces</h2>
-      </div>
+  <!-- MODAL / VISTA DIRECTORIO (#links) -->
+  <div id="linksModalView" class="modal-view modal-view-animate" style="display:none;">
+    <div class="modal-card">
+      <button type="button" class="modal-close" onclick="closeModalView()" aria-label="Cerrar">&times;</button>
+      <div class="modal-top-actions"><button type="button" class="btn-ghost-pill" onclick="closeModalView()"><i class="fa-solid fa-arrow-left"></i> <span class="i18n" data-es="Volver" data-en="Back">Volver</span></button></div>
+      <div class="section-header-minimal"><h2 class="gallery-section-title">Directorio de Enlaces</h2></div>
       <div id="linksDirectoryContent" class="links-directory-grid"></div>
     </div>
   </div>
 
-  <!-- VISTA GRACIAS (#gracias) -->
-  <div id="thanksModalView" class="thanks-modal-container modal-view-animate" style="display: none;">
-    <div class="thanks-modal-card" style="text-align: center;">
-      <button class="thanks-fixed-close" aria-label="Cerrar confirmación" onclick="closeStandaloneView()">&times;</button>
-      <div class="standalone-top-actions">
-        <button class="btn-explore-more" onclick="closeStandaloneView()"><i class="fa-solid fa-arrow-left"></i> <span class="i18n" data-es="Volver a la página principal" data-en="Return to main page">Volver a la página principal</span></button>
-      </div>
-      <div class="thanks-icon-box"><i class="fa-solid fa-check"></i></div>
-      <h2 class="social-modal-title i18n" data-es="¡Gracias por tu compra!" data-en="Thank you for your purchase!">¡Gracias por tu compra!</h2>
-      <p class="social-modal-subtitle i18n" data-es="Tu pago se ha procesado con éxito." data-en="Your payment has been successfully processed.">Tu pago se ha procesado con éxito.</p>
-      <div style="margin-top: 22px;">
-        <a href="#" class="btn-return-home" onclick="closeStandaloneView(); return false;"><i class="fa-solid fa-house"></i> <span class="i18n" data-es="Volver al inicio" data-en="Return home">Volver al inicio</span></a>
-      </div>
+  <!-- MODAL / VISTA GRACIAS (#gracias) -->
+  <div id="thanksModalView" class="modal-view modal-view-animate" style="display:none;">
+    <div class="modal-card" style="text-align:center;">
+      <button type="button" class="modal-close" onclick="closeModalView()" aria-label="Cerrar">&times;</button>
+      <h2 class="gallery-section-title i18n" data-es="¡Gracias por tu compra!" data-en="Thank you for your purchase!">¡Gracias por tu compra!</h2>
+      <p style="color:var(--text-secondary);margin:10px 0 22px;" class="i18n" data-es="Tu pago se ha procesado con éxito." data-en="Your payment has been processed.">Tu pago se ha procesado con éxito.</p>
+      <button type="button" class="btn-gold-modal" onclick="closeModalView()"><i class="fa-solid fa-house"></i> <span class="i18n" data-es="Volver al inicio" data-en="Return home">Volver al inicio</span></button>
     </div>
   </div>
 
-  <!-- TOAST MINIMALISTA -->
-  <div id="uiToast" class="ui-toast" role="status" aria-live="polite">
-    <i class="fa-solid fa-check"></i>
-    <span id="uiToastMsg">Enlace copiado</span>
-  </div>
+  <div id="uiToast" class="ui-toast"><i class="fa-solid fa-check"></i><span id="uiToastMsg">Listo</span></div>
 
   <footer>
     <div class="footer-logo">RE:SONAR LIVE</div>
-    <p style="font-size: 11px; color: var(--text-muted); margin: 0;" class="i18n" data-es="© 2026 RE:SONAR LIVE. Todos los derechos reservados." data-en="© 2026 RE:SONAR LIVE. All rights reserved.">© 2026 RE:SONAR LIVE. Todos los derechos reservados.</p>
+    <p style="font-size:11px;color:var(--text-muted);margin:0;" class="i18n" data-es="© 2026 RE:SONAR LIVE. Todos los derechos reservados." data-en="© 2026 RE:SONAR LIVE. All rights reserved.">© 2026 RE:SONAR LIVE. Todos los derechos reservados.</p>
   </footer>
 
   <script>
+    const GOOGLE_FORM_CONFIG = {
+      actionUrl: 'https://docs.google.com/forms/d/e/TU_FORM_ID/formResponse',
+      cityEntry: 'entry.111111111',
+      emailEntry: 'entry.222222222',
+      whatsappEntry: 'entry.333333333'
+    };
+
     const cityOptionsOrdered = [
       { key: 'aguascalientes', label: 'Aguascalientes' },
       { key: 'cancun', label: 'Cancún' },
@@ -1649,12 +801,8 @@
       { key: 'queretaro', label: 'Querétaro' },
       { key: 'toluca', label: 'Toluca' }
     ];
-
     const cityLabels = Object.fromEntries(cityOptionsOrdered.map(c => [c.key, c.label]));
 
-    /* =====================================================================
-       ELENCO Y TRIBUTOS — Solo el instrumento como título
-       ===================================================================== */
     const artistasData = [
       {
         id: 'homero-lezzama',
@@ -1664,10 +812,11 @@
         photo: 'https://raw.githubusercontent.com/KatzDixon/RE-SONAR-LIVE/main/images/Gallery/G1.jpg',
         tributesEs: ['Queen en Piano', 'Metallica en Piano', 'Anime Music'],
         tributesEn: ['Queen on Piano', 'Metallica on Piano', 'Anime Music'],
-        bioEs: 'Pianista, compositor y productor con formación en Música Clásica por la Facultad de Música de la UNAM. Creador de los arreglos originales de RE:SONAR LIVE, fusionando técnica de concierto con la fuerza emocional del rock y la música de culto.',
-        bioEn: 'Pianist, composer, and producer classically trained at UNAM Faculty of Music. Creator of the original arrangements for RE:SONAR LIVE, blending concert technique with the emotional force of rock and iconic soundtracks.',
+        bioEs: 'Pianista, compositor y productor con formación en Música Clásica por la Facultad de Música de la UNAM. Creador de los arreglos originales de RE:SONAR LIVE.',
+        bioEn: 'Pianist, composer, and producer classically trained at UNAM Faculty of Music. Creator of the original arrangements for RE:SONAR LIVE.',
         socials: {
           instagram: 'https://instagram.com/resonarlive',
+          facebook: 'https://facebook.com/resonarlive',
           youtube: 'https://www.youtube.com/@lezzamamusic',
           spotify: 'https://open.spotify.com/intl-es/artist/7K9cHYm2gX7mRCrFa3Y6aE',
           tiktok: 'https://tiktok.com/@lezzamamusic'
@@ -1681,8 +830,8 @@
         photo: 'https://raw.githubusercontent.com/KatzDixon/RE-SONAR-LIVE/main/images/Gallery/G3.jpg',
         tributesEs: ['Michael Jackson en Piano', 'Coldplay en Piano'],
         tributesEn: ['Michael Jackson on Piano', 'Coldplay on Piano'],
-        bioEs: 'Concertista de destacada sensibilidad expresiva y dominio rítmico. Lidera los homenajes íntimos a Michael Jackson y Coldplay en la temporada 2026, transformando clásicos globales en experiencias cercanas y cinematográficas.',
-        bioEn: 'Concert pianist renowned for expressive sensitivity and rhythmic command. Leads the intimate tributes to Michael Jackson and Coldplay in the 2026 season, turning global classics into cinematic live moments.',
+        bioEs: 'Concertista de destacada sensibilidad expresiva y dominio rítmico. Lidera los homenajes íntimos a Michael Jackson y Coldplay en la temporada 2026.',
+        bioEn: 'Concert pianist renowned for expressive sensitivity and rhythmic command. Leads the intimate tributes to Michael Jackson and Coldplay in 2026.',
         socials: {
           instagram: 'https://instagram.com/resonarlive',
           facebook: 'https://facebook.com/resonarlive'
@@ -1698,56 +847,19 @@
       anime: { reviewEs: 'Las bandas sonoras y temas más icónicos del anime cobran vida en piano instrumental.', reviewEn: 'Iconic anime soundtracks and themes come alive on instrumental piano.' }
     };
 
-    /* Flyer editorial de gala en HTML + CSS puro */
-    function buildCodedPastFlyerHTML(ev) {
-      const themeMap = {
-        mj: 'pcf-theme-mj',
-        coldplay: 'pcf-theme-coldplay',
-        metallica: 'pcf-theme-metallica',
-        queen: 'pcf-theme-queen',
-        anime: 'pcf-theme-anime'
-      };
-      const iconMap = {
-        mj: 'fa-solid fa-star',
-        coldplay: 'fa-solid fa-moon',
-        metallica: 'fa-solid fa-bolt',
-        queen: 'fa-solid fa-crown',
-        anime: 'fa-solid fa-wand-magic-sparkles'
-      };
-      const labelMap = {
-        mj: 'MICHAEL JACKSON',
-        coldplay: 'COLDPLAY',
-        metallica: 'METALLICA',
-        queen: 'QUEEN',
-        anime: 'ANIME MUSIC'
-      };
-      const themeClass = themeMap[ev.programKey] || 'pcf-theme-metallica';
-      const emblemIcon = iconMap[ev.programKey] || 'fa-solid fa-music';
-      const mainTitle = labelMap[ev.programKey] || ev.titleEs;
-      const year = (ev.date || '').slice(0, 4);
-      const kicker = currentLang === 'en' ? 'RE:SONAR • EN PIANO' : 'RE:SONAR • EN PIANO';
+    const PAST_EVENT_ART_SVG = {
+      metallica: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#07080d"/><stop offset="100%" stop-color="#1d2029"/></linearGradient></defs><rect width="400" height="260" fill="url(#bg)"/><path d="M0 175 L85 175 L112 72 L145 215 L182 48 L218 205 L254 118 L286 175 L400 175" fill="none" stroke="#e5e7eb" stroke-width="4" stroke-linejoin="round"/><path d="M0 198 L400 198" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" stroke-dasharray="6 6"/><text x="200" y="236" text-anchor="middle" fill="#f7f6f2" font-family="Cinzel, Georgia, serif" font-size="18" font-weight="700" letter-spacing="5">METALLICA</text></svg>`,
+      queen: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0b0c14"/><stop offset="100%" stop-color="#251f10"/></linearGradient><linearGradient id="gold" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#f5df98"/><stop offset="100%" stop-color="#c69b2d"/></linearGradient></defs><rect width="400" height="260" fill="url(#bg)"/><circle cx="200" cy="118" r="78" fill="none" stroke="rgba(216,184,91,0.22)" stroke-width="1.5"/><path d="M112 152 L134 72 L176 124 L200 58 L224 124 L266 72 L288 152 Z" fill="none" stroke="url(#gold)" stroke-width="4" stroke-linejoin="round"/><line x1="112" y1="168" x2="288" y2="168" stroke="url(#gold)" stroke-width="3"/><text x="200" y="232" text-anchor="middle" fill="#f5df98" font-family="Cinzel, Georgia, serif" font-size="20" font-weight="700" letter-spacing="7">QUEEN</text></svg>`,
+      anime: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#070b18"/><stop offset="100%" stop-color="#14233b"/></linearGradient></defs><rect width="400" height="260" fill="url(#bg)"/><path d="M236 52 A68 68 0 1 0 282 162 A54 54 0 1 1 236 52 Z" fill="#f5df98" opacity="0.9"/><path d="M108 82 L114 98 L130 104 L114 110 L108 126 L102 110 L86 104 L102 98 Z" fill="#38bdf8"/><path d="M312 126 L316 136 L326 140 L316 144 L312 154 L308 144 L298 140 L308 136 Z" fill="#f5df98"/><text x="200" y="230" text-anchor="middle" fill="#f7f6f2" font-family="Cinzel, Georgia, serif" font-size="17" font-weight="700" letter-spacing="4">ANIME MUSIC</text></svg>`
+    };
 
-      return `
-        <div class="past-coded-flyer ${themeClass}">
-          <span class="pcf-corner tl" aria-hidden="true"></span>
-          <span class="pcf-corner tr" aria-hidden="true"></span>
-          <span class="pcf-corner bl" aria-hidden="true"></span>
-          <span class="pcf-corner br" aria-hidden="true"></span>
-          <div class="pcf-inner">
-            <div class="pcf-emblem" aria-hidden="true"><i class="${emblemIcon}"></i></div>
-            <span class="pcf-kicker">${kicker}</span>
-            <div class="pcf-title">${mainTitle}</div>
-            <div class="pcf-divider"><span class="pcf-diamond"></span></div>
-            <span class="pcf-subtitle">${ev.cityName}</span>
-            <span class="pcf-venue">${ev.venueName || ''}</span>
-            <span class="pcf-year-seal">${currentLang === 'en' ? 'ARCHIVE' : 'EDICIÓN'} ${year}</span>
-          </div>
-        </div>
-      `;
+    function getPastEventArtDataUri(programKey) {
+      const svg = PAST_EVENT_ART_SVG[programKey] || PAST_EVENT_ART_SVG.queen;
+      return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
     }
 
     const eventosData = [
-      // EVENTOS 2026
+      // Temporada 2026
       { slug: 'cancun-mjdic26', programKey: 'mj', cityKey: 'cancun', cityName: 'Cancún', date: '2026-12-04', dayNum: '04', monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'VIE', weekdayEn: 'FRI', time: '19:00 hrs', datesEs: 'Viernes 4 de Diciembre, 2026', datesEn: 'Friday, December 4, 2026', titleEs: 'Tributo a Michael Jackson', titleEn: 'Michael Jackson Tribute', image: 'https://raw.githubusercontent.com/KatzDixon/RE-SONAR-LIVE/main/images/MJ11.jpg', venueName: 'Casa de la Cultura de Cancún', addressText: 'Casa de la Cultura de Cancún • Av. Yaxchilán 21-21', mapsUrl: 'https://maps.app.goo.gl/sZXSZ7AJ5bESz3Xm8', minPrice: 300 },
       { slug: 'cancun-cpdic26', programKey: 'coldplay', cityKey: 'cancun', cityName: 'Cancún', date: '2026-12-04', dayNum: '04', monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'VIE', weekdayEn: 'FRI', time: '21:00 hrs', datesEs: 'Viernes 4 de Diciembre, 2026', datesEn: 'Friday, December 4, 2026', titleEs: 'Tributo a Coldplay', titleEn: 'Coldplay Tribute', image: 'https://raw.githubusercontent.com/KatzDixon/RE-SONAR-LIVE/main/images/CP11.jpg', venueName: 'Casa de la Cultura de Cancún', addressText: 'Casa de la Cultura de Cancún • Av. Yaxchilán 21-21', mapsUrl: 'https://maps.app.goo.gl/sZXSZ7AJ5bESz3Xm8', minPrice: 300 },
       { slug: 'pdc-mjdic26', programKey: 'mj', cityKey: 'playadelcarmen', cityName: 'Playa del Carmen', date: '2026-12-05', dayNum: '05', monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'SÁB', weekdayEn: 'SAT', time: '19:00 hrs', datesEs: 'Sábado 5 de Diciembre, 2026', datesEn: 'Saturday, December 5, 2026', titleEs: 'Tributo a Michael Jackson', titleEn: 'Michael Jackson Tribute', image: 'https://raw.githubusercontent.com/KatzDixon/RE-SONAR-LIVE/main/images/MJ11.jpg', venueName: 'Planetario SAYAB', addressText: 'Planetario SAYAB, Playa del Carmen, Q.R.', mapsUrl: 'https://maps.app.goo.gl/NRNtND4upiXbLjQr7', minPrice: 300 },
@@ -1757,7 +869,7 @@
       { slug: 'mty-mjdic26', programKey: 'mj', cityKey: 'monterrey', cityName: 'Monterrey', date: '2026-12-19', dayNum: '19', monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'SÁB', weekdayEn: 'SAT', time: '19:00 hrs', datesEs: 'Sábado 19 de Diciembre, 2026', datesEn: 'Saturday, December 19, 2026', titleEs: 'Michael Jackson en Piano', titleEn: 'Michael Jackson on Piano', image: 'https://raw.githubusercontent.com/KatzDixon/RE-SONAR-LIVE/main/images/MJ11.jpg', venueName: 'Casa de la Cultura de N.L.', addressText: 'Av. Colón 400 Ote, Centro, Mty. N.L.', mapsUrl: 'https://maps.app.goo.gl/vd7R4jhWFDtiq2Ny5', minPrice: 350 },
       { slug: 'mty-cpdic26', programKey: 'coldplay', cityKey: 'monterrey', cityName: 'Monterrey', date: '2026-12-18', endDate: '2026-12-19', dayNum: '18–19', isRange: true, monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'VIE-SÁB', weekdayEn: 'FRI-SAT', time: '21:00 hrs', datesEs: '18 y 19 de Diciembre, 2026', datesEn: 'December 18 & 19, 2026', titleEs: 'Coldplay en Piano', titleEn: 'Coldplay on Piano', image: 'https://raw.githubusercontent.com/KatzDixon/RE-SONAR-LIVE/main/images/CP11.jpg', venueName: 'Casa de la Cultura de N.L.', addressText: 'Av. Colón 400 Ote, Centro, Mty. N.L.', mapsUrl: 'https://maps.app.goo.gl/vd7R4jhWFDtiq2Ny5', minPrice: 350 },
 
-      // EVENTOS PASADOS (2025 & 2024) — Flyer editorial en código HTML/CSS
+      // Archivo pasado (2024–2025)
       { slug: 'pue-metdic25', programKey: 'metallica', cityKey: 'puebla', cityName: 'Puebla', date: '2025-12-14', dayNum: '14', monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'DOM', weekdayEn: 'SUN', time: '19:45 hrs', datesEs: 'Domingo 14 de Diciembre, 2025', datesEn: 'Sunday, December 14, 2025', titleEs: 'PUE: METALLICA en "Blanco y Negro"', titleEn: 'PUE: METALLICA in "Black & White"', venueName: 'Teatro Melpómene', isPast: true },
       { slug: 'pue-qndic25', programKey: 'queen', cityKey: 'puebla', cityName: 'Puebla', date: '2025-12-14', dayNum: '14', monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'DOM', weekdayEn: 'SUN', time: '18:00 hrs', datesEs: 'Domingo 14 de Diciembre, 2025', datesEn: 'Sunday, December 14, 2025', titleEs: 'PUE: QUEEN en "Blanco y Negro"', titleEn: 'PUE: QUEEN in "Black & White"', venueName: 'Teatro Melpómene', isPast: true },
       { slug: 'cdmx-metdic25', programKey: 'metallica', cityKey: 'cdmx', cityName: 'CDMX', date: '2025-12-13', dayNum: '13', monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'SÁB', weekdayEn: 'SAT', time: '19:45 hrs', datesEs: 'Sábado 13 de Diciembre, 2025', datesEn: 'Saturday, December 13, 2025', titleEs: 'CDMX: METALLICA en "Blanco y Negro"', titleEn: 'CDMX: METALLICA in "Black & White"', venueName: 'Foro Lanzilotti', isPast: true },
@@ -1777,97 +889,114 @@
       { slug: 'ags-metnov25', programKey: 'metallica', cityKey: 'aguascalientes', cityName: 'Aguascalientes', date: '2025-11-16', dayNum: '16', monthEs: 'NOV', monthEn: 'NOV', weekdayEs: 'DOM', weekdayEn: 'SUN', time: '20:45 hrs', datesEs: 'Domingo 16 de Noviembre, 2025', datesEn: 'Sunday, November 16, 2025', titleEs: 'AGS: METALLICA en "Blanco y Negro"', titleEn: 'AGS: METALLICA in "Black & White"', venueName: 'Museo Espacio', isPast: true },
       { slug: 'ags-qnnov25', programKey: 'queen', cityKey: 'aguascalientes', cityName: 'Aguascalientes', date: '2025-11-16', dayNum: '16', monthEs: 'NOV', monthEn: 'NOV', weekdayEs: 'DOM', weekdayEn: 'SUN', time: '19:00 hrs', datesEs: 'Domingo 16 de Noviembre, 2025', datesEn: 'Sunday, November 16, 2025', titleEs: 'AGS: QUEEN en "Blanco y Negro"', titleEn: 'AGS: QUEEN in "Black & White"', venueName: 'Museo Espacio', isPast: true },
       { slug: 'cun-animefeb25', programKey: 'anime', cityKey: 'cancun', cityName: 'Cancún', date: '2025-02-22', dayNum: '22', monthEs: 'FEB', monthEn: 'FEB', weekdayEs: 'SÁB', weekdayEn: 'SAT', time: '19:30 hrs', datesEs: 'Sábado 22 de Febrero, 2025', datesEn: 'Saturday, February 22, 2025', titleEs: 'Anime Music en Piano', titleEn: 'Anime Music on Piano', venueName: 'Casa de la Cultura de Cancún', isPast: true },
-      { slug: 'pdc-animefeb25', programKey: 'anime', cityKey: 'playadelcarmen', cityName: 'Playa del Carmen', date: '2025-02-21', dayNum: '21', monthEs: 'FEB', monthEn: 'FEB', weekdayEs: 'VIE', weekdayEn: 'FRI', time: '20:00 hrs', datesEs: 'Viernes 21 de Febrero, 2025', datesEn: 'Friday, February 21, 2025', titleEs: 'Anime Music en Piano', titleEn: 'Anime Music on Piano', venueName: 'Planetario SAYAB', isPast: true },
-      { slug: 'pdc-metdic24', programKey: 'metallica', cityKey: 'playadelcarmen', cityName: 'Playa del Carmen', date: '2024-12-21', dayNum: '21', monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'SÁB', weekdayEn: 'SAT', time: '20:30 hrs', datesEs: 'Sábado 21 de Diciembre, 2024', datesEn: 'Saturday, December 21, 2024', titleEs: 'Playa del Carmen: METALLICA en piano!', titleEn: 'Playa del Carmen: METALLICA on piano!', venueName: 'Planetario SAYAB', isPast: true },
-      { slug: 'cun-metdic24', programKey: 'metallica', cityKey: 'cancun', cityName: 'Cancún', date: '2024-12-13', dayNum: '13', monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'VIE', weekdayEn: 'FRI', time: '18:00 hrs', datesEs: 'Viernes 13 de Diciembre, 2024', datesEn: 'Friday, December 13, 2024', titleEs: 'Cancún: METALLICA en piano!', titleEn: 'Cancún: METALLICA on piano!', venueName: 'Casa de la Cultura de Cancún', isPast: true },
-      { slug: 'cun-qndic24', programKey: 'queen', cityKey: 'cancun', cityName: 'Cancún', date: '2024-12-13', dayNum: '13', monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'VIE', weekdayEn: 'FRI', time: '19:45 hrs', datesEs: 'Viernes 13 de Diciembre, 2024', datesEn: 'Friday, December 13, 2024', titleEs: 'Cancún: QUEEN en piano!', titleEn: 'Cancún: QUEEN on piano!', venueName: 'Casa de la Cultura de Cancún', isPast: true },
-      { slug: 'pdc-qndic24', programKey: 'queen', cityKey: 'playadelcarmen', cityName: 'Playa del Carmen', date: '2024-12-07', dayNum: '07', monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'SÁB', weekdayEn: 'SAT', time: '19:30 hrs', datesEs: 'Sábado 7 de Diciembre, 2024', datesEn: 'Saturday, December 7, 2024', titleEs: 'Playa del Carmen: QUEEN en piano!', titleEn: 'Playa del Carmen: QUEEN on piano!', venueName: 'Planetario SAYAB', isPast: true },
-      { slug: 'pdc-metnov24', programKey: 'metallica', cityKey: 'playadelcarmen', cityName: 'Playa del Carmen', date: '2024-11-30', dayNum: '30', monthEs: 'NOV', monthEn: 'NOV', weekdayEs: 'SÁB', weekdayEn: 'SAT', time: '19:30 hrs', datesEs: 'Sábado 30 de Noviembre, 2024', datesEn: 'Saturday, November 30, 2024', titleEs: 'Playa del Carmen: METALLICA en piano!', titleEn: 'Playa del Carmen: METALLICA on piano!', venueName: 'Planetario SAYAB', isPast: true }
+      { slug: 'pdc-animefeb25', programKey: 'anime', cityKey: 'playadelcarmen', cityName: 'Playa del Carmen', date: '2025-02-21', dayNum: '21', monthEs: 'FEB', monthEn: 'FEB', weekdayEs: 'VIE', weekdayEn: 'FRI', time: '20:00 hrs', datesEs: 'Viernes 21 de Febrero, 2025', datesEn: 'Friday, February 21, 2025', titleEs: 'Anime Music en Piano', titleEn: 'Anime Music on Piano', venueName: 'Planetario SAYAB', isPast: true }
     ];
 
     let currentCity = 'all';
     let currentLang = 'es';
     let currentView = 'list';
-    let currentStandaloneSlug = null;
+    let currentModalSlug = null;
     let isPastEventsExpanded = false;
-    let toastTimer = null;
-
-    function showToast(message) {
-      const toast = document.getElementById('uiToast');
-      const msg = document.getElementById('uiToastMsg');
-      if (!toast || !msg) return;
-      msg.textContent = message;
-      toast.classList.add('is-open');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.remove('is-open'), 2600);
-    }
+    const PAST_PREVIEW_COUNT = 4;
 
     function isEventPast(ev) {
       if (ev.isPast) return true;
-      const now = new Date();
-      const targetDateStr = (ev.endDate || ev.date) + 'T23:59:59';
-      return new Date(targetDateStr) < now;
+      const target = (ev.endDate || ev.date) + 'T23:59:59';
+      return new Date(target) < new Date();
     }
 
     function getActiveCities() {
-      const counts = {};
+      const map = {};
       eventosData.forEach(ev => {
         if (!isEventPast(ev)) {
-          if (!counts[ev.cityKey]) {
-            counts[ev.cityKey] = { key: ev.cityKey, label: cityLabels[ev.cityKey] || ev.cityName, count: 0 };
-          }
-          counts[ev.cityKey].count++;
+          if (!map[ev.cityKey]) map[ev.cityKey] = { key: ev.cityKey, label: cityLabels[ev.cityKey] || ev.cityName, count: 0 };
+          map[ev.cityKey].count++;
         }
       });
-      return Object.values(counts).sort((a, b) => a.label.localeCompare(b.label, 'es'));
+      return Object.values(map).sort((a, b) => a.label.localeCompare(b.label, 'es'));
     }
 
-    function syncTourMode(hasAnyUpcoming) {
-      document.body.classList.toggle('mode-tour', hasAnyUpcoming);
-      document.body.classList.toggle('mode-waitlist', !hasAnyUpcoming);
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }
+    function toggleTheme() {
+      const isLight = document.body.classList.toggle('light-mode');
+      document.getElementById('themeIcon').className = isLight ? 'fa-solid fa-moon' : 'fa-solid fa-gear';
+    }
+    function showToast(msg) {
+      const t = document.getElementById('uiToast');
+      document.getElementById('uiToastMsg').textContent = msg;
+      t.classList.add('is-open');
+      setTimeout(() => t.classList.remove('is-open'), 2400);
+    }
+
+    function renderRegistrationForm() {
+      const slot = document.getElementById('eventRegistrationSlot');
+      const isEn = currentLang === 'en';
+      const cityOpts = cityOptionsOrdered.map(c => `<option value="${c.label}" ${currentCity === c.key ? 'selected' : ''}>${c.label}</option>`).join('');
+      slot.innerHTML = `
+        <div class="waitlist-card">
+          <div class="waitlist-kicker"><i class="fa-solid fa-sparkles"></i> ${isEn ? 'Direct Registration' : 'Registro Directo'}</div>
+          <h2 class="waitlist-title">${isEn ? 'Sign up for alerts & presales' : 'Regístrate para avisos y preventas'}</h2>
+          <p class="waitlist-desc">${isEn ? 'Get new dates in your city and fee-free ticket alerts.' : 'Recibe nuevas fechas en tu ciudad y boletos sin cargos por servicio.'}</p>
+          <form class="waitlist-form" onsubmit="handleWaitlistSubmit(event)">
+            <select name="city" required>
+              <option value="" disabled ${currentCity === 'all' ? 'selected' : ''}>${isEn ? 'Select your city' : 'Selecciona tu ciudad'}</option>
+              ${cityOpts}
+              <option value="Otra">${isEn ? 'Other city' : 'Otra ciudad'}</option>
+            </select>
+            <input type="email" name="email" placeholder="${isEn ? 'you@email.com' : 'tu@correo.com'}" required />
+            <input type="tel" name="whatsapp" placeholder="${isEn ? 'WhatsApp (optional, e.g. 56 1096 9852)' : 'WhatsApp (opcional, ej. 56 1096 9852)'}" pattern="[0-9+\\s()-]{8,20}" />
+            <button type="submit" class="waitlist-submit-btn">${isEn ? 'Register' : 'Registrarme'}</button>
+          </form>
+          <div class="waitlist-feedback" style="display:none;"></div>
+        </div>
+      `;
+    }
+
+    async function handleWaitlistSubmit(e) {
+      e.preventDefault();
+      const form = e.target;
+      const fb = form.parentElement.querySelector('.waitlist-feedback');
+      const data = new FormData(form);
+      if (GOOGLE_FORM_CONFIG.actionUrl && !GOOGLE_FORM_CONFIG.actionUrl.includes('TU_FORM_ID')) {
+        const payload = new URLSearchParams({
+          [GOOGLE_FORM_CONFIG.cityEntry]: data.get('city'),
+          [GOOGLE_FORM_CONFIG.emailEntry]: data.get('email'),
+          [GOOGLE_FORM_CONFIG.whatsappEntry]: data.get('whatsapp') || ''
+        });
+        await fetch(GOOGLE_FORM_CONFIG.actionUrl, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: payload.toString() });
+      }
+      fb.style.display = 'block';
+      fb.textContent = currentLang === 'en' ? 'Registered! We will notify you on new dates.' : '¡Registro guardado! Te avisaremos cuando abramos nuevas fechas.';
+      showToast('Registro guardado');
+      form.reset();
     }
 
     function renderArtists() {
       const grid = document.getElementById('artistsGrid');
       if (!grid) return;
       const isEn = currentLang === 'en';
-      const iconMap = {
-        instagram: 'fa-brands fa-instagram',
-        facebook: 'fa-brands fa-facebook-f',
-        youtube: 'fa-brands fa-youtube',
-        spotify: 'fa-brands fa-spotify',
-        tiktok: 'fa-brands fa-tiktok'
-      };
-
+      const iconMap = { instagram: 'fa-brands fa-instagram', facebook: 'fa-brands fa-facebook-f', youtube: 'fa-brands fa-youtube', spotify: 'fa-brands fa-spotify', tiktok: 'fa-brands fa-tiktok' };
       grid.innerHTML = artistasData.map(a => {
         const tributes = isEn ? a.tributesEn : a.tributesEs;
-        const socialLinks = Object.entries(a.socials || {}).map(([net, url]) =>
-          `<a href="${url}" target="_blank" rel="noopener" class="artist-social-link" aria-label="${net} de ${a.name}"><i class="${iconMap[net] || 'fa-solid fa-link'}"></i></a>`
-        ).join('');
-
+        const socials = Object.entries(a.socials || {}).map(([net, url]) => `<a href="${url}" target="_blank" rel="noopener" class="artist-social-link" aria-label="${net}"><i class="${iconMap[net] || 'fa-solid fa-link'}"></i></a>`).join('');
         return `
           <article class="artist-card">
             <div class="artist-photo-wrap">
               <span class="artist-role-badge">${isEn ? a.roleEn : a.roleEs}</span>
-              <img class="artist-photo" src="${a.photo}" alt="${a.name}" loading="lazy" decoding="async" />
-              <div class="artist-photo-caption">
-                <h3 class="artist-name">${a.name}</h3>
-              </div>
+              <img class="artist-photo" src="${a.photo}" alt="${a.name}" loading="lazy" />
+              <div class="artist-photo-caption"><h3 class="artist-name">${a.name}</h3></div>
             </div>
             <div class="artist-body">
               <div>
-                <span class="artist-tributes-label">${isEn ? 'Tributes directed' : 'Tributos a cargo'}</span>
-                <div class="artist-tributes-list">
-                  ${tributes.map(t => `<span class="tribute-chip"><i class="fa-solid fa-music" style="font-size: 9px;"></i> ${t}</span>`).join('')}
-                </div>
+                <div class="artist-tributes-list">${tributes.map(t => `<span class="tribute-chip"><i class="fa-solid fa-music"></i> ${t}</span>`).join('')}</div>
                 <p class="artist-bio">${isEn ? a.bioEn : a.bioEs}</p>
               </div>
               <div class="artist-footer">
-                <div class="artist-socials">${socialLinks}</div>
-                <button type="button" class="artist-cta-inline" onclick="closeStandaloneView(); setTimeout(scrollToEvents, 120);">
-                  <span>${isEn ? 'See dates' : 'Ver fechas'}</span>
-                  <i class="fa-solid fa-arrow-right"></i>
-                </button>
+                <div class="artist-socials">${socials}</div>
+                <button type="button" class="btn-ghost-pill" onclick="closeModalView(); scrollToSection('controlsSection');">${isEn ? 'Dates' : 'Fechas'}</button>
               </div>
             </div>
           </article>
@@ -1875,49 +1004,29 @@
       }).join('');
     }
 
-    function renderWaitlistCard(cityTxt = '') {
-      const isEn = currentLang === 'en';
-      const title = isEn ? 'Upcoming dates coming soon' : 'Próximamente nuevas fechas';
-      const desc = isEn
-        ? `Be the first to know when we announce new live concerts${cityTxt ? ' in ' + cityTxt : ''}.`
-        : `Sé el primero en enterarte cuando anunciemos nuevos conciertos en vivo${cityTxt ? ' en ' + cityTxt : ''}.`;
-      const optionsHtml = cityOptionsOrdered.map(c =>
-        `<option value="${c.label}" ${currentCity === c.key ? 'selected' : ''}>${c.label}</option>`
-      ).join('');
-
-      return `
-        <div class="waitlist-card">
-          <div class="waitlist-kicker"><i class="fa-solid fa-sparkles"></i> ${isEn ? 'Next Season' : 'Próxima Temporada'}</div>
-          <h2 class="waitlist-title">${title}</h2>
-          <p class="waitlist-desc">${desc}</p>
-          <form class="waitlist-form" action="https://formspree.io/f/TU_ENDPOINT" method="POST" onsubmit="handleWaitlistSubmit(event)">
-            <select name="city" required aria-label="${isEn ? 'City' : 'Ciudad'}">
-              <option value="" disabled ${currentCity === 'all' ? 'selected' : ''}>${isEn ? 'Select your city' : 'Selecciona tu ciudad'}</option>
-              ${optionsHtml}
-              <option value="Otra">${isEn ? 'Other city' : 'Otra ciudad'}</option>
-            </select>
-            <input type="email" name="email" placeholder="${isEn ? 'you@email.com' : 'tu@correo.com'}" required />
-            <button type="submit" class="waitlist-submit-btn">${isEn ? 'Notify me' : 'Avísame'}</button>
-          </form>
-          <div id="waitlistFeedback" class="waitlist-feedback" style="display: none;"></div>
-        </div>
-      `;
-    }
-
-    function handleWaitlistSubmit(e) {
-      const form = e.target;
-      const action = form.getAttribute('action') || '';
-      if (action.includes('TU_ENDPOINT')) {
-        e.preventDefault();
-        const fb = document.getElementById('waitlistFeedback');
-        if (fb) {
-          fb.style.display = 'block';
-          fb.textContent = currentLang === 'en'
-            ? 'Thank you! We will notify you as soon as new dates are announced.'
-            : '¡Gracias! Te avisaremos en cuanto anunciemos nuevas fechas.';
-        }
-        form.reset();
-      }
+    function renderCityOptions(filterText = '') {
+      const list = document.getElementById('cityOptionsList');
+      const label = document.getElementById('cityComboboxLabel');
+      const activeCities = getActiveCities();
+      const totalUpcoming = activeCities.reduce((acc, c) => acc + c.count, 0);
+      const allLabel = currentLang === 'en' ? 'All active cities' : 'Todas las ciudades';
+      label.textContent = currentCity === 'all' ? allLabel : (cityLabels[currentCity] || allLabel);
+      const q = (filterText || '').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      const items = [{ key: 'all', label: allLabel, count: totalUpcoming }, ...activeCities].filter(c => {
+        const norm = c.label.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        return !q || norm.includes(q) || c.key.includes(q);
+      });
+      list.innerHTML = items.map(c => `<button type="button" class="city-option-btn ${currentCity === c.key ? 'active' : ''}" data-city="${c.key}"><span>${c.label}</span><span class="city-option-count">${c.count}</span></button>`).join('');
+      list.querySelectorAll('.city-option-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentCity = btn.dataset.city;
+          isPastEventsExpanded = false;
+          document.getElementById('cityCombobox').classList.remove('is-open');
+          renderCityOptions('');
+          renderRegistrationForm();
+          renderEvents();
+        });
+      });
     }
 
     function renderEventCardHTML(ev, isPast) {
@@ -1926,197 +1035,125 @@
       const month = isEn ? ev.monthEn : ev.monthEs;
       const weekday = isEn ? ev.weekdayEn : ev.weekdayEs;
 
-      if (currentView === 'slideshow') {
+      if (isPast) {
+        const pastArtStyle = `background-image: url("${getPastEventArtDataUri(ev.programKey)}");`;
+        if (currentView === 'slideshow') {
+          return `
+            <article class="event-card is-past-event">
+              <div class="cl-card-top-media">
+                <div class="card-banner" style="${pastArtStyle}"></div>
+                <span class="card-city-badge">${ev.cityName}</span>
+                <div class="cl-date-col"><span class="cl-day-num ${ev.isRange ? 'is-range' : ''}">${ev.dayNum}</span><span class="cl-month-label">${month}</span></div>
+              </div>
+              <div class="card-body">
+                <div><h3 class="card-title">${title}</h3><div class="cl-venue-line"><i class="fa-solid fa-location-dot"></i><span>${ev.venueName}</span></div></div>
+              </div>
+            </article>
+          `;
+        }
         return `
-          <article class="event-card ${isPast ? 'is-past-event' : ''}" onclick="openEventModal('${ev.slug}')">
-            <div class="cl-card-top-media">
-              <div class="card-banner" style="${isPast ? '' : `background-image: url('${ev.image}');`}">
-                ${isPast ? buildCodedPastFlyerHTML(ev) : ''}
-              </div>
-              <span class="card-city-badge">${ev.cityName}</span>
-              <div class="cl-date-col">
-                <span class="cl-day-num ${ev.isRange ? 'is-range' : ''}">${ev.dayNum}</span>
-                <span class="cl-month-label">${month}</span>
-              </div>
-              <div class="cl-flyer-bottom-strip">
-                <span class="cl-flyer-time-chip"><i class="fa-regular fa-clock"></i> ${ev.time}</span>
-              </div>
-            </div>
+          <article class="event-card is-past-event">
+            <div class="cl-date-col"><span class="cl-day-num ${ev.isRange ? 'is-range' : ''}">${ev.dayNum}</span><span class="cl-month-label">${month}</span><span class="cl-weekday-label">${weekday}</span></div>
+            <div class="card-banner" style="${pastArtStyle}"></div>
             <div class="card-body">
-              <div class="info-col">
+              <div>
                 <h3 class="card-title">${title}</h3>
-                <div class="cl-venue-line"><i class="fa-solid fa-location-dot"></i><span>${ev.venueName}</span></div>
-              </div>
-              <div class="cl-price-cta-col">
-                ${isPast ? `
-                  <span class="past-status-badge"><i class="fa-solid fa-clock-rotate-left"></i> ${isEn ? 'Past event' : 'Finalizado'}</span>
-                ` : `
-                  <div class="cl-price-box">
-                    <span class="cl-price-from">${isEn ? 'From' : 'Desde'}</span>
-                    <span class="cl-price-amount">$${ev.minPrice || 300} MXN</span>
-                  </div>
-                `}
-                <button type="button" class="btn-buy" onclick="event.stopPropagation(); openEventModal('${ev.slug}')">${isPast ? (isEn ? 'Details' : 'Ver') : (isEn ? 'Tickets' : 'Boletos')}</button>
+                <div class="cl-venue-line"><i class="fa-solid fa-location-dot"></i><span>${ev.venueName} • ${ev.cityName}</span></div>
               </div>
             </div>
           </article>
         `;
       }
 
+      const bannerStyle = `background-image: url('${ev.image}');`;
+      const priceCol = `<div class="cl-price-box"><span class="cl-price-from">${isEn ? 'From' : 'Desde'}</span><span class="cl-price-amount">$${ev.minPrice || 300} MXN</span><span class="cl-price-fee-note">${isEn ? '+ service fee' : '+ cargo por servicio'}</span></div><button type="button" class="btn-buy" onclick="event.stopPropagation(); openEventModal('${ev.slug}')"><i class="fa-solid fa-ticket"></i> ${isEn ? 'Tickets' : 'Boletos'}</button>`;
+
+      if (currentView === 'slideshow') {
+        return `
+          <article class="event-card" onclick="openEventModal('${ev.slug}')">
+            <div class="cl-card-top-media">
+              <div class="card-banner" style="${bannerStyle}"></div>
+              <span class="card-city-badge">${ev.cityName}</span>
+              <div class="cl-date-col"><span class="cl-day-num ${ev.isRange ? 'is-range' : ''}">${ev.dayNum}</span><span class="cl-month-label">${month}</span></div>
+            </div>
+            <div class="card-body">
+              <div><h3 class="card-title">${title}</h3><div class="cl-venue-line"><i class="fa-solid fa-location-dot"></i><span>${ev.venueName}</span></div></div>
+              <div class="cl-price-cta-col">${priceCol}</div>
+            </div>
+          </article>
+        `;
+      }
+
       return `
-        <article class="event-card ${isPast ? 'is-past-event' : ''}" onclick="openEventModal('${ev.slug}')">
-          <div class="cl-date-col">
-            <span class="cl-day-num ${ev.isRange ? 'is-range' : ''}">${ev.dayNum}</span>
-            <span class="cl-month-label">${month}</span>
-            <span class="cl-weekday-label">${weekday}</span>
-          </div>
-          <div class="card-banner" style="${isPast ? '' : `background-image: url('${ev.image}');`}">
-            ${isPast ? buildCodedPastFlyerHTML(ev) : ''}
-            <span class="card-city-badge">${ev.cityName}</span>
-          </div>
+        <article class="event-card" onclick="openEventModal('${ev.slug}')">
+          <div class="cl-date-col"><span class="cl-day-num ${ev.isRange ? 'is-range' : ''}">${ev.dayNum}</span><span class="cl-month-label">${month}</span><span class="cl-weekday-label">${weekday}</span></div>
+          <div class="card-banner" style="${bannerStyle}"><span class="card-city-badge">${ev.cityName}</span></div>
           <div class="card-body">
-            <div class="info-col">
+            <div>
               <h3 class="card-title">${title}</h3>
               <div class="cl-venue-line"><i class="fa-solid fa-location-dot"></i><span>${ev.venueName}</span></div>
-              <div class="cl-meta-pills">
-                <span class="cl-time-ticket"><i class="fa-regular fa-clock"></i> ${ev.time}</span>
-                ${isPast ? `<span class="past-status-badge"><i class="fa-solid fa-clock-rotate-left"></i> ${isEn ? 'Past event' : 'Finalizado'}</span>` : ''}
-              </div>
+              <div class="cl-meta-pills"><span class="cl-time-ticket"><i class="fa-regular fa-clock"></i> ${ev.time}</span></div>
             </div>
-            <div class="cl-price-cta-col">
-              ${isPast ? `
-                <button type="button" class="btn-buy" onclick="event.stopPropagation(); openEventModal('${ev.slug}')">${isEn ? 'View archive' : 'Ver archivo'}</button>
-              ` : `
-                <div class="cl-price-box">
-                  <span class="cl-price-from">${isEn ? 'From' : 'Desde'}</span>
-                  <span class="cl-price-amount">$${ev.minPrice || 300} MXN</span>
-                  <span class="cl-price-fee-note">${isEn ? '+ service fee' : '+ cargo por servicio'}</span>
-                </div>
-                <button type="button" class="btn-buy" onclick="event.stopPropagation(); openEventModal('${ev.slug}')"><i class="fa-solid fa-ticket"></i> ${isEn ? 'Get tickets' : 'Conseguir boletos'}</button>
-              `}
-            </div>
+            <div class="cl-price-cta-col">${priceCol}</div>
           </div>
         </article>
       `;
     }
 
-    function renderCityOptions(filterText = '') {
-      const list = document.getElementById('cityOptionsList');
-      const labelEl = document.getElementById('cityComboboxLabel');
-      if (!list) return;
-
-      const activeCities = getActiveCities();
-      const totalUpcoming = activeCities.reduce((sum, c) => sum + c.count, 0);
-
-      if (currentCity !== 'all' && !activeCities.some(c => c.key === currentCity)) {
-        currentCity = 'all';
-      }
-
-      const allLabel = currentLang === 'en' ? 'All active cities' : 'Todas las ciudades';
-      if (labelEl) {
-        labelEl.textContent = currentCity === 'all' ? allLabel : (cityLabels[currentCity] || allLabel);
-      }
-
-      const q = (filterText || '').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-      let html = `
-        <button type="button" class="city-option-btn ${currentCity === 'all' ? 'active' : ''}" data-city="all">
-          <span>${allLabel}</span>
-          <span class="city-option-count">${totalUpcoming}</span>
-        </button>
-      `;
-
-      activeCities.forEach(c => {
-        const norm = c.label.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-        if (!q || norm.includes(q) || c.key.includes(q)) {
-          html += `
-            <button type="button" class="city-option-btn ${currentCity === c.key ? 'active' : ''}" data-city="${c.key}">
-              <span>${c.label}</span>
-              <span class="city-option-count">${c.count}</span>
-            </button>
-          `;
-        }
-      });
-
-      list.innerHTML = html;
-      list.querySelectorAll('.city-option-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          currentCity = btn.getAttribute('data-city');
-          isPastEventsExpanded = false;
-          if (labelEl) labelEl.textContent = currentCity === 'all' ? allLabel : cityLabels[currentCity];
-          document.getElementById('cityCombobox').classList.remove('is-open');
-          renderCityOptions('');
-          renderEvents();
-        });
-      });
-    }
-
     function renderEvents() {
-      const container = document.getElementById('eventsContainer');
-      const pastSection = document.getElementById('pastEventsSection');
-      const pastContainer = document.getElementById('pastEventsContainer');
-      const pastToggleWrap = document.getElementById('pastEventsToggleWrap');
-      const pastCountPill = document.getElementById('pastCountPill');
-      if (!container) return;
-
-      const allUpcomingCount = eventosData.filter(e => !isEventPast(e)).length;
-      syncTourMode(allUpcomingCount > 0);
-
       const filtered = currentCity === 'all' ? eventosData : eventosData.filter(e => e.cityKey === currentCity);
       const upcoming = filtered.filter(e => !isEventPast(e)).sort((a, b) => a.date.localeCompare(b.date));
       const past = filtered.filter(e => isEventPast(e)).sort((a, b) => b.date.localeCompare(a.date));
 
-      if (upcoming.length === 0) {
-        const cityTxt = currentCity !== 'all' && cityLabels[currentCity] ? cityLabels[currentCity] : '';
-        container.innerHTML = renderWaitlistCard(cityTxt);
-      } else {
-        container.innerHTML = upcoming.map(ev => renderEventCardHTML(ev, false)).join('');
+      const hasAnyUpcoming = eventosData.some(e => !isEventPast(e));
+      document.body.classList.toggle('mode-tour', hasAnyUpcoming);
+      document.body.classList.toggle('mode-waitlist', !hasAnyUpcoming);
+
+      const eventsContainer = document.getElementById('eventsContainer');
+      eventsContainer.innerHTML = upcoming.length ? upcoming.map(ev => renderEventCardHTML(ev, false)).join('') : '';
+
+      const pastSection = document.getElementById('pastEventsSection');
+      const pastContainer = document.getElementById('pastEventsContainer');
+      const toggleWrap = document.getElementById('pastEventsToggleWrap');
+
+      if (!past.length) {
+        pastSection.style.display = 'none';
+        return;
       }
 
-      if (pastSection && pastContainer) {
-        if (past.length === 0) {
-          pastSection.style.display = 'none';
-        } else {
-          pastSection.style.display = 'block';
-          if (pastCountPill) {
-            pastCountPill.textContent = currentLang === 'en' ? `${past.length} past shows` : `${past.length} funciones realizadas`;
-          }
-          const maxVisible = isPastEventsExpanded ? past.length : 4;
-          pastContainer.innerHTML = past.slice(0, maxVisible).map(ev => renderEventCardHTML(ev, true)).join('');
+      pastSection.style.display = 'block';
+      document.getElementById('pastCountPill').textContent = currentLang === 'en' ? `${past.length} past shows` : `${past.length} funciones`;
+      const visiblePast = isPastEventsExpanded ? past : past.slice(0, PAST_PREVIEW_COUNT);
+      pastContainer.innerHTML = visiblePast.map(ev => renderEventCardHTML(ev, true)).join('');
 
-          if (pastToggleWrap) {
-            if (past.length > 4) {
-              pastToggleWrap.style.display = 'flex';
-              pastToggleWrap.innerHTML = `
-                <button type="button" class="btn-past-toggle" onclick="isPastEventsExpanded = !isPastEventsExpanded; renderEvents();">
-                  <i class="fa-solid fa-chevron-${isPastEventsExpanded ? 'up' : 'down'}"></i>
-                  ${isPastEventsExpanded
-                    ? (currentLang === 'en' ? 'Show fewer past events' : 'Ver menos eventos pasados')
-                    : (currentLang === 'en' ? `View all past events (${past.length})` : `Ver todos los eventos pasados (${past.length})`)}
-                </button>
-              `;
-            } else {
-              pastToggleWrap.style.display = 'none';
-            }
-          }
-        }
+      if (past.length > PAST_PREVIEW_COUNT) {
+        toggleWrap.style.display = 'flex';
+        toggleWrap.innerHTML = `
+          <button type="button" class="btn-past-toggle" onclick="togglePastEvents()">
+            <i class="fa-solid ${isPastEventsExpanded ? 'fa-chevron-up' : 'fa-chevron-down'}"></i>
+            <span>${isPastEventsExpanded ? (currentLang === 'en' ? 'Show less' : 'Mostrar menos') : (currentLang === 'en' ? `View all past events (${past.length - PAST_PREVIEW_COUNT} more)` : `Ver todos los eventos pasados (${past.length - PAST_PREVIEW_COUNT} más)`)}</span>
+          </button>
+        `;
+      } else {
+        toggleWrap.style.display = 'none';
       }
     }
 
-    function scrollToEvents() {
-      const targetId = document.body.classList.contains('mode-waitlist') ? 'reviewsSection' : 'controlsSection';
-      const el = document.getElementById(targetId);
-      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    function togglePastEvents() {
+      isPastEventsExpanded = !isPastEventsExpanded;
+      renderEvents();
     }
 
     function hideAllViews() {
       document.querySelector('.main-home-section').style.display = 'none';
-      ['standaloneEventView', 'artistsModalView', 'socialMediaView', 'audicionesModalView', 'linksModalView', 'thanksModalView'].forEach(id => {
+      ['eventDetailModal', 'artistsModalView', 'audicionesModalView', 'socialMediaView', 'linksModalView', 'thanksModalView'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.style.display = 'none';
       });
     }
 
-    function showModalView(id) {
+    function showView(id) {
+      hideAllViews();
       const el = document.getElementById(id);
       if (!el) return;
       el.style.display = 'block';
@@ -2126,80 +1163,45 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function openArtistsModal(skipHash = false) {
-      hideAllViews();
-      renderArtists();
-      showModalView('artistsModalView');
-      if (!skipHash) history.pushState(null, null, '#artistas');
-    }
-
     function openEventModal(slug, skipHash = false) {
       const ev = eventosData.find(e => e.slug === slug);
-      if (!ev) return;
-      currentStandaloneSlug = slug;
+      if (!ev || isEventPast(ev)) return;
+      currentModalSlug = slug;
       const isEn = currentLang === 'en';
-      const pastFlag = isEventPast(ev);
-      hideAllViews();
       if (!skipHash) history.pushState(null, null, `#${slug}`);
 
-      document.getElementById('stBadgeCity').textContent = ev.cityName;
-      document.getElementById('stTitle').textContent = isEn ? ev.titleEn : ev.titleEs;
-      document.getElementById('stDates').textContent = isEn ? ev.datesEn : ev.datesEs;
-      document.getElementById('stTime').textContent = ev.time;
-      document.getElementById('stVenue').innerHTML = ev.mapsUrl
-        ? `<a href="${ev.mapsUrl}" target="_blank" rel="noopener">${ev.addressText || ev.venueName}</a>`
-        : (ev.addressText || ev.venueName);
-      document.getElementById('modalSlideshowContainer').innerHTML = pastFlag
-        ? `<div class="modal-slide-item active">${buildCodedPastFlyerHTML(ev)}</div>`
-        : `<div class="modal-slide-item active"><img class="standalone-flyer" src="${ev.image}" alt="${ev.titleEs}" /></div>`;
+      const box = document.getElementById('modalFlyerBox');
+      box.innerHTML = `<span class="modal-badge-city">${ev.cityName}</span><img src="${ev.image}" alt="${ev.titleEs}" />`;
+      document.getElementById('modalTitle').textContent = isEn ? ev.titleEn : ev.titleEs;
+      document.getElementById('modalDates').textContent = isEn ? ev.datesEn : ev.datesEs;
+      document.getElementById('modalTime').textContent = ev.time;
+      document.getElementById('modalVenue').innerHTML = ev.mapsUrl ? `<a href="${ev.mapsUrl}" target="_blank" rel="noopener" style="color:var(--text-bright);">${ev.addressText || ev.venueName}</a>` : (ev.addressText || ev.venueName);
       const intro = programIntros[ev.programKey] || programIntros.mj;
-      document.getElementById('stReview').textContent = isEn ? intro.reviewEn : intro.reviewEs;
+      document.getElementById('modalReview').textContent = isEn ? intro.reviewEn : intro.reviewEs;
 
-      const waBtn = document.getElementById('stWaAction');
-      const extBtn = document.getElementById('stExternalAction');
-      if (!pastFlag) {
-        if (waBtn) {
-          waBtn.style.display = 'inline-flex';
-          waBtn.href = `https://wa.me/525610969852?text=${encodeURIComponent(`Hola, me interesa comprar boletos sin cargos por servicio para ${ev.titleEs} en ${ev.cityName}.`)}`;
-        }
-        if (extBtn) extBtn.style.display = 'inline-flex';
-      } else {
-        if (waBtn) waBtn.style.display = 'none';
-        if (extBtn) extBtn.style.display = 'none';
-      }
-      showModalView('standaloneEventView');
+      const waBtn = document.getElementById('modalWaAction');
+      const ebBtn = document.getElementById('modalEbAction');
+      waBtn.style.display = 'inline-flex';
+      waBtn.href = `https://wa.me/525610969852?text=${encodeURIComponent(`Hola, me interesa comprar boletos sin cargos por servicio para ${ev.titleEs} en ${ev.cityName}.`)}`;
+      ebBtn.style.display = 'inline-flex';
+      showView('eventDetailModal');
     }
 
-    function openAudicionesModal(skipHash = false) { hideAllViews(); showModalView('audicionesModalView'); if (!skipHash) history.pushState(null, null, '#audiciones'); }
-    function openSocialModal(skipHash = false) { hideAllViews(); showModalView('socialMediaView'); if (!skipHash) history.pushState(null, null, '#redes'); }
-    function openThanksModal(skipHash = false) { hideAllViews(); showModalView('thanksModalView'); if (!skipHash) history.pushState(null, null, '#gracias'); }
+    function openArtistsModal(skipHash = false) { renderArtists(); showView('artistsModalView'); if (!skipHash) history.pushState(null, null, '#artistas'); }
+    function openAudicionesModal(skipHash = false) { showView('audicionesModalView'); if (!skipHash) history.pushState(null, null, '#audiciones'); }
+    function openSocialModal(skipHash = false) { showView('socialMediaView'); if (!skipHash) history.pushState(null, null, '#redes'); }
+    function openThanksModal(skipHash = false) { showView('thanksModalView'); if (!skipHash) history.pushState(null, null, '#gracias'); }
     function openLinksModal(skipHash = false) {
-      hideAllViews();
-      const cont = document.getElementById('linksDirectoryContent');
-      cont.innerHTML = `<div class="links-category-card"><h3 class="links-category-title">Secciones</h3><div class="links-items-grid"><a class="links-hash-item" href="#artistas"><span class="links-hash-code">#artistas</span><span class="links-hash-label">Elenco y tributos</span></a><a class="links-hash-item" href="#audiciones"><span class="links-hash-code">#audiciones</span><span class="links-hash-label">Audiciones oficiales</span></a><a class="links-hash-item" href="#redes"><span class="links-hash-code">#redes</span><span class="links-hash-label">Redes sociales</span></a></div></div>`;
-      showModalView('linksModalView');
+      document.getElementById('linksDirectoryContent').innerHTML = `<div class="links-category-card"><strong>Secciones</strong><div class="links-items-grid"><a class="links-hash-item" href="#artistas"><span class="links-hash-code">#artistas</span><span class="links-hash-label">Elenco y tributos</span></a><a class="links-hash-item" href="#audiciones"><span class="links-hash-code">#audiciones</span><span class="links-hash-label">Audiciones oficiales</span></a><a class="links-hash-item" href="#redes"><span class="links-hash-code">#redes</span><span class="links-hash-label">Redes sociales</span></a></div></div>`;
+      showView('linksModalView');
       if (!skipHash) history.pushState(null, null, '#links');
     }
 
-    function closeStandaloneView() {
-      currentStandaloneSlug = null;
+    function closeModalView() {
+      currentModalSlug = null;
       hideAllViews();
       document.querySelector('.main-home-section').style.display = 'flex';
       history.pushState(null, null, window.location.pathname + window.location.search);
-    }
-
-    function initCityCombobox() {
-      const box = document.getElementById('cityCombobox');
-      const trig = document.getElementById('cityComboboxTrigger');
-      const input = document.getElementById('citySearchInput');
-      if (!box || !trig || !input) return;
-      renderCityOptions('');
-      trig.addEventListener('click', (e) => {
-        e.stopPropagation();
-        box.classList.toggle('is-open');
-      });
-      input.addEventListener('input', () => renderCityOptions(input.value));
-      document.addEventListener('click', (e) => { if (!box.contains(e.target)) box.classList.remove('is-open'); });
     }
 
     function setViewMode(mode) {
@@ -2211,88 +1213,63 @@
       renderEvents();
     }
 
-    function toggleTheme() {
-      const isLight = document.body.classList.toggle('light-mode');
-      document.getElementById('themeIcon').className = isLight ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
-    }
-
     function toggleLanguage() {
       currentLang = currentLang === 'es' ? 'en' : 'es';
       document.getElementById('btnLangToggle').textContent = currentLang === 'es' ? 'EN' : 'ES';
       document.querySelectorAll('.i18n').forEach(el => { const v = el.getAttribute(`data-${currentLang}`); if (v !== null) el.textContent = v; });
       document.querySelectorAll('.i18n-html').forEach(el => { const v = el.getAttribute(`data-${currentLang}`); if (v !== null) el.innerHTML = v; });
       renderCityOptions('');
+      renderRegistrationForm();
       renderEvents();
       renderArtists();
+      if (currentModalSlug) openEventModal(currentModalSlug, true);
     }
 
     function shareGeneralPage() {
-      if (navigator.share) {
-        navigator.share({ title: 'RE:SONAR LIVE', url: window.location.href }).catch(() => {});
-      } else if (navigator.clipboard) {
-        navigator.clipboard.writeText(window.location.href).then(() => {
-          showToast(currentLang === 'en' ? 'Link copied to clipboard' : 'Enlace copiado al portapapeles');
-        });
-      }
+      if (navigator.share) navigator.share({ title: 'RE:SONAR LIVE', url: window.location.href }).catch(() => {});
+      else if (navigator.clipboard) navigator.clipboard.writeText(window.location.href).then(() => showToast('Enlace copiado'));
     }
-
-    function shareCurrentStandaloneEvent() { shareGeneralPage(); }
-
-    function initHeroBgVideo() {
-      const video = document.getElementById('heroBgVideo');
-      if (!video) return;
-      video.querySelectorAll('source[data-src]').forEach(s => { s.src = s.getAttribute('data-src'); s.removeAttribute('data-src'); });
-      video.load();
-      const p = video.play();
-      if (p && p.catch) p.catch(() => {});
-    }
-
-    function initScrollReveal() {
-      const items = document.querySelectorAll('.reveal-on-scroll');
-      if (!('IntersectionObserver' in window)) {
-        items.forEach(el => el.classList.add('is-visible'));
-        return;
-      }
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            io.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
-      items.forEach(el => io.observe(el));
-    }
+    function shareCurrentEvent() { shareGeneralPage(); }
 
     function checkHashRouting() {
       const h = (window.location.hash || '').replace(/^#/, '').trim().toLowerCase();
-      if (!h) return closeStandaloneView();
+      if (!h) return closeModalView();
       if (h === 'artistas' || h === 'elenco') return openArtistsModal(true);
       if (h === 'audiciones') return openAudicionesModal(true);
       if (h === 'redes') return openSocialModal(true);
       if (h === 'links') return openLinksModal(true);
       if (h === 'gracias') return openThanksModal(true);
-      const ev = eventosData.find(e => e.slug.toLowerCase() === h);
+      const ev = eventosData.find(e => e.slug.toLowerCase() === h && !isEventPast(e));
       if (ev) return openEventModal(ev.slug, true);
     }
 
-    window.addEventListener('scroll', () => {
-      const header = document.getElementById('mainHeader');
-      if (header) header.classList.toggle('scrolled', window.scrollY > 18);
-    }, { passive: true });
+    function initScrollReveal() {
+      const items = document.querySelectorAll('.reveal-on-scroll');
+      if (!('IntersectionObserver' in window)) { items.forEach(el => el.classList.add('is-visible')); return; }
+      const io = new IntersectionObserver((entries) => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); } }), { threshold: 0.08 });
+      items.forEach(el => io.observe(el));
+    }
 
+    window.addEventListener('scroll', () => {
+      document.getElementById('mainHeader').classList.toggle('scrolled', window.scrollY > 18);
+    }, { passive: true });
+    window.addEventListener('hashchange', checkHashRouting);
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && document.querySelector('.main-home-section').style.display === 'none') {
-        closeStandaloneView();
-      }
+      if (e.key === 'Escape' && document.querySelector('.main-home-section').style.display === 'none') closeModalView();
     });
 
-    window.addEventListener('hashchange', checkHashRouting);
     document.addEventListener('DOMContentLoaded', () => {
-      initCityCombobox();
+      const box = document.getElementById('cityCombobox');
+      const input = document.getElementById('citySearchInput');
+      document.getElementById('cityComboboxTrigger').addEventListener('click', (e) => { e.stopPropagation(); box.classList.toggle('is-open'); });
+      input.addEventListener('input', () => renderCityOptions(input.value));
+      document.addEventListener('click', (e) => { if (!box.contains(e.target)) box.classList.remove('is-open'); });
+      const video = document.getElementById('heroBgVideo');
+      if (video) { video.querySelectorAll('source[data-src]').forEach(s => s.src = s.dataset.src); video.load(); video.play().catch(() => {}); }
+      renderCityOptions('');
+      renderRegistrationForm();
       renderEvents();
       renderArtists();
-      initHeroBgVideo();
       initScrollReveal();
       checkHashRouting();
     });
