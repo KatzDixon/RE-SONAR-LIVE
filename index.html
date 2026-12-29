@@ -239,6 +239,22 @@
     .nav-center-links { display: flex; align-items: center; gap: 22px; margin: 0 auto; }
     .nav-link-item { background: transparent; border: none; color: var(--text-secondary); font-family: inherit; font-size: 13px; font-weight: 500; letter-spacing: 0.2px; cursor: pointer; padding: 6px 2px; white-space: nowrap; transition: color 0.2s ease; }
     .nav-link-item:hover, .nav-link-item.is-active { color: var(--text-bright); }
+    .nav-link-audiciones {
+      border: 1px solid var(--accent-gold);
+      background: var(--accent-gold-soft);
+      color: var(--accent-gold-bright);
+      font-weight: 700;
+      padding: 6px 13px;
+      border-radius: 8px;
+      box-shadow: 0 0 16px rgba(216, 184, 91, 0.18);
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .nav-link-audiciones:hover, .nav-link-audiciones.is-active {
+      background: var(--accent-gold-gradient);
+      color: #090806;
+      border-color: rgba(255, 244, 198, 0.65);
+      box-shadow: 0 0 20px rgba(216, 184, 91, 0.34);
+    }
     .nav-actions { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
     .btn-header-artists-mobile { display: none; }
     .btn-header-icon { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.16); color: var(--text-secondary); height: 34px; min-width: 34px; padding: 0 9px; border-radius: 8px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; font-family: inherit; font-size: 11.5px; font-weight: 700; letter-spacing: 0.3px; transition: all 0.2s var(--ease-out); flex-shrink: 0; }
@@ -618,7 +634,7 @@
       <nav class="nav-center-links" aria-label="Navegación principal">
         <button type="button" class="nav-link-item is-active" onclick="closeModalView(); scrollToSection('controlsSection');"><span class="i18n" data-es="Cartelera" data-en="Events">Cartelera</span></button>
         <button type="button" class="nav-link-item" onclick="openArtistsModal()"><span class="i18n" data-es="Artistas" data-en="Artists">Artistas</span></button>
-        <button type="button" class="nav-link-item" onclick="openAudicionesModal()"><span class="i18n" data-es="Audiciones" data-en="Auditions">Audiciones</span></button>
+        <button type="button" class="nav-link-item nav-link-audiciones" onclick="openAudicionesModal()"><span class="i18n" data-es="Audiciones" data-en="Auditions">Audiciones</span></button>
         <button type="button" class="nav-link-item" onclick="openSocialModal()"><span class="i18n" data-es="Redes" data-en="Socials">Redes</span></button>
       </nav>
       <div class="nav-actions">
