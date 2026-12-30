@@ -3,9 +3,22 @@
 <head>
   <meta name="facebook-domain-verification" content="o10tlbirgr0hln072rukph9qv5yfbf" />
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
-  <meta name="description" content="Experiencias Musicales en Vivo — RE:SONAR LIVE" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="RE:SONAR LIVE — Homenajes instrumentales de gala. Próximas fechas en preventa y archivo de funciones." />
+  <link rel="canonical" href="https://resonarlive.com/" />
   <title>RE:SONAR LIVE — Experiencias Musicales</title>
+
+  <!-- Open Graph / Compartidos -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="RE:SONAR LIVE" />
+  <meta property="og:url" content="https://resonarlive.com/" />
+  <meta property="og:title" content="RE:SONAR LIVE — Experiencias Musicales" />
+  <meta property="og:description" content="Regístrate para avisos y preventas en tu ciudad y explora el archivo de funciones de RE:SONAR LIVE." />
+  <meta property="og:image" content="https://raw.githubusercontent.com/KatzDixon/RE-SONAR-LIVE/main/images/Gallery/G1.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="RE:SONAR LIVE — Experiencias Musicales" />
+  <meta name="twitter:description" content="Próximas temporadas en preventa y archivo de conciertos en México." />
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/KatzDixon/RE-SONAR-LIVE/main/images/Gallery/G1.jpg" />
 
   <!-- Conexiones anticipadas críticas -->
   <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>
@@ -25,9 +38,9 @@
   <noscript><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 
   <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"></noscript>
+  <noscript><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"></noscript>
 
-  <!-- Meta Pixel Code -->
+  <!-- Meta Pixel Code (base intacta; agrega tus eventos manualmente) -->
   <script>
     !function(f,b,e,v,n,t,s)
     {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -160,11 +173,12 @@
     body.mode-waitlist #heroBanner            { order: 1; }
     body.mode-waitlist #statsRibbon           { order: 2; }
     body.mode-waitlist #eventRegistrationSlot { order: 3; }
-    body.mode-waitlist #reviewsSection        { order: 4; }
-    body.mode-waitlist #gallerySection        { order: 5; }
-    body.mode-waitlist #controlsSection       { order: 6; }
-    body.mode-waitlist #mainContentContainer  { order: 7; }
-    body.mode-waitlist #eventbriteTrustFooter { order: 8; }
+    body.mode-waitlist #talentBannerSlot      { order: 4; }
+    body.mode-waitlist #reviewsSection        { order: 5; }
+    body.mode-waitlist #gallerySection        { order: 6; }
+    body.mode-waitlist #controlsSection       { order: 7; }
+    body.mode-waitlist #mainContentContainer  { order: 8; }
+    body.mode-waitlist #eventbriteTrustFooter { order: 9; }
     body.mode-waitlist #controlsSection .city-filter-group { display: none !important; }
 
     @keyframes viewReveal {
@@ -240,30 +254,25 @@
     .nav-link-item { background: transparent; border: none; color: var(--text-secondary); font-family: inherit; font-size: 13px; font-weight: 500; letter-spacing: 0.2px; cursor: pointer; padding: 6px 2px; white-space: nowrap; transition: color 0.2s ease; }
     .nav-link-item:hover, .nav-link-item.is-active { color: var(--text-bright); }
     .nav-link-audiciones {
-      border: 1px solid var(--accent-gold);
-      background: var(--accent-gold-soft);
+      border: 1px solid rgba(216, 184, 91, 0.72);
+      background: transparent;
       color: var(--accent-gold-bright);
       font-weight: 700;
       padding: 6px 13px;
       border-radius: 8px;
-      box-shadow: 0 0 16px rgba(216, 184, 91, 0.18);
+      box-shadow: inset 0 0 0 1px rgba(216, 184, 91, 0.14);
       transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
     .nav-link-audiciones:hover, .nav-link-audiciones.is-active {
-      background: var(--accent-gold-gradient);
-      color: #090806;
-      border-color: rgba(255, 244, 198, 0.65);
-      box-shadow: 0 0 20px rgba(216, 184, 91, 0.34);
+      background: rgba(216, 184, 91, 0.12);
+      color: #fff2c2;
+      border-color: var(--accent-gold-bright);
+      box-shadow: 0 0 16px rgba(216, 184, 91, 0.24), inset 0 0 0 1px rgba(255, 244, 198, 0.28);
     }
     .nav-actions { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
     .btn-header-artists-mobile { display: none; }
     .btn-header-icon { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.16); color: var(--text-secondary); height: 34px; min-width: 34px; padding: 0 9px; border-radius: 8px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; font-family: inherit; font-size: 11.5px; font-weight: 700; letter-spacing: 0.3px; transition: all 0.2s var(--ease-out); flex-shrink: 0; }
     .btn-header-icon:hover { color: var(--text-bright); border-color: rgba(255, 255, 255, 0.3); background: rgba(255, 255, 255, 0.12); }
-    .btn-header-wa { background: rgba(25, 62, 43, 0.46); border: 1px solid rgba(37, 211, 102, 0.48); color: #e9fff2; text-decoration: none; height: 34px; padding: 0 12px; border-radius: 8px; display: inline-flex; align-items: center; gap: 6px; font-family: inherit; font-size: 12px; font-weight: 700; letter-spacing: 0.3px; white-space: nowrap; backdrop-filter: blur(10px); transition: all 0.2s var(--ease-out); }
-    .btn-header-wa i { color: var(--wa-green); font-size: 13.5px; }
-    .btn-header-wa:hover { background: rgba(37, 211, 102, 0.22); border-color: var(--wa-green); color: #ffffff; }
-    .btn-header-cta { background: var(--accent-gold-gradient); border: 1px solid rgba(255, 244, 198, 0.45); color: #11100b; height: 34px; padding: 0 14px; border-radius: 8px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; font-family: inherit; font-size: 12px; font-weight: 700; white-space: nowrap; box-shadow: 0 4px 16px rgba(216, 184, 91, 0.24); transition: transform 0.2s var(--ease-out), filter 0.2s ease; }
-    .btn-header-cta:hover { transform: translateY(-1px); filter: brightness(1.06); }
 
     .hero-banner {
       position: relative;
@@ -336,8 +345,9 @@
 
     .hero-title { font-family: 'Cinzel', serif; font-size: clamp(30px, 4.8vw, 56px); font-weight: 600; line-height: 1.08; letter-spacing: 0.6px; color: #ffffff; margin: 0 0 14px 0; text-shadow: 0 8px 32px rgba(0, 0, 0, 0.65); }
     .hero-brand-gold { background: linear-gradient(135deg, #fff0bd 0%, #e5c158 52%, #b9891f 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 18px rgba(216, 184, 91, 0.42)); font-weight: 700; }
-    .hero-subtitle { font-size: clamp(14px, 1.55vw, 17px); font-weight: 400; color: rgba(245, 244, 240, 0.9); margin: 0 0 22px 0; max-width: 620px; line-height: 1.55; text-shadow: 0 4px 18px rgba(0, 0, 0, 0.55); }
-    .hero-cta { position: relative; background: var(--accent-gold-gradient); color: #090806; border: 1px solid rgba(255, 245, 204, 0.65); padding: 13px 30px; border-radius: 9px; font-family: inherit; font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.6px; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; box-shadow: var(--shadow-gold-glow), inset 0 1px 0 rgba(255, 255, 255, 0.55); transition: transform 0.25s var(--ease-out), filter 0.25s ease, box-shadow 0.25s ease; }
+    .hero-subtitle { font-size: clamp(14px, 1.55vw, 17px); font-weight: 400; color: rgba(245, 244, 240, 0.9); margin: 0 0 22px 0; max-width: 640px; line-height: 1.55; text-shadow: 0 4px 18px rgba(0, 0, 0, 0.55); }
+    .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .hero-cta { position: relative; background: var(--accent-gold-gradient); color: #090806; border: 1px solid rgba(255, 245, 204, 0.65); padding: 13px 26px; border-radius: 9px; font-family: inherit; font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; box-shadow: var(--shadow-gold-glow), inset 0 1px 0 rgba(255, 255, 255, 0.55); transition: transform 0.25s var(--ease-out), filter 0.25s ease, box-shadow 0.25s ease; }
     .ticket-svg-icon { width: 17px; height: 17px; flex-shrink: 0; }
 
     .stats-ribbon { max-width: 980px; width: 100%; margin: -28px auto 8px auto; padding: 0 24px; position: relative; z-index: 10; }
@@ -347,16 +357,21 @@
     .stat-value { font-family: 'Cinzel', serif; font-size: clamp(18px, 2vw, 23px); font-weight: 700; color: var(--accent-gold); line-height: 1.15; }
     .stat-label { font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.35px; color: var(--text-bright); opacity: 0.9; margin-top: 5px; }
 
-    .event-registration-slot { max-width: var(--maxw); width: 100%; margin: 22px auto 6px; padding: 0 24px; position: relative; z-index: 20; }
+    .event-registration-slot, .talent-banner-slot { max-width: var(--maxw); width: 100%; margin: 22px auto 6px; padding: 0 24px; position: relative; z-index: 20; }
     .waitlist-card { background: linear-gradient(150deg, var(--bg-elevated) 0%, var(--bg-surface) 100%); backdrop-filter: blur(22px); border: 1px solid var(--border-glass); border-radius: var(--radius-lg); padding: 30px 26px; text-align: center; box-shadow: var(--shadow-card); }
     .waitlist-kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 2.5px; color: var(--accent-gold); margin-bottom: 8px; }
     .waitlist-title { font-family: 'Cinzel', serif; font-size: clamp(22px, 3vw, 30px); margin: 0 0 8px 0; }
-    .waitlist-desc { font-size: 14px; color: var(--text-secondary); max-width: 620px; margin: 0 auto 20px auto; }
+    .waitlist-desc { font-size: 14px; color: var(--text-secondary); max-width: 640px; margin: 0 auto 20px auto; }
     .waitlist-form { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; max-width: 900px; margin: 0 auto; }
     .waitlist-form select, .waitlist-form input { background: var(--bg-main); border: 1px solid var(--border-strong); color: var(--text-bright); padding: 13px 16px; border-radius: 9px; font-family: inherit; font-size: 13px; min-width: 195px; flex: 1 1 195px; outline: none; }
     .waitlist-form select:focus, .waitlist-form input:focus { border-color: var(--accent-gold); }
     .waitlist-submit-btn { background: var(--accent-gold-gradient); color: #090806; border: 1px solid rgba(255,245,204,0.55); padding: 13px 28px; border-radius: 9px; font-family: inherit; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.2px; cursor: pointer; box-shadow: var(--shadow-gold-glow); }
     .waitlist-feedback { margin-top: 14px; font-size: 13px; font-weight: 600; color: var(--accent-gold); }
+    .waitlist-feedback.is-error { color: #f87171; }
+
+    .talent-card { background: linear-gradient(135deg, rgba(216, 184, 91, 0.12) 0%, var(--bg-elevated) 55%, var(--bg-surface) 100%); border: 1px solid var(--border-glass); border-radius: var(--radius-lg); padding: 26px 28px; display: flex; align-items: center; justify-content: space-between; gap: 22px; flex-wrap: wrap; box-shadow: var(--shadow-card); }
+    .talent-card-copy { max-width: 720px; }
+    .talent-card-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 
     .controls-wrapper { max-width: var(--maxw); width: 100%; margin: 28px auto 18px auto; padding: 0 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; scroll-margin-top: 96px; position: relative; z-index: 60; }
     .city-filter-group { display: flex; align-items: center; gap: 12px; position: relative; }
@@ -379,6 +394,34 @@
     .view-btn.active { background: var(--accent-gold-soft); color: var(--accent-gold-bright); box-shadow: inset 0 0 0 1px var(--border-glass); }
 
     .content-container { max-width: var(--maxw); width: 100%; margin: 0 auto; padding: 0 24px 36px 24px; }
+    .empty-season-card {
+      background: linear-gradient(155deg, rgba(216, 184, 91, 0.08) 0%, var(--bg-card) 55%, var(--bg-elevated) 100%);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-lg);
+      padding: 34px 28px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--shadow-card);
+    }
+    .empty-season-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: var(--accent-gold-soft);
+      border: 1px solid var(--border-glass);
+      color: var(--accent-gold-bright);
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.8px;
+    }
+    .empty-season-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 6px; }
+
     .event-card { background: var(--bg-card); backdrop-filter: blur(20px); border: 1px solid var(--border-glass-soft); border-radius: var(--radius-md); overflow: hidden; display: flex; transition: transform 0.3s var(--ease-out), border-color 0.3s var(--ease-out); cursor: pointer; }
     .event-card:hover { border-color: var(--border-glass); background: var(--bg-card-hover); transform: translateY(-4px); }
     .cl-date-col { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px 16px; min-width: 96px; background: linear-gradient(180deg, rgba(216, 184, 91, 0.12) 0%, rgba(216, 184, 91, 0.02) 100%); border-right: 1px solid var(--border-glass-soft); text-align: center; flex-shrink: 0; }
@@ -387,7 +430,7 @@
     .cl-month-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.8px; color: var(--accent-gold); margin-top: 6px; }
     .cl-weekday-label { font-size: 9.5px; font-weight: 600; text-transform: uppercase; color: var(--text-muted); margin-top: 3px; }
     .card-banner { background-color: #09090d; background-size: cover; background-position: center 22%; position: relative; flex-shrink: 0; }
-    .card-city-badge { position: absolute; top: 12px; left: 12px; z-index: 4; background: rgba(6, 7, 12, 0.84); border: 1px solid var(--border-glass); color: #f5f4f0; padding: 4px 10px; border-radius: 7px; font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+    .card-city-badge { position: absolute; top: 12px; left: 12px; z-index: 4; background: rgba(6, 7, 12, 0.86); border: 1px solid var(--border-glass); color: #f5f4f0; padding: 4px 10px; border-radius: 7px; font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
     .card-title { font-family: 'Cinzel', serif; color: var(--text-bright); margin: 0 0 8px 0; font-weight: 600; line-height: 1.25; }
     .cl-venue-line { display: flex; align-items: center; gap: 7px; font-size: 12.5px; color: var(--text-secondary); margin-bottom: 12px; }
     .cl-venue-line i { color: var(--accent-gold); font-size: 12px; }
@@ -425,19 +468,18 @@
     .past-events-title { font-family: 'Cinzel', serif; font-size: 20px; font-weight: 600; margin: 2px 0 0 0; }
     .past-count-pill { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--accent-gold); background: var(--accent-gold-soft); border: 1px solid var(--border-glass); padding: 4px 10px; border-radius: 8px; }
     .events-wrapper.mode-list.past-events-grid { gap: 10px; }
-    .events-wrapper.mode-list .event-card.is-past-event { min-height: 92px; opacity: 0.94; cursor: default; }
+    .events-wrapper.mode-list .event-card.is-past-event { min-height: 98px; opacity: 0.98; cursor: default; }
     .events-wrapper.mode-list .event-card.is-past-event:hover { transform: none; border-color: var(--border-glass-soft); background: var(--bg-card); }
     .events-wrapper.mode-list .event-card.is-past-event .cl-date-col { min-width: 74px; padding: 10px; }
     .events-wrapper.mode-list .event-card.is-past-event .cl-day-num { font-size: 21px; }
-    .events-wrapper.mode-list .event-card.is-past-event .card-banner { width: 148px; min-width: 132px; overflow: hidden; }
+    .events-wrapper.mode-list .event-card.is-past-event .card-banner { width: 172px; min-width: 156px; overflow: hidden; }
     .events-wrapper.mode-list .event-card.is-past-event .card-body { padding: 12px 18px; }
     .events-wrapper.mode-list .event-card.is-past-event .card-title { font-size: 15.5px; margin-bottom: 3px; }
     .past-info-main { min-width: 0; flex: 1 1 auto; }
     .past-year-badge { display: inline-flex; align-items: center; justify-content: center; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: 0.8px; color: var(--accent-gold-bright); background: var(--accent-gold-soft); border: 1px solid var(--border-glass); flex-shrink: 0; white-space: nowrap; }
-    .events-wrapper.mode-slideshow.past-events-grid { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+    .events-wrapper.mode-slideshow.past-events-grid { grid-template-columns: repeat(auto-fill, minmax(238px, 1fr)); gap: 14px; }
     .past-flyer-art { position: relative; width: 100%; height: 100%; display: block; overflow: hidden; }
     .past-flyer-art svg { width: 100%; height: 100%; display: block; object-fit: cover; }
-    .past-flyer-tag { position: absolute; bottom: 8px; left: 8px; z-index: 3; background: rgba(6, 7, 12, 0.84); border: 1px solid rgba(255, 255, 255, 0.22); color: #f7f6f2; font-size: 8.5px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; padding: 3px 7px; border-radius: 5px; }
     .past-toggle-wrap { display: flex; justify-content: center; margin-top: 18px; }
     .btn-past-toggle { display: inline-flex; align-items: center; gap: 8px; background: var(--bg-surface); border: 1px solid var(--border-glass); color: var(--accent-gold); padding: 9px 22px; border-radius: 999px; font-family: inherit; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; cursor: pointer; transition: all 0.2s var(--ease-out); }
     .btn-past-toggle:hover { background: var(--accent-gold-gradient); color: #090806; }
@@ -543,11 +585,9 @@
       }
 
       .btn-header-icon { height: 32px; min-width: 30px; padding: 0 7px; font-size: 11px; }
-      .btn-header-cta { display: none; }
-      .btn-header-wa { height: 32px; padding: 0 8px; }
-      .btn-header-wa span { display: none; }
 
-      .hero-banner { min-height: 50vh; max-height: 460px; padding: 102px 18px 54px 18px; }
+      .hero-banner { min-height: 50vh; max-height: 480px; padding: 102px 18px 54px 18px; }
+      .hero-bg-video-wrapper { display: none; }
 
       .stats-grid { grid-template-columns: repeat(2, 1fr); }
       .stats-grid .stat-item:nth-child(n+3) { display: none; }
@@ -562,9 +602,8 @@
       .events-wrapper.mode-list .event-card.is-past-event .cl-day-num { font-size: 16px; }
       .events-wrapper.mode-list .event-card.is-past-event .cl-month-label { font-size: 9px; letter-spacing: 0.8px; margin-top: 2px; }
       .events-wrapper.mode-list .event-card.is-past-event .cl-weekday-label { display: none; }
-      .events-wrapper.mode-list .event-card.is-past-event .card-banner { width: 92px; min-width: 92px; height: auto; }
+      .events-wrapper.mode-list .event-card.is-past-event .card-banner { width: 106px; min-width: 106px; height: auto; }
       .events-wrapper.mode-list .event-card.is-past-event .card-city-badge { top: 5px; left: 5px; padding: 2px 5px; font-size: 7.5px; }
-      .events-wrapper.mode-list .event-card.is-past-event .past-flyer-tag { display: none; }
       .events-wrapper.mode-list .event-card.is-past-event .card-body { padding: 8px 10px; display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 8px; width: 100%; }
       .events-wrapper.mode-list .event-card.is-past-event .card-title { font-size: 12px; line-height: 1.2; margin-bottom: 3px; }
       .events-wrapper.mode-list .event-card.is-past-event .cl-venue-line { font-size: 10px; margin-bottom: 0; gap: 4px; }
@@ -616,10 +655,10 @@
     }
   </style>
 </head>
-<body class="mode-tour">
+<body class="mode-waitlist">
   <button type="button" class="mobile-audition-bar" onclick="openAudicionesModal()">
     <i class="fa-solid fa-microphone-lines"></i>
-    <span class="i18n" data-es="Estamos audicionando · Postúlate aquí" data-en="We are auditioning · Apply here">Estamos audicionando · Postúlate aquí</span>
+    <span class="i18n" data-es="Audiciones" data-en="Auditions">Audiciones</span>
   </button>
 
   <header id="mainHeader">
@@ -632,9 +671,9 @@
         </svg>
       </div>
       <nav class="nav-center-links" aria-label="Navegación principal">
-        <button type="button" class="nav-link-item is-active" onclick="closeModalView(); scrollToSection('controlsSection');"><span class="i18n" data-es="Cartelera" data-en="Events">Cartelera</span></button>
+        <button type="button" class="nav-link-item" onclick="closeModalView(); scrollToSection('eventRegistrationSlot');"><span class="i18n" data-es="Preventa" data-en="Presales">Preventa</span></button>
         <button type="button" class="nav-link-item" onclick="openArtistsModal()"><span class="i18n" data-es="Artistas" data-en="Artists">Artistas</span></button>
-        <button type="button" class="nav-link-item nav-link-audiciones" onclick="openAudicionesModal()"><span class="i18n" data-es="Audiciones" data-en="Auditions">Audiciones</span></button>
+        <button type="button" class="nav-link-item nav-link-audiciones is-active" onclick="openAudicionesModal()"><span class="i18n" data-es="Audiciones" data-en="Auditions">Audiciones</span></button>
         <button type="button" class="nav-link-item" onclick="openSocialModal()"><span class="i18n" data-es="Redes" data-en="Socials">Redes</span></button>
       </nav>
       <div class="nav-actions">
@@ -642,8 +681,6 @@
         <button type="button" class="btn-header-icon" onclick="shareGeneralPage()" aria-label="Compartir"><i class="fa-solid fa-share-nodes"></i></button>
         <button type="button" class="btn-header-icon" onclick="toggleTheme()" aria-label="Cambiar tema"><i id="themeIcon" class="fa-solid fa-gear"></i></button>
         <button type="button" id="btnLangToggle" class="btn-header-icon" onclick="toggleLanguage()">EN</button>
-        <a href="https://wa.me/525610969852?text=Hola,%20me%20interesa%20comprar%20boletos%20para%20los%20eventos%20de%20RE:SONAR." class="btn-header-wa" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i><span>56 1096 9852</span></a>
-        <button type="button" class="btn-header-cta" onclick="closeModalView(); scrollToSection('controlsSection');"><span class="i18n" data-es="Ver Fechas" data-en="Dates">Ver Fechas</span></button>
       </div>
     </div>
   </header>
@@ -662,15 +699,17 @@
             <span class="i18n-html" data-es="Organizador verificado en <strong>Eventbrite</strong>" data-en="Verified organizer on <strong>Eventbrite</strong>">Organizador verificado en <strong>Eventbrite</strong></span>
           </a>
         </div>
-        <h1 class="hero-title i18n-html" data-es="Los éxitos del pasado vuelven a <span class='hero-brand-gold'>RE:SONAR</span>" data-en="Past hits resonate once again on <span class='hero-brand-gold'>RE:SONAR</span>">Los éxitos del pasado vuelven a <span class="hero-brand-gold">RE:SONAR</span></h1>
-        <p class="hero-subtitle i18n" data-es="Homenajes instrumentales de gala a las leyendas de la música en recintos selectos de México." data-en="Intimate instrumental tributes to music legends across select venues in Mexico.">Homenajes instrumentales de gala a las leyendas de la música en recintos selectos de México.</p>
-        <button class="hero-cta" onclick="scrollToSection('controlsSection')">
-          <svg class="ticket-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M3 9a2 2 0 0 0 0 6v3a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3a2 2 0 0 0 0-6V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v3z"/>
-            <path d="M13 6v2M13 11v2M13 16v2"/>
-          </svg>
-          <span class="i18n" data-es="Ver Cartelera y Boletos" data-en="View Events & Tickets">Ver Cartelera y Boletos</span>
-        </button>
+        <h1 class="hero-title i18n-html" data-es="Nueva temporada en preparación · <span class='hero-brand-gold'>RE:SONAR</span>" data-en="Next season in prep · <span class='hero-brand-gold'>RE:SONAR</span>">Nueva temporada en preparación · <span class="hero-brand-gold">RE:SONAR</span></h1>
+        <p class="hero-subtitle i18n" data-es="Homenajes instrumentales de gala. Regístrate para recibir acceso prioritario a la próxima gira." data-en="Instrumental tribute concerts. Register for priority access to the upcoming tour.">Homenajes instrumentales de gala. Regístrate para recibir acceso prioritario a la próxima gira.</p>
+        <div class="hero-actions">
+          <button type="button" class="hero-cta" onclick="scrollToSection('eventRegistrationSlot')">
+            <svg class="ticket-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 9a2 2 0 0 0 0 6v3a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3a2 2 0 0 0 0-6V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v3z"/>
+              <path d="M13 6v2M13 11v2M13 16v2"/>
+            </svg>
+            <span class="i18n" data-es="Avisos y Preventa" data-en="Presale Alerts">Avisos y Preventa</span>
+          </button>
+        </div>
       </div>
     </section>
 
@@ -684,6 +723,19 @@
     </section>
 
     <section id="eventRegistrationSlot" class="event-registration-slot reveal-on-scroll" aria-label="Registro de eventos y próximas fechas"></section>
+
+    <section id="talentBannerSlot" class="talent-banner-slot reveal-on-scroll" aria-label="Elenco y residencias">
+      <div class="talent-card">
+        <div class="talent-card-copy">
+          <div class="waitlist-kicker"><i class="fa-solid fa-music"></i> <span class="i18n" data-es="Dirección artística" data-en="Artistic direction">Dirección artística</span></div>
+          <h2 class="waitlist-title" style="text-align:left;margin-bottom:6px;"><span class="i18n" data-es="Residencias y repertorio curado en México" data-en="Residencies and curated repertoire in Mexico">Residencias y repertorio curado en México</span></h2>
+          <p class="waitlist-desc" style="text-align:left;margin:0;"><span class="i18n" data-es="Cada temporada reúne arreglos originales para piano e interpretación en recintos culturales seleccionados." data-en="Each season brings together original piano arrangements performed in selected cultural venues.">Cada temporada reúne arreglos originales para piano e interpretación en recintos culturales seleccionados.</span></p>
+        </div>
+        <div class="talent-card-actions">
+          <button type="button" class="btn-gold-modal" onclick="openArtistsModal()"><i class="fa-solid fa-users"></i> <span class="i18n" data-es="Ver artistas y tributos" data-en="View artists & tributes">Ver artistas y tributos</span></button>
+        </div>
+      </div>
+    </section>
 
     <div class="controls-wrapper reveal-on-scroll" id="controlsSection">
       <div class="city-filter-group">
@@ -845,10 +897,10 @@
     <div class="modal-card" style="text-align:center;">
       <button type="button" class="modal-close" onclick="closeModalView()" aria-label="Cerrar">&times;</button>
       <div class="modal-top-actions"><button type="button" class="btn-ghost-pill" onclick="closeModalView()"><i class="fa-solid fa-arrow-left"></i> <span class="i18n" data-es="Volver" data-en="Back">Volver</span></button></div>
-      <span class="section-kicker i18n" data-es="Convocatoria permanente" data-en="Open year-round">Convocatoria permanente</span>
-      <h2 class="gallery-section-title i18n" style="margin:6px 0 10px;" data-es="Audiciones RE:SONAR LIVE" data-en="RE:SONAR LIVE Auditions">Audiciones RE:SONAR LIVE</h2>
-      <p style="color:var(--text-secondary);max-width:620px;margin:0 auto 22px;" class="i18n" data-es="Siempre estamos en búsqueda de talento musical excepcional: pianistas, ensambles y solistas con rigor artístico que deseen sumarse a nuestras próximas temporadas y residencias." data-en="We are continually seeking exceptional musical talent—pianists, ensembles, and soloists of high artistic caliber—to join our upcoming seasons and residencies.">Siempre estamos en búsqueda de talento musical excepcional: pianistas, ensambles y solistas con rigor artístico que deseen sumarse a nuestras próximas temporadas y residencias.</p>
-      <a href="https://forms.gle/bC6WV2WE6jMzMTVF9" target="_blank" rel="noopener" class="btn-gold-modal"><i class="fa-solid fa-file-signature"></i> <span class="i18n" data-es="Ir al formulario de audiciones" data-en="Go to audition form">Ir al formulario de audiciones</span></a>
+      <span class="section-kicker i18n" data-es="RE:SONAR LIVE" data-en="RE:SONAR LIVE">RE:SONAR LIVE</span>
+      <h2 class="gallery-section-title i18n" style="margin:6px 0 10px;" data-es="Audiciones" data-en="Auditions">Audiciones</h2>
+      <p style="color:var(--text-secondary);max-width:620px;margin:0 auto 22px;" class="i18n" data-es="Registro para pianistas, ensambles y solistas interesados en participar en próximas producciones." data-en="Registration for pianists, ensembles, and soloists interested in upcoming productions.">Registro para pianistas, ensambles y solistas interesados en participar en próximas producciones.</p>
+      <a href="https://forms.gle/bC6WV2WE6jMzMTVF9" target="_blank" rel="noopener" class="btn-gold-modal"><i class="fa-solid fa-file-signature"></i> <span class="i18n" data-es="Abrir formulario" data-en="Open form">Abrir formulario</span></a>
     </div>
   </div>
 
@@ -905,6 +957,8 @@
       emailEntry: 'entry.222222222',
       whatsappEntry: 'entry.333333333'
     };
+
+    const EVENTBRITE_ORGANIZER_URL = 'https://www.eventbrite.com.mx/o/resonar-74000773583';
 
     const cityOptionsOrdered = [
       { key: 'aguascalientes', label: 'Aguascalientes' },
@@ -966,10 +1020,10 @@
     };
 
     const eventosData = [
-      { slug: 'mty-cpdic26', programKey: 'coldplay', cityKey: 'monterrey', cityName: 'Monterrey', date: '2026-12-18', dayNum: '18', monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'VIE', weekdayEn: 'FRI', time: '21:00 hrs', datesEs: 'Viernes 18 de Diciembre, 2026', datesEn: 'Friday, December 18, 2026', titleEs: 'COLDPLAY EN PIANO', titleEn: 'COLDPLAY ON PIANO', venueName: 'Casa de la Cultura de Nuevo León', isPast: true },
-      { slug: 'mty-mjdic26', programKey: 'mj', cityKey: 'monterrey', cityName: 'Monterrey', date: '2026-12-18', dayNum: '18', monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'VIE', weekdayEn: 'FRI', time: '19:00 hrs', datesEs: 'Viernes 18 de Diciembre, 2026', datesEn: 'Friday, December 18, 2026', titleEs: 'MICHAEL JACKSON EN PIANO', titleEn: 'MICHAEL JACKSON ON PIANO', venueName: 'Casa de la Cultura de Nuevo León', isPast: true },
-      { slug: 'cdmx-cpdic26', programKey: 'coldplay', cityKey: 'cdmx', cityName: 'CDMX', date: '2026-12-08', dayNum: '08', monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'MAR', weekdayEn: 'TUE', time: '21:30 hrs', datesEs: 'Martes 8 de Diciembre, 2026', datesEn: 'Tuesday, December 8, 2026', titleEs: 'COLDPLAY EN PIANO', titleEn: 'COLDPLAY ON PIANO', venueName: 'Foro Lanzilotti, San Ángel', isPast: true },
-      { slug: 'cdmx-mjdic26', programKey: 'mj', cityKey: 'cdmx', cityName: 'CDMX', date: '2026-12-08', dayNum: '08', monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'MAR', weekdayEn: 'TUE', time: '19:30 hrs', datesEs: 'Martes 8 de Diciembre, 2026', datesEn: 'Tuesday, December 8, 2026', titleEs: 'MICHAEL JACKSON EN PIANO', titleEn: 'MICHAEL JACKSON ON PIANO', venueName: 'Foro Lanzilotti, San Ángel', isPast: true },
+      { slug: 'mty-cpdic26-18-19', programKey: 'coldplay', cityKey: 'monterrey', cityName: 'Monterrey', date: '2026-12-18', endDate: '2026-12-19', dayNum: '18–19', isRange: true, monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'VIE-SÁB', weekdayEn: 'FRI-SAT', time: '21:00 hrs', datesEs: '18–19 de Diciembre, 2026', datesEn: 'December 18–19, 2026', titleEs: 'COLDPLAY EN PIANO', titleEn: 'COLDPLAY ON PIANO', venueName: 'Casa de la Cultura de Nuevo León', isPast: true },
+      { slug: 'mty-mjdic26-18-19', programKey: 'mj', cityKey: 'monterrey', cityName: 'Monterrey', date: '2026-12-18', endDate: '2026-12-19', dayNum: '18–19', isRange: true, monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'VIE-SÁB', weekdayEn: 'FRI-SAT', time: '19:00 hrs', datesEs: '18–19 de Diciembre, 2026', datesEn: 'December 18–19, 2026', titleEs: 'MICHAEL JACKSON EN PIANO', titleEn: 'MICHAEL JACKSON ON PIANO', venueName: 'Casa de la Cultura de Nuevo León', isPast: true },
+      { slug: 'cdmx-cpdic26-08-09', programKey: 'coldplay', cityKey: 'cdmx', cityName: 'CDMX', date: '2026-12-08', endDate: '2026-12-09', dayNum: '08–09', isRange: true, monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'MAR-MIÉ', weekdayEn: 'TUE-WED', time: '21:30 hrs', datesEs: '8–9 de Diciembre, 2026', datesEn: 'December 8–9, 2026', titleEs: 'COLDPLAY EN PIANO', titleEn: 'COLDPLAY ON PIANO', venueName: 'Foro Lanzilotti, San Ángel', isPast: true },
+      { slug: 'cdmx-mjdic26-08-09', programKey: 'mj', cityKey: 'cdmx', cityName: 'CDMX', date: '2026-12-08', endDate: '2026-12-09', dayNum: '08–09', isRange: true, monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'MAR-MIÉ', weekdayEn: 'TUE-WED', time: '19:30 hrs', datesEs: '8–9 de Diciembre, 2026', datesEn: 'December 8–9, 2026', titleEs: 'MICHAEL JACKSON EN PIANO', titleEn: 'MICHAEL JACKSON ON PIANO', venueName: 'Foro Lanzilotti, San Ángel', isPast: true },
       { slug: 'pdc-cpdic26', programKey: 'coldplay', cityKey: 'playadelcarmen', cityName: 'Playa del Carmen', date: '2026-12-05', dayNum: '05', monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'SÁB', weekdayEn: 'SAT', time: '21:00 hrs', datesEs: 'Sábado 5 de Diciembre, 2026', datesEn: 'Saturday, December 5, 2026', titleEs: 'COLDPLAY EN PIANO', titleEn: 'COLDPLAY ON PIANO', venueName: 'Planetario SAYAB', isPast: true },
       { slug: 'pdc-mjdic26', programKey: 'mj', cityKey: 'playadelcarmen', cityName: 'Playa del Carmen', date: '2026-12-05', dayNum: '05', monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'SÁB', weekdayEn: 'SAT', time: '19:00 hrs', datesEs: 'Sábado 5 de Diciembre, 2026', datesEn: 'Saturday, December 5, 2026', titleEs: 'MICHAEL JACKSON EN PIANO', titleEn: 'MICHAEL JACKSON ON PIANO', venueName: 'Planetario SAYAB', isPast: true },
       { slug: 'cancun-cpdic26', programKey: 'coldplay', cityKey: 'cancun', cityName: 'Cancún', date: '2026-12-04', dayNum: '04', monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'VIE', weekdayEn: 'FRI', time: '21:00 hrs', datesEs: 'Viernes 4 de Diciembre, 2026', datesEn: 'Friday, December 4, 2026', titleEs: 'COLDPLAY EN PIANO', titleEn: 'COLDPLAY ON PIANO', venueName: 'Casa de la Cultura de Cancún', isPast: true },
@@ -980,10 +1034,8 @@
       { slug: 'cdmx-qndic25', programKey: 'queen', cityKey: 'cdmx', cityName: 'CDMX', date: '2025-12-13', dayNum: '13', monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'SÁB', weekdayEn: 'SAT', time: '18:00 hrs', datesEs: 'Sábado 13 de Diciembre, 2025', datesEn: 'Saturday, December 13, 2025', titleEs: 'QUEEN EN PIANO', titleEn: 'QUEEN ON PIANO', venueName: 'Foro Lanzilotti', isPast: true },
       { slug: 'tlc-metdic25', programKey: 'metallica', cityKey: 'toluca', cityName: 'Toluca', date: '2025-12-11', dayNum: '11', monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'JUE', weekdayEn: 'THU', time: '21:00 hrs', datesEs: 'Jueves 11 de Diciembre, 2025', datesEn: 'Thursday, December 11, 2025', titleEs: 'METALLICA EN PIANO', titleEn: 'METALLICA ON PIANO', venueName: 'Toro Music', isPast: true },
       { slug: 'tlc-qndic25', programKey: 'queen', cityKey: 'toluca', cityName: 'Toluca', date: '2025-12-11', dayNum: '11', monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'JUE', weekdayEn: 'THU', time: '19:15 hrs', datesEs: 'Jueves 11 de Diciembre, 2025', datesEn: 'Thursday, December 11, 2025', titleEs: 'QUEEN EN PIANO', titleEn: 'QUEEN ON PIANO', venueName: 'Toro Music', isPast: true },
-      { slug: 'mty-metdic25-07', programKey: 'metallica', cityKey: 'monterrey', cityName: 'Monterrey', date: '2025-12-07', dayNum: '07', monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'DOM', weekdayEn: 'SUN', time: '19:45 hrs', datesEs: 'Domingo 7 de Diciembre, 2025', datesEn: 'Sunday, December 7, 2025', titleEs: 'METALLICA EN PIANO', titleEn: 'METALLICA ON PIANO', venueName: 'Casa de la Cultura de Nuevo León', isPast: true },
-      { slug: 'mty-qndic25-07', programKey: 'queen', cityKey: 'monterrey', cityName: 'Monterrey', date: '2025-12-07', dayNum: '07', monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'DOM', weekdayEn: 'SUN', time: '18:00 hrs', datesEs: 'Domingo 7 de Diciembre, 2025', datesEn: 'Sunday, December 7, 2025', titleEs: 'QUEEN EN PIANO', titleEn: 'QUEEN ON PIANO', venueName: 'Casa de la Cultura de Nuevo León', isPast: true },
-      { slug: 'mty-metdic25-06', programKey: 'metallica', cityKey: 'monterrey', cityName: 'Monterrey', date: '2025-12-06', dayNum: '06', monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'SÁB', weekdayEn: 'SAT', time: '19:45 hrs', datesEs: 'Sábado 6 de Diciembre, 2025', datesEn: 'Saturday, December 6, 2025', titleEs: 'METALLICA EN PIANO', titleEn: 'METALLICA ON PIANO', venueName: 'Casa de la Cultura de Nuevo León', isPast: true },
-      { slug: 'mty-qndic25-06', programKey: 'queen', cityKey: 'monterrey', cityName: 'Monterrey', date: '2025-12-06', dayNum: '06', monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'SÁB', weekdayEn: 'SAT', time: '18:00 hrs', datesEs: 'Sábado 6 de Diciembre, 2025', datesEn: 'Saturday, December 6, 2025', titleEs: 'QUEEN EN PIANO', titleEn: 'QUEEN ON PIANO', venueName: 'Casa de la Cultura de Nuevo León', isPast: true },
+      { slug: 'mty-metdic25-06-07', programKey: 'metallica', cityKey: 'monterrey', cityName: 'Monterrey', date: '2025-12-06', endDate: '2025-12-07', dayNum: '06–07', isRange: true, monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'SÁB-DOM', weekdayEn: 'SAT-SUN', time: '19:45 hrs', datesEs: '6–7 de Diciembre, 2025', datesEn: 'December 6–7, 2025', titleEs: 'METALLICA EN PIANO', titleEn: 'METALLICA ON PIANO', venueName: 'Casa de la Cultura de Nuevo León', isPast: true },
+      { slug: 'mty-qndic25-06-07', programKey: 'queen', cityKey: 'monterrey', cityName: 'Monterrey', date: '2025-12-06', endDate: '2025-12-07', dayNum: '06–07', isRange: true, monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'SÁB-DOM', weekdayEn: 'SAT-SUN', time: '18:00 hrs', datesEs: '6–7 de Diciembre, 2025', datesEn: 'December 6–7, 2025', titleEs: 'QUEEN EN PIANO', titleEn: 'QUEEN ON PIANO', venueName: 'Casa de la Cultura de Nuevo León', isPast: true },
       { slug: 'qro-metdic25', programKey: 'metallica', cityKey: 'queretaro', cityName: 'Querétaro', date: '2025-12-05', dayNum: '05', monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'VIE', weekdayEn: 'FRI', time: '21:00 hrs', datesEs: 'Viernes 5 de Diciembre, 2025', datesEn: 'Friday, December 5, 2025', titleEs: 'METALLICA EN PIANO', titleEn: 'METALLICA ON PIANO', venueName: 'Centro Cultural El Árbol', isPast: true },
       { slug: 'qro-qndic25', programKey: 'queen', cityKey: 'queretaro', cityName: 'Querétaro', date: '2025-12-05', dayNum: '05', monthEs: 'DIC', monthEn: 'DEC', weekdayEs: 'VIE', weekdayEn: 'FRI', time: '19:15 hrs', datesEs: 'Viernes 5 de Diciembre, 2025', datesEn: 'Friday, December 5, 2025', titleEs: 'QUEEN EN PIANO', titleEn: 'QUEEN ON PIANO', venueName: 'Centro Cultural El Árbol', isPast: true },
       { slug: 'cun-metnov25', programKey: 'metallica', cityKey: 'cancun', cityName: 'Cancún', date: '2025-11-29', dayNum: '29', monthEs: 'NOV', monthEn: 'NOV', weekdayEs: 'SÁB', weekdayEn: 'SAT', time: '19:45 hrs', datesEs: 'Sábado 29 de Noviembre, 2025', datesEn: 'Saturday, November 29, 2025', titleEs: 'METALLICA EN PIANO', titleEn: 'METALLICA ON PIANO', venueName: 'Casa de la Cultura de Cancún', isPast: true },
@@ -1006,9 +1058,8 @@
       { slug: 'pdc-qnjul24', programKey: 'queen', cityKey: 'playadelcarmen', cityName: 'Playa del Carmen', date: '2024-07-13', dayNum: '13', monthEs: 'JUL', monthEn: 'JUL', weekdayEs: 'SÁB', weekdayEn: 'SAT', time: '19:30 hrs', datesEs: 'Sábado 13 de Julio, 2024', datesEn: 'Saturday, July 13, 2024', titleEs: 'QUEEN EN PIANO', titleEn: 'QUEEN ON PIANO', venueName: 'Centro Cultural Playa del Carmen', isPast: true },
       { slug: 'mid-qnjun24', programKey: 'queen', cityKey: 'merida', cityName: 'Mérida', date: '2024-06-01', dayNum: '01', monthEs: 'JUN', monthEn: 'JUN', weekdayEs: 'SÁB', weekdayEn: 'SAT', time: '20:00 hrs', datesEs: 'Sábado 1 de Junio, 2024', datesEn: 'Saturday, June 1, 2024', titleEs: 'QUEEN EN PIANO', titleEn: 'QUEEN ON PIANO', venueName: 'Centro Cultural Olimpo', isPast: true },
       { slug: 'mid-metmay24', programKey: 'metallica', cityKey: 'merida', cityName: 'Mérida', date: '2024-05-31', dayNum: '31', monthEs: 'MAY', monthEn: 'MAY', weekdayEs: 'VIE', weekdayEn: 'FRI', time: '20:00 hrs', datesEs: 'Viernes 31 de Mayo, 2024', datesEn: 'Friday, May 31, 2024', titleEs: 'METALLICA EN PIANO', titleEn: 'METALLICA ON PIANO', venueName: 'Centro Cultural Olimpo', isPast: true },
-      { slug: 'cun-pdc-animay24', programKey: 'anime', cityKey: 'cancun', cityName: 'Cancún', date: '2024-05-17', endDate: '2024-05-18', dayNum: '17–18', isRange: true, monthEs: 'MAY', monthEn: 'MAY', weekdayEs: 'VIE-SÁB', weekdayEn: 'FRI-SAT', time: '19:30 hrs', datesEs: '17 y 18 de Mayo, 2024', datesEn: 'May 17 & 18, 2024', titleEs: 'ANIME EN PIANO', titleEn: 'ANIME ON PIANO', venueName: 'Planetario Ka\'Yok\' / SAYAB', isPast: true },
+      { slug: 'cun-pdc-animay24', programKey: 'anime', cityKey: 'cancun', cityName: 'Cancún', date: '2024-05-18', dayNum: '18', monthEs: 'MAY', monthEn: 'MAY', weekdayEs: 'SÁB', weekdayEn: 'SAT', time: '19:30 hrs', datesEs: 'Sábado 18 de Mayo, 2024', datesEn: 'Saturday, May 18, 2024', titleEs: 'ANIME EN PIANO', titleEn: 'ANIME ON PIANO', venueName: 'Planetario Ka\'Yok\' / SAYAB', isPast: true },
       { slug: 'cun-metabr24-1', programKey: 'metallica', cityKey: 'cancun', cityName: 'Cancún', date: '2024-04-19', dayNum: '19', monthEs: 'ABR', monthEn: 'APR', weekdayEs: 'VIE', weekdayEn: 'FRI', time: '19:00 hrs', datesEs: 'Viernes 19 de Abril, 2024', datesEn: 'Friday, April 19, 2024', titleEs: 'METALLICA EN PIANO', titleEn: 'METALLICA ON PIANO', venueName: 'Planetario Ka\'Yok\'', isPast: true },
-      { slug: 'cun-metabr24-2', programKey: 'metallica', cityKey: 'cancun', cityName: 'Cancún', date: '2024-04-18', dayNum: '18', monthEs: 'ABR', monthEn: 'APR', weekdayEs: 'JUE', weekdayEn: 'THU', time: '19:00 hrs', datesEs: 'Jueves 18 de Abril, 2024', datesEn: 'Thursday, April 18, 2024', titleEs: 'METALLICA EN PIANO', titleEn: 'METALLICA ON PIANO', venueName: 'Planetario Ka\'Yok\'', isPast: true },
       { slug: 'pdc-metmar24', programKey: 'metallica', cityKey: 'playadelcarmen', cityName: 'Playa del Carmen', date: '2024-03-16', dayNum: '16', monthEs: 'MAR', monthEn: 'MAR', weekdayEs: 'SÁB', weekdayEn: 'SAT', time: '19:30 hrs', datesEs: 'Sábado 16 de Marzo, 2024', datesEn: 'Saturday, March 16, 2024', titleEs: 'METALLICA EN PIANO', titleEn: 'METALLICA ON PIANO', venueName: 'Planetario SAYAB', isPast: true },
       { slug: 'cun-qnmar24-2030', programKey: 'queen', cityKey: 'cancun', cityName: 'Cancún', date: '2024-03-08', dayNum: '08', monthEs: 'MAR', monthEn: 'MAR', weekdayEs: 'VIE', weekdayEn: 'FRI', time: '20:30 hrs', datesEs: 'Viernes 8 de Marzo, 2024', datesEn: 'Friday, March 8, 2024', titleEs: 'QUEEN EN PIANO', titleEn: 'QUEEN ON PIANO', venueName: 'Planetario Ka\'Yok\'', isPast: true },
       { slug: 'cun-qnmar24-1900', programKey: 'queen', cityKey: 'cancun', cityName: 'Cancún', date: '2024-03-08', dayNum: '08', monthEs: 'MAR', monthEn: 'MAR', weekdayEs: 'VIE', weekdayEn: 'FRI', time: '19:00 hrs', datesEs: 'Viernes 8 de Marzo, 2024', datesEn: 'Friday, March 8, 2024', titleEs: 'QUEEN EN PIANO', titleEn: 'QUEEN ON PIANO', venueName: 'Planetario Ka\'Yok\'', isPast: true },
@@ -1028,19 +1079,116 @@
 
     function getPastTributeArtwork(programKey, labelText) {
       const key = (programKey || 'queen').toLowerCase();
+      const subLabel = currentLang === 'en' ? 'ON PIANO' : 'EN PIANO';
+
       if (key === 'coldplay') {
-        return { tag: 'COLDPLAY', svg: `<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${labelText}"><defs><linearGradient id="cpBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#09162e"/><stop offset="55%" stop-color="#153c6e"/><stop offset="100%" stop-color="#38bdf8"/></linearGradient><radialGradient id="cpGlow" cx="50%" cy="46%" r="55%"><stop offset="0%" stop-color="#fef08a" stop-opacity="0.95"/><stop offset="45%" stop-color="#38bdf8" stop-opacity="0.28"/><stop offset="100%" stop-color="#09162e" stop-opacity="0"/></radialGradient></defs><rect width="320" height="200" fill="url(#cpBg)"/><circle cx="160" cy="96" r="95" fill="url(#cpGlow)"/><circle cx="160" cy="96" r="32" fill="none" stroke="#fef08a" stroke-width="2" opacity="0.8"/><text x="160" y="103" text-anchor="middle" fill="#ffffff" font-family="Cinzel, serif" font-size="22" font-weight="700" letter-spacing="4">COLDPLAY</text></svg>` };
+        return `<svg viewBox="0 0 320 212" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${labelText}">
+          <defs>
+            <linearGradient id="cpBg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#050d21"/><stop offset="48%" stop-color="#0f3363"/><stop offset="100%" stop-color="#1d70b8"/>
+            </linearGradient>
+            <radialGradient id="cpSun" cx="50%" cy="46%" r="60%">
+              <stop offset="0%" stop-color="#fde047" stop-opacity="0.88"/><stop offset="42%" stop-color="#38bdf8" stop-opacity="0.34"/><stop offset="100%" stop-color="#050d21" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="320" height="212" fill="url(#cpBg)"/>
+          <circle cx="160" cy="102" r="118" fill="url(#cpSun)"/>
+          <ellipse cx="160" cy="104" rx="108" ry="38" fill="none" stroke="#bae6fd" stroke-width="1.2" transform="rotate(-14 160 104)" opacity="0.6"/>
+          <ellipse cx="160" cy="104" rx="82" ry="26" fill="none" stroke="#fef08a" stroke-width="1.4" stroke-dasharray="5 4" transform="rotate(11 160 104)" opacity="0.85"/>
+          <path d="M36 146 Q160 44 284 146" fill="none" stroke="#f0f9ff" stroke-width="1.6" opacity="0.45"/>
+          <g fill="#fef08a">
+            <polygon points="58,42 61,51 70,54 61,57 58,66 55,57 46,54 55,51"/>
+            <polygon points="260,38 262,45 269,47 262,49 260,56 258,49 251,47 258,45"/>
+            <circle cx="102" cy="34" r="2.4"/><circle cx="226" cy="72" r="2.8"/><circle cx="80" cy="152" r="2.2"/><circle cx="242" cy="156" r="2.2"/>
+          </g>
+          <rect x="14" y="14" width="292" height="184" rx="8" fill="none" stroke="#7dd3fc" stroke-width="1" opacity="0.35"/>
+          <text x="160" y="108" text-anchor="middle" fill="#ffffff" font-family="Cinzel, serif" font-size="27" font-weight="700" letter-spacing="5.5">COLDPLAY</text>
+          <rect x="92" y="120" width="136" height="20" rx="3" fill="#050d21" fill-opacity="0.72" stroke="#fde047" stroke-width="0.9"/>
+          <text x="160" y="134" text-anchor="middle" fill="#fde047" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="800" letter-spacing="3.8">${subLabel}</text>
+        </svg>`;
       }
+
       if (key === 'mj' || key === 'michael') {
-        return { tag: 'MICHAEL JACKSON', svg: `<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${labelText}"><defs><linearGradient id="mjBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#17131f"/><stop offset="100%" stop-color="#060609"/></linearGradient><radialGradient id="mjSpot" cx="50%" cy="22%" r="65%"><stop offset="0%" stop-color="#f5df98" stop-opacity="0.45"/><stop offset="100%" stop-color="#060609" stop-opacity="0"/></radialGradient></defs><rect width="320" height="200" fill="url(#mjBg)"/><polygon points="160,0 56,200 264,200" fill="url(#mjSpot)"/><text x="160" y="138" text-anchor="middle" fill="#f7f6f2" font-family="Cinzel, serif" font-size="16" font-weight="700" letter-spacing="3.5">KING OF POP</text></svg>` };
+        return `<svg viewBox="0 0 320 212" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${labelText}">
+          <defs>
+            <linearGradient id="mjBg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#191028"/><stop offset="52%" stop-color="#0a0912"/><stop offset="100%" stop-color="#22190c"/>
+            </linearGradient>
+            <radialGradient id="mjHalo" cx="50%" cy="44%" r="60%">
+              <stop offset="0%" stop-color="#f5df98" stop-opacity="0.62"/><stop offset="100%" stop-color="#0a0912" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="320" height="212" fill="url(#mjBg)"/>
+          <polygon points="160,6 18,204 302,204" fill="url(#mjHalo)"/>
+          <circle cx="160" cy="88" r="64" fill="none" stroke="#f5df98" stroke-width="1" stroke-dasharray="3 4" opacity="0.55"/>
+          <path d="M44 94 L92 94 M228 94 L276 94" stroke="#f5df98" stroke-width="1.5" opacity="0.6"/>
+          <ellipse cx="160" cy="88" rx="54" ry="9" fill="#f8fafc"/>
+          <path d="M122 87 L131 44 Q160 34 189 44 L198 87 Z" fill="#f8fafc"/>
+          <rect x="128" y="73" width="64" height="8" fill="#d8b85b"/>
+          <path d="M242 126 L256 110 L264 138 L246 156 Z" fill="#f5df98" opacity="0.32"/>
+          <rect x="14" y="14" width="292" height="184" rx="8" fill="none" stroke="#f5df98" stroke-width="1" opacity="0.28"/>
+          <text x="160" y="136" text-anchor="middle" fill="#fff3c4" font-family="Cinzel, serif" font-size="18" font-weight="700" letter-spacing="3.4">MICHAEL JACKSON</text>
+          <text x="160" y="157" text-anchor="middle" fill="#d8b85b" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="800" letter-spacing="4.4">${subLabel}</text>
+        </svg>`;
       }
+
       if (key === 'metallica') {
-        return { tag: 'METALLICA', svg: `<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${labelText}"><defs><linearGradient id="metBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#050608"/><stop offset="60%" stop-color="#181a20"/><stop offset="100%" stop-color="#2e323c"/></linearGradient></defs><rect width="320" height="200" fill="url(#metBg)"/><polygon points="172,26 124,104 158,104 140,168 202,88 164,88" fill="none" stroke="#e2e8f0" stroke-width="2.4" stroke-linejoin="round" opacity="0.65"/><text x="160" y="112" text-anchor="middle" fill="#ffffff" font-family="Cinzel, serif" font-size="25" font-weight="700" letter-spacing="5">METALLICA</text></svg>` };
+        return `<svg viewBox="0 0 320 212" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${labelText}">
+          <defs>
+            <linearGradient id="metBg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#050608"/><stop offset="50%" stop-color="#151922"/><stop offset="100%" stop-color="#2b313e"/>
+            </linearGradient>
+            <linearGradient id="metSteel" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#94a3b8"/>
+            </linearGradient>
+          </defs>
+          <rect width="320" height="212" fill="url(#metBg)"/>
+          <line x1="0" y1="34" x2="320" y2="178" stroke="#cbd5e1" stroke-width="1.2" opacity="0.22"/>
+          <line x1="320" y1="34" x2="0" y2="178" stroke="#cbd5e1" stroke-width="1.2" opacity="0.22"/>
+          <polygon points="88,24 54,84 88,84 66,144 124,68 92,68" fill="url(#metSteel)" opacity="0.45"/>
+          <polygon points="232,24 198,84 232,84 210,144 268,68 236,68" fill="url(#metSteel)" opacity="0.45"/>
+          <polygon points="160,26 184,60 160,94 136,60" fill="none" stroke="url(#metSteel)" stroke-width="2.4"/>
+          <line x1="56" y1="146" x2="264" y2="146" stroke="#94a3b8" stroke-width="1.2" opacity="0.5"/>
+          <rect x="14" y="14" width="292" height="184" rx="8" fill="none" stroke="#cbd5e1" stroke-width="1" opacity="0.3"/>
+          <text x="160" y="122" text-anchor="middle" fill="#ffffff" font-family="Cinzel, serif" font-size="24" font-weight="700" letter-spacing="5.5">METALLICA</text>
+          <text x="160" y="166" text-anchor="middle" fill="#cbd5e1" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="800" letter-spacing="4.4">${subLabel}</text>
+        </svg>`;
       }
+
       if (key === 'anime') {
-        return { tag: 'ANIME PIANO', svg: `<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${labelText}"><defs><linearGradient id="aniBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#220b2d"/><stop offset="55%" stop-color="#581c87"/><stop offset="100%" stop-color="#ec4899"/></linearGradient></defs><rect width="320" height="200" fill="url(#aniBg)"/><text x="160" y="142" text-anchor="middle" fill="#ffffff" font-family="Cinzel, serif" font-size="20" font-weight="700" letter-spacing="4">ANIME</text></svg>` };
+        return `<svg viewBox="0 0 320 212" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${labelText}">
+          <defs>
+            <linearGradient id="aniBg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#1a0729"/><stop offset="52%" stop-color="#4c1d95"/><stop offset="100%" stop-color="#be185d"/>
+            </linearGradient>
+          </defs>
+          <rect width="320" height="212" fill="url(#aniBg)"/>
+          <circle cx="160" cy="82" r="64" fill="none" stroke="#f5d0fe" stroke-width="1.2" stroke-dasharray="9 6" opacity="0.55"/>
+          <polygon points="160,24 175,62 216,65 185,91 195,131 160,109 125,131 135,91 104,65 145,62" fill="#fdf4ff" fill-opacity="0.24" stroke="#fae8ff" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M24 114 Q95 62 160 114 T296 114" fill="none" stroke="#f9a8d4" stroke-width="1.3" opacity="0.55"/>
+          <rect x="14" y="14" width="292" height="184" rx="8" fill="none" stroke="#f5d0fe" stroke-width="1" opacity="0.3"/>
+          <text x="160" y="156" text-anchor="middle" fill="#ffffff" font-family="Cinzel, serif" font-size="25" font-weight="700" letter-spacing="5.5">ANIME</text>
+          <text x="160" y="176" text-anchor="middle" fill="#f5d0fe" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="800" letter-spacing="4.4">${subLabel}</text>
+        </svg>`;
       }
-      return { tag: 'QUEEN', svg: `<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${labelText}"><defs><linearGradient id="qnBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#230812"/><stop offset="55%" stop-color="#581329"/><stop offset="100%" stop-color="#170b14"/></linearGradient></defs><rect width="320" height="200" fill="url(#qnBg)"/><path d="M84 134 L102 68 L138 106 L160 56 L182 106 L218 68 L236 134 Z" fill="none" stroke="#f5df98" stroke-width="3" stroke-linejoin="round"/><text x="160" y="164" text-anchor="middle" fill="#fff0bd" font-family="Cinzel, serif" font-size="21" font-weight="700" letter-spacing="6">QUEEN</text></svg>` };
+
+      return `<svg viewBox="0 0 320 212" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${labelText}">
+        <defs>
+          <linearGradient id="qnBg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#220612"/><stop offset="52%" stop-color="#581129"/><stop offset="100%" stop-color="#140812"/>
+          </linearGradient>
+          <linearGradient id="qnGold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#fff0bd"/><stop offset="55%" stop-color="#e5c158"/><stop offset="100%" stop-color="#9a7412"/>
+          </linearGradient>
+        </defs>
+        <rect width="320" height="212" fill="url(#qnBg)"/>
+        <rect x="14" y="14" width="292" height="184" rx="8" fill="none" stroke="url(#qnGold)" stroke-width="1.2" opacity="0.5"/>
+        <path d="M56 112 L84 42 L124 90 L160 28 L196 90 L236 42 L264 112 Z" fill="url(#qnGold)" fill-opacity="0.18" stroke="url(#qnGold)" stroke-width="3" stroke-linejoin="round"/>
+        <circle cx="160" cy="23" r="4.8" fill="#fff0bd"/><circle cx="84" cy="37" r="3.8" fill="#fff0bd"/><circle cx="236" cy="37" r="3.8" fill="#fff0bd"/>
+        <circle cx="160" cy="80" r="5.2" fill="#f43f5e" stroke="#fff0bd" stroke-width="1.2"/>
+        <text x="160" y="148" text-anchor="middle" fill="#fff0bd" font-family="Cinzel, serif" font-size="26" font-weight="700" letter-spacing="6.5">QUEEN</text>
+        <text x="160" y="169" text-anchor="middle" fill="#e5c158" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="800" letter-spacing="4.4">${subLabel}</text>
+      </svg>`;
     }
 
     function isEventPast(ev) {
@@ -1076,7 +1224,7 @@
       const slot = document.getElementById('eventRegistrationSlot');
       const isEn = currentLang === 'en';
       const cityOpts = cityOptionsOrdered.map(c => `<option value="${c.label}" ${currentCity === c.key ? 'selected' : ''}>${c.label}</option>`).join('');
-      slot.innerHTML = `<div class="waitlist-card"><div class="waitlist-kicker"><i class="fa-solid fa-sparkles"></i> ${isEn ? 'Direct Registration' : 'Registro Directo'}</div><h2 class="waitlist-title">${isEn ? 'Sign up for alerts & presales' : 'Regístrate para avisos y preventas'}</h2><p class="waitlist-desc">${isEn ? 'Get new dates in your city and fee-free ticket alerts.' : 'Recibe nuevas fechas en tu ciudad y boletos sin cargos por servicio.'}</p><form class="waitlist-form" onsubmit="handleWaitlistSubmit(event)"><select name="city" required><option value="" disabled ${currentCity === 'all' ? 'selected' : ''}>${isEn ? 'Select your city' : 'Selecciona tu ciudad'}</option>${cityOpts}<option value="Otra">${isEn ? 'Other city' : 'Otra ciudad'}</option></select><input type="email" name="email" placeholder="${isEn ? 'you@email.com' : 'tu@correo.com'}" required /><input type="tel" name="whatsapp" placeholder="${isEn ? 'WhatsApp (optional, e.g. 56 1096 9852)' : 'WhatsApp (opcional, ej. 56 1096 9852)'}" pattern="[0-9+\\s()-]{8,20}" /><button type="submit" class="waitlist-submit-btn">${isEn ? 'Register' : 'Registrarme'}</button></form><div class="waitlist-feedback" style="display:none;"></div></div>`;
+      slot.innerHTML = `<div class="waitlist-card"><div class="waitlist-kicker"><i class="fa-solid fa-sparkles"></i> ${isEn ? 'Presale & Alerts' : 'Avisos y Preventa'}</div><h2 class="waitlist-title">${isEn ? 'Be first for next season tickets' : 'Sé el primero en enterarte de la nueva temporada'}</h2><p class="waitlist-desc">${isEn ? 'Register your city for priority presales and early access when new dates are announced.' : 'Registra tu ciudad para acceso prioritario a preventas y avisos anticipados al anunciar nuevas fechas.'}</p><form class="waitlist-form" onsubmit="handleWaitlistSubmit(event)"><select name="city" required><option value="" disabled ${currentCity === 'all' ? 'selected' : ''}>${isEn ? 'Select your city' : 'Selecciona tu ciudad'}</option>${cityOpts}<option value="Otra">${isEn ? 'Other city' : 'Otra ciudad'}</option></select><input type="email" name="email" placeholder="${isEn ? 'you@email.com' : 'tu@correo.com'}" required /><input type="tel" name="whatsapp" placeholder="${isEn ? 'Phone (optional, e.g. 56 1096 9852)' : 'Teléfono (opcional, ej. 56 1096 9852)'}" pattern="[0-9+\\s()-]{8,20}" /><button type="submit" class="waitlist-submit-btn">${isEn ? 'Join Presale List' : 'Registrarme'}</button></form><div class="waitlist-feedback" style="display:none;"></div></div>`;
     }
 
     async function handleWaitlistSubmit(e) {
@@ -1084,18 +1232,41 @@
       const form = e.target;
       const fb = form.parentElement.querySelector('.waitlist-feedback');
       const data = new FormData(form);
-      if (GOOGLE_FORM_CONFIG.actionUrl && !GOOGLE_FORM_CONFIG.actionUrl.includes('TU_FORM_ID')) {
-        const payload = new URLSearchParams({
-          [GOOGLE_FORM_CONFIG.cityEntry]: data.get('city'),
-          [GOOGLE_FORM_CONFIG.emailEntry]: data.get('email'),
-          [GOOGLE_FORM_CONFIG.whatsappEntry]: data.get('whatsapp') || ''
-        });
-        await fetch(GOOGLE_FORM_CONFIG.actionUrl, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: payload.toString() });
+      const city = (data.get('city') || '').trim();
+      const email = (data.get('email') || '').trim();
+      const whatsapp = (data.get('whatsapp') || '').trim();
+
+      if (!city || !email) {
+        fb.classList.add('is-error');
+        fb.style.display = 'block';
+        fb.textContent = currentLang === 'en' ? 'Please select a city and valid email.' : 'Selecciona una ciudad y un correo válido.';
+        return;
       }
-      fb.style.display = 'block';
-      fb.textContent = currentLang === 'en' ? 'Registered! We will notify you on new dates.' : '¡Registro guardado! Te avisaremos cuando abramos nuevas fechas.';
-      showToast('Registro guardado');
-      form.reset();
+
+      try {
+        if (GOOGLE_FORM_CONFIG.actionUrl && !GOOGLE_FORM_CONFIG.actionUrl.includes('TU_FORM_ID')) {
+          const payload = new URLSearchParams({
+            [GOOGLE_FORM_CONFIG.cityEntry]: city,
+            [GOOGLE_FORM_CONFIG.emailEntry]: email,
+            [GOOGLE_FORM_CONFIG.whatsappEntry]: whatsapp
+          });
+          await fetch(GOOGLE_FORM_CONFIG.actionUrl, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: payload.toString()
+          });
+        }
+        fb.classList.remove('is-error');
+        fb.style.display = 'block';
+        fb.textContent = currentLang === 'en' ? 'Registered! We will notify you before tickets go public.' : '¡Registro guardado! Te avisaremos antes de abrir venta general.';
+        showToast('Registro guardado');
+        form.reset();
+      } catch (err) {
+        fb.classList.add('is-error');
+        fb.style.display = 'block';
+        fb.textContent = currentLang === 'en' ? 'Could not submit right now. Please try again later.' : 'No se pudo enviar en este momento. Intenta de nuevo más tarde.';
+      }
     }
 
     function renderArtists() {
@@ -1211,6 +1382,21 @@
       });
     }
 
+    function renderEmptySeasonHTML(hasAnyUpcoming) {
+      const isEn = currentLang === 'en';
+      return `
+        <div class="empty-season-card">
+          <div class="empty-season-badge"><i class="fa-regular fa-calendar-check"></i> ${isEn ? 'Cartelera' : 'Cartelera'}</div>
+          <h3 class="past-events-title" style="margin:0;">${hasAnyUpcoming ? (isEn ? 'No dates available for this city' : 'No hay fechas activas para esta ciudad') : (isEn ? 'No active dates — we are preparing our next season' : 'No hay fechas activas; estamos preparando nuestra próxima temporada')}</h3>
+          <p style="margin:0;color:var(--text-secondary);max-width:580px;font-size:13.5px;">${isEn ? 'Join the presale list for priority notifications or browse our verified past performances below.' : 'Únete a la lista de preventa para recibir avisos prioritarios o consulta el archivo de funciones realizadas.'}</p>
+          <div class="empty-season-actions">
+            <button type="button" class="btn-gold-modal" onclick="scrollToSection('eventRegistrationSlot')"><i class="fa-solid fa-bell"></i> ${isEn ? 'Presale alerts' : 'Avisos de preventa'}</button>
+            <button type="button" class="btn-ghost-pill" onclick="scrollToSection('pastEventsSection')"><i class="fa-solid fa-clock-rotate-left"></i> ${isEn ? 'Past events archive' : 'Ver archivo'}</button>
+          </div>
+        </div>
+      `;
+    }
+
     function renderEventCardHTML(ev, isPast) {
       const isEn = currentLang === 'en';
       const title = isEn ? ev.titleEn : ev.titleEs;
@@ -1219,16 +1405,16 @@
       const year = getEventYear(ev);
 
       if (isPast) {
-        const art = getPastTributeArtwork(ev.programKey, title);
-        const flyerHTML = `<div class="past-flyer-art">${art.svg}<span class="past-flyer-tag">${art.tag}</span></div>`;
+        const flyerHTML = `<div class="past-flyer-art">${getPastTributeArtwork(ev.programKey, title)}</div>`;
         if (currentView === 'slideshow') {
           return `<article class="event-card is-past-event"><div class="cl-card-top-media"><div class="card-banner">${flyerHTML}</div><span class="card-city-badge">${ev.cityName}</span><div class="cl-date-col"><span class="cl-day-num ${ev.isRange ? 'is-range' : ''}">${ev.dayNum}</span><span class="cl-month-label">${month}</span></div></div><div class="card-body"><div class="past-info-main"><h3 class="card-title">${title}</h3><div class="cl-venue-line"><i class="fa-solid fa-location-dot"></i><span>${ev.venueName}</span></div></div><span class="past-year-badge">${year}</span></div></article>`;
         }
         return `<article class="event-card is-past-event"><div class="cl-date-col"><span class="cl-day-num ${ev.isRange ? 'is-range' : ''}">${ev.dayNum}</span><span class="cl-month-label">${month}</span><span class="cl-weekday-label">${weekday}</span></div><div class="card-banner">${flyerHTML}<span class="card-city-badge">${ev.cityName}</span></div><div class="card-body"><div class="past-info-main"><h3 class="card-title">${title}</h3><div class="cl-venue-line"><i class="fa-solid fa-location-dot"></i><span>${ev.venueName} • ${ev.cityName}</span></div></div><span class="past-year-badge">${year}</span></div></article>`;
       }
 
-      const bannerStyle = `background-image: url('${ev.image}');`;
-      const priceCol = `<div class="cl-price-box"><span class="cl-price-from">${isEn ? 'From' : 'Desde'}</span><span class="cl-price-amount">$${ev.minPrice || 300} MXN</span><span class="cl-price-fee-note">${isEn ? '+ service fee' : '+ cargo por servicio'}</span></div><button type="button" class="btn-buy" onclick="event.stopPropagation(); openEventModal('${ev.slug}')"><i class="fa-solid fa-ticket"></i> ${isEn ? 'Tickets' : 'Boletos'}</button>`;
+      const bannerStyle = ev.image ? `background-image: url('${ev.image}');` : '';
+      const priceValue = ev.minPrice ? `$${ev.minPrice} MXN` : (isEn ? 'Presale' : 'Preventa');
+      const priceCol = `<div class="cl-price-box"><span class="cl-price-from">${isEn ? 'From' : 'Desde'}</span><span class="cl-price-amount">${priceValue}</span><span class="cl-price-fee-note">${isEn ? '+ service fee' : '+ cargo por servicio'}</span></div><button type="button" class="btn-buy" onclick="event.stopPropagation(); openEventModal('${ev.slug}')"><i class="fa-solid fa-ticket"></i> ${isEn ? 'Tickets' : 'Boletos'}</button>`;
       if (currentView === 'slideshow') {
         return `<article class="event-card" onclick="openEventModal('${ev.slug}')"><div class="cl-card-top-media"><div class="card-banner" style="${bannerStyle}"></div><span class="card-city-badge">${ev.cityName}</span><div class="cl-date-col"><span class="cl-day-num ${ev.isRange ? 'is-range' : ''}">${ev.dayNum}</span><span class="cl-month-label">${month}</span></div></div><div class="card-body"><div><h3 class="card-title">${title}</h3><div class="cl-venue-line"><i class="fa-solid fa-location-dot"></i><span>${ev.venueName}</span></div></div><div class="cl-price-cta-col">${priceCol}</div></div></article>`;
       }
@@ -1242,7 +1428,9 @@
       const hasAnyUpcoming = eventosData.some(e => !isEventPast(e));
       document.body.classList.toggle('mode-tour', hasAnyUpcoming);
       document.body.classList.toggle('mode-waitlist', !hasAnyUpcoming);
-      document.getElementById('eventsContainer').innerHTML = upcoming.length ? upcoming.map(ev => renderEventCardHTML(ev, false)).join('') : '';
+      document.getElementById('eventsContainer').innerHTML = upcoming.length
+        ? upcoming.map(ev => renderEventCardHTML(ev, false)).join('')
+        : renderEmptySeasonHTML(hasAnyUpcoming);
       const pastSection = document.getElementById('pastEventsSection');
       const pastContainer = document.getElementById('pastEventsContainer');
       const toggleWrap = document.getElementById('pastEventsToggleWrap');
@@ -1281,7 +1469,8 @@
       currentModalSlug = slug;
       const isEn = currentLang === 'en';
       if (!skipHash) history.pushState(null, null, `#${slug}`);
-      document.getElementById('modalFlyerBox').innerHTML = `<span class="modal-badge-city">${ev.cityName}</span><img src="${ev.image}" alt="${ev.titleEs}" />`;
+      const flyerSrc = ev.image || 'https://raw.githubusercontent.com/KatzDixon/RE-SONAR-LIVE/main/images/Gallery/G1.jpg';
+      document.getElementById('modalFlyerBox').innerHTML = `<span class="modal-badge-city">${ev.cityName}</span><img src="${flyerSrc}" alt="${ev.titleEs}" />`;
       document.getElementById('modalTitle').textContent = isEn ? ev.titleEn : ev.titleEs;
       document.getElementById('modalDates').textContent = isEn ? ev.datesEn : ev.datesEs;
       document.getElementById('modalTime').textContent = ev.time;
@@ -1291,8 +1480,9 @@
       const waBtn = document.getElementById('modalWaAction');
       const ebBtn = document.getElementById('modalEbAction');
       waBtn.style.display = 'inline-flex';
-      waBtn.href = `https://wa.me/525610969852?text=${encodeURIComponent(`Hola, me interesa comprar boletos sin cargos por servicio para ${ev.titleEs} en ${ev.cityName}.`)}`;
+      waBtn.href = `https://wa.me/525610969852?text=${encodeURIComponent(`Hola, me interesa comprar boletos sin cargos por servicio para ${ev.titleEs} en ${ev.cityName} (${ev.slug}, ref=web).`)}`;
       ebBtn.style.display = 'inline-flex';
+      ebBtn.href = (ev.ticketUrl || EVENTBRITE_ORGANIZER_URL).trim();
       showView('eventDetailModal');
     }
     function openArtistsModal(skipHash = false) { renderArtists(); showView('artistsModalView'); if (!skipHash) history.pushState(null, null, '#artistas'); }
@@ -1300,7 +1490,7 @@
     function openSocialModal(skipHash = false) { showView('socialMediaView'); if (!skipHash) history.pushState(null, null, '#redes'); }
     function openThanksModal(skipHash = false) { showView('thanksModalView'); if (!skipHash) history.pushState(null, null, '#gracias'); }
     function openLinksModal(skipHash = false) {
-      document.getElementById('linksDirectoryContent').innerHTML = `<div class="links-category-card"><strong>Secciones</strong><div class="links-items-grid"><a class="links-hash-item" href="#artistas"><span class="links-hash-code">#artistas</span><span class="links-hash-label">Elenco y tributos</span></a><a class="links-hash-item" href="#audiciones"><span class="links-hash-code">#audiciones</span><span class="links-hash-label">Audiciones oficiales</span></a><a class="links-hash-item" href="#redes"><span class="links-hash-code">#redes</span><span class="links-hash-label">Redes sociales</span></a></div></div>`;
+      document.getElementById('linksDirectoryContent').innerHTML = `<div class="links-category-card"><strong>Secciones</strong><div class="links-items-grid"><a class="links-hash-item" href="#artistas"><span class="links-hash-code">#artistas</span><span class="links-hash-label">Elenco y tributos</span></a><a class="links-hash-item" href="#audiciones"><span class="links-hash-code">#audiciones</span><span class="links-hash-label">Audiciones</span></a><a class="links-hash-item" href="#redes"><span class="links-hash-code">#redes</span><span class="links-hash-label">Redes sociales</span></a></div></div>`;
       showView('linksModalView');
       if (!skipHash) history.pushState(null, null, '#links');
     }
@@ -1358,9 +1548,14 @@
       input.addEventListener('input', () => renderCityOptions(input.value));
       document.addEventListener('click', (e) => { if (!box.contains(e.target)) box.classList.remove('is-open'); });
       const video = document.getElementById('heroBgVideo');
-      if (video) { video.querySelectorAll('source[data-src]').forEach(s => s.src = s.dataset.src); video.load(); video.play().catch(() => {}); }
+      if (video && window.innerWidth >= 821) {
+        video.querySelectorAll('source[data-src]').forEach(s => s.src = s.dataset.src);
+        video.load();
+        video.play().catch(() => {});
+      }
       renderCityOptions(''); renderRegistrationForm(); renderEvents(); renderArtists(); initScrollReveal(); checkHashRouting();
     });
   </script>
 </body>
 </html>
+```[cite: 33]
